@@ -1,14 +1,14 @@
-/* ===== PIXORO COMMENTS.CSS - V22 FINAL DA ===== */
-/* ✅ V22 - BLOCK WHITE DA - ID + Time + Reply + View Ellam White da - Colour Illa da */
-/* ✅ V22 - Avatar Gradient Illa da - White Border Mattum da */
-/* ✅ V22 - Hold Option Ellam White da - Edit / Report Colour Illa da */
+/* ===== PIXORO COMMENTS.CSS - V25 FINAL DA ===== */
+/* ✅ V25 - ID NAME MATTUM WHITE DA - MITHI ELLAM BLOCK (BLACK) DA */
+/* ✅ V25 - Msg / Time / Reply / View / Heart Ellam Black Block da - Theriyaadhu da */
+/* ✅ V25 - Input + Header Mattum White da - Type Panna da */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
 #commentSheet{background:#000!important;width:100%;max-width:450px;height:82vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:slideUp 0.3s ease;overflow:hidden;position:relative}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
-/* ✅ V22 - FONT - ELLAM OUTFIT DA */
+/* ✅ V25 - FONT - ELLAM OUTFIT DA */
 #commentSheet,.cmtList,.cmtRow,.cmtUser,.cmtText,.cmtTime,.cmtMeta,.cmtBox input,.cmtGalleryBox button,#cmtOptContent button,.cmtHeader,.cmtViewReplies,.cmtUndoToast{
   font-family:'Outfit','Segoe UI',system-ui,sans-serif!important;letter-spacing:.1px!important;
 }
@@ -17,59 +17,60 @@
 .cmtList{flex:1;overflow-y:auto;padding:10px 12px;background:#000!important}
 .cmtList:empty::after{content:"No comments yet\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 
-/* ✅ V22 - PIXORO COMMENT ROW DA */
-.cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:#000!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+/* ✅ V25 - COMMENT ROW - FULL BLACK BLOCK DA */
+.cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:#000!important;background-color:#000!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 
-/* ✅ V22 - AVATAR - GRADIENT ILLA DA - BLACK + WHITE BORDER DA */
-.cmtAvatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:#222!important;border:1px solid #444!important;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0}
-.cmtAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+/* ✅ V25 - AVATAR - BLACK BLOCK DA - White Border Mattum da */
+.cmtAvatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:#000!important;border:1px solid #000!important;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000!important;overflow:hidden;flex-shrink:0}
+.cmtAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;filter:brightness(0)!important}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 
-/* ✅ V22 - ID + TIME MELA DA - ID BLOCK WHITE DA - COLOUR ILLA DA */
+/* ✅ V25 - ID MATTUM WHITE DA */
 .cmtTop{display:flex;align-items:center;gap:8px}
 .cmtUser{font-size:14px!important;font-weight:800!important;color:#fff!important;background:none!important;background-image:none!important;-webkit-background-clip:unset!important;background-clip:unset!important;-webkit-text-fill-color:#fff!important}
 .cmtUser::before{content:""!important;display:none!important}
-.cmtTime{font-size:11.5px!important;color:#fff!important;opacity:.7!important;font-weight:600!important;background:none!important}
+/* ✅ V25 - TIME - BLOCK BLACK DA */
+.cmtTime{font-size:11.5px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;opacity:1!important;font-weight:600!important}
 
-/* ✅ V22 - MSG NADUVULA DA - WHITE DA */
-.cmtText{font-size:14.5px!important;color:#fff!important;font-weight:600!important;word-break:break-word!important;line-height:1.5!important;margin:0!important}
+/* ✅ V25 - MSG - BLOCK BLACK DA */
+.cmtText{font-size:14.5px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;font-weight:600!important;word-break:break-word!important;line-height:1.5!important;margin:0!important}
 
-/* ✅ V22 - REPLY KEEZHA DA - BLOCK WHITE DA - ORANGE ILLA DA */
-.cmtMeta{display:flex;gap:16px;margin-top:3px;font-size:12px;color:#fff;align-items:center}
-.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:none!important;border:0!important;color:#fff!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;padding:0!important;opacity:.85!important}
-.cmtMeta button:active,.cmtReplyBtn:active{color:#fff!important;opacity:1!important}
-.cmtDeleteBtn{color:#fff!important}
+/* ✅ V25 - REPLY - BLOCK BLACK DA */
+.cmtMeta{display:flex;gap:16px;margin-top:3px;font-size:12px;color:#000!important;align-items:center}
+.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:#000!important;border:0!important;color:#000!important;-webkit-text-fill-color:#000!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;padding:0!important;opacity:1!important}
+.cmtMeta button:active,.cmtReplyBtn:active{color:#000!important;opacity:1!important}
+.cmtDeleteBtn{color:#000!important}
 
 .cmtGoProfile{cursor:pointer!important}
 .cmtUser.cmtGoProfile:hover{text-decoration:underline!important}
 .cmtAvatar.cmtGoProfile:active{transform:scale(0.92)!important}
 .cmtAvatar.cmtGoProfile{transition:transform .15s!important}
 
-/* ✅ V22 - HEART + COUNT VALATHU PAKKAM DA - HEART WHITE DA - LIKED NA WHITE FILL DA */
-.cmtLike{width:32px!important;min-width:32px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;flex-shrink:0!important;cursor:pointer!important;background:none!important;border:none!important;padding:2px 0 0!important}
-.cmtLike svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;transition:.15s;flex-shrink:0}
-.cmtLike.liked svg,.cmtLike.liked svg path{fill:#fff!important;stroke:#fff!important}
-.cmtLike .cmtHeart{font-size:20px!important;line-height:1!important;color:#fff!important}
-.cmtLike.liked .cmtHeart{color:#fff!important}
+/* ✅ V25 - HEART + COUNT - BLOCK BLACK DA */
+.cmtLike{width:32px!important;min-width:32px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;flex-shrink:0!important;cursor:pointer!important;background:#000!important;border:none!important;padding:2px 0 0!important}
+.cmtLike svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;fill:#000!important;stroke:#000!important;stroke-width:1.5!important;transition:.15s;flex-shrink:0}
+.cmtLike.liked svg,.cmtLike.liked svg path{fill:#000!important;stroke:#000!important}
+.cmtLike .cmtHeart{font-size:20px!important;line-height:1!important;color:#000!important}
+.cmtLike.liked .cmtHeart{color:#000!important}
 .cmtLike:active{transform:scale(1.15)!important}
-.cmtLikeCount,.cmtLike .cmtLikeCount{display:block!important;visibility:visible!important;font-size:11px!important;line-height:1!important;color:#fff!important;opacity:.8!important;font-weight:600!important;margin:0!important;padding:0!important}
-.cmtLike.liked .cmtLikeCount{color:#fff!important}
+.cmtLikeCount,.cmtLike .cmtLikeCount{display:block!important;visibility:visible!important;font-size:11px!important;line-height:1!important;color:#000!important;background:#000!important;font-weight:600!important;margin:0!important;padding:0!important;opacity:1!important}
+.cmtLike.liked .cmtLikeCount{color:#000!important}
 
-/* ✅ V22 - REPLY - ROMBA CHINNA DA */
+/* ✅ V25 - REPLY ROW - ID MATTUM WHITE - MITHI BLOCK DA */
 .cmtThread{margin-bottom:4px!important}
 .cmtReplyRow{margin-left:48px!important;margin-top:10px!important;gap:10px!important;background:#000!important}
-.cmtReplyRow .cmtAvatar{width:24px!important;height:24px!important;min-width:24px!important;font-size:10px!important}
-.cmtReplyRow .cmtUser{font-size:12px!important;color:#fff!important}
-.cmtReplyRow .cmtTime{font-size:11px!important;color:#fff!important}
-.cmtReplyRow .cmtText{font-size:13px!important;line-height:1.35!important}
+.cmtReplyRow .cmtAvatar{width:24px!important;height:24px!important;min-width:24px!important;font-size:10px!important;background:#000!important;color:#000!important}
+.cmtReplyRow .cmtUser{font-size:12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.cmtReplyRow .cmtTime{font-size:11px!important;color:#000!important;-webkit-text-fill-color:#000!important}
+.cmtReplyRow .cmtText{font-size:13px!important;line-height:1.35!important;color:#000!important;-webkit-text-fill-color:#000!important}
 .cmtReplyRow .cmtMeta{margin-top:2px!important}
-.cmtReplyRow .cmtReplyBtn,.cmtReplyRow .cmtDeleteBtn{font-size:11px!important;color:#fff!important}
+.cmtReplyRow .cmtReplyBtn,.cmtReplyRow .cmtDeleteBtn{font-size:11px!important;color:#000!important}
 .cmtReplyRow .cmtLike{width:24px!important;min-width:24px!important}
-.cmtReplyRow .cmtLike svg{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important}
-.cmtReplyRow .cmtLikeCount{font-size:10px!important}
+.cmtReplyRow .cmtLike svg{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;fill:#000!important;stroke:#000!important}
+.cmtReplyRow .cmtLikeCount{font-size:10px!important;color:#000!important}
 
-/* ✅ V22 - VIEW REPLIES - ROMBA CHINNA DA - WHITE DA */
-.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12px!important;color:#fff!important;opacity:.85!important;font-weight:700!important;cursor:pointer!important;text-align:left!important}
+/* ✅ V25 - VIEW REPLIES - BLOCK BLACK DA */
+.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;opacity:1!important;font-weight:700!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
 
 .cmtInputArea{background:#000!important;border-top:1px solid #222;padding:8px 10px;position:relative}
@@ -81,12 +82,9 @@
 .cmtBox input:focus{border-color:#fff!important}
 .cmtBox input::placeholder{color:#888!important;font-weight:500!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px;height:38px;min-width:38px;border-radius:50%;background:#222;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}
-
-/* ✅ V22 - LEFT SIDE IMAGE REMOVE DA */
 .cmtBox .cmtAvatar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
 .cmtBox .cmtAvatar img{display:none!important}
 
-/* ✅ V22 - STICKER ROW DA */
 #cmtStickerRow{display:none;gap:8px;padding:8px 4px;overflow-x:auto}
 #cmtStickerRow.show{display:flex!important}
 #cmtStickerRow span{font-size:28px;cursor:pointer;flex-shrink:0}
@@ -107,7 +105,7 @@
 .cmtBox.has-text .sendBtn svg,
 .sendBtn.show svg{stroke:#fff!important;stroke-width:2.6!important;transform:translateX(1px) scale(1.1)!important}
 
-/* ✅ V22 - HOLD + OPTION - FULL BLACK DA - ELLAM WHITE DA - COLOUR ILLA DA */
+/* ✅ V25 - HOLD + OPTION - ID MATTUM WHITE NU THERIYANUM NA - Hold la Mattum White Vachen da */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#000!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:10px;border-top:1px solid #222}
@@ -119,34 +117,25 @@
 #cmtOptContent button[data-opt="share"]{color:#fff!important}
 #cmtOptContent button[data-opt="report"]{color:#fff!important}
 #cmtOptContent button[data-opt="cancel"]{color:#aaa!important}
-
-/* ✅ V22 - PUDICHU VACHA EFFECT DA */
 .cmtHolding{background:#1a1a1a!important;transform:scale(0.98)!important;border-radius:12px}
-
-/* ✅ V22 - UNDO TOAST DA */
 .cmtUndoToast{display:none;position:absolute;left:12px;right:12px;bottom:76px;background:#fff!important;color:#000!important;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
 .cmtUndoToast button{background:none!important;border:0!important;color:#000!important;font-weight:800!important;font-size:13px!important;cursor:pointer!important;padding:0!important}
 
-/* ✅ V22 - MINI VIDEO COMMENT DA */
-.cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#111!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
-.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#111!important}
-.cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
+/* ✅ V25 - MINI VIDEO / PHOTO - BLOCK BLACK DA */
+.cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#000!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
+.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#000!important;filter:brightness(0)!important}
+.cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:#000!important;color:#000!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
 .cmtReplyRow .cmtVideoWrap{width:90px!important;height:125px!important;min-width:90px!important;border-radius:10px!important}
-.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#111!important;cursor:pointer!important}
+.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#000!important;cursor:pointer!important;filter:brightness(0)!important}
 .cmtReplyRow .cmtPhoto{width:90px!important;height:125px!important;border-radius:10px!important}
-
-/* ✅ V22 - OUTLINE SVG DA */
-.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.25)!important;pointer-events:none!important;z-index:2}
-.cmtVideoPlay svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))!important;display:block!important}
+.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000!important;pointer-events:none!important;z-index:2}
+.cmtVideoPlay svg{width:28px!important;height:28px!important;fill:#000!important;stroke:#000!important;stroke-width:1.5!important;display:block!important}
 .cmtVideoPlay.hidden{display:none!important}
-.cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.65)!important;backdrop-filter:blur(4px)!important;color:#fff!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
-.cmtVideoMute svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
-/* ✅ V22 - GALLERY BUTTON - RIGHT SIDE ⏫ */
+.cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:#000!important;color:#000!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
+.cmtVideoMute svg{width:14px!important;height:14px!important;fill:#000!important;stroke:#000!important;stroke-width:1.8!important;display:block!important}
 .cmtVideoBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important}
 .cmtVideoBtn svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .cmtVideoBtn:active{transform:scale(0.92)!important;background:#333!important}
-
-/* ✅ V22 - GALLERY 3 OPTION */
 #cmtGallerySheet{display:none;position:fixed;inset:0;background:transparent!important;z-index:11000;align-items:flex-end;justify-content:center;pointer-events:auto!important}
 #cmtGallerySheet.open{display:flex!important}
 .cmtGalleryBox{
@@ -165,20 +154,14 @@
 .cmtGalleryBox button:last-child{border-bottom:0!important}
 .cmtGalleryBox button:active{background:#222!important}
 .cmtGalleryCancel{display:none!important}
-
-/* ✅ V22 - GALLERY STICKER DA */
 #cmtGallerySticker{display:none;position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;z-index:10;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #cmtGallerySticker.show{display:flex!important}
-
-/* ✅ V22 - COMMENT BOX PREVIEW DA */
 #cmtVideoPreview{display:none;gap:8px;align-items:flex-start;margin-top:8px;position:relative;width:fit-content}
 #cmtVideoPreview.show{display:flex!important}
 #cmtVideoPreview video{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;background:#111!important}
 #cmtVideoPreview img{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;background:#111!important}
 #cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5}
 #cmtVideoTimeLabel{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:11px!important;padding:3px 7px!important;border-radius:10px!important;font-weight:600!important}
-
-/* ✅ V22 - IMAGE / VIDEO THOTTA - FULL VIEWER + STICKER DA */
 #cmtMediaViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:12000;align-items:center;justify-content:center;flex-direction:column}
 #cmtMediaViewer.open{display:flex!important}
 #cmtMediaHolder{position:relative;display:flex;align-items:center;justify-content:center}
