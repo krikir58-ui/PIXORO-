@@ -1,39 +1,47 @@
-/* ===== PIXORO COMMENTS.CSS - V20 FINAL DA ===== */
-/* ✅ V20 - Pixoro Style da - ID + Time Mela, Msg Naduvula, Reply Keezha, Heart Valathu Pakkam da */
-/* ✅ V20 - Full Black da - Reply Romba Chinna da - View Romba Chinna da - Delete Full Black da */
-/* ✅ V20 - SAFETY DA - Pudichu Vacha Tha Option Varum da - 0.4 Sec Hold da - Undo 5 Sec da */
-/* ✅ V20 - MINI VIDEO COMMENT DA - 10 Sec Mattum da - 110 x 150 Innum Mini Chinnatha Azhaga da - Server Safe da */
-/* ✅ V20 - OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da - Play / Sound Ellam Outline SVG da */
-/* ✅ V20 - LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 2 Option Popup da - Box Illa da */
-/* ✅ V20 - GALLERY STICKER DA - Photo / Video Thotta Gallery Sticker Varum da */
-/* ✅ V20 - IMAGE / VIDEO THOTTA - Full Viewer + Pixoro Sticker Varum da */
+/* ===== PIXORO COMMENTS.CSS - V21 FINAL DA ===== */
+/* ✅ V21 - Pixoro Style da - ID + Time Mela, Msg Naduvula, Reply Keezha, Heart Valathu Pakkam da */
+/* ✅ V21 - Full Black da - Reply Romba Chinna da - View Romba Chinna da - Delete Full Black da */
+/* ✅ V21 - SAFETY DA - Pudichu Vacha Tha Option Varum da - 0.4 Sec Hold da - Undo 5 Sec da */
+/* ✅ V21 - MINI VIDEO COMMENT DA - 10 Sec Mattum da - 110 x 150 Innum Mini Chinnatha Azhaga da - Server Safe da */
+/* ✅ V21 - OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da - Play / Sound Ellam Outline SVG da */
+/* ✅ V21 - LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 3 Option Popup da - Box Illa da */
+/* ✅ V21 - GALLERY STICKER DA - Photo / Video / Sticker - Thotta Gallery Sticker Varum da */
+/* ✅ V21 - FONT STYLE MAATHU DA - Normal Font Remove da - Outfit + Pink / Orange Colour da */
+/* ✅ V21 - HOLD OPTION MAATHU DA - Nammathu = Delete / Share / Edit - Vera Vunga = Block / Report / Share da */
+/* ✅ V21 - IMAGE / VIDEO THOTTA - Full Viewer + Pixoro Sticker Varum da */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
 #commentSheet{background:#000!important;width:100%;max-width:450px;height:82vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:slideUp 0.3s ease;overflow:hidden;position:relative}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.cmtHeader{padding:8px 14px 12px;text-align:center;border-bottom:1px solid #222;font-weight:800;font-size:15px;position:relative;background:#000!important}
+
+/* ✅ V21 - FONT - ELLAM OUTIFT DA - Normal Font Illa da */
+#commentSheet,.cmtList,.cmtRow,.cmtUser,.cmtText,.cmtTime,.cmtMeta,.cmtBox input,.cmtGalleryBox button,#cmtOptContent button,.cmtHeader,.cmtViewReplies,.cmtUndoToast{
+  font-family:'Outfit','Segoe UI',system-ui,sans-serif!important;letter-spacing:.1px!important;
+}
+.cmtHeader{padding:8px 14px 12px;text-align:center;border-bottom:1px solid #222;font-weight:800!important;font-size:16px!important;letter-spacing:.5px!important;position:relative;background:#000!important;color:#fff!important}
 .cmtHeader::before{content:"";display:block;width:38px;height:4px;border-radius:10px;background:#333;margin:0 auto 10px}
 .cmtList{flex:1;overflow-y:auto;padding:10px 12px;background:#000!important}
-.cmtList:empty::after{content:"No comments yet ✨\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6}
+.cmtList:empty::after{content:"No comments yet ✨\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 
-/* ✅ V20 - PIXORO COMMENT ROW DA */
+/* ✅ V21 - PIXORO COMMENT ROW DA */
 .cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:#000!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 .cmtAvatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0}
 .cmtAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 
-/* ✅ V20 - ID + TIME MELA DA */
+/* ✅ V21 - ID + TIME MELA DA - ID Gradient Colour da */
 .cmtTop{display:flex;align-items:center;gap:8px}
-.cmtUser{font-size:13px!important;font-weight:600!important;color:#fff!important}
+.cmtUser{font-size:14px!important;font-weight:800!important;background:linear-gradient(90deg,#ff5ea8,#ff9a00)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .cmtUser::before{content:""!important;display:none!important}
-.cmtTime{font-size:12px!important;color:#888!important;font-weight:400!important}
+.cmtTime{font-size:11.5px!important;color:#ff8ab5!important;font-weight:600!important}
 
-/* ✅ V20 - MSG NADUVULA DA */
-.cmtText{font-size:14px!important;color:#fff!important;word-break:break-word!important;line-height:1.45!important;margin:0!important}
+/* ✅ V21 - MSG NADUVULA DA - Bright + Bold da */
+.cmtText{font-size:14.5px!important;color:#f5f5f5!important;font-weight:600!important;word-break:break-word!important;line-height:1.5!important;margin:0!important}
 
-/* ✅ V20 - REPLY KEEZHA DA */
+/* ✅ V21 - REPLY KEEZHA DA - Orange Colour da */
 .cmtMeta{display:flex;gap:16px;margin-top:3px;font-size:12px;color:#888;align-items:center}
-.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:none!important;border:0!important;color:#888!important;font-size:12px!important;font-weight:600!important;cursor:pointer!important;padding:0!important}
+.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:none!important;border:0!important;color:#ff9a00!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;padding:0!important}
 .cmtMeta button:active,.cmtReplyBtn:active{color:#fff!important}
 .cmtDeleteBtn{color:#ff5a5a!important}
 
@@ -42,7 +50,7 @@
 .cmtAvatar.cmtGoProfile:active{transform:scale(0.92)!important}
 .cmtAvatar.cmtGoProfile{transition:transform .15s!important}
 
-/* ✅ V20 - HEART + COUNT VALATHU PAKKAM DA */
+/* ✅ V21 - HEART + COUNT VALATHU PAKKAM DA */
 .cmtLike{width:32px!important;min-width:32px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;flex-shrink:0!important;cursor:pointer!important;background:none!important;border:none!important;padding:2px 0 0!important}
 .cmtLike svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;transition:.15s;flex-shrink:0}
 .cmtLike.liked svg,.cmtLike.liked svg path{fill:#FF2D95!important;stroke:#FF2D95!important}
@@ -52,7 +60,7 @@
 .cmtLikeCount,.cmtLike .cmtLikeCount{display:block!important;visibility:visible!important;font-size:11px!important;line-height:1!important;color:#aaa!important;font-weight:600!important;margin:0!important;padding:0!important}
 .cmtLike.liked .cmtLikeCount{color:#fff!important}
 
-/* ✅ V20 - REPLY - ROMBA CHINNA DA */
+/* ✅ V21 - REPLY - ROMBA CHINNA DA */
 .cmtThread{margin-bottom:4px!important}
 .cmtReplyRow{margin-left:48px!important;margin-top:10px!important;gap:10px!important;background:#000!important}
 .cmtReplyRow .cmtAvatar{width:24px!important;height:24px!important;min-width:24px!important;font-size:10px!important}
@@ -65,22 +73,29 @@
 .cmtReplyRow .cmtLike svg{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important}
 .cmtReplyRow .cmtLikeCount{font-size:10px!important}
 
-/* ✅ V20 - VIEW REPLIES - ROMBA CHINNA DA */
-.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12px!important;color:#888!important;font-weight:600!important;cursor:pointer!important;text-align:left!important}
+/* ✅ V21 - VIEW REPLIES - ROMBA CHINNA DA */
+.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12px!important;color:#ff9a00!important;font-weight:700!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
 
 .cmtInputArea{background:#000!important;border-top:1px solid #222;padding:8px 10px;position:relative}
-.replyTag{font-size:12px;color:#aaa;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px}
+.replyTag{font-size:12px;color:#aaa;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px;font-weight:600!important}
 .emojiBar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
 
 .cmtBox{display:flex;gap:6px;align-items:center}
-.cmtBox input{flex:1;background:#1a1a1a!important;border:1px solid #333;border-radius:20px;padding:10px 14px;color:#fff;outline:none;font-size:14px}
-.cmtBox input:focus{border-color:#444}
+.cmtBox input{flex:1;background:#1a1a1a!important;border:1px solid #333;border-radius:20px;padding:10px 14px;color:#fff;outline:none;font-size:14px;font-weight:600!important}
+.cmtBox input:focus{border-color:#ff5ea8!important}
+.cmtBox input::placeholder{color:#888!important;font-weight:500!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px;height:38px;min-width:38px;border-radius:50%;background:#222;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}
 
-/* ✅ V20 - LEFT SIDE IMAGE / SMILEY REMOVE DA - Comment List Avatar ku Onnum Aagathu da - Input Box la Mattum Remove da */
+/* ✅ V21 - LEFT SIDE IMAGE / SMILEY REMOVE DA */
 .cmtBox .cmtAvatar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
 .cmtBox .cmtAvatar img{display:none!important}
+
+/* ✅ V21 - STICKER ROW DA - Sticker Option ku da */
+#cmtStickerRow{display:none;gap:8px;padding:8px 4px;overflow-x:auto}
+#cmtStickerRow.show{display:flex!important}
+#cmtStickerRow span{font-size:28px;cursor:pointer;flex-shrink:0}
+#cmtStickerRow span:active{transform:scale(1.2)}
 
 .sendBtn{
   background:none!important;background-color:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;
@@ -97,24 +112,27 @@
 .cmtBox.has-text .sendBtn svg,
 .sendBtn.show svg{stroke:#fff!important;stroke-width:2.6!important;transform:translateX(1px) scale(1.1)!important}
 
-/* ✅ V20 - HOLD + OPTION - FULL BLACK DA */
+/* ✅ V21 - HOLD + OPTION - FULL BLACK DA - Nammathu / Vera Vunga Vera Vera da */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#000!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:10px;border-top:1px solid #222}
-#cmtOptContent button{padding:16px;background:#000!important;border:0;border-top:1px solid #222;color:#fff;text-align:left;font-size:15px;cursor:pointer;width:100%}
+#cmtOptContent button{padding:16px;background:#000!important;border:0;border-top:1px solid #222;color:#fff;text-align:left;font-size:15px;font-weight:600!important;cursor:pointer;width:100%}
 #cmtOptContent button:active{background:#1a1a1a!important}
-#cmtOptContent button[data-opt="delete"]{color:#ff5a5a!important}
-#cmtOptContent button[data-opt="block"]{color:#ff5a5a!important}
+#cmtOptContent button[data-opt="delete"]{color:#ff5a5a!important;font-weight:800!important}
+#cmtOptContent button[data-opt="block"]{color:#ff5a5a!important;font-weight:800!important}
+#cmtOptContent button[data-opt="edit"]{color:#ff9a00!important}
+#cmtOptContent button[data-opt="share"]{color:#fff!important}
+#cmtOptContent button[data-opt="report"]{color:#ff8ab5!important}
 #cmtOptContent button[data-opt="cancel"]{color:#aaa!important}
 
-/* ✅ V20 - PUDICHU VACHA EFFECT DA */
+/* ✅ V21 - PUDICHU VACHA EFFECT DA */
 .cmtHolding{background:#1a1a1a!important;transform:scale(0.98)!important;border-radius:12px}
 
-/* ✅ V20 - UNDO TOAST DA */
+/* ✅ V21 - UNDO TOAST DA */
 .cmtUndoToast{display:none;position:absolute;left:12px;right:12px;bottom:76px;background:#fff!important;color:#000!important;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
 .cmtUndoToast button{background:none!important;border:0!important;color:#0066ff!important;font-weight:800!important;font-size:13px!important;cursor:pointer!important;padding:0!important}
 
-/* ✅ V20 - MINI VIDEO COMMENT DA - 10 SEC - 110 x 150 INNUM MINI CHINNATHU DA */
+/* ✅ V21 - MINI VIDEO COMMENT DA - 10 SEC - 110 x 150 INNUM MINI CHINNATHU DA */
 .cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#111!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
 .cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#111!important}
 .cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
@@ -122,25 +140,23 @@
 .cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#111!important;cursor:pointer!important}
 .cmtReplyRow .cmtPhoto{width:90px!important;height:125px!important;border-radius:10px!important}
 
-/* ✅ V20 - OUTLINE SVG DA - Emoji Illa da */
-/* Play Button - Circle Outline SVG da - Mini ku Yetha Maari Chinna da */
+/* ✅ V21 - OUTLINE SVG DA - Emoji Illa da */
 .cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.25)!important;pointer-events:none!important;z-index:2}
 .cmtVideoPlay svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))!important;display:block!important}
 .cmtVideoPlay.hidden{display:none!important}
-/* Sound Button - Speaker Outline SVG da - Mini ku Yetha Maari Chinna da */
 .cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.65)!important;backdrop-filter:blur(4px)!important;color:#fff!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
 .cmtVideoMute svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
-/* ✅ V20 - GALLERY BUTTON - RIGHT SIDE ⏫ UP ARROW OUTLINE SVG DA */
+/* ✅ V21 - GALLERY BUTTON - RIGHT SIDE ⏫ UP ARROW OUTLINE SVG DA */
 .cmtVideoBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important}
 .cmtVideoBtn svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .cmtVideoBtn:active{transform:scale(0.92)!important;background:#333!important}
 
-/* ✅ V20 - GALLERY 2 OPTION - BOX REMOVE DA - Periya Box Illa da - Right Side ⏫ Mela Chinna Popup Mattum da */
-#cmtGallerySheet{display:none;position:fixed;inset:0;background:transparent!important;z-index:11000;align-items:flex-end;justify-content:center;pointer-events:none}
+/* ✅ V21 - GALLERY 3 OPTION - BOX REMOVE DA - Veliya Thotta Moodum da - Idhu Tha Fix da */
+#cmtGallerySheet{display:none;position:fixed;inset:0;background:transparent!important;z-index:11000;align-items:flex-end;justify-content:center;pointer-events:auto!important}
 #cmtGallerySheet.open{display:flex!important}
 .cmtGalleryBox{
   background:#1a1a1a!important;
-  width:180px!important;max-width:180px!important;
+  width:200px!important;max-width:200px!important;
   border-radius:16px!important;
   padding:6px!important;
   margin:0 12px 76px auto!important;
@@ -150,16 +166,16 @@
   pointer-events:auto!important;
 }
 .cmtGalleryHandle,.cmtGalleryTitle{display:none!important}
-.cmtGalleryBox button{width:100%!important;padding:13px 14px!important;background:transparent!important;border:0!important;border-bottom:1px solid #222!important;color:#fff!important;text-align:left!important;font-size:14px!important;cursor:pointer!important;border-radius:0!important}
+.cmtGalleryBox button{width:100%!important;padding:13px 14px!important;background:transparent!important;border:0!important;border-bottom:1px solid #222!important;color:#fff!important;text-align:left!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important;border-radius:0!important}
 .cmtGalleryBox button:last-child{border-bottom:0!important}
 .cmtGalleryBox button:active{background:#222!important}
 .cmtGalleryCancel{display:none!important}
 
-/* ✅ V20 - GALLERY STICKER DA - Box Remove - Sticker Mattum Varum da */
+/* ✅ V21 - GALLERY STICKER DA */
 #cmtGallerySticker{display:none;position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;z-index:10;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #cmtGallerySticker.show{display:flex!important}
 
-/* ✅ V20 - COMMENT BOX PREVIEW DA - MINI DA */
+/* ✅ V21 - COMMENT BOX PREVIEW DA - MINI DA */
 #cmtVideoPreview{display:none;gap:8px;align-items:flex-start;margin-top:8px;position:relative;width:fit-content}
 #cmtVideoPreview.show{display:flex!important}
 #cmtVideoPreview video{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;background:#111!important}
@@ -167,7 +183,7 @@
 #cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#ff5a5a!important;border:0!important;color:#fff!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5}
 #cmtVideoTimeLabel{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:11px!important;padding:3px 7px!important;border-radius:10px!important;font-weight:600!important}
 
-/* ✅ V20 - IMAGE / VIDEO THOTTA - FULL VIEWER + STICKER DA */
+/* ✅ V21 - IMAGE / VIDEO THOTTA - FULL VIEWER + STICKER DA */
 #cmtMediaViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:12000;align-items:center;justify-content:center;flex-direction:column}
 #cmtMediaViewer.open{display:flex!important}
 #cmtMediaHolder{position:relative;display:flex;align-items:center;justify-content:center}
