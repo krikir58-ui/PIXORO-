@@ -1,14 +1,15 @@
-/* ===== PIXORO COMMENTS.CSS - V25 FINAL DA ===== */
-/* ✅ V25 - ID NAME MATTUM WHITE DA - MITHI ELLAM BLOCK (BLACK) DA */
-/* ✅ V25 - Msg / Time / Reply / View / Heart Ellam Black Block da - Theriyaadhu da */
-/* ✅ V25 - Input + Header Mattum White da - Type Panna da */
+/* ===== PIXORO COMMENTS.CSS - V26 FINAL DA ===== */
+/* ✅ V26 - 2nd PHOTO MAARI DA - INSTA STYLE DA */
+/* ✅ V26 - ID White + Time Grey + Msg White + Reply Grey + View Grey da */
+/* ✅ V26 - Avatar Colour Border da - Pink / Orange / Yellow da */
+/* ✅ V26 - Heart Outline White da - Liked na Pink da */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
 #commentSheet{background:#000!important;width:100%;max-width:450px;height:82vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:slideUp 0.3s ease;overflow:hidden;position:relative}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
-/* ✅ V25 - FONT - ELLAM OUTFIT DA */
+/* ✅ V26 - FONT - ELLAM OUTFIT DA */
 #commentSheet,.cmtList,.cmtRow,.cmtUser,.cmtText,.cmtTime,.cmtMeta,.cmtBox input,.cmtGalleryBox button,#cmtOptContent button,.cmtHeader,.cmtViewReplies,.cmtUndoToast{
   font-family:'Outfit','Segoe UI',system-ui,sans-serif!important;letter-spacing:.1px!important;
 }
@@ -17,60 +18,60 @@
 .cmtList{flex:1;overflow-y:auto;padding:10px 12px;background:#000!important}
 .cmtList:empty::after{content:"No comments yet\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 
-/* ✅ V25 - COMMENT ROW - FULL BLACK BLOCK DA */
-.cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:#000!important;background-color:#000!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+/* ✅ V26 - COMMENT ROW - TRANSPARENT DA - BLOCK ILLA DA */
+.cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:transparent!important;background-color:transparent!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 
-/* ✅ V25 - AVATAR - BLACK BLOCK DA - White Border Mattum da */
-.cmtAvatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:#000!important;border:1px solid #000!important;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000!important;overflow:hidden;flex-shrink:0}
-.cmtAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;filter:brightness(0)!important}
+/* ✅ V26 - AVATAR - 2nd PHOTO MAARI - COLOUR BORDER DA */
+.cmtAvatar{width:36px;height:36px;min-width:36px;border-radius:50%;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;padding:2px!important;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff!important;overflow:hidden;flex-shrink:0}
+.cmtAvatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;border:2px solid #000!important;filter:none!important}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 
-/* ✅ V25 - ID MATTUM WHITE DA */
-.cmtTop{display:flex;align-items:center;gap:8px}
-.cmtUser{font-size:14px!important;font-weight:800!important;color:#fff!important;background:none!important;background-image:none!important;-webkit-background-clip:unset!important;background-clip:unset!important;-webkit-text-fill-color:#fff!important}
+/* ✅ V26 - ID + TIME MELA DA - ID WHITE + TIME GREY DA */
+.cmtTop{display:flex;align-items:center;gap:6px}
+.cmtUser{font-size:13.5px!important;font-weight:700!important;color:#fff!important;background:none!important;background-image:none!important;-webkit-background-clip:unset!important;background-clip:unset!important;-webkit-text-fill-color:#fff!important}
 .cmtUser::before{content:""!important;display:none!important}
-/* ✅ V25 - TIME - BLOCK BLACK DA */
-.cmtTime{font-size:11.5px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;opacity:1!important;font-weight:600!important}
+/* ✅ V26 - TIME - GREY DA - 21h Maari da */
+.cmtTime{font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:400!important}
 
-/* ✅ V25 - MSG - BLOCK BLACK DA */
-.cmtText{font-size:14.5px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;font-weight:600!important;word-break:break-word!important;line-height:1.5!important;margin:0!important}
+/* ✅ V26 - MSG NADUVULA DA - WHITE DA */
+.cmtText{font-size:14px!important;color:#f5f5f5!important;background:none!important;-webkit-text-fill-color:#f5f5f5!important;font-weight:400!important;word-break:break-word!important;line-height:1.45!important;margin:2px 0 0!important}
 
-/* ✅ V25 - REPLY - BLOCK BLACK DA */
-.cmtMeta{display:flex;gap:16px;margin-top:3px;font-size:12px;color:#000!important;align-items:center}
-.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:#000!important;border:0!important;color:#000!important;-webkit-text-fill-color:#000!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;padding:0!important;opacity:1!important}
-.cmtMeta button:active,.cmtReplyBtn:active{color:#000!important;opacity:1!important}
-.cmtDeleteBtn{color:#000!important}
+/* ✅ V26 - REPLY KEEZHA DA - GREY DA - 2nd PHOTO MAARI DA */
+.cmtMeta{display:flex;gap:16px;margin-top:4px;font-size:12.5px;color:#a8a8a8!important;align-items:center}
+.cmtMeta button,.cmtReplyBtn,.cmtDeleteBtn{background:none!important;border:0!important;color:#a8a8a8!important;-webkit-text-fill-color:#a8a8a8!important;font-size:12.5px!important;font-weight:600!important;cursor:pointer!important;padding:0!important;opacity:1!important}
+.cmtMeta button:active,.cmtReplyBtn:active{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.cmtDeleteBtn{color:#a8a8a8!important}
 
 .cmtGoProfile{cursor:pointer!important}
 .cmtUser.cmtGoProfile:hover{text-decoration:underline!important}
 .cmtAvatar.cmtGoProfile:active{transform:scale(0.92)!important}
 .cmtAvatar.cmtGoProfile{transition:transform .15s!important}
 
-/* ✅ V25 - HEART + COUNT - BLOCK BLACK DA */
-.cmtLike{width:32px!important;min-width:32px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;flex-shrink:0!important;cursor:pointer!important;background:#000!important;border:none!important;padding:2px 0 0!important}
-.cmtLike svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;fill:#000!important;stroke:#000!important;stroke-width:1.5!important;transition:.15s;flex-shrink:0}
-.cmtLike.liked svg,.cmtLike.liked svg path{fill:#000!important;stroke:#000!important}
-.cmtLike .cmtHeart{font-size:20px!important;line-height:1!important;color:#000!important}
-.cmtLike.liked .cmtHeart{color:#000!important}
+/* ✅ V26 - HEART + COUNT VALATHU DA - HEART OUTLINE WHITE DA */
+.cmtLike{width:32px!important;min-width:32px!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;flex-shrink:0!important;cursor:pointer!important;background:none!important;border:none!important;padding:2px 0 0!important}
+.cmtLike svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;transition:.15s;flex-shrink:0}
+.cmtLike.liked svg,.cmtLike.liked svg path{fill:#FF2D95!important;stroke:#FF2D95!important}
+.cmtLike .cmtHeart{font-size:20px!important;line-height:1!important;color:#fff!important}
+.cmtLike.liked .cmtHeart{color:#FF2D95!important}
 .cmtLike:active{transform:scale(1.15)!important}
-.cmtLikeCount,.cmtLike .cmtLikeCount{display:block!important;visibility:visible!important;font-size:11px!important;line-height:1!important;color:#000!important;background:#000!important;font-weight:600!important;margin:0!important;padding:0!important;opacity:1!important}
-.cmtLike.liked .cmtLikeCount{color:#000!important}
+.cmtLikeCount,.cmtLike .cmtLikeCount{display:block!important;visibility:visible!important;font-size:11px!important;line-height:1!important;color:#a8a8a8!important;background:none!important;font-weight:400!important;margin:0!important;padding:0!important;opacity:1!important}
+.cmtLike.liked .cmtLikeCount{color:#fff!important}
 
-/* ✅ V25 - REPLY ROW - ID MATTUM WHITE - MITHI BLOCK DA */
+/* ✅ V26 - REPLY ROW - INSTA MAARI DA */
 .cmtThread{margin-bottom:4px!important}
-.cmtReplyRow{margin-left:48px!important;margin-top:10px!important;gap:10px!important;background:#000!important}
-.cmtReplyRow .cmtAvatar{width:24px!important;height:24px!important;min-width:24px!important;font-size:10px!important;background:#000!important;color:#000!important}
-.cmtReplyRow .cmtUser{font-size:12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-.cmtReplyRow .cmtTime{font-size:11px!important;color:#000!important;-webkit-text-fill-color:#000!important}
-.cmtReplyRow .cmtText{font-size:13px!important;line-height:1.35!important;color:#000!important;-webkit-text-fill-color:#000!important}
+.cmtReplyRow{margin-left:48px!important;margin-top:10px!important;gap:10px!important;background:transparent!important}
+.cmtReplyRow .cmtAvatar{width:24px!important;height:24px!important;min-width:24px!important;font-size:10px!important}
+.cmtReplyRow .cmtUser{font-size:12.5px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.cmtReplyRow .cmtTime{font-size:11.5px!important;color:#a8a8a8!important;-webkit-text-fill-color:#a8a8a8!important}
+.cmtReplyRow .cmtText{font-size:13px!important;line-height:1.35!important;color:#f5f5f5!important;-webkit-text-fill-color:#f5f5f5!important}
 .cmtReplyRow .cmtMeta{margin-top:2px!important}
-.cmtReplyRow .cmtReplyBtn,.cmtReplyRow .cmtDeleteBtn{font-size:11px!important;color:#000!important}
+.cmtReplyRow .cmtReplyBtn,.cmtReplyRow .cmtDeleteBtn{font-size:11.5px!important;color:#a8a8a8!important}
 .cmtReplyRow .cmtLike{width:24px!important;min-width:24px!important}
-.cmtReplyRow .cmtLike svg{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;fill:#000!important;stroke:#000!important}
-.cmtReplyRow .cmtLikeCount{font-size:10px!important;color:#000!important}
+.cmtReplyRow .cmtLike svg{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;fill:none!important;stroke:#fff!important}
+.cmtReplyRow .cmtLikeCount{font-size:10px!important;color:#a8a8a8!important}
 
-/* ✅ V25 - VIEW REPLIES - BLOCK BLACK DA */
-.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12px!important;color:#000!important;background:#000!important;-webkit-text-fill-color:#000!important;opacity:1!important;font-weight:700!important;cursor:pointer!important;text-align:left!important}
+/* ✅ V26 - VIEW REPLIES - GREY DA */
+.cmtViewReplies{margin:10px 0 2px 48px!important;font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:600!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
 
 .cmtInputArea{background:#000!important;border-top:1px solid #222;padding:8px 10px;position:relative}
@@ -105,7 +106,7 @@
 .cmtBox.has-text .sendBtn svg,
 .sendBtn.show svg{stroke:#fff!important;stroke-width:2.6!important;transform:translateX(1px) scale(1.1)!important}
 
-/* ✅ V25 - HOLD + OPTION - ID MATTUM WHITE NU THERIYANUM NA - Hold la Mattum White Vachen da */
+/* ✅ V26 - HOLD + OPTION - FULL BLACK DA - ELLAM WHITE DA */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#000!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:10px;border-top:1px solid #222}
@@ -121,18 +122,18 @@
 .cmtUndoToast{display:none;position:absolute;left:12px;right:12px;bottom:76px;background:#fff!important;color:#000!important;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
 .cmtUndoToast button{background:none!important;border:0!important;color:#000!important;font-weight:800!important;font-size:13px!important;cursor:pointer!important;padding:0!important}
 
-/* ✅ V25 - MINI VIDEO / PHOTO - BLOCK BLACK DA */
-.cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#000!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
-.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#000!important;filter:brightness(0)!important}
-.cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:#000!important;color:#000!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
+/* ✅ V26 - MINI VIDEO / PHOTO - THERIYUM DA - BLACK BLOCK ILLA DA */
+.cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#111!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
+.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#111!important;filter:none!important}
+.cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
 .cmtReplyRow .cmtVideoWrap{width:90px!important;height:125px!important;min-width:90px!important;border-radius:10px!important}
-.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#000!important;cursor:pointer!important;filter:brightness(0)!important}
+.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#111!important;cursor:pointer!important;filter:none!important}
 .cmtReplyRow .cmtPhoto{width:90px!important;height:125px!important;border-radius:10px!important}
-.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000!important;pointer-events:none!important;z-index:2}
-.cmtVideoPlay svg{width:28px!important;height:28px!important;fill:#000!important;stroke:#000!important;stroke-width:1.5!important;display:block!important}
+.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.25)!important;pointer-events:none!important;z-index:2}
+.cmtVideoPlay svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))!important;display:block!important}
 .cmtVideoPlay.hidden{display:none!important}
-.cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:#000!important;color:#000!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
-.cmtVideoMute svg{width:14px!important;height:14px!important;fill:#000!important;stroke:#000!important;stroke-width:1.8!important;display:block!important}
+.cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.65)!important;backdrop-filter:blur(4px)!important;color:#fff!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
+.cmtVideoMute svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
 .cmtVideoBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important}
 .cmtVideoBtn svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .cmtVideoBtn:active{transform:scale(0.92)!important;background:#333!important}
@@ -167,6 +168,6 @@
 #cmtMediaHolder{position:relative;display:flex;align-items:center;justify-content:center}
 #cmtMediaViewer img, #cmtMediaViewer video{max-width:92vw;max-height:78vh;object-fit:contain;border-radius:16px;background:#000;display:block}
 #cmtMediaSticker{position:absolute;top:14px;left:14px;background:#fff;color:#000;font-size:12px;font-weight:800;padding:6px 10px;border-radius:20px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,0.5);z-index:5}
-#cmtMediaSticker i{width:14px;height:14px;border-radius:50%;background:#fff!important;border:1px solid #000;display:block;flex-shrink:0}
+#cmtMediaSticker i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976)!important;display:block;flex-shrink:0}
 #cmtMediaClose{position:absolute;top:12px;right:14px;background:rgba(255,255,255,0.15);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;z-index:6}
 #cmtMediaCaption{color:#fff;font-size:13px;margin-top:12px;max-width:90vw;text-align:center;word-break:break-word}
