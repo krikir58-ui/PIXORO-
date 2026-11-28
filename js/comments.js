@@ -1,22 +1,25 @@
 /* =========================================
-   PIXORO COMMENTS V72 FINAL CORRECT DA
+   PIXORO COMMENTS V73 FINAL CORRECT DA
+   ✅ V73 - ID + Time + Reply + Heart - BLOCK WHITE DA - Colour Illa da
+   ✅ V73 - REFRESH SAVE DA - Supabase + Local Rendulayum Save Aagum da
+   ✅ V73 - HOLD OPTION WHITE DA - Delete / Block Kooda White da
    ✅ ID + Time Mela, Msg Naduvula, Reply Keezha, Heart Valathu da
    ✅ THREAD REPLY DA - Reply Romba Chinna da - View Romba Chinna da
    ✅ Full Black da - Delete Full Black da
    ✅ SAFETY DA - 0.4 Sec Hold da - Confirm + Undo 5 Sec da - Bad Words + Spam Block da
    ✅ MINI VIDEO COMMENT DA - 10 Sec Mattum da - 110 x 150 da - Photo Mini da
    ✅ BUCKET FIX DA
-   ✅ OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da - Play / Sound Ellam Outline SVG da
-   ✅ LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 3 Option Popup da - Box Illa da
+   ✅ OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da
+   ✅ LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 3 Option Popup da
    ✅ GALLERY STICKER DA - Photo / Video / Sticker da - Veliya Thotta Moodum da
-   ✅ HOLD OPTION MAATHU DA - Nammathu = Delete / Share / Edit - Vera Vunga = Block / Report / Share da
+   ✅ HOLD OPTION - Nammathu = Delete / Share / Edit - Vera Vunga = Block / Report / Share da
    ✅ IMAGE / VIDEO THOTTA - Full Viewer + Pixoro Sticker Varum da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V72) return;
+  if (window.PIXORO_COMMENTS_V73) return;
+  window.PIXORO_COMMENTS_V73 = true;
   window.PIXORO_COMMENTS_V72 = true;
-  window.PIXORO_COMMENTS_V71 = true;
 
   const TABLE = "comments";
   const TABLE_LIKES = "comment_likes";
@@ -38,7 +41,8 @@
   const MAX_VIDEO_MB = 5;
 
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-  const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF2D95" stroke="#FF2D95" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+  // ✅ V73 - HEART FILLED - WHITE DA - PINK ILLA DA
+  const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
   const ICON_GALLERY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
@@ -47,6 +51,14 @@
 
   function getSupa(){ if(supa) return supa; supa = window.getSupa?.() || window.supa || window.supabaseClient || null; return supa; }
   async function getUserId(){ const s=getSupa(); if(!s) return window.ME_ID||null; try{ const {data}=await s.auth.getSession(); const id=data?.session?.user?.id||null; if(id) window.ME_ID=id; return id; }catch(e){ return window.ME_ID||null; } }
+
+  // ✅ V73 - REFRESH SAVE - Local Save / Load Helper da
+  function saveLocal(postId){
+    try{ if(postId) localStorage.setItem("pixoro_cmt_"+postId, JSON.stringify(commentsCache.filter(c=>String(c.post_id)===String(postId)))); }catch(e){}
+  }
+  function loadLocal(postId){
+    try{ return JSON.parse(localStorage.getItem("pixoro_cmt_"+postId)||"[]"); }catch(e){ return []; }
+  }
 
   function cleanName(name){
     let n = String(name || "").trim().replace(/^@+/,"");
@@ -106,7 +118,6 @@
   function getList(){ return document.querySelector("#commentModal #cmtList") || listEl; }
   function getPostId(){ const modal=getCommentModal(); return openPostId || modal?.dataset?.postId || window.PIXORO_OPEN_POST_ID || window.__pixoroLastCommentPostId || ""; }
 
-  // ✅ V72 - GALLERY 3 OPTION - Photo / Video / Sticker - Veliya Thotta Moodum da
   function openCmtGallerySheet(){
     let sheet = document.getElementById("cmtGallerySheet");
     if(!sheet){
@@ -118,7 +129,6 @@
         <button data-cmt-gallery="sticker" type="button">Sticker</button>
       </div>`;
       document.body.appendChild(sheet);
-      // ✅ Veliya Thotta Moodum da - Click + Touch Rendume da
       sheet.addEventListener("click", (e)=>{
         if(e.target === sheet) closeCmtGallery();
         const b = e.target.closest("[data-cmt-gallery]");
@@ -310,12 +320,22 @@
     document.body.style.overflow="";
   }
 
+  // ✅ V73 - LOAD - Local la Irundhu Odane Kaami, Aprom Supabase la Irundhu Update Pannu da
   async function loadComments(postId){
     const s=getSupa(); if(!s) return;
+    try{
+      const local = loadLocal(postId);
+      if(local.length){
+        commentsCache = local;
+        await fetchProfiles(commentsCache.map(c=>c.user_id));
+        renderComments(); syncFeedCommentCount(postId);
+      }
+    }catch(e){}
     try{
       const {data, error}=await s.from(TABLE).select("id,post_id,user_id,parent_id,text,media_url,media_type,media_duration,created_at").eq("post_id", postId).order("created_at", {ascending:true});
       if(error) throw error;
       commentsCache=data||[];
+      saveLocal(postId);
       await fetchProfiles(commentsCache.map(c=>c.user_id));
       renderComments(); syncFeedCommentCount(postId); syncCommentLikes();
     }catch(e){ console.error("PIXORO COMMENTS LOAD:", e); }
@@ -447,7 +467,7 @@
     }
     const tempId="temp-"+Date.now();
     const temp={id:tempId, post_id:postId, user_id:userId, parent_id:parentId, text:saveText, media_url: selectedMediaURL||"", media_type: selectedMediaType||"", media_duration: selectedMediaDuration, created_at:new Date().toISOString()};
-    commentsCache.push(temp); renderComments(); syncFeedCommentCount(postId); if(inp) inp.value=""; setReplyTo(null);
+    commentsCache.push(temp); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); if(inp) inp.value=""; setReplyTo(null);
     const mediaToUpload = selectedMediaFile ? {file:selectedMediaFile, type:selectedMediaType, duration:selectedMediaDuration} : null;
     clearMedia(); updateSendState();
     isSending=true;
@@ -458,7 +478,7 @@
         try{ media = await uploadMedia(userId); }
         catch(uploadErr){
           commentsCache=commentsCache.filter(c=>String(c.id)!==tempId);
-          renderComments(); syncFeedCommentCount(postId);
+          saveLocal(postId); renderComments(); syncFeedCommentCount(postId);
           alert(uploadErr.message||"Upload failed da");
           return;
         }
@@ -470,11 +490,11 @@
       const {data, error}=await s.from(TABLE).insert(insertObj).select("id,post_id,user_id,parent_id,text,media_url,media_type,media_duration,created_at").single();
       if(error) throw error;
       const idx=commentsCache.findIndex((c)=>String(c.id)===tempId); if(idx>=0 && data) commentsCache[idx]=data;
-      renderComments(); syncFeedCommentCount(postId);
+      saveLocal(postId); renderComments(); syncFeedCommentCount(postId);
     }catch(e){
       console.error("PIXORO COMMENT ADD:", e);
       commentsCache=commentsCache.filter(c=>String(c.id)!==tempId);
-      renderComments(); syncFeedCommentCount(postId);
+      saveLocal(postId); renderComments(); syncFeedCommentCount(postId);
       alert("Failed: "+(e.message||"Check Supabase RLS / Bucket da"));
     }finally{ isSending=false; selectedMediaFile=null; }
   }
@@ -488,7 +508,7 @@
     const backup = {...comment};
     const backupIdx = commentsCache.findIndex(c=>String(c.id)===String(commentId));
     commentsCache = commentsCache.filter(c=>String(c.id)!==String(commentId));
-    renderComments(); syncFeedCommentCount(postId); closeCommentOptions();
+    saveLocal(postId); renderComments(); syncFeedCommentCount(postId); closeCommentOptions();
     let toast = document.getElementById("cmtUndoToast");
     if(!toast){
       toast = document.createElement("div");
@@ -500,7 +520,7 @@
     document.getElementById("cmtUndoBtn").onclick = ()=>{
       clearTimeout(undoTimer); toast.style.display="none";
       commentsCache.splice(backupIdx>=0?backupIdx:0, 0, backup);
-      renderComments(); syncFeedCommentCount(postId);
+      saveLocal(postId); renderComments(); syncFeedCommentCount(postId);
     };
     clearTimeout(undoTimer);
     undoTimer = setTimeout(async ()=>{
@@ -513,28 +533,30 @@
     openPostId=String(postId); window.PIXORO_OPEN_POST_ID=String(postId); window.__pixoroLastCommentPostId=String(postId);
     const modal=getCommentModal(); if(!modal) return; modal.dataset.postId=String(postId); modal.style.display="flex"; document.body.style.overflow="hidden";
     const headerName=document.getElementById("cmtHeaderName"); if(headerName){ const name=getPostUsername(postId); headerName.textContent=name?"Comments - "+name:"Comments"; }
-    commentsCache=[]; renderComments(); loadComments(postId); subscribeRealtime(postId); setTimeout(()=>focusInput(), 350);
+    // ✅ V73 - Local la Irundha Kaami, Illana Empty da - Refresh la Pokadhu da
+    commentsCache = loadLocal(postId);
+    renderComments(); loadComments(postId); subscribeRealtime(postId); setTimeout(()=>focusInput(), 350);
   }
   function closeCommentModal(){
     openPostId=null; replyTo=null; const modal=getCommentModal(); if(modal) modal.style.display="none"; document.body.style.overflow=""; unsubscribeRealtime();
     const inp=getInput(); if(inp) inp.value=""; setReplyTo(null); clearMedia(); updateSendState();
   }
 
-  // ✅ V72 - HOLD OPTION - Nammathu Vera / Vera Vunga Vera da
+  // ✅ V73 - HOLD OPTION - ELLAM WHITE DA - RED / PINK / ORANGE ILLA DA
   function openCommentOptions(commentId, userId){
     currentCommentId=String(commentId); currentCommentUserId=String(userId||""); const modal=document.getElementById("cmtOptionModal"); const content=document.getElementById("cmtOptContent"); if(!modal||!content) return;
     const me=window.ME_ID; const isMine=me && String(userId)===String(me);
     if(isMine){
       content.innerHTML=`
-        <button data-opt="delete" style="color:#ff5a5a;background:#000">Delete</button>
-        <button data-opt="share" style="background:#000">Share</button>
-        <button data-opt="edit" style="background:#000">Edit</button>
+        <button data-opt="delete" style="color:#fff;background:#000">Delete</button>
+        <button data-opt="share" style="color:#fff;background:#000">Share</button>
+        <button data-opt="edit" style="color:#fff;background:#000">Edit</button>
         <button data-opt="cancel" style="color:#aaa;background:#000">Cancel</button>`;
     } else {
       content.innerHTML=`
-        <button data-opt="block" style="color:#ff5a5a;background:#000">Block User</button>
-        <button data-opt="report" style="background:#000">Report</button>
-        <button data-opt="share" style="background:#000">Share</button>
+        <button data-opt="block" style="color:#fff;background:#000">Block User</button>
+        <button data-opt="report" style="color:#fff;background:#000">Report</button>
+        <button data-opt="share" style="color:#fff;background:#000">Share</button>
         <button data-opt="cancel" style="color:#aaa;background:#000">Cancel</button>`;
     }
     modal.style.display="flex";
@@ -600,9 +622,9 @@
     const s=getSupa(); if(!s) return; unsubscribeRealtime();
     try{
       commentChannel=s.channel("pixoro-comments-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE, filter:`post_id=eq.${postId}`}, async (payload)=>{
-        if(payload.eventType==="INSERT"){ const row=payload.new; await fetchProfiles([row.user_id]); if(!commentsCache.some((c)=>String(c.id)===String(row.id))){ commentsCache.push(row); renderComments(); syncFeedCommentCount(postId); } }
-        if(payload.eventType==="DELETE"){ commentsCache=commentsCache.filter((c)=>String(c.id)!==String(payload.old.id)); renderComments(); syncFeedCommentCount(postId); }
-        if(payload.eventType==="UPDATE"){ const idx=commentsCache.findIndex((c)=>String(c.id)===String(payload.new.id)); if(idx>=0){ commentsCache[idx]=payload.new; renderComments(); } }
+        if(payload.eventType==="INSERT"){ const row=payload.new; await fetchProfiles([row.user_id]); if(!commentsCache.some((c)=>String(c.id)===String(row.id))){ commentsCache.push(row); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); } }
+        if(payload.eventType==="DELETE"){ commentsCache=commentsCache.filter((c)=>String(c.id)!==String(payload.old.id)); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); }
+        if(payload.eventType==="UPDATE"){ const idx=commentsCache.findIndex((c)=>String(c.id)===String(payload.new.id)); if(idx>=0){ commentsCache[idx]=payload.new; saveLocal(postId); renderComments(); } }
       }).subscribe();
       likeChannel=s.channel("pixoro-comment-likes-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE_LIKES},()=>{ syncCommentLikes(); }).subscribe();
     }catch(e){ console.error("PIXORO COMMENT REALTIME:", e); }
@@ -673,5 +695,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V72 READY 💬");
+  console.log("PIXORO COMMENTS V73 READY 💬");
 })();
