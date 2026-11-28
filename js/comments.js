@@ -1,20 +1,21 @@
 /* =========================================
-   PIXORO COMMENTS V62 FINAL CORRECT DA
+   PIXORO COMMENTS V70 FINAL CORRECT DA
    ✅ ID + Time Mela, Msg Naduvula, Reply Keezha, Heart Valathu da
    ✅ THREAD REPLY DA - Reply Romba Chinna da - View Romba Chinna da
    ✅ Full Black da - Delete Full Black da
-   ✅ SAFETY DA - 0.2 Sec Hold da - Confirm + Undo 5 Sec da - Bad Words + Spam Block da
+   ✅ SAFETY DA - 0.4 Sec Hold da - Confirm + Undo 5 Sec da - Bad Words + Spam Block da
    ✅ Hide / Report / Block da
-   ✅ MINI VIDEO COMMENT DA - 10 Sec Mattum da - 160 x 220 da - Photo Mini da
+   ✅ MINI VIDEO COMMENT DA - 10 Sec Mattum da - 110 x 150 da - Photo Mini da
    ✅ BUCKET FIX DA
-   ✅ OUTLINE SVG DA - Emoji Illa da - Gallery / Play / Sound Ellam Outline SVG da
+   ✅ OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da - Play / Sound Ellam Outline SVG da
+   ✅ GALLERY 2 OPTION DA - Photo / Video - Thotta Gallery Sticker Varum da
    ✅ IMAGE / VIDEO THOTTA - Full Viewer + Pixoro Sticker Varum da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V62) return;
+  if (window.PIXORO_COMMENTS_V70) return;
+  window.PIXORO_COMMENTS_V70 = true;
   window.PIXORO_COMMENTS_V62 = true;
-  window.PIXORO_COMMENTS_V61 = true;
 
   const TABLE = "comments";
   const TABLE_LIKES = "comment_likes";
@@ -31,15 +32,15 @@
   let selectedMediaFile = null, selectedMediaType = null, selectedMediaURL = null, selectedMediaDuration = 0;
 
   const BAD_WORDS = ["poriki","loosu","kena","number kudu","photo anuppu","call pannu"];
-  const HOLD_MS = 200;
+  const HOLD_MS = 400; // ✅ V70 - DELETE 0.4 SEC DA - Munnadi 200 da
   const MAX_VIDEO_SEC = 10;
   const MAX_VIDEO_MB = 5;
 
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF2D95" stroke="#FF2D95" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
-  // ✅ V62 - OUTLINE SVG DA - Emoji Illa da
-  const ICON_GALLERY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+  // ✅ V70 - GALLERY LA ⏫ UP ARROW OUTLINE SVG DA - Image Icon Illa da
+  const ICON_GALLERY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
   const ICON_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
@@ -105,6 +106,53 @@
   function getSendBtn(){ return document.querySelector("#commentModal #cmtSendBtn, #commentModal .sendBtn"); }
   function getList(){ return document.querySelector("#commentModal #cmtList") || listEl; }
   function getPostId(){ const modal=getCommentModal(); return openPostId || modal?.dataset?.postId || window.PIXORO_OPEN_POST_ID || window.__pixoroLastCommentPostId || ""; }
+
+  // ✅ V70 - GALLERY 2 OPTION + STICKER DA
+  function openCmtGallerySheet(){
+    let sheet = document.getElementById("cmtGallerySheet");
+    if(!sheet){
+      sheet = document.createElement("div");
+      sheet.id = "cmtGallerySheet";
+      sheet.innerHTML = `<div class="cmtGalleryBox">
+        <div class="cmtGalleryHandle"></div>
+        <div class="cmtGalleryTitle">Choose da ❤️</div>
+        <button data-cmt-gallery="image" type="button">Photo</button>
+        <button data-cmt-gallery="video" type="button">Video / Reels - 10 Sec</button>
+        <button class="cmtGalleryCancel" data-cmt-gallery="cancel" type="button">Cancel</button>
+      </div>`;
+      document.body.appendChild(sheet);
+      sheet.addEventListener("click", (e)=>{
+        if(e.target === sheet) closeCmtGallery();
+        const b = e.target.closest("[data-cmt-gallery]");
+        if(b) openCmtGallery(b.dataset.cmtGallery);
+      });
+    }
+    sheet.classList.add("open");
+  }
+  function closeCmtGallery(){ document.getElementById("cmtGallerySheet")?.classList.remove("open"); }
+  function openCmtGallery(type){
+    if(type === "cancel"){ closeCmtGallery(); return; }
+    closeCmtGallery();
+    const input = document.getElementById("cmtMediaInput");
+    if(!input) return;
+    input.value = "";
+    input.accept = type === "image" ? "image/*" : "video/*";
+    input.click();
+  }
+  function showCmtGallerySticker(isVideo){
+    let sticker = document.getElementById("cmtGallerySticker");
+    if(!sticker){
+      sticker = document.createElement("div");
+      sticker.id = "cmtGallerySticker";
+      document.getElementById("cmtVideoPreview")?.appendChild(sticker);
+    }
+    sticker.textContent = isVideo ? "Gallery • Pixoro" : "Gallery • Pixoro";
+    sticker.classList.add("show");
+    setTimeout(()=>sticker.classList.remove("show"), 2000);
+  }
+  window.openCmtGallerySheet = openCmtGallerySheet;
+  window.closeCmtGallery = closeCmtGallery;
+  window.openCmtGallery = openCmtGallery;
 
   function syncFeedCommentCount(postId){
     if(!postId) return;
@@ -207,10 +255,11 @@
     if(isVideo) prev.innerHTML=`<video src="${selectedMediaURL}" muted playsinline></video><span id="cmtVideoTimeLabel">0:${String(Math.round(dur)).padStart(2,"0")}</span><button id="cmtVideoCancel" type="button">×</button>`;
     else prev.innerHTML=`<img src="${selectedMediaURL}"><button id="cmtVideoCancel" type="button">×</button>`;
     document.getElementById("cmtVideoCancel").onclick=clearMedia;
+    showCmtGallerySticker(isVideo);
     updateSendState();
   }
 
-  // ✅ V62 - VIEWER + STICKER DA
+  // ✅ V70 - VIEWER + STICKER DA
   function openMediaViewer(url, type, caption){
     let viewer = document.getElementById("cmtMediaViewer");
     if(!viewer){
@@ -541,7 +590,7 @@
           <div class="cmtBox">
             <div class="cmtAvatar" style="width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center">${ICON_SMILE}</div>
             <input id="commentInput" type="text" placeholder="Add a comment..." autocomplete="off" />
-            <label class="cmtVideoBtn" for="cmtMediaInput">${ICON_GALLERY}</label>
+            <button class="cmtVideoBtn" id="cmtGalleryBtn" type="button">${ICON_GALLERY}</button>
             <input id="cmtMediaInput" type="file" accept="image/*,video/*" style="display:none" />
             <button class="sendBtn pixoro-c-send-arrow" id="cmtSendBtn" type="button" style="display:none">${ICON_SEND}</button>
           </div>
@@ -554,6 +603,7 @@
     modal.querySelector("#replyTagCancel")?.addEventListener("click", ()=>setReplyTo(null));
     modal.addEventListener("click", (e)=>{ if(e.target===modal) closeCommentModal(); });
     modal.querySelector("#cmtOptionModal")?.addEventListener("click", (e)=>{ if(e.target.id==="cmtOptionModal") closeCommentOptions(); });
+    modal.querySelector("#cmtGalleryBtn")?.addEventListener("click", (e)=>{ e.preventDefault(); e.stopPropagation(); openCmtGallerySheet(); });
     modal.addEventListener("click", (e)=>{
       const goBtn=e.target.closest("[data-go-profile]"); if(goBtn){ e.stopPropagation(); goToProfile(goBtn.dataset.goProfile, goBtn.dataset.goName); return; }
       const likeBtn=e.target.closest("[data-like]"); if(likeBtn){ e.stopPropagation(); toggleCommentLike(likeBtn.dataset.like, likeBtn); return; }
@@ -591,5 +641,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V62 READY 💬");
+  console.log("PIXORO COMMENTS V70 READY 💬");
 })();
