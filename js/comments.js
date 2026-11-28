@@ -1,22 +1,22 @@
 /* =========================================
-   PIXORO COMMENTS V71 FINAL CORRECT DA
+   PIXORO COMMENTS V72 FINAL CORRECT DA
    ✅ ID + Time Mela, Msg Naduvula, Reply Keezha, Heart Valathu da
    ✅ THREAD REPLY DA - Reply Romba Chinna da - View Romba Chinna da
    ✅ Full Black da - Delete Full Black da
    ✅ SAFETY DA - 0.4 Sec Hold da - Confirm + Undo 5 Sec da - Bad Words + Spam Block da
-   ✅ Hide / Report / Block da
    ✅ MINI VIDEO COMMENT DA - 10 Sec Mattum da - 110 x 150 da - Photo Mini da
    ✅ BUCKET FIX DA
    ✅ OUTLINE SVG DA - Emoji Illa da - Gallery la ⏫ Up Arrow Outline SVG da - Play / Sound Ellam Outline SVG da
-   ✅ LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 2 Option Popup da - Box Illa da
-   ✅ GALLERY STICKER DA - Photo / Video Thotta Gallery Sticker Varum da
+   ✅ LEFT IMAGE REMOVE DA - Right Side ⏫ Mattum da - Thotta 3 Option Popup da - Box Illa da
+   ✅ GALLERY STICKER DA - Photo / Video / Sticker da - Veliya Thotta Moodum da
+   ✅ HOLD OPTION MAATHU DA - Nammathu = Delete / Share / Edit - Vera Vunga = Block / Report / Share da
    ✅ IMAGE / VIDEO THOTTA - Full Viewer + Pixoro Sticker Varum da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V71) return;
+  if (window.PIXORO_COMMENTS_V72) return;
+  window.PIXORO_COMMENTS_V72 = true;
   window.PIXORO_COMMENTS_V71 = true;
-  window.PIXORO_COMMENTS_V70 = true;
 
   const TABLE = "comments";
   const TABLE_LIKES = "comment_likes";
@@ -40,7 +40,6 @@
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF2D95" stroke="#FF2D95" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
-  // ✅ V71 - GALLERY LA ⏫ UP ARROW OUTLINE SVG DA
   const ICON_GALLERY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
   const ICON_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -107,22 +106,26 @@
   function getList(){ return document.querySelector("#commentModal #cmtList") || listEl; }
   function getPostId(){ const modal=getCommentModal(); return openPostId || modal?.dataset?.postId || window.PIXORO_OPEN_POST_ID || window.__pixoroLastCommentPostId || ""; }
 
-  // ✅ V71 - GALLERY 2 OPTION - BOX REMOVE DA - Chinna Popup Mattum da + STICKER DA
+  // ✅ V72 - GALLERY 3 OPTION - Photo / Video / Sticker - Veliya Thotta Moodum da
   function openCmtGallerySheet(){
     let sheet = document.getElementById("cmtGallerySheet");
     if(!sheet){
       sheet = document.createElement("div");
       sheet.id = "cmtGallerySheet";
-      // ✅ Periya Box / Handle / Title / Cancel Illa da - 2 Option Mattum da
       sheet.innerHTML = `<div class="cmtGalleryBox">
         <button data-cmt-gallery="image" type="button">Photo</button>
         <button data-cmt-gallery="video" type="button">Video / Reels - 10 Sec</button>
+        <button data-cmt-gallery="sticker" type="button">Sticker</button>
       </div>`;
       document.body.appendChild(sheet);
+      // ✅ Veliya Thotta Moodum da - Click + Touch Rendume da
       sheet.addEventListener("click", (e)=>{
         if(e.target === sheet) closeCmtGallery();
         const b = e.target.closest("[data-cmt-gallery]");
         if(b) openCmtGallery(b.dataset.cmtGallery);
+      });
+      sheet.addEventListener("touchend", (e)=>{
+        if(e.target === sheet) closeCmtGallery();
       });
     }
     sheet.classList.add("open");
@@ -130,6 +133,27 @@
   function closeCmtGallery(){ document.getElementById("cmtGallerySheet")?.classList.remove("open"); }
   function openCmtGallery(type){
     if(type === "cancel"){ closeCmtGallery(); return; }
+    if(type === "sticker"){
+      closeCmtGallery();
+      let row = document.getElementById("cmtStickerRow");
+      if(!row){
+        row = document.createElement("div");
+        row.id = "cmtStickerRow";
+        row.innerHTML = `<span data-sticker="❤️">❤️</span><span data-sticker="🔥">🔥</span><span data-sticker="😂">😂</span><span data-sticker="😍">😍</span><span data-sticker="👏">👏</span><span data-sticker="🎉">🎉</span><span data-sticker="💯">💯</span><span data-sticker="✨">✨</span>`;
+        document.querySelector(".cmtInputArea")?.prepend(row);
+        row.addEventListener("click", (e)=>{
+          const s = e.target.closest("[data-sticker]");
+          if(!s) return;
+          const inp = document.getElementById("commentInput");
+          if(inp) inp.value += s.dataset.sticker + " ";
+          row.classList.remove("show");
+          inp?.focus();
+          updateSendState();
+        });
+      }
+      row.classList.toggle("show");
+      return;
+    }
     closeCmtGallery();
     const input = document.getElementById("cmtMediaInput");
     if(!input) return;
@@ -257,7 +281,6 @@
     updateSendState();
   }
 
-  // ✅ V71 - VIEWER + STICKER DA
   function openMediaViewer(url, type, caption){
     let viewer = document.getElementById("cmtMediaViewer");
     if(!viewer){
@@ -497,17 +520,23 @@
     const inp=getInput(); if(inp) inp.value=""; setReplyTo(null); clearMedia(); updateSendState();
   }
 
+  // ✅ V72 - HOLD OPTION - Nammathu Vera / Vera Vunga Vera da
   function openCommentOptions(commentId, userId){
     currentCommentId=String(commentId); currentCommentUserId=String(userId||""); const modal=document.getElementById("cmtOptionModal"); const content=document.getElementById("cmtOptContent"); if(!modal||!content) return;
     const me=window.ME_ID; const isMine=me && String(userId)===String(me);
-    content.innerHTML=`
-      <button data-opt="reply" style="background:#000">Reply</button>
-      <button data-opt="copy" style="background:#000">Copy Text</button>
-      <button data-opt="share" style="background:#000">Share</button>
-      <button data-opt="hide" style="background:#000">Hide Comment</button>
-      <button data-opt="report" style="background:#000">Report</button>
-      ${isMine?`<button data-opt="delete" style="color:#ff5a5a;background:#000">Delete</button>`:`<button data-opt="block" style="color:#ff5a5a;background:#000">Block User</button>`}
-      <button data-opt="cancel" style="color:#aaa;background:#000">Cancel</button>`;
+    if(isMine){
+      content.innerHTML=`
+        <button data-opt="delete" style="color:#ff5a5a;background:#000">Delete</button>
+        <button data-opt="share" style="background:#000">Share</button>
+        <button data-opt="edit" style="background:#000">Edit</button>
+        <button data-opt="cancel" style="color:#aaa;background:#000">Cancel</button>`;
+    } else {
+      content.innerHTML=`
+        <button data-opt="block" style="color:#ff5a5a;background:#000">Block User</button>
+        <button data-opt="report" style="background:#000">Report</button>
+        <button data-opt="share" style="background:#000">Share</button>
+        <button data-opt="cancel" style="color:#aaa;background:#000">Cancel</button>`;
+    }
     modal.style.display="flex";
   }
   function closeCommentOptions(){ const modal=document.getElementById("cmtOptionModal"); if(modal) modal.style.display="none"; currentCommentId=null; currentCommentUserId=null; }
@@ -515,10 +544,16 @@
     if(!currentCommentId) return; const comment=commentsCache.find((c)=>String(c.id)===String(currentCommentId));
     if(opt==="cancel"){ closeCommentOptions(); return; }
     if(opt==="delete"){ await deleteComment(currentCommentId); return; }
-    if(opt==="reply"){ const c=comment; closeCommentOptions(); if(c) focusReply(c); return; }
-    if(opt==="copy"){ if(comment?.text){ try{ await navigator.clipboard.writeText(comment.text); }catch(e){} } closeCommentOptions(); return; }
+    if(opt==="edit"){
+      closeCommentOptions();
+      if(!comment) return;
+      const inp=document.getElementById("commentInput");
+      if(inp){ inp.value=comment.text||""; inp.focus(); }
+      commentsCache=commentsCache.filter(c=>String(c.id)!==String(currentCommentId));
+      renderComments();
+      return;
+    }
     if(opt==="share"){ const text=comment?.text||""; const url=location.origin+location.pathname+"#comment-"+currentCommentId; try{ if(navigator.share) await navigator.share({title:"Pixoro Comment", text, url}); else if(navigator.clipboard) await navigator.clipboard.writeText(url); }catch(e){} closeCommentOptions(); return; }
-    if(opt==="hide"){ hiddenIds.add(String(currentCommentId)); localStorage.setItem("pixoro_hidden_cmt", JSON.stringify([...hiddenIds])); closeCommentOptions(); renderComments(); return; }
     if(opt==="report"){ alert("Thanks. This comment was reported."); closeCommentOptions(); return; }
     if(opt==="block"){ if(currentCommentUserId){ blockedIds.add(String(currentCommentUserId)); localStorage.setItem("pixoro_blocked", JSON.stringify([...blockedIds])); } alert("User blocked da"); closeCommentOptions(); renderComments(); return; }
   }
@@ -638,5 +673,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V71 READY 💬");
+  console.log("PIXORO COMMENTS V72 READY 💬");
 })();
