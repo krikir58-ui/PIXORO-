@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Pixoro — Reels</title>
-<link rel="stylesheet" href="css/reels.css?v=1025">
-<link rel="stylesheet" href="css/common.css?v=1025">
+<link rel="stylesheet" href="css/reels.css?v=1054">
+<link rel="stylesheet" href="css/common.css?v=1054">
+<link rel="stylesheet" href="css/comments.css?v=32">
+<link rel="stylesheet" href="css/like.css?v=93">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -74,7 +76,7 @@
   </div>
 </div>
 
-<!-- COMMENT SHEET -->
+<!-- COMMENT SHEET - HOME MARIYE DA -->
 <div class="sheet" id="commentSheet" onclick="closeSheet('commentSheet')">
   <div class="sheetBox" onclick="event.stopPropagation()">
     <div class="sheetHandle"></div>
@@ -86,6 +88,7 @@
     </div>
   </div>
 </div>
+<div id="commentModal"></div>
 
 <!-- SHARE SHEET -->
 <div class="sheet" id="shareSheet" onclick="closeSheet('shareSheet')">
@@ -103,18 +106,78 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 
 <!-- CORE FILES -->
-<script src="js/supabase.js?v=1025"></script>
-<script src="js/pixoro-core.js?v=1025"></script>
-<script src="js/avatar.js?v=1025"></script>
+<script src="js/supabase.js?v=1054"></script>
+<script src="js/pixoro-core.js?v=1054"></script>
+<script src="js/avatar.js?v=1054"></script>
 
-<!-- FEATURE FILES - Munnadi da -->
-<script src="js/follow.js?v=1025"></script>
-<script src="js/like.js?v=1025"></script>
-<script src="js/comments.js?v=1025"></script>
-<script src="js/share.js?v=1025"></script>
-<script src="js/save.js?v=1025"></script>
+<!-- FEATURE FILES - HOME LA IRUKURA ADHE FILE DA -->
+<script src="js/follow.js?v=1054"></script>
+<script src="js/like.js?v=93"></script>
+<script src="js/comments.js?v=102"></script>
+<script src="js/share.js?v=1054"></script>
+<script src="js/save.js?v=1054"></script>
 
-<!-- ✅ REELS - KADASIYA DA - Ithu Thaan Like ah Jeyikkum da - V1025 -->
-<script src="js/reels.js?v=1025"></script>
+<!-- ✅ HOME <-> REELS BRIDGE - Idhu Thaan Mukkiyam da -->
+<script>
+// Home la Enna Function Name Irundhalum - Reels la Adhe Work Aagum da
+window.pixoroGetSupa = window.pixoroGetSupa || function(){ return window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : (window.supa || window.supabaseClient || null); };
+
+// LIKE - Home Function ah Koopdu da, Illana Ingaye Same Table la Pannidu da
+if(typeof window.pixoroToggleLike !== 'function'){
+  window.pixoroToggleLike = async function(postId, btn){
+    try{
+      if(typeof window.toggleLike === 'function') return window.toggleLike(postId, btn);
+      if(typeof window.likePost === 'function') return window.likePost(postId, btn);
+      let supa = window.pixoroGetSupa(); if(!supa) return;
+      let {data:{user}} = await supa.auth.getUser(); if(!user) return;
+      let {data:liked} = await supa.from('likes').select('*').eq('post_id', postId).eq('user_id', user.id).maybeSingle();
+      if(liked){ await supa.from('likes').delete().eq('id', liked.id); if(btn) btn.innerHTML = '🤍'; }
+      else { await supa.from('likes').insert({post_id:postId, user_id:user.id}); if(btn) btn.innerHTML = '❤️'; }
+      let {data:all} = await supa.from('likes').select('id').eq('post_id', postId);
+      document.querySelectorAll('[data-like-count="'+postId+'"]').forEach(el=>el.innerText = (all||[]).length);
+      document.querySelectorAll('[data-likes="'+postId+'"]').forEach(el=>el.innerText = (all||[]).length);
+    }catch(e){}
+  };
+}
+window.toggleLike = window.toggleLike || window.pixoroToggleLike;
+window.likePost = window.likePost || window.pixoroToggleLike;
+window.likeReel = window.pixoroToggleLike;
+
+// COMMENT OPEN - Home Function ah Koopdu da, Illana Reels Sheet ah Open Pannu da
+if(typeof window.pixoroOpenComments !== 'function'){
+  window.pixoroOpenComments = function(postId){
+    if(typeof window.openComments === 'function') return window.openComments(postId);
+    if(typeof window.openCommentModal === 'function') return window.openCommentModal(postId);
+    window._CUR = postId; window._currentPostId = postId; window._commentPostId = postId;
+    let s = document.getElementById('commentSheet'); if(s) s.classList.add('show');
+    if(typeof window.loadComments === 'function') window.loadComments(postId);
+    if(typeof window.loadReelComments === 'function') window.loadReelComments(postId);
+  };
+}
+window.openComments = window.openComments || window.pixoroOpenComments;
+window.openCommentModal = window.openCommentModal || window.pixoroOpenComments;
+window.openReelComments = window.pixoroOpenComments;
+window.closeComment = function(){ let s=document.getElementById('commentSheet'); if(s) s.classList.remove('show'); if(window.closeCommentModal) window.closeCommentModal(); };
+window.closeComments = window.closeComment;
+
+// COMMENT POST - Home Function Illana - Same comments Table la Podu da
+if(typeof window.postComment !== 'function'){
+  window.postComment = async function(){
+    try{
+      let supa = window.pixoroGetSupa(); if(!supa) return;
+      let inp = document.getElementById('commentInput'); let txt = (inp?.value||'').trim(); if(!txt) return;
+      let postId = window._CUR || window._currentPostId || window._commentPostId; if(!postId) return;
+      let {data:{user}} = await supa.auth.getUser(); if(!user) return;
+      await supa.from('comments').insert({post_id:postId, user_id:user.id, username:window.MY_USERNAME||window.ME_RAW||'user', text:txt, content:txt, comment:txt});
+      if(inp) inp.value='';
+      if(typeof window.loadComments === 'function') window.loadComments(postId);
+    }catch(e){}
+  };
+}
+window.closeSheet = window.closeSheet || function(id){ let s=document.getElementById(id); if(s) s.classList.remove('show'); };
+</script>
+
+<!-- ✅ REELS - KADASIYA DA - V1054 -->
+<script src="js/reels.js?v=1054"></script>
 </body>
 </html>
