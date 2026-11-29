@@ -1,9 +1,10 @@
 /* =====================================================
-   PIXORO REELS V1053 - THANI JS FILE da
-   1. Koncham Perusa da - 30px + 2.0 da - Video Mari da
-   2. Share = Triangle da - Video Mariye da
+   PIXORO REELS V1054 - THANI JS FILE da
+   1. Chinna da - 24px + 1.8 da
+   2. Share = Triangle da
    3. Like Heart - Less ah Thudikkum da - 1.12 da
-   4. Naduvula Heart - Zig Zag da - Adidu Pogum da
+   4. @ - Engayum Illa da - Remove da
+   5. Floating Hearts / Heart Burst da - 5 Heart Dance da
    ===================================================== */
 (function () {
   "use strict";
@@ -50,22 +51,33 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1053 FIX - Inject um Koncham Perusa da - 30px + 2.0 da
+  // ✅ V1054 FIX - Inject um Chinna da - 24px + 1.8 da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.0 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:2.0 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:18px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:44px !important;gap:4px !important}.vBtn svg{width:30px !important;height:30px !important;fill:none !important;stroke:#fff !important;stroke-width:2.0 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:13px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}.vBtn.tildeBtn{width:44px !important;height:30px !important}.vBtn.tildeBtn svg{width:30px !important;height:30px !important;stroke-width:2.0 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:34px !important;height:34px !important;min-width:34px !important;border:1.5px solid #fff !important}.reel-username{font-size:14px !important;max-width:130px !important}.reel-caption{margin-top:5px !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:15px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:38px !important;gap:3px !important}.vBtn svg{width:24px !important;height:24px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:11px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:11px !important}.vBtn.tildeBtn{width:38px !important;height:24px !important}.vBtn.tildeBtn svg{width:24px !important;height:24px !important;stroke-width:1.8 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:34px !important;height:34px !important;min-width:34px !important;border:1.5px solid #fff !important}.reel-username{display:none !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}`;
     document.head.appendChild(st);
   }
+  // ✅ V1054 - Floating Hearts / Heart Burst da - 5 Heart Dance da
   function spawnReelHeart(reel, x, y){
     if(!reel) return;
     let r = reel.getBoundingClientRect();
-    let h = document.createElement("div");
-    h.className = "reel-float-heart";
-    h.style.left = (x - r.left) + "px";
-    h.style.top = (y - r.top) + "px";
-    h.innerHTML = `<svg viewBox="0 0 24 24" fill="#FF3040" stroke="#fff" stroke-width="2.0"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
-    reel.appendChild(h);
-    setTimeout(()=> h.remove(), 1100);
+    let colors = ["#FF3040","#FF4D8D","#FF7A00","#FF2D55","#FF5EA8"];
+    for(let i=0;i<5;i++){
+      let h = document.createElement("div");
+      h.className = "reel-float-heart";
+      let ox = (Math.random()*70 - 35);
+      let oy = (Math.random()*30 - 15);
+      h.style.left = (x - r.left + ox) + "px";
+      h.style.top = (y - r.top + oy) + "px";
+      let s = 34 + Math.random()*32;
+      h.style.width = s + "px";
+      h.style.height = s + "px";
+      h.style.animationDelay = (i*0.09) + "s";
+      let c = colors[i % colors.length];
+      h.innerHTML = `<svg viewBox="0 0 24 24" fill="${c}" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+      reel.appendChild(h);
+      setTimeout(()=> h.remove(), 1900 + i*90);
+    }
   }
   window.spawnReelHeart = spawnReelHeart;
   function paintBtn(btn, liked) {
@@ -73,10 +85,10 @@
     btn.classList.toggle("liked", liked);
     btn.setAttribute("data-liked", liked ? "true" : "false");
     btn.setAttribute("aria-pressed", liked ? "true" : "false");
-    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "2.0"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
-    let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "2.0"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
+    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "1.8"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
+    let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "1.8"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
   }
-  // ✅ V1053 - Like Heart Less ah Thudikkum da - 1.12 Mattum da - Perusa Illa da
+  // ✅ V1054 - Like Heart Less ah Thudikkum da - 1.12 Mattum da
   function playLikeAnim(btn){
     if(!btn) return;
     let heartIcon = btn.querySelector(".vIcon, svg");
@@ -253,17 +265,16 @@
           <div class="btm">
             <div style="display:flex;align-items:center;gap:8px">
               <div class="reel-pfp-wrap" data-profile="${username}">${avatar ? `<img src="${avatar}" onerror="this.remove()">` : `<div style="width:100%;height:100%;background:#FF4D8D;display:flex;align-items:center;justify-content:center;font-weight:800">${letter}</div>`}</div>
-              <span class="reel-username" data-profile="${username}">@${username}</span>
               ${isMine ? `` : `<button class="followBtnPerusa" data-action="follow" data-user="${owner}">Follow</button>`}
             </div>
-            <div class="reel-caption"><b>@${username}</b> ${caption}</div>
+            <div class="reel-caption">${caption}</div>
           </div>
           <div class="vBar">
-            <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
-            <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
-            <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 15L12 14 3 5z"/><path d="M12 11.5L12 5"/></svg></div>
-            <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="vBtn tildeBtn" data-action="more"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></div>
+            <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
+            <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
+            <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 15L12 14 3 5z"/><path d="M12 11.5L12 5"/></svg></div>
+            <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="vBtn tildeBtn" data-action="more"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></div>
             <div class="audioWrap"><div class="audioDiscInBar">${avatar ? `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover">` : letter}</div></div>
           </div>
         </div>`;
