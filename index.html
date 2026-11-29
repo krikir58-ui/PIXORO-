@@ -4,17 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Pixoro - Final Mass Killa</title>
-<link rel="stylesheet" href="style.css?v=1054">
+<link rel="stylesheet" href="style.css?v=1055">
 <link rel="stylesheet" href="css/comments.css?v=32">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1054">
-<link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/feed.css?v=1045">
-<link rel="stylesheet" href="css/top-fix.css?v=1054">
-<link rel="stylesheet" href="css/feed-fix.css?v=1054">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1055">
+<link rel="stylesheet" href="css/top-plus.css?v=1055">
+<link rel="stylesheet" href="css/feed.css?v=1055">
+<link rel="stylesheet" href="css/top-fix.css?v=1055">
+<link rel="stylesheet" href="css/feed-fix.css?v=1055">
 <link rel="stylesheet" href="css/like.css?v=93">
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
+
+/* ===== V1055 HOME FIX - Index la ye da - Vera File Theva Illa da ===== */
+/* 1. Left Black Gap Delete da - Full Width da */
+html, body{ margin:0 !important; padding:0 !important; width:100% !important; max-width:100% !important; overflow-x:hidden !important; background:#000 !important; }
+.top{ width:100% !important; max-width:100% !important; box-sizing:border-box !important; }
+#feed, #feedList{ width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important; box-sizing:border-box !important; }
+.post, article.post{ width:100% !important; max-width:100% !important; margin:0 0 8px 0 !important; padding:0 0 12px 0 !important; box-sizing:border-box !important; }
+.post-media{ width:100% !important; margin:0 !important; padding:0 !important; }
+.post-media img.main, .post-media video.main{ width:100% !important; max-width:100% !important; margin:0 !important; display:block !important; }
+
+/* 2. Story Circle Maraikama - Full ah Theriyanum da */
+.storyBar, #storyBar{ width:100% !important; max-width:100% !important; overflow:visible !important; margin:0 !important; padding:0 !important; box-sizing:border-box !important; }
+#storyBox{ width:100% !important; overflow-x:auto !important; overflow-y:visible !important; scrollbar-width:none !important; }
+#storyBox::-webkit-scrollbar{ display:none !important; }
+#storyRow, .story-row{ display:flex !important; flex-wrap:nowrap !important; gap:12px !important; overflow-x:auto !important; overflow-y:visible !important; padding:10px 12px 10px 12px !important; margin:0 !important; width:100% !important; box-sizing:border-box !important; scrollbar-width:none !important; }
+#storyRow::-webkit-scrollbar{ display:none !important; }
+.sItem{ flex:0 0 auto !important; width:64px !important; min-width:64px !important; text-align:center !important; overflow:visible !important; }
+.sAddWrap{ width:60px !important; height:60px !important; margin:0 auto !important; position:relative !important; overflow:visible !important; }
+.sAddImg, #myStoryImg{ width:58px !important; height:58px !important; min-width:58px !important; border-radius:50% !important; object-fit:cover !important; border:2.5px solid #ff3040 !important; padding:2px !important; background:#000 !important; display:block !important; }
+.sLetter, #myStoryLetter{ width:58px !important; height:58px !important; border-radius:50% !important; background:#333 !important; color:#fff !important; display:grid !important; place-items:center !important; font-weight:800 !important; font-size:20px !important; border:2.5px solid #ff3040 !important; }
+.sAddPlus{ position:absolute !important; right:0 !important; bottom:0 !important; width:20px !important; height:20px !important; border-radius:50% !important; background:#0095f6 !important; color:#fff !important; display:grid !important; place-items:center !important; font-size:16px !important; border:2px solid #000 !important; }
+.sName{ font-size:11px !important; color:#fff !important; margin-top:4px !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; }
+
+/* 3. Profile Photo - Feed + Bottom Nav da */
+.pfpRing{ width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; overflow:hidden !important; background:#222 !important; flex-shrink:0 !important; }
+.pfpInner{ width:36px !important; height:36px !important; border-radius:50% !important; overflow:hidden !important; display:flex !important; align-items:center !important; justify-content:center !important; background:#333 !important; }
+.feedPfpImg{ width:100% !important; height:100% !important; object-fit:cover !important; display:block !important; }
+.feedPfpLetter{ width:100% !important; height:100% !important; display:flex !important; align-items:center !important; justify-content:center !important; color:#fff !important; font-weight:800 !important; font-size:16px !important; }
+.navPfp, #navPfp{ width:26px !important; height:26px !important; border-radius:50% !important; object-fit:cover !important; background:#222 !important; display:block !important; }
+
+/* 4. Like / Comment / Share Pakkathula da */
+.postActionsBar{ display:flex !important; gap:12px !important; padding:8px 12px 4px 12px !important; align-items:center !important; }
+.postActionsBar button{ gap:4px !important; padding:0 !important; }
+.postActionsBar svg{ width:24px !important; height:24px !important; }
 </style>
 <script>
   try{
@@ -79,14 +113,14 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1054"></script>
-<script src="js/pixoro-core.js?v=1054"></script>
-<script src="js/avatar.js?v=1054"></script>
-<script src="js/follow.js?v=1054"></script>
-<script src="js/comments.js?v=95"></script>
-<script src="js/share.js?v=1054"></script>
-<script src="js/save.js?v=1054"></script>
-<script src="js/story.js?v=1054"></script>
+<script src="js/supabase.js?v=1055"></script>
+<script src="js/pixoro-core.js?v=1055"></script>
+<script src="js/avatar.js?v=1055"></script>
+<script src="js/follow.js?v=1055"></script>
+<script src="js/comments.js?v=102"></script>
+<script src="js/share.js?v=1055"></script>
+<script src="js/save.js?v=1055"></script>
+<script src="js/story.js?v=1055"></script>
 <script src="js/like.js?v=93"></script>
 <script src="js/feed.js?v=1047"></script>
 <script>
