@@ -1,9 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1048 - FULL CORRECT CODE DA
-   V1048 FIX - injectHomeFixCSS THOOKITEN da - Feed.css V1053 Thaan Boss da
-   V1048 FIX - Story Circle 88px - Feed.css la Irukku da - JS la Adikka Koodadhu da
-   V1048 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
-   V1048 FIX - Ella ID Profile Photo Varum da
+   PIXORO FEED V1049 - FULL CORRECT CODE DA
+   V1049 FIX - Photo Irundha Photo Varum da - Illana First Letter Varum da
+   V1049 FIX - Letter Eppovum Keela Irukkum da - Photo Fail Aana Broken Icon Illa da
+   V1049 FIX - avatar_url / photo_url / avatar / pfp Ella Column um Paakkum da
+   V1049 FIX - Story Circle 88px - Feed.css V1054 Thaan Boss da
+   V1049 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
    LIKE ONLY IN like.js V93 DA - FEED = RENDER MATTUM DA
    ===================================================== */
 
@@ -34,6 +35,18 @@ function cleanName(v) {
 }
 
 function safeURL(v) {
+  if(!v) return "";
+  v = String(v).trim();
+  if(!v) return "";
+  // V1049 - Supabase Storage la Short Path ah Irundha Full URL aakku da
+  if(v.startsWith("http")) return v;
+  if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/")){
+    try{
+      const supa = getClient();
+      const base = supa?.supabaseUrl || supa?.supabase_url || "";
+      if(base) return base + "/storage/v1/object/public/" + v;
+    }catch(e){}
+  }
   try {
     const u = new URL(v, location.href);
     return ["https:", "http:"].includes(u.protocol) ? u.href : "";
@@ -47,22 +60,28 @@ function getMyPhoto() {
     localStorage.getItem("my_avatar") || "";
 }
 
-function getAvatar(owner, profile, post, myId) {
-  if (myId && String(owner) === String(myId)) {
-    return safeURL(getMyPhoto() || profile?.avatar_url || post?.avatar_url || "");
-  }
-  return safeURL(profile?.avatar_url || post?.avatar_url || "");
+// V1049 - Ella Avatar Column um Paakku da - Onnu Miss Aana Kooda Photo Varum da
+function pickAvatar(profile, post){
+  return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
+         post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
 }
 
-/* V1048 - CSS Illa da - Ella CSS um Feed.css V1053 la Thaan da - JS la CSS Podadha da */
+function getAvatar(owner, profile, post, myId) {
+  if (myId && String(owner) === String(myId)) {
+    return safeURL(getMyPhoto() || pickAvatar(profile, post));
+  }
+  return safeURL(pickAvatar(profile, post));
+}
+
+/* V1049 - CSS Illa da - Ella CSS um Feed.css V1054 la Thaan da - JS la CSS Podadha da */
 
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient();
   if (!supa || !myId) return;
   try {
-    const { data, error } = await supa.from("profiles").select("avatar_url,username").eq("id", myId).single();
+    const { data, error } = await supa.from("profiles").select("*").eq("id", myId).single();
     if (error) throw error;
-    const photo = data?.avatar_url || getMyPhoto();
+    const photo = pickAvatar(data, {}) || getMyPhoto();
     if (!photo) return;
     window.MY_PFP = photo;
     try { localStorage.setItem("pixoro_avatar", photo); } catch (e) {}
@@ -156,14 +175,16 @@ async function loadPixoroFeed() {
     const userIds = [...new Set(clean.map(p => p.user_id).filter(Boolean))];
     const profileMap = {};
     if (userIds.length) {
-      const profiles = await supa.from("profiles").select("id,username,avatar_url").in("id", userIds);
+      // V1049 - select("*") da - avatar_url Mattum Illa da - Ella Column um Varum da
+      const profiles = await supa.from("profiles").select("*").in("id", userIds);
       if (!profiles.error) (profiles.data || []).forEach(profile => { profileMap[String(profile.id)] = profile; });
     }
     window.profileMap = profileMap;
     if (myId && profileMap[String(myId)]) {
       window.ME_RAW = cleanName(profileMap[String(myId)].username || window.ME_RAW);
-      if (profileMap[String(myId)].avatar_url) {
-        window.MY_PFP = profileMap[String(myId)].avatar_url;
+      const myPhoto = pickAvatar(profileMap[String(myId)], {});
+      if (myPhoto) {
+        window.MY_PFP = myPhoto;
         try { localStorage.setItem("pixoro_avatar", window.MY_PFP); } catch (e) {}
       }
     }
@@ -191,7 +212,8 @@ async function loadPixoroFeed() {
         <div style="display:flex;align-items:center;gap:10px;padding:12px">
           <div class="pfpRing" data-profile-owner="${esc(owner)}" style="cursor:pointer">
             <div class="pfpInner">
-              ${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.style.display='none';if(this.nextElementSibling) this.nextElementSibling.style.display='flex'"><span class="feedPfpLetter" style="display:none">${letter}</span>` : `<span class="feedPfpLetter">${letter}</span>`}
+              <span class="feedPfpLetter">${letter}</span>
+              ${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.remove()">` : ``}
             </div>
           </div>
           <div style="flex:1;min-width:0">
