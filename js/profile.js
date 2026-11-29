@@ -1,10 +1,12 @@
-// ===== PIXORO PROFILE - v1012 - FULL CORRECT DA =====
-// ✅ V1012 - Server Only da - localStorage Illa da
-// ✅ V1012 - getSupa Fallback da - Crash Aagadhu da
-// ✅ V1012 - Save la Photo Maathina Mattum Photo Update da
+// ===== PIXORO PROFILE - v1013 - FULL CORRECT DA =====
+// ✅ V1013 - getSupa FIX da - CDN ah Client nu Ninaika Maaten da
+// ✅ V1013 - init() Crash Aanaalum Error ah Screen laye Kaattum da
 
 function getSupa() {
-  return window.supa || window.supabaseClient || window.supabase || null;
+  // ✅ FIX - .auth Irundha Mattum Client da - CDN ku .auth Illa da
+  if (window.supa && window.supa.auth) return window.supa;
+  if (window.supabaseClient && window.supabaseClient.auth) return window.supabaseClient;
+  return null;
 }
 
 function cleanUser(u) {
@@ -35,6 +37,11 @@ function showToast(m) {
   setTimeout(() => t.style.display = 'none', 2000);
 }
 window.showToast = showToast;
+
+function pixoroShowError(msg) {
+  let d = document.getElementById('debugBox');
+  if (d) { d.style.display = 'block'; d.innerHTML += '<br>❌ ' + msg; }
+}
 
 async function pixoroSendNotification() { return; }
 window.pixoroSendNotification = pixoroSendNotification;
@@ -131,19 +138,21 @@ async function syncProfileFollow() {
   if (!VIEW_PROFILE || !ME_ID) return;
   let supa = getSupa();
   if (!supa) return;
-  let f1 = await supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted');
-  let f2 = await supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status', 'accepted');
-  let { data: myFollow } = await supa.from('follows').select('*').eq('follower_id', ME_ID).eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted').maybeSingle();
-  let btn = document.getElementById('followBtnMain') || document.querySelector('[data-follow-user]');
-  if (btn && String(VIEW_PROFILE.id) !== String(ME_ID)) {
-    btn.classList.toggle('following', !!myFollow);
-    btn.innerText = myFollow ? 'Following' : 'Follow';
-  }
-  let fc = document.getElementById('followerCount');
-  if (fc) fc.textContent = (f1.data || []).length || 0;
-  let fgc = document.getElementById('followingCount');
-  if (fgc) fgc.textContent = (f2.data || []).length || 0;
-  cleanFollowBtnsProfile();
+  try {
+    let f1 = await supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted');
+    let f2 = await supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status', 'accepted');
+    let { data: myFollow } = await supa.from('follows').select('*').eq('follower_id', ME_ID).eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted').maybeSingle();
+    let btn = document.getElementById('followBtnMain') || document.querySelector('[data-follow-user]');
+    if (btn && String(VIEW_PROFILE.id) !== String(ME_ID)) {
+      btn.classList.toggle('following', !!myFollow);
+      btn.innerText = myFollow ? 'Following' : 'Follow';
+    }
+    let fc = document.getElementById('followerCount');
+    if (fc) fc.textContent = (f1.data || []).length || 0;
+    let fgc = document.getElementById('followingCount');
+    if (fgc) fgc.textContent = (f2.data || []).length || 0;
+    cleanFollowBtnsProfile();
+  } catch(e) {}
 }
 window.syncProfileFollow = syncProfileFollow;
 
@@ -153,186 +162,200 @@ window.addEventListener('pixoroFollowChanged', () => { syncProfileFollow(); });
 async function init() {
   if (_INIT_DONE) return;
   _INIT_DONE = true;
-  let supa = getSupa();
-  if (!supa) { _INIT_DONE = false; setTimeout(init, 200); return; }
-  let { data: { session } } = await supa.auth.getSession();
-  if (!session) {
-    await new Promise(r => setTimeout(r, 800));
-    let s2 = await supa.auth.getSession();
-    session = s2.data.session;
-  }
-  if (!session) { location.href = 'login.html'; return; }
+  try {
+    // ✅ V1013 - Bypass ku 3 Sec Wait Pannu da - Supa Varum Varaikum da
+    for (let i = 0; i < 15; i++) {
+      if (getSupa()) break;
+      await new Promise(r => setTimeout(r, 200));
+    }
+    let supa = getSupa();
+    if (!supa) {
+      pixoroShowError('Supa Kedaikala da - Core / Bypass Fail da');
+      _INIT_DONE = false;
+      return;
+    }
+    let { data: { session } } = await supa.auth.getSession();
+    if (!session) {
+      await new Promise(r => setTimeout(r, 800));
+      let s2 = await supa.auth.getSession();
+      session = s2.data.session;
+    }
+    if (!session) { location.href = 'login.html'; return; }
 
-  let { data: myProfile } = await supa.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-  if (!myProfile) {
-    let defName = cleanUser(session.user.email.split('@')[0]);
-    let { data: created } = await supa.from('profiles').insert({ id: session.user.id, username: defName, avatar_url: '' }).select('*').single();
-    myProfile = created || { id: session.user.id, username: defName, avatar_url: '' };
-  }
-  if (!myProfile) {
-    document.getElementById('topUsername').innerText = 'User Not Found';
-    return;
-  }
+    let { data: myProfile } = await supa.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+    if (!myProfile) {
+      let defName = cleanUser(session.user.email.split('@')[0]);
+      let { data: created } = await supa.from('profiles').insert({ id: session.user.id, username: defName, avatar_url: '' }).select('*').single();
+      myProfile = created || { id: session.user.id, username: defName, avatar_url: '' };
+    }
+    if (!myProfile) {
+      document.getElementById('topUsername').innerText = 'User Not Found';
+      return;
+    }
 
-  ME_RAW = cleanUser(myProfile.username || session.user.email.split('@')[0]);
-  ME_ID = session.user.id;
-  window.ME_ID = ME_ID;
-  window.ME_RAW = ME_RAW;
+    ME_RAW = cleanUser(myProfile.username || session.user.email.split('@')[0]);
+    ME_ID = session.user.id;
+    window.ME_ID = ME_ID;
+    window.ME_RAW = ME_RAW;
 
-  let _myP = String(myProfile.avatar_url || myProfile.profile_pic || myProfile.photo_url || '').trim();
-  window.MY_PFP = _myP;
-  window.ME_PFP = _myP;
+    let _myP = String(myProfile.avatar_url || myProfile.profile_pic || myProfile.photo_url || '').trim();
+    window.MY_PFP = _myP;
+    window.ME_PFP = _myP;
 
-  if (window.pixoroLoadFollowing) await window.pixoroLoadFollowing();
+    if (window.pixoroLoadFollowing) await window.pixoroLoadFollowing();
 
-  let rawParam = new URLSearchParams(location.search).get('u') || new URLSearchParams(location.search).get('user') || '';
-  let vp = null;
-  if (rawParam && rawParam.includes('-') && rawParam.length > 20) {
-    let { data } = await supa.from('profiles').select('*').eq('id', rawParam).maybeSingle();
-    if (data) vp = data;
-  }
-  if (!vp) {
-    let urlU = cleanUser(rawParam);
-    VIEW_USER = urlU || ME_RAW;
-    if (urlU === '' || urlU === ME_RAW) vp = myProfile;
-    else {
-      let { data } = await supa.from('profiles').select('*').eq('username', VIEW_USER).maybeSingle();
+    let rawParam = new URLSearchParams(location.search).get('u') || new URLSearchParams(location.search).get('user') || '';
+    let vp = null;
+    if (rawParam && rawParam.includes('-') && rawParam.length > 20) {
+      let { data } = await supa.from('profiles').select('*').eq('id', rawParam).maybeSingle();
       if (data) vp = data;
+    }
+    if (!vp) {
+      let urlU = cleanUser(rawParam);
+      VIEW_USER = urlU || ME_RAW;
+      if (urlU === '' || urlU === ME_RAW) vp = myProfile;
       else {
-        let { data: allP } = await supa.from('profiles').select('id,username,avatar_url,bio,link,website,full_name,display_name').limit(100);
-        vp = (allP || []).find(p => cleanUser(p.username) === VIEW_USER) || null;
+        let { data } = await supa.from('profiles').select('*').eq('username', VIEW_USER).maybeSingle();
+        if (data) vp = data;
+        else {
+          let { data: allP } = await supa.from('profiles').select('id,username,avatar_url,bio,link,website,full_name,display_name').limit(100);
+          vp = (allP || []).find(p => cleanUser(p.username) === VIEW_USER) || null;
+        }
       }
     }
-  }
-  if (!vp) {
-    document.getElementById('topUsername').innerText = 'User Not Found';
-    return;
-  }
+    if (!vp) {
+      document.getElementById('topUsername').innerText = 'User Not Found';
+      return;
+    }
 
-  VIEW_PROFILE = vp;
-  VIEW_USER = cleanUser(vp.username);
-  let isMine = String(VIEW_PROFILE.id) === String(ME_ID);
-  let t = document.getElementById('tabSaved');
-  if (t) t.style.display = 'block';
-  let tick = window.goldTickHTML ? window.goldTickHTML(VIEW_PROFILE) : '';
-  document.getElementById('topUsername').innerHTML = cleanUser(VIEW_PROFILE.username) + tick;
-  document.getElementById('bioText').innerText = VIEW_PROFILE.bio || '';
-  document.getElementById('linkText').innerText = VIEW_PROFILE.link || VIEW_PROFILE.website || '';
+    VIEW_PROFILE = vp;
+    VIEW_USER = cleanUser(vp.username);
+    let isMine = String(VIEW_PROFILE.id) === String(ME_ID);
+    let t = document.getElementById('tabSaved');
+    if (t) t.style.display = 'block';
+    let tick = window.goldTickHTML ? window.goldTickHTML(VIEW_PROFILE) : '';
+    document.getElementById('topUsername').innerHTML = cleanUser(VIEW_PROFILE.username) + tick;
+    document.getElementById('bioText').innerText = VIEW_PROFILE.bio || '';
+    document.getElementById('linkText').innerText = VIEW_PROFILE.link || VIEW_PROFILE.website || '';
 
-  let pfpEl = document.getElementById('pfpImg');
-  if (pfpEl) {
-    pfpEl.dataset.errDone = '';
-    let _pfp = getPfpFrom(VIEW_PROFILE);
-    let _l = pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter');
-    if (_l) _l.innerText = letterFor(VIEW_USER);
-    if (_pfp) {
-      pfpEl.src = _pfp;
-      pfpEl.style.display = 'block';
-      if (_l) _l.style.display = 'none';
+    let pfpEl = document.getElementById('pfpImg');
+    if (pfpEl) {
+      pfpEl.dataset.errDone = '';
+      let _pfp = getPfpFrom(VIEW_PROFILE);
+      let _l = pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter');
+      if (_l) _l.innerText = letterFor(VIEW_USER);
+      if (_pfp) {
+        pfpEl.src = _pfp;
+        pfpEl.style.display = 'block';
+        if (_l) _l.style.display = 'none';
+      } else {
+        pfpEl.style.display = 'none';
+        if (_l) _l.style.display = 'grid';
+      }
+      pfpEl.onerror = () => pfpErr(pfpEl, VIEW_USER);
+    }
+
+    let _ep = document.getElementById('editPfpPreview');
+    if (_ep) {
+      let _epP = getPfpFrom(VIEW_PROFILE);
+      if (_epP) _ep.src = _epP;
+    }
+
+    let navEl = document.getElementById('navPfp');
+    if (navEl) {
+      navEl.dataset.errDone = '';
+      let _navP = getPfpFrom(myProfile);
+      if (_navP) { navEl.src = _navP; navEl.style.display = 'block'; }
+      navEl.onerror = () => pfpErr(navEl, ME_RAW);
+    }
+
+    let [myFollowsRes, viewFollowersRes, viewFollowingRes, allP2Res, blRes, blMeRes, postsRes, postsByNameRes, reelsRes, reelsByNameRes] = await Promise.all([
+      supa.from('follows').select('follower_id,following_id,status').eq('follower_id', ME_ID).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
+      supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
+      supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
+      supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url').limit(100).then(r => r).catch(() => ({ data: [] })),
+      supa.from('blocked_users').select('blocked_user_id').eq('user_id', ME_ID).then(r => r).catch(() => ({ data: [] })),
+      supa.from('blocked_users').select('user_id').eq('blocked_user_id', ME_ID).then(r => r).catch(() => ({ data: [] })),
+      supa.from('posts').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
+      supa.from('posts').select('*').eq('username', VIEW_PROFILE.username).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
+      supa.from('reels').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
+      supa.from('reels').select('*').eq('username', VIEW_PROFILE.username).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
+    ]);
+
+    allFollows = myFollowsRes.data || [];
+    allProfiles = allP2Res.data || [];
+    buildFollowMaps();
+    blockedUsers = (blRes.data || []).map(x => String(x.blocked_user_id));
+    blockedMe = (blMeRes.data || []).map(x => String(x.user_id));
+    let isFollow = window.PIXORO_FOLLOWING.has(String(VIEW_PROFILE.id));
+    let isBlocked = blockedUsers.includes(String(VIEW_PROFILE.id));
+    let isBlockedByThem = blockedMe.includes(String(VIEW_PROFILE.id));
+
+    if (isMine) {
+      document.getElementById('actionArea').innerHTML = `<button class="btn btnPrimary" onclick="openEditSheet()">Edit Profile</button><button class="btn" onclick="shareProfile()">Share Profile</button>`;
+    } else if (isBlocked) {
+      document.getElementById('actionArea').innerHTML = `<button class="btn" onclick="unblockUserMain()">Unblock</button>`;
+      document.getElementById('blockedBanner').style.display = 'block';
+    } else if (isBlockedByThem) {
+      document.getElementById('actionArea').innerHTML = `<button class="btn" style="opacity:.5">User Not Available</button>`;
+      document.getElementById('blockedBanner').style.display = 'block';
+      document.getElementById('blockedBanner').innerHTML = 'This user is not available da';
     } else {
-      pfpEl.style.display = 'none';
-      if (_l) _l.style.display = 'grid';
+      document.getElementById('actionArea').innerHTML = `<button class="btn btnPrimary followBtnPerusa" id="followBtnMain" data-follow-user="${VIEW_USER}" data-follow-username="${VIEW_USER}" onclick="pixoroToggleFollow('${VIEW_USER}',this)">${isFollow ? 'Following' : 'Follow'}</button><button class="btn" onclick="openMessageFriend()">Message</button>`;
     }
-    pfpEl.onerror = () => pfpErr(pfpEl, VIEW_USER);
-  }
+    cleanFollowBtnsProfile();
+    updateFollowMsg();
 
-  let _ep = document.getElementById('editPfpPreview');
-  if (_ep) {
-    let _epP = getPfpFrom(VIEW_PROFILE);
-    if (_epP) _ep.src = _epP;
-  }
+    let all = [];
+    if (postsRes.data) all = all.concat(postsRes.data.map(p => ({ ...p, _from: 'posts' })));
+    if (postsByNameRes.data) all = all.concat(postsByNameRes.data.map(p => ({ ...p, _from: 'posts' })));
+    if (reelsRes.data) all = all.concat(reelsRes.data.map(p => ({ ...p, _from: 'reels' })));
+    if (reelsByNameRes.data) all = all.concat(reelsByNameRes.data.map(p => ({ ...p, _from: 'reels' })));
 
-  let navEl = document.getElementById('navPfp');
-  if (navEl) {
-    navEl.dataset.errDone = '';
-    let _navP = getPfpFrom(myProfile);
-    if (_navP) { navEl.src = _navP; navEl.style.display = 'block'; }
-    navEl.onerror = () => pfpErr(navEl, ME_RAW);
-  }
-
-  let [myFollowsRes, viewFollowersRes, viewFollowingRes, allP2Res, blRes, blMeRes, postsRes, postsByNameRes, reelsRes, reelsByNameRes] = await Promise.all([
-    supa.from('follows').select('follower_id,following_id,status').eq('follower_id', ME_ID).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
-    supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
-    supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status', 'accepted').then(r => r).catch(() => ({ data: [] })),
-    supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url').limit(100).then(r => r).catch(() => ({ data: [] })),
-    supa.from('blocked_users').select('blocked_user_id').eq('user_id', ME_ID).then(r => r).catch(() => ({ data: [] })),
-    supa.from('blocked_users').select('user_id').eq('blocked_user_id', ME_ID).then(r => r).catch(() => ({ data: [] })),
-    supa.from('posts').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
-    supa.from('posts').select('*').eq('username', VIEW_PROFILE.username).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
-    supa.from('reels').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
-    supa.from('reels').select('*').eq('username', VIEW_PROFILE.username).order('created_at', { ascending: false }).limit(100).then(r => r).catch(() => ({ data: [] })),
-  ]);
-
-  allFollows = myFollowsRes.data || [];
-  allProfiles = allP2Res.data || [];
-  buildFollowMaps();
-  blockedUsers = (blRes.data || []).map(x => String(x.blocked_user_id));
-  blockedMe = (blMeRes.data || []).map(x => String(x.user_id));
-  let isFollow = window.PIXORO_FOLLOWING.has(String(VIEW_PROFILE.id));
-  let isBlocked = blockedUsers.includes(String(VIEW_PROFILE.id));
-  let isBlockedByThem = blockedMe.includes(String(VIEW_PROFILE.id));
-
-  if (isMine) {
-    document.getElementById('actionArea').innerHTML = `<button class="btn btnPrimary" onclick="openEditSheet()">Edit Profile</button><button class="btn" onclick="shareProfile()">Share Profile</button>`;
-  } else if (isBlocked) {
-    document.getElementById('actionArea').innerHTML = `<button class="btn" onclick="unblockUserMain()">Unblock</button>`;
-    document.getElementById('blockedBanner').style.display = 'block';
-  } else if (isBlockedByThem) {
-    document.getElementById('actionArea').innerHTML = `<button class="btn" style="opacity:.5">User Not Available</button>`;
-    document.getElementById('blockedBanner').style.display = 'block';
-    document.getElementById('blockedBanner').innerHTML = 'This user is not available da';
-  } else {
-    document.getElementById('actionArea').innerHTML = `<button class="btn btnPrimary followBtnPerusa" id="followBtnMain" data-follow-user="${VIEW_USER}" data-follow-username="${VIEW_USER}" onclick="pixoroToggleFollow('${VIEW_USER}',this)">${isFollow ? 'Following' : 'Follow'}</button><button class="btn" onclick="openMessageFriend()">Message</button>`;
-  }
-  cleanFollowBtnsProfile();
-  updateFollowMsg();
-
-  let all = [];
-  if (postsRes.data) all = all.concat(postsRes.data.map(p => ({ ...p, _from: 'posts' })));
-  if (postsByNameRes.data) all = all.concat(postsByNameRes.data.map(p => ({ ...p, _from: 'posts' })));
-  if (reelsRes.data) all = all.concat(reelsRes.data.map(p => ({ ...p, _from: 'reels' })));
-  if (reelsByNameRes.data) all = all.concat(reelsByNameRes.data.map(p => ({ ...p, _from: 'reels' })));
-
-  let seenUrl = new Set(), seenId = new Set(), deduped = [];
-  for (let p of all) {
-    let raw = (p.media_url || p.video_url || p.image_url || p.image || '').trim();
-    if (p.is_archived === true) continue;
-    if (!raw) {
-      if (p.id) {
-        if (seenId.has(String(p.id))) continue;
-        seenId.add(String(p.id));
-        deduped.push(p);
+    let seenUrl = new Set(), seenId = new Set(), deduped = [];
+    for (let p of all) {
+      let raw = (p.media_url || p.video_url || p.image_url || p.image || '').trim();
+      if (p.is_archived === true) continue;
+      if (!raw) {
+        if (p.id) {
+          if (seenId.has(String(p.id))) continue;
+          seenId.add(String(p.id));
+          deduped.push(p);
+        }
+        continue;
       }
-      continue;
+      let u = raw.split('?')[0].split('#')[0].toLowerCase().trim();
+      let fileKey = u.includes('/storage/') ? u.split('/storage/')[1] : u;
+      if (seenUrl.has(u) || seenUrl.has(fileKey)) continue;
+      if (seenId.has(String(p.id))) continue;
+      seenUrl.add(u); seenUrl.add(fileKey); seenId.add(String(p.id));
+      deduped.push(p);
     }
-    let u = raw.split('?')[0].split('#')[0].toLowerCase().trim();
-    let fileKey = u.includes('/storage/') ? u.split('/storage/')[1] : u;
-    if (seenUrl.has(u) || seenUrl.has(fileKey)) continue;
-    if (seenId.has(String(p.id))) continue;
-    seenUrl.add(u); seenUrl.add(fileKey); seenId.add(String(p.id));
-    deduped.push(p);
+    all = deduped;
+    let posts2 = all.filter(p => (String(p.user_id) === String(VIEW_PROFILE.id) || cleanUser(p.username) === cleanUser(VIEW_PROFILE.username)));
+    posts2 = posts2.filter(p => {
+      let m = p.media_url || p.video_url || p.image_url || p.image || '';
+      return !m || isRealPhoto(m);
+    });
+    posts2.forEach(p => {
+      if (!p.username || p.username.length > 20) p.username = VIEW_USER;
+      else p.username = cleanUser(p.username);
+    });
+    if (isBlocked || isBlockedByThem) posts2 = [];
+    myPosts = posts2;
+    document.getElementById('postCount').textContent = myPosts.length;
+    document.getElementById('tabPosts').innerHTML = `⊞ Posts`;
+    document.getElementById('tabReels').innerHTML = `Reels`;
+    document.getElementById('tabSaved').innerHTML = `Saved`;
+    renderGrid(myPosts);
+    loadHighlights();
+    document.getElementById('followerCount').textContent = (viewFollowersRes.data || []).length || 0;
+    document.getElementById('followingCount').textContent = (viewFollowingRes.data || []).length || 0;
+    if (new URLSearchParams(location.search).get('tab') === 'saved') showTab('saved');
+  } catch(e) {
+    pixoroShowError('init() Crash: ' + e.message);
+    _INIT_DONE = false;
   }
-  all = deduped;
-  let posts2 = all.filter(p => (String(p.user_id) === String(VIEW_PROFILE.id) || cleanUser(p.username) === cleanUser(VIEW_PROFILE.username)));
-  posts2 = posts2.filter(p => {
-    let m = p.media_url || p.video_url || p.image_url || p.image || '';
-    return !m || isRealPhoto(m);
-  });
-  posts2.forEach(p => {
-    if (!p.username || p.username.length > 20) p.username = VIEW_USER;
-    else p.username = cleanUser(p.username);
-  });
-  if (isBlocked || isBlockedByThem) posts2 = [];
-  myPosts = posts2;
-  document.getElementById('postCount').textContent = myPosts.length;
-  document.getElementById('tabPosts').innerHTML = `⊞ Posts`;
-  document.getElementById('tabReels').innerHTML = `Reels`;
-  document.getElementById('tabSaved').innerHTML = `Saved`;
-  renderGrid(myPosts);
-  loadHighlights();
-  document.getElementById('followerCount').textContent = (viewFollowersRes.data || []).length || 0;
-  document.getElementById('followingCount').textContent = (viewFollowingRes.data || []).length || 0;
-  if (new URLSearchParams(location.search).get('tab') === 'saved') showTab('saved');
 }
 window.init = init;
 
@@ -351,6 +374,7 @@ async function pixoroOpenFollowList(type) {
     return;
   }
   let supa = getSupa();
+  if (!supa) return;
   let { data: list } = type === 'following'
     ? await supa.from('follows').select('*').eq('follower_id', targetId).eq('status', 'accepted')
     : await supa.from('follows').select('*').eq('following_id', targetId).eq('status', 'accepted');
@@ -384,6 +408,7 @@ window.pixoroOpenFollowList = pixoroOpenFollowList;
 
 async function loadHighlights() {
   let supa = getSupa();
+  if (!supa) return;
   let h = document.getElementById('highlightList');
   if (!h) return;
   if (blockedUsers.includes(String(VIEW_PROFILE.id))) { h.style.display = 'none'; return; }
@@ -486,6 +511,7 @@ async function loadSavedList() {
   let isMineNow = String(VIEW_PROFILE.id) === String(ME_ID);
   if (!isMineNow) { savedPosts = []; return; }
   let supa = getSupa();
+  if (!supa) return;
   let { data: saves } = await supa.from('saves').select('*').eq('user_id', ME_ID).order('created_at', { ascending: false });
   saves = saves || [];
   let seen = new Set(), uniq = [];
@@ -575,6 +601,7 @@ async function pixoroRemoveFromGridLocal(id) {
   let p = [...myPosts, ...savedPosts].find(x => String(x.id) === String(id));
   if (!isOwnerOfPost(p)) { showToast('Un post mattum remove panna mudiyum da'); return; }
   let supa = getSupa();
+  if (!supa) return;
   let { error } = await supa.from('posts').update({ is_archived: true }).eq('id', id);
   if (error) return showToast('Remove Aagala da');
   myPosts = myPosts.filter(p => String(p.id) !== String(id));
@@ -588,6 +615,7 @@ async function deletePixoroPost(id) {
   if (!isOwnerOfPost(p)) { showToast('Un post mattum delete panna mudiyum da'); return; }
   if (!confirm('Delete pannava da?')) return;
   let supa = getSupa();
+  if (!supa) return;
   let { error } = await supa.from('posts').delete().eq('id', id);
   if (error) return showToast('Delete Aagala da');
   myPosts = myPosts.filter(p => String(p.id) !== String(id));
@@ -599,6 +627,7 @@ async function savePixoroPost(id) {
   hideMenu();
   if (!pixoroIsUuidLocal(ME_ID) || !pixoroIsUuidLocal(id)) return;
   let supa = getSupa();
+  if (!supa) return;
   let { error } = await supa.from('saves').upsert({ post_id: id, user_id: ME_ID }, { onConflict: 'post_id,user_id' });
   if (error && !String(error.message).includes('duplicate')) return showToast('Save Aagala da');
   if (currentTab === 'saved') showTab('saved');
@@ -608,6 +637,7 @@ window.savePixoroPost = savePixoroPost;
 async function unsaveFromProfile(id) {
   hideMenu();
   let supa = getSupa();
+  if (!supa) return;
   await supa.from('saves').delete().eq('post_id', id).eq('user_id', ME_ID);
   savedPosts = savedPosts.filter(p => String(p.id) !== String(id));
   document.getElementById('tabSaved').innerHTML = `Saved`;
@@ -649,12 +679,12 @@ window.openEditSheet = openEditSheet;
 
 async function doPixoroLogout() {
   let supa = getSupa();
+  if (!supa) return;
   await supa.auth.signOut();
   location.href = 'login.html';
 }
 window.doPixoroLogout = doPixoroLogout;
 
-// ✅ V1012 - SERVER ONLY SAVE - Photo Maathina Mattum Photo Update da
 async function saveEdit() {
   let supa = getSupa();
   if (!supa) return alert('Supabase connect aagala da');
@@ -706,7 +736,6 @@ function shareProfile() {
 }
 window.shareProfile = shareProfile;
 
-// ----- CROP - V1012 -----
 let cropX = 0, cropY = 0, cropScale = 1, cropDragging = false;
 let cropStartX = 0, cropStartY = 0, cropOrigX = 0, cropOrigY = 0;
 let cropImgEl = document.getElementById('cropImg');
