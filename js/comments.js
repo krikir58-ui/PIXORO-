@@ -1,16 +1,16 @@
 /* =========================================
-   PIXORO COMMENTS V84 FINAL CORRECT DA
-   ✅ V84 - 🪄 REMOVE DA - STICKER BOX OUTLINE SVG DA
-   ✅ V84 - MELLA ROW - Photo Maariye 8 Emoji da
-   ✅ V84 - TYPE BOX - Photo Maariye Transparent da
-   ✅ V84 - STICKER PANEL - Search Illa - Tab Illa - Grid + Send Mattum da
-   ✅ V84 - B FLOW DA - Sticker Thotta -> Preview Veliya -> Send Thotta Poidum da
+   PIXORO COMMENTS V85 FINAL CORRECT DA
+   ✅ V85 - SEND ⏫ REMOVE DA - GRADIENT PAPER PLANE DA
+   ✅ V85 - MELLA ROW CHINNA DA - 24px da - Scroll Mudiyum da
+   ✅ V85 - PHOTO / VIDEO / STICKER - Pixoro Colour Outline SVG da
+   ✅ V85 - MAGIC BOX - Gradient Border da - Instagram Illa da
+   ✅ V85 - B FLOW DA - Sticker Thotta -> Preview Veliya -> Send Thotta Poidum da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V84) return;
+  if (window.PIXORO_COMMENTS_V85) return;
+  window.PIXORO_COMMENTS_V85 = true;
   window.PIXORO_COMMENTS_V84 = true;
-  window.PIXORO_COMMENTS_V79 = true;
 
   const TABLE = "comments";
   const TABLE_LIKES = "comment_likes";
@@ -34,31 +34,33 @@
 
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-  const ICON_SEND = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+
+  // ✅ V85 - SEND ⏫ REMOVE DA - PIXORO GRADIENT PAPER PLANE DA - Makkal Kekkanum da
+  const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="pixSendGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#pixSendGrad)"/><path d="M7.5 12.2L17.5 7.5l-2.2 9.5-3.2-3.5-4.6 1.5 1.5-3.5z" fill="#fff"/><path d="M12.1 13.5L17.5 7.5" stroke="#d62976" stroke-width="1.2" stroke-linecap="round"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
   const ICON_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
-  // ✅ V84 - 🪄 REMOVE DA - PHOTO LA IRUKKURA STICKER BOX OUTLINE SVG DA
-  const ICON_STICKER_BOX = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h9.5L21 15V6a2.5 2.5 0 0 0-2.5-2.5H6z"/><path d="M15.5 20.5V15H21"/><circle cx="9" cy="10" r="1" fill="#fff" stroke="none"/><circle cx="14" cy="10" r="1" fill="#fff" stroke="none"/><path d="M8.5 13.5c.8 1.2 1.8 1.8 3.5 1.8s2.7-.6 3.5-1.8"/></svg>';
-  const ICON_MAGIC = ICON_STICKER_BOX; // Pazhaya Peru ku Puthu Icon da - Vera Edathula Break Aagaadhu da
-  const ICON_PHOTO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.5-3.5L12 17"/></svg>';
-  const ICON_VIDEO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>';
+  // ✅ V85 - PHOTO / VIDEO / STICKER - Ella Outline SVG da - Aana Pixoro Colour da - Instagram White Illa da
+  const ICON_PHOTO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.5-3.5L12 17"/></svg>';
+  const ICON_VIDEO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5e62" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="M16 10l6-3v10l-6-3"/><circle cx="7" cy="12" r="1.5" fill="#ff5e62" stroke="none"/></svg>';
+  const ICON_STICKER_BOX = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd93d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h9.5L21 15V6a2.5 2.5 0 0 0-2.5-2.5H6z"/><path d="M15.5 20.5V15H21"/><circle cx="9" cy="10" r="1" fill="#ffd93d" stroke="none"/><circle cx="14" cy="10" r="1" fill="#ffd93d" stroke="none"/><path d="M8.5 13.5c.8 1.2 1.8 1.8 3.5 1.8s2.7-.6 3.5-1.8"/></svg>';
+  const ICON_MAGIC = ICON_STICKER_BOX;
   const ICON_STICKER = ICON_STICKER_BOX;
 
-  // ✅ V84 - BROKEN LINK REMOVE DA - i.ibb.co Thookiten da
   const PIXORO_STICKERS = [
     { name:"Love", cat:"love", img:"https://cdn-icons-png.flaticon.com/512/833/833472.png" },
     { name:"Funny", cat:"funny", img:"https://cdn-icons-png.flaticon.com/512/742/742751.png" },
     { name:"Star", cat:"all", img:"https://cdn-icons-png.flaticon.com/512/1828/1828884.png" },
   ];
-  // ✅ V84 - MELLA ROW - Photo Maariye 8 Emoji da
-  const PIXORO_EMOJI_ROW = ["❤️","🙌","🔥","👏","😢","😍","😮","😂"];
+  // ✅ V85 - MELLA ROW - Chinna da - 10 Emoji da - Scroll Mudiyum da
+  const PIXORO_EMOJI_ROW = ["❤️","🙌","🔥","👏","😢","😍","😮","😂","🥰","🎉"];
+  const PIXORO_EMOJIS = ["❤️","🔥","😂","😍","👏","🎉","💯","✨","🌹","🐻","☀️","🙏","💐","🎂","😘","🥰"];
 
-  function injectV84CSS(){
-    if(document.getElementById("pixoro-v84-css")) return;
+  function injectV85CSS(){
+    if(document.getElementById("pixoro-v85-css")) return;
     const s=document.createElement("style");
-    s.id="pixoro-v84-css";
+    s.id="pixoro-v85-css";
     s.textContent=`
     #commentModal .cmtInputArea{display:flex !important;flex-direction:column !important;gap:0 !important;background:#000 !important;border-top:1px solid #222 !important;padding:8px 10px 10px !important;box-sizing:border-box !important}
     #commentModal #cmtVideoPreview{display:none !important;gap:8px !important;align-items:center !important;margin:0 0 10px 42px !important;position:relative !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;background:#111 !important;border:1px solid #333 !important;border-radius:14px !important;padding:8px !important}
@@ -70,29 +72,32 @@
     #commentModal .cmtBox{display:flex !important;align-items:center !important;gap:8px !important;width:100% !important;box-sizing:border-box !important;overflow:visible !important}
     #commentModal #cmtMyAvatar{width:32px !important;height:32px !important;min-width:32px;border-radius:50% !important;object-fit:cover;background:#222;border:1px solid #333;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;overflow:hidden}
     #commentModal #cmtMyAvatar img{width:100%;height:100%;object-fit:cover}
-    #commentModal #cmtPixoroRow{display:flex !important;gap:28px !important;align-items:center !important;padding:10px 16px 12px 16px !important;overflow-x:auto !important;background:#000 !important}
-    #commentModal #cmtPixoroRow button{background:transparent !important;border:none !important;cursor:pointer !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;padding:0 !important;width:36px !important;height:36px !important}
-    #commentModal #cmtPixoroRow button span{font-size:32px !important;line-height:1 !important}
+    #commentModal #cmtPixoroRow{display:flex !important;gap:14px !important;align-items:center !important;padding:8px 12px 10px 12px !important;overflow-x:auto !important;overflow-y:hidden !important;background:#000 !important;scrollbar-width:none !important;scroll-snap-type:x mandatory !important;-webkit-overflow-scrolling:touch !important;max-width:100% !important;box-sizing:border-box !important}
+    #commentModal #cmtPixoroRow::-webkit-scrollbar{display:none !important}
+    #commentModal #cmtPixoroRow button{background:transparent !important;border:none !important;cursor:pointer !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;padding:0 !important;width:28px !important;height:28px !important;min-width:28px !important;scroll-snap-align:start !important}
+    #commentModal #cmtPixoroRow button span{font-size:24px !important;line-height:1 !important}
     #commentModal .cmtInputWrap{position:relative !important;flex:1 !important;display:flex !important;align-items:center !important;background:transparent !important;border:1.2px solid #555 !important;border-radius:999px !important;overflow:hidden !important;min-width:0 !important;height:48px !important;box-sizing:border-box !important}
-    #commentModal #commentInput{flex:1 !important;background:transparent !important;border:none !important;outline:none !important;color:#fff !important;padding:11px 80px 11px 18px !important;font-size:16px !important;min-width:0 !important;width:100% !important;box-sizing:border-box !important}
+    #commentModal #commentInput{flex:1 !important;background:transparent !important;border:none !important;outline:none !important;color:#fff !important;padding:11px 92px 11px 18px !important;font-size:16px !important;min-width:0 !important;width:100% !important;box-sizing:border-box !important}
     #commentModal #commentInput::placeholder{color:#999}
     #commentModal #cmtGalleryBtn,#commentModal .cmtVideoBtn,#commentModal #cmtGallerySheet,#commentModal .cmtGalleryBox,#commentModal .cmtStickerBtn,#commentModal #cmtStickerBtn{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important}
-    #commentModal .cmtMagicBtn{position:absolute !important;right:14px !important;top:50% !important;transform:translateY(-50%) !important;width:32px !important;height:32px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:transparent !important;border:none !important;cursor:pointer !important;padding:0 !important;z-index:2}
-    #commentModal .cmtMagicBtn svg{width:28px !important;height:28px !important;fill:none !important;stroke:#fff !important;stroke-width:1.7 !important}
-    #commentModal #cmtSendBtn{position:absolute !important;right:52px !important;top:50% !important;transform:translateY(-50%) !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;background:transparent !important;border:1.5px solid #fff !important;display:none !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;padding:0 !important;z-index:3}
+    #commentModal .cmtMagicBtn{position:absolute !important;right:52px !important;top:50% !important;transform:translateY(-50%) !important;width:30px !important;height:30px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:transparent !important;border:none !important;cursor:pointer !important;padding:0 !important;z-index:2}
+    #commentModal .cmtMagicBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#ffd93d !important;stroke-width:1.7 !important}
+    #commentModal #cmtSendBtn{position:absolute !important;right:6px !important;top:50% !important;transform:translateY(-50%) !important;width:34px !important;height:34px !important;min-width:34px !important;border-radius:50% !important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) !important;border:none !important;box-shadow:0 4px 14px rgba(214,41,118,.5) !important;display:none !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;padding:0 !important;z-index:3}
     #commentModal #cmtSendBtn.show{display:flex !important}
-    #commentModal #cmtSendBtn svg{width:16px !important;height:16px !important;fill:none !important;stroke:#fff !important;stroke-width:2.2 !important}
-    #commentModal #cmtSendBtn svg *{fill:none !important;stroke:#fff !important}
-    #commentModal #cmtMagicBox{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:16px !important;padding:6px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important}
+    #commentModal #cmtSendBtn svg{width:20px !important;height:20px !important}
+    #commentModal #cmtMagicBox{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:20px !important;padding:6px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;box-shadow:0 8px 30px rgba(0,0,0,.6) !important}
     #commentModal #cmtMagicBox.show{display:block !important}
-    #commentModal #cmtMagicBox button{display:flex !important;align-items:center !important;gap:12px !important;width:100% !important;background:transparent !important;border:none !important;border-bottom:1px solid #1e1e1e !important;padding:10px 8px !important;cursor:pointer !important;text-align:left !important}
+    #commentModal #cmtMagicBox button{display:flex !important;align-items:center !important;gap:12px !important;width:100% !important;background:transparent !important;border:none !important;border-bottom:1px solid #1e1e1e !important;padding:12px 8px !important;cursor:pointer !important;text-align:left !important}
     #commentModal #cmtMagicBox button:last-child{border-bottom:none !important}
-    #commentModal .magicIconBox{width:36px !important;height:36px !important;min-width:36px !important;border-radius:10px !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important}
-    #commentModal .magicIconBox.photo{background:#1e3a5f !important}
-    #commentModal .magicIconBox.video{background:#5f1e1e !important}
-    #commentModal .magicIconBox.sticker{background:#5f4d1e !important}
-    #commentModal .magicIconBox svg{width:22px !important;height:22px !important;fill:none !important;stroke:#fff !important;stroke-width:1.6 !important}
-    #commentModal .magicLabel{flex:1 !important;color:#fff !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:700 !important;letter-spacing:.2px !important}
+    #commentModal .magicIconBox{width:40px !important;height:40px !important;min-width:40px !important;border-radius:12px !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;background:#000 !important;border:1.5px solid transparent !important}
+    #commentModal .magicIconBox.photo{border-color:#00c6ff !important;box-shadow:0 0 12px rgba(0,198,255,.35) !important}
+    #commentModal .magicIconBox.video{border-color:#ff5e62 !important;box-shadow:0 0 12px rgba(255,94,98,.35) !important}
+    #commentModal .magicIconBox.sticker{border-color:#ffd93d !important;box-shadow:0 0 12px rgba(255,217,61,.35) !important}
+    #commentModal .magicIconBox svg{width:22px !important;height:22px !important;fill:none !important;stroke-width:1.7 !important}
+    #commentModal .magicIconBox.photo svg{stroke:#00c6ff !important}
+    #commentModal .magicIconBox.video svg{stroke:#ff5e62 !important}
+    #commentModal .magicIconBox.sticker svg{stroke:#ffd93d !important}
+    #commentModal .magicLabel{flex:1 !important;color:#fff !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:800 !important;letter-spacing:.2px !important}
     #commentModal .magicArrow{color:#777 !important;font-size:20px !important}
     #commentModal #cmtStickerPanel{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:16px !important;padding:10px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;max-height:280px !important;overflow-y:auto !important}
     #commentModal #cmtStickerPanel.show{display:block !important}
@@ -100,7 +105,7 @@
     #commentModal .cmtStickerGrid{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:8px !important}
     #commentModal .cmtStickerImg{width:100% !important;aspect-ratio:1 !important;object-fit:cover !important;border-radius:12px !important;background:#222 !important;cursor:pointer}
     #commentModal .cmtStickerEmoji{font-size:28px !important;text-align:center !important;padding:8px !important;background:#1a1a1a !important;border-radius:12px !important;cursor:pointer;display:flex;align-items:center;justify-content:center}
-    #commentModal #cmtStickerSend{width:100% !important;margin-top:10px !important;background:#fff !important;color:#000 !important;border:none !important;border-radius:999px !important;padding:10px !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:800 !important;cursor:pointer !important}
+    #commentModal #cmtStickerSend{width:100% !important;margin-top:10px !important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf) !important;color:#fff !important;border:none !important;border-radius:999px !important;padding:11px !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:800 !important;cursor:pointer !important}
     #commentModal #cmtStickerRow{display:none !important}
     #commentModal #replyTag{margin-left:42px}
     `;
@@ -128,7 +133,6 @@
   function getList(){ return document.querySelector("#commentModal #cmtList") || listEl; }
   function getPostId(){ const modal=getCommentModal(); return openPostId || modal?.dataset?.postId || window.PIXORO_OPEN_POST_ID || window.__pixoroLastCommentPostId || ""; }
 
-  // ✅ V84 - STICKER BOX MAGIC BOX DA
   function openCmtMagicBox(){
     const box = document.getElementById("cmtMagicBox"); if(!box) return;
     const willShow = box.style.display === "none" || !box.classList.contains("show");
@@ -141,7 +145,6 @@
     if(type === "sticker"){ openCmtStickerPanel(); return; }
     const inp=document.getElementById("cmtMediaInput"); if(!inp) return; inp.value=""; inp.accept = type === "image" ? "image/*" : "video/*"; inp.click();
   }
-  // ✅ V84 - STICKER PANEL - Search Illa - Tab Illa - Grid + Send Mattum da
   function openCmtStickerPanel(){
     let panel = document.getElementById("cmtStickerPanel");
     if(!panel){
@@ -168,7 +171,6 @@
     prev.innerHTML=`<img src="${escapeHtml(imgUrl)}"><button id="cmtVideoCancel" type="button">×</button>`;
     document.getElementById("cmtVideoCancel").onclick=clearMedia; updateSendState(); focusInput();
   }
-  // ✅ V84 - MELLA ROW RENDER DA
   function renderPixoroRow(){
     const row = document.getElementById("cmtPixoroRow"); if(!row) return; row.innerHTML = "";
     PIXORO_EMOJI_ROW.forEach(em=>{
@@ -210,7 +212,7 @@
   function subscribeRealtime(postId){ const s=getSupa(); if(!s) return; unsubscribeRealtime(); try{ commentChannel=s.channel("pixoro-comments-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE, filter:`post_id=eq.${postId}`}, async (payload)=>{ if(payload.eventType==="INSERT"){ const row=payload.new; await fetchProfiles([row.user_id]); if(!commentsCache.some((c)=>String(c.id)===String(row.id))){ commentsCache.push(row); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); } } if(payload.eventType==="DELETE"){ commentsCache=commentsCache.filter((c)=>String(c.id)!==String(payload.old.id)); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); } if(payload.eventType==="UPDATE"){ const idx=commentsCache.findIndex((c)=>String(c.id)===String(payload.new.id)); if(idx>=0){ commentsCache[idx]=payload.new; saveLocal(postId); renderComments(); } } }).subscribe(); likeChannel=s.channel("pixoro-comment-likes-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE_LIKES},()=>{ syncCommentLikes(); }).subscribe(); }catch(e){ console.error("PIXORO COMMENT REALTIME:", e); } }
   function unsubscribeRealtime(){ try{ if(commentChannel) getSupa()?.removeChannel(commentChannel); }catch(e){} try{ if(likeChannel) getSupa()?.removeChannel(likeChannel); }catch(e){} commentChannel=null; likeChannel=null; }
   function layout(){
-    injectV84CSS();
+    injectV85CSS();
     const modal=getCommentModal(); if(!modal) return;
     if(modal.dataset.pixoroBuilt){ inputEl=getInput(); sendBtnEl=getSendBtn(); listEl=getList(); bindHoldOption(); updateSendState(); loadMyAvatar(); renderPixoroRow(); return; }
     modal.dataset.pixoroBuilt="1";
@@ -272,5 +274,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V84 READY 💬");
+  console.log("PIXORO COMMENTS V85 READY 💬");
 })();
