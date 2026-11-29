@@ -21,10 +21,10 @@
 
     <div style="display:flex; gap:18px; align-items:center">
 
-      <!-- PROFILE PHOTO -->
+      <!-- PROFILE PHOTO - ✅ src="" Thookiten da -->
       <div class="pfpBig" onclick="openEditSheet()">
         <div class="pfpBigInner" style="position:relative">
-          <img id="pfpImg" src="" style="display:none" onerror="pfpErr(this,'')">
+          <img id="pfpImg" style="display:none" onerror="pfpErr(this,'')">
           <div class="avaLetterHome pfpLetter" id="pfpLetter" style="display:grid; width:100%; height:100%; border-radius:50%; background:linear-gradient(135deg,#ff5ea8,#ff7a00); place-items:center; font-weight:900; font-size:32px; color:#fff">P</div>
         </div>
       </div>
@@ -126,7 +126,7 @@
     <div class="sheetBox">
       <b style="display:block; text-align:center">Edit Profile</b>
       <div style="text-align:center; margin:14px">
-        <img id="editPfpPreview" src="" style="width:90px; height:90px; border-radius:50%; border:2px solid #fff; object-fit:cover; background:linear-gradient(135deg,#ff5ea8,#ff7a00)">
+        <img id="editPfpPreview" style="width:90px; height:90px; border-radius:50%; border:2px solid #fff; object-fit:cover; background:linear-gradient(135deg,#ff5ea8,#ff7a00)">
         <br>
         <button onclick="document.getElementById('pfpInput').click()" style="margin-top:8px; background:transparent; border:1.2px solid #fff; color:#fff; padding:6px 14px; border-radius:20px">Change Photo</button>
         <input type="file" id="pfpInput" accept="image/*" style="display:none">
@@ -173,7 +173,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
+  <!-- BOTTOM NAV - ✅ src="" Thookiten da -->
   <div class="bottom-nav">
     <a href="index.html">
       <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
@@ -192,18 +192,38 @@
       <span>DM</span>
     </a>
     <a href="profile.html" class="active">
-      <img class="navPfp" id="navPfp" src="" onerror="pfpErr(this,'')" style="background:linear-gradient(135deg,#ff5ea8,#ff7a00)">
+      <img class="navPfp" id="navPfp" style="display:none; background:linear-gradient(135deg,#ff5ea8,#ff7a00)" onerror="pfpErr(this,'')">
       <span>Profile</span>
     </a>
   </div>
 
+  <!-- ✅ DEBUG BOX - Idhu Irundha Thaan Error Theriyum da -->
+  <div id="debugBox" style="position:fixed; top:60px; left:10px; right:10px; background:#ff004c; color:#fff; padding:12px; border-radius:12px; font-size:13px; font-weight:800; z-index:99999; display:none; line-height:1.6"></div>
   <div id="toast" class="toast"></div>
 
-  <!-- JS FILES - THANITHANI DA -->
+  <!-- JS FILES - V1013 Ellaam Same Version da -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-  <script src="js/pixoro-core.js?v=1017"></script>
-  <script src="js/profile-sync.js?v=1017"></script>
-  <script src="js/profile.js?v=1012"></script>
+  <script src="js/pixoro-core.js?v=1013"></script>
+  <script src="js/profile-sync.js?v=1013"></script>
+  <script src="js/profile.js?v=1013"></script>
+  <script>
+    // DEBUG - 2.5 Sec la Error Screen laye Kaattum da
+    setTimeout(function(){
+      var d = document.getElementById('debugBox');
+      var msg = '';
+      if (!window.supabase) msg += '1. Supabase CDN Load Aagala da<br>';
+      else msg += '1. Supabase CDN OK da<br>';
+      if (!window.supa && !window.supabaseClient) msg += '2. window.supa ILLA da - CORE FAIL da<br>';
+      else msg += '2. window.supa OK da<br>';
+      if (typeof window.init === 'undefined') msg += '3. profile.js Load Aagala da - 404 da<br>';
+      else msg += '3. profile.js OK da<br>';
+      var top = document.getElementById('topUsername');
+      if (!top || !top.innerText) msg += '4. init() Run Aagala da - Session / Crash da';
+      else msg += '4. init() OK da - Name: ' + top.innerText;
+      d.style.display = 'block';
+      d.innerHTML = msg;
+    }, 2500);
+  </script>
 
 </body>
 </html>
