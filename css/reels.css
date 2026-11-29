@@ -12,7 +12,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:2.2!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:2.2!important}
 .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
-.vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important}
+.vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .vBtn:active{transform:none!important;background:transparent!important;box-shadow:none!important}
 .vBtn:active .vIcon{transform:scale(0.90)!important}
 .vBtn.liked svg{fill:#ff3040!important;stroke:#fff!important;stroke-width:2.2!important}
@@ -87,18 +87,18 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-bottom b { font-size:14px; }
 .reel-bottom p { font-size:13px; margin-top:5px; }
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
-.vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important}
+.vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .pixoro-big-heart{pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important}
 #commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 #commentSheet .sheetBox{max-height:62vh!important}
-/* ✅ V1036 - HOME MARIYE - TAP PANNA EDATHULA FLOAT HEART DA */
-.reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;transform:translate(-50%,-50%)!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroFloatUp 1.2s ease-out forwards!important}
+/* ✅ V1037 - FLOAT FIX DA - transform !important ah Thookiten da - Adhu Thaan Heart ah Nikkavechuchu da */
+.reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroFloatUp 1.2s ease-out forwards!important}
 .reel-float-heart svg{width:52px!important;height:52px!important;display:block!important;fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke!important;filter:drop-shadow(0 0 12px rgba(255,48,64,.9)) drop-shadow(0 0 2px rgba(255,255,255,.9))!important}
 .reel-float-heart svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important}
-@keyframes pixoroFloatUp{0%{transform:translate(-50%,-50%) scale(0);opacity:0}15%{transform:translate(-50%,-50%) scale(1.3);opacity:1}30%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-70%) translateY(-70px) scale(1.05);opacity:0}}
-/* ✅ V1036 RED FIX - LAST LINE - Fill Red + White Border da */
+@keyframes pixoroFloatUp{0%{transform:translate(-50%,-50%) scale(0);opacity:0}15%{transform:translate(-50%,-50%) scale(1.3);opacity:1}30%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) translateY(-80px) scale(1.05);opacity:0}}
+/* ✅ V1037 RED FIX - LAST LINE - Fill Red + White Border da */
 #reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linejoin:round!important;paint-order:stroke!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:2.2!important}
