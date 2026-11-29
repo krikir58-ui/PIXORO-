@@ -4,46 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Pixoro — Reels</title>
-<link rel="stylesheet" href="css/reels.css?v=1028">
-<link rel="stylesheet" href="css/common.css?v=1054">
+<!-- ✅ HOME Head Apdiye da - feed.css ku Badhila reels.css da -->
+<link rel="stylesheet" href="style.css?v=1054">
+<link rel="stylesheet" href="css/comments.css?v=32">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1054">
+<link rel="stylesheet" href="css/top-plus.css?v=1054">
+<link rel="stylesheet" href="css/reels.css?v=1030">
+<link rel="stylesheet" href="css/top-fix.css?v=1054">
+<link rel="stylesheet" href="css/feed-fix.css?v=1054">
+<link rel="stylesheet" href="css/like.css?v=93">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
+<style>
+#trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
+#feedError{ display:none!important; }
+</style>
+<script>
+  try{
+    var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+    if(_myPfp){ window.MY_PFP = _myPfp; }
+    var _myUser = localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "";
+    if(_myUser){ window.MY_USERNAME = _myUser; window.PIXORO_USERNAME = _myUser; window.ME_RAW = _myUser; }
+  }catch(e){}
+</script>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="reelsTop">
-  <b>Pixoro<span> Reels</span></b>
-  <div class="topRight">
-    <div class="searchTopBtn" onclick="location.href='search.html'">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    </div>
-    <div class="volBtn" onclick="toggleMuteAll()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-    </div>
-  </div>
-</div>
+<!-- ✅ HOME Top Apdiye da + Reels Volume Button da -->
+<div class="top"><b>Pixoro</b><div class="topRight"><div class="topPlus" onclick="location.href='./create.html'">+</div><div class="volBtn" onclick="toggleMuteAll()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><div class="bellWhite" onclick="location.href='./notification.html'"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div></div></div>
 
 <!-- REELS -->
 <div id="reelWrap" class="reelWrap"></div>
 <div id="toast" class="toast"></div>
 
-<!-- MINI UPLOAD BOX -->
-<div id="miniBox" class="miniBox" style="display:none">
-  <div class="miniLeft"><div class="miniPct" id="miniPct">0%</div><div class="miniTxt" id="miniTxt">Uploading...</div></div>
-  <div class="miniBar"><div class="miniFill" id="miniFill"></div></div>
+<!-- MINI UPLOAD BOX - HOME Mariye da -->
+<div id="miniBox" style="display:none">
+<img id="miniImg">
+<div><div>Uploading Reel... <span id="miniPct">0%</span></div><div id="miniTxt">Mella Upload Aaguthu da - Reels Paakalam da</div><div><div id="miniFill"></div></div></div>
+<span onclick="if(window.pixoroCancelUpload) window.pixoroCancelUpload(); else document.getElementById('miniBox').style.display='none'">X</span>
 </div>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</a>
-  <a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</a>
-  <a href="upload.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Post</a>
-  <a href="reels.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9l5 3-5 3z"/></svg>Reels</a>
-  <a href="dm.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>DM</a>
-  <a href="profile.html"><img class="navPfp" id="navPfp" src="https://ui-avatars.com/api/?name=P&background=FF4D8D&color=fff">You</a>
-</nav>
+<!-- ✅ HOME Bottom Nav Apdiye da - 5 Item da - Reels Active da -->
+<div class="bottom-nav">
+<a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
+<a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a class="active" href="./reels.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
+<a href="./profile.html"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
+</div>
+
+<!-- HOME Comment Modal - comments.js ku Theva da - Delete Panna Koodadhu da -->
+<div id="commentModal"></div>
+<div id="postMenu" class="postMenuSheet" onclick="if(event.target==this)closePostMenu()"><div class="postMenuBox" id="postMenuBox"></div></div>
 
 <!-- OWNER SHEET -->
 <div class="sheet" id="ownerSheet" onclick="closeSheet('ownerSheet')">
@@ -99,26 +112,20 @@
   </div>
 </div>
 
-<!-- SUPABASE -->
+<!-- ✅ HOME Script Order Apdiye da - story.js + like.js + reels.js Last da -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-
-<!-- CORE FILES -->
 <script src="js/supabase.js?v=1054"></script>
 <script src="js/pixoro-core.js?v=1054"></script>
 <script src="js/avatar.js?v=1054"></script>
-
-<!-- FEATURE FILES -->
 <script src="js/follow.js?v=1054"></script>
-<script src="js/like.js?v=93"></script>
 <script src="js/comments.js?v=102"></script>
 <script src="js/share.js?v=1054"></script>
 <script src="js/save.js?v=1054"></script>
-
-<!-- ✅ REELS ONLY - V1027 - Bridge Vendaam da - Idhu Thaan Ellam Paakkum da -->
-<script src="js/reels.js?v=1027"></script>
-
+<script src="js/story.js?v=1054"></script>
+<script src="js/like.js?v=93"></script>
+<script src="js/reels.js?v=1031"></script>
 <script>
-// ✅ FIX - Load la Sheet Open Aagaadhu da - Home Modal Varaadhu da
+// ✅ FIX - Load la Sheet Open Aagaadhu da
 document.addEventListener('DOMContentLoaded', ()=>{
   ['commentSheet','ownerSheet','viewerSheet','shareSheet'].forEach(id=>{
     document.getElementById(id)?.classList.remove('open','show');
@@ -126,8 +133,16 @@ document.addEventListener('DOMContentLoaded', ()=>{
   let cm=document.getElementById('commentModal');
   if(cm) cm.style.display='none';
 });
-// Home comments.js Home ku Mattum da - Reels la Adha Use Panna Koodadhu da
-window.openCommentModal = undefined;
+window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); closeSheet('commentSheet'); };
+window.closeComments = window.closeComment;
+// ❌ window.openCommentModal = undefined - Idha Poda Koodadhu da - Adhu Thaan Comment ah Kedduthu da
+(function(){
+  try{
+    var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
+    if(!p) return;
+    var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
