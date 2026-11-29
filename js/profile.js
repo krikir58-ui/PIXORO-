@@ -1,9 +1,14 @@
-// ===== PIXORO PROFILE - v1013 - FULL CORRECT DA =====
-// ✅ V1013 - getSupa FIX da - CDN ah Client nu Ninaika Maaten da
-// ✅ V1013 - init() Crash Aanaalum Error ah Screen laye Kaattum da
+// ===== PIXORO PROFILE - v1015 - FULL CORRECT DA =====
+// ✅ V1015 - getSupa() Peru Maathiten da - supabase.js Overwrite Aagadhu da
+// ✅ V1015 - Real getSupa() ah __pixoroRealGetSupa la irundhu Edukkuren da
 
-function getSupa() {
-  // ✅ FIX - .auth Irundha Mattum Client da - CDN ku .auth Illa da
+function pixoroProfileGetSupa() {
+  try {
+    if (typeof window.__pixoroRealGetSupa === 'function') {
+      let s = window.__pixoroRealGetSupa();
+      if (s && s.auth) return s;
+    }
+  } catch(e) {}
   if (window.supa && window.supa.auth) return window.supa;
   if (window.supabaseClient && window.supabaseClient.auth) return window.supabaseClient;
   return null;
@@ -136,7 +141,7 @@ function buildFollowMaps() {
 
 async function syncProfileFollow() {
   if (!VIEW_PROFILE || !ME_ID) return;
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   try {
     let f1 = await supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status', 'accepted');
@@ -163,14 +168,13 @@ async function init() {
   if (_INIT_DONE) return;
   _INIT_DONE = true;
   try {
-    // ✅ V1013 - Bypass ku 3 Sec Wait Pannu da - Supa Varum Varaikum da
     for (let i = 0; i < 15; i++) {
-      if (getSupa()) break;
+      if (pixoroProfileGetSupa()) break;
       await new Promise(r => setTimeout(r, 200));
     }
-    let supa = getSupa();
+    let supa = pixoroProfileGetSupa();
     if (!supa) {
-      pixoroShowError('Supa Kedaikala da - Core / Bypass Fail da');
+      pixoroShowError('Supa Kedaikala da - supabase.js Load Aagala da - profile.html la supabase.js Podu da');
       _INIT_DONE = false;
       return;
     }
@@ -373,7 +377,7 @@ async function pixoroOpenFollowList(type) {
     modal.classList.add('show');
     return;
   }
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let { data: list } = type === 'following'
     ? await supa.from('follows').select('*').eq('follower_id', targetId).eq('status', 'accepted')
@@ -407,7 +411,7 @@ async function pixoroOpenFollowList(type) {
 window.pixoroOpenFollowList = pixoroOpenFollowList;
 
 async function loadHighlights() {
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let h = document.getElementById('highlightList');
   if (!h) return;
@@ -456,7 +460,7 @@ window.selectHLCover = selectHLCover;
 
 async function saveHighlightEdit() {
   let newName = document.getElementById('hlEditName').value.trim() || editingHL;
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   let upd = { highlight_name: newName };
   if (editingCover) upd.highlight_cover = editingCover;
   await supa.from('stories').update(upd).eq('user_id', ME_ID).eq('highlight_name', editingHL).eq('is_highlight', true);
@@ -466,7 +470,7 @@ async function saveHighlightEdit() {
 window.saveHighlightEdit = saveHighlightEdit;
 
 async function deleteHighlight() {
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   await supa.from('stories').update({ is_highlight: false, highlight_name: null, highlight_cover: null }).eq('user_id', ME_ID).eq('highlight_name', editingHL).eq('is_highlight', true);
   document.getElementById('hlEditSheet').style.display = 'none';
   loadHighlights();
@@ -474,7 +478,7 @@ async function deleteHighlight() {
 window.deleteHighlight = deleteHighlight;
 
 async function unblockUserMain() {
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   await supa.from('blocked_users').delete().eq('user_id', ME_ID).eq('blocked_user_id', VIEW_PROFILE.id);
   blockedUsers = blockedUsers.filter(x => x !== String(VIEW_PROFILE.id));
   document.getElementById('blockedBanner').style.display = 'none';
@@ -510,7 +514,7 @@ window.renderGrid = renderGrid;
 async function loadSavedList() {
   let isMineNow = String(VIEW_PROFILE.id) === String(ME_ID);
   if (!isMineNow) { savedPosts = []; return; }
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let { data: saves } = await supa.from('saves').select('*').eq('user_id', ME_ID).order('created_at', { ascending: false });
   saves = saves || [];
@@ -600,7 +604,7 @@ async function pixoroRemoveFromGridLocal(id) {
   hideMenu();
   let p = [...myPosts, ...savedPosts].find(x => String(x.id) === String(id));
   if (!isOwnerOfPost(p)) { showToast('Un post mattum remove panna mudiyum da'); return; }
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let { error } = await supa.from('posts').update({ is_archived: true }).eq('id', id);
   if (error) return showToast('Remove Aagala da');
@@ -614,7 +618,7 @@ async function deletePixoroPost(id) {
   let p = [...myPosts, ...savedPosts].find(x => String(x.id) === String(id));
   if (!isOwnerOfPost(p)) { showToast('Un post mattum delete panna mudiyum da'); return; }
   if (!confirm('Delete pannava da?')) return;
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let { error } = await supa.from('posts').delete().eq('id', id);
   if (error) return showToast('Delete Aagala da');
@@ -626,7 +630,7 @@ window.deletePixoroPost = deletePixoroPost;
 async function savePixoroPost(id) {
   hideMenu();
   if (!pixoroIsUuidLocal(ME_ID) || !pixoroIsUuidLocal(id)) return;
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   let { error } = await supa.from('saves').upsert({ post_id: id, user_id: ME_ID }, { onConflict: 'post_id,user_id' });
   if (error && !String(error.message).includes('duplicate')) return showToast('Save Aagala da');
@@ -636,7 +640,7 @@ window.savePixoroPost = savePixoroPost;
 
 async function unsaveFromProfile(id) {
   hideMenu();
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   await supa.from('saves').delete().eq('post_id', id).eq('user_id', ME_ID);
   savedPosts = savedPosts.filter(p => String(p.id) !== String(id));
@@ -678,7 +682,7 @@ function openEditSheet() {
 window.openEditSheet = openEditSheet;
 
 async function doPixoroLogout() {
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return;
   await supa.auth.signOut();
   location.href = 'login.html';
@@ -686,7 +690,7 @@ async function doPixoroLogout() {
 window.doPixoroLogout = doPixoroLogout;
 
 async function saveEdit() {
-  let supa = getSupa();
+  let supa = pixoroProfileGetSupa();
   if (!supa) return alert('Supabase connect aagala da');
   let { data: { user } } = await supa.auth.getUser();
   if (!user) return alert('Login pannala da');
