@@ -1,9 +1,9 @@
 /* =====================================================
-   PIXORO REELS V1032 - RED FIX FINAL DA
+   PIXORO REELS V1036 - HOME FLOAT HEART DA
    1. Like = Reels Thaan Boss da - Home ku Delegate Illa da
    2. Truth = Button la Irukka Red da
-   3. Server Liked -> Local la yum Save da
-   4. Home Paint - Reels ah Azhikka Mudiyaadhu da
+   3. Side Heart = Red Fill + White Border da
+   4. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da - Home Mariye da
    ===================================================== */
 (function () {
   "use strict";
@@ -52,17 +52,30 @@
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#FF3040 !important}.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important}.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
-  // ✅ FIX 1 - paintBtn - class + data-liked + inline style - Moonume Set Pannu da - like.css Adikka Mudiyaadhu da
+  // ✅ V1036 - HOME MARIYE - TAP PANNA EDATHULA FLOAT HEART DA
+  function spawnReelHeart(reel, x, y){
+    if(!reel) return;
+    let r = reel.getBoundingClientRect();
+    let h = document.createElement("div");
+    h.className = "reel-float-heart";
+    h.style.left = (x - r.left) + "px";
+    h.style.top = (y - r.top) + "px";
+    h.innerHTML = `<svg viewBox="0 0 24 24" fill="#FF3040" stroke="#fff" stroke-width="2.2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+    reel.appendChild(h);
+    setTimeout(()=> h.remove(), 1250);
+  }
+  window.spawnReelHeart = spawnReelHeart;
+  // ✅ FIX 1 - paintBtn - Fill Red - Stroke Eppovum WHITE da - White Border Thaan Mukkiyam da
   function paintBtn(btn, liked) {
     if (!btn) return;
     btn.classList.toggle("liked", liked);
     btn.setAttribute("data-liked", liked ? "true" : "false");
     btn.setAttribute("aria-pressed", liked ? "true" : "false");
-    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", liked ? "#FF3040" : "#fff"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = liked ? "#FF3040" : "#fff"; }
-    let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.style.fill = liked ? "#FF3040" : "none"; }
+    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "2.2"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
+    let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "2.2"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
   }
   function playLikeAnim(btn){
     if(!btn) return;
@@ -103,7 +116,7 @@
     _likeLock = true; setTimeout(()=>_likeLock=false, 300);
     let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
     if (!clean) return;
-    let liked = !el.classList.contains('liked'); // ✅ Button la Red Irundha Unlike - Illana Like da
+    let liked = !el.classList.contains('liked');
     paintBtn(el, liked);
     if(liked) playLikeAnim(el);
     let cnt = el.querySelector(".rCount");
@@ -117,9 +130,6 @@
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
     syncQueue();
   };
-  // ❌ Idha Podadha da - Home like.js ah Overwrite Panna Koodadhu da
-  // window.pixoroToggleLike = window.likeReel; <- DELETE
-  // window.toggleLike = window.likeReel; <- DELETE
   // ✅ FIX 3 - Home Paint Vandhalum - Reels ah Marubadiyum Paint Pannu da
   (function(){
     let _old = window.pixoroPaintAllLikes;
@@ -242,7 +252,6 @@
           <video class="reel-main" src="${media}" loop playsinline muted preload="metadata"></video>
           <div class="progress"></div>
           <div class="centerCtrl"><div class="centerIcon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-          <div class="heartBurst"></div>
           <div class="btm">
             <div style="display:flex;align-items:center;gap:10px">
               <div class="reel-pfp-wrap" data-profile="${username}">${avatar ? `<img src="${avatar}" onerror="this.remove()">` : `<div style="width:100%;height:100%;background:#FF4D8D;display:flex;align-items:center;justify-content:center;font-weight:800">${letter}</div>`}</div>
@@ -252,7 +261,7 @@
             <div class="reel-caption"><b>@${username}</b> ${caption}</div>
           </div>
           <div class="vBar">
-            <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
+            <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
             <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
             <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Share</span></div>
             <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Save</span></div>
@@ -268,7 +277,6 @@
           let {data:likesData} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
           let likeMap = {}; let myLiked = new Set();
           (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
-          // ✅ Server Liked ah Local la yum Add Pannu da - Illana Adutha Click Unlike Aayidum da
           myLiked.forEach(id=>likes.add(String(id)));
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
@@ -278,7 +286,6 @@
           });
           saveLikes(likes, counts);
         }
-        // ✅ Home Paint ku Appuram - Reels ah Marubadiyum Paint Pannu da - Adhaan Red Nikkum da
         if(window.pixoroPaintAllLikes) setTimeout(()=>window.pixoroPaintAllLikes(),100);
         if(window.pixoroSyncLikes) setTimeout(()=>window.pixoroSyncLikes(),150);
       }catch(e){}
@@ -294,9 +301,10 @@
           const now = Date.now();
           if (now - lastTap < 320) {
             clearTimeout(singleTimer); lastTap = 0;
-            const heart = item.querySelector(".heartBurst");
-            heart.innerHTML = `<svg viewBox="0 0 24 24" fill="#ff3040" stroke="#fff" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
-            heart.classList.remove("show"); void heart.offsetWidth; heart.classList.add("show");
+            // ✅ HOME MARIYE - TAP PANNA EDATHULA HEART DA
+            let tx = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
+            let ty = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0;
+            spawnReelHeart(item, tx, ty);
             const likeBtn = item.querySelector('[data-action="like"]');
             if (likeBtn && !likeBtn.classList.contains('liked')) window.likeReel(item.dataset.id, likeBtn, null);
             if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); }
