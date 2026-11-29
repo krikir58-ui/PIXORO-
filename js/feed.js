@@ -1,10 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1045 - FULL CORRECT CODE DA 🔥
-   LIKE REMOVED DA - LIKE ONLY IN like.js V90 DA
-   FEED = RENDER MATTUM DA - LIKE / DOUBLE TAP / HEART - FEED.JS THODATHU DA
-   HEART 52px - POP HEART - LIKE=RED / UNLIKE=WHITE
-   + V1045 FIX DA - Like Button ku data-liked + aria-pressed Add Panniten da - like.js Correct Ah Pudikkum da
-   + V1045 FIX DA - Like Button ku data-action Illa da - onclick Illa da - feed.js Like Panna Maattaathu da
+   PIXORO FEED V1046 - FULL CORRECT CODE DA
+   LIKE REMOVED DA - LIKE ONLY IN like.js V93 DA
+   FEED = RENDER MATTUM DA
+   V1046 FIX - Comment Count Comments Table la Irundhu da
+   V1046 FIX - Comment Button ku data-comment-btn Add da
+   V1046 FIX - PIXORO_FEED_POSTS Expose da
    ===================================================== */
 
 (function () {
@@ -68,7 +68,6 @@ function getAvatar(owner, profile, post, myId) {
   );
 }
 
-/* AVATAR SYNC */
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient();
   if (!supa || !myId) return;
@@ -92,7 +91,6 @@ async function pixoroSyncMyAvatar(myId) {
 }
 window.pixoroSyncMyAvatar = pixoroSyncMyAvatar;
 
-/* EMPTY STATE */
 function showEmpty(feed) {
   feed.innerHTML = `
     <div style="color:#fff;text-align:center;padding:45px 20px;line-height:1.8">
@@ -103,7 +101,6 @@ function showEmpty(feed) {
     </div>`;
 }
 
-/* FEED LOAD */
 async function loadPixoroFeed() {
   const feed = document.getElementById("feed");
   if (!feed || loading) return;
@@ -151,6 +148,28 @@ async function loadPixoroFeed() {
     }
     clean.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     if (!clean.length) { showEmpty(feed); return; }
+
+    // V1046 - Feed Posts ah Global la Vei da - Comments.js Real ID Resolve Pannum da
+    window.PIXORO_FEED_POSTS = clean;
+    window.__pixoroPosts = clean;
+    window.pixoroPosts = clean;
+
+    // V1046 - Comment Count - Comments Table la Irundhu da - Posts Table la Irundhu Illa da
+    const commentCountMap = {};
+    try {
+      const allIds = clean.map(p => String(p.id));
+      if (allIds.length) {
+        const cres = await supa.from("comments").select("post_id").in("post_id", allIds);
+        if (!cres.error) {
+          (cres.data || []).forEach(r => {
+            const k = String(r.post_id);
+            commentCountMap[k] = (commentCountMap[k] || 0) + 1;
+          });
+        }
+      }
+    } catch (e) { console.log("COMMENT COUNT SYNC FAIL:", e); }
+    window.PIXORO_COMMENT_COUNTS = commentCountMap;
+    clean.forEach(p => { p.comments_count = commentCountMap[String(p.id)] || 0; });
 
     const userIds = [...new Set(clean.map(p => p.user_id).filter(Boolean))];
     const profileMap = {};
@@ -205,16 +224,13 @@ async function loadPixoroFeed() {
             ${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="metadata"></video>` : `<img class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}
           </div>` : ""}
         <div style="display:flex;gap:18px;padding:10px 12px;align-items:center">
-          <!-- ✅ V1045 - LIKE BUTTON - FEED.JS LIKE PANNAATHU DA - like.js MATTUM THAAN DA -->
-          <!-- ✅ NO data-action da - NO onclick da - feed.js [data-action] Loop la Varathu da -->
-          <!-- ✅ data-like-btn + data-post-id + data-liked + aria-pressed - like.js Idha Tha Pudikkum da -->
           <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
             <span class="rCount like-count" data-like-count="true" style="color:white;font-size:14px">${likes}</span>
           </button>
-          <button data-action="comment" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px">
+          <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-            <span data-comment-count="${esc(id)}" style="color:white;font-size:14px">${comments}</span>
+            <span class="cmtCount" data-comment-count="${esc(id)}" style="color:white;font-size:14px">${comments}</span>
           </button>
           <button data-action="share" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
@@ -236,7 +252,6 @@ async function loadPixoroFeed() {
         if (action === "share") { if (typeof window.openShareModal === "function") window.openShareModal(id); else if (typeof window.openShare === "function") window.openShare(id); }
         if (action === "save") await window.savePostFeed(id, btn);
         if (action === "menu") window.openPostMenu(id, btn.dataset.owner, btn.dataset.username);
-        /* ✅ V1045 - LIKE IS HANDLED BY like.js ONLY DA - Inga Like Panna Koodathu da - Like Button ku data-action Illa da */
       });
     });
 
@@ -244,25 +259,22 @@ async function loadPixoroFeed() {
       el.addEventListener("click", () => { location.href = "./profile.html?u=" + encodeURIComponent(el.dataset.profileOwner); });
     });
 
-    /* ✅ V1045 - DOUBLE TAP INGA ILLA DA - like.js MATTUM THAAN PAARKKUM DA - NARIYA HEART VARAATHU DA */
-
     if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
     if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
     if (window.pixoroCheckBell) window.pixoroCheckBell();
     if (myId) pixoroSyncMyAvatar(myId);
     window.dispatchEvent(new Event("pixoro-feed-rendered"));
     if (window.pixoroPaintAllLikes) setTimeout(() => window.pixoroPaintAllLikes(), 100);
-    // ✅ V1045 - like.js Sync ah Koopiduren da - Like Count + Red Heart Correct Ah Varum da
     if (window.pixoroSyncLikes) setTimeout(() => window.pixoroSyncLikes(), 150);
     retryCount = 0;
   } catch (e) {
     console.error("PIXORO FEED ERROR:", e);
-    feed.innerHTML = `<div style="color:white;text-align:center;padding:40px;line-height:1.8"><b>Feed Load Aagala 😟</b><p style="color:#ff7777;font-size:12px;overflow-wrap:anywhere">${esc(e.message || e)}</p><button onclick="location.reload()" style="background:#FF2DCC;color:white;border:0;border-radius:22px;padding:12px 22px">Retry</button></div>`;
+    feed.innerHTML = `<div style="color:white;text-align:center;padding:40px;line-height:1.8"><b>Feed Load Aagala</b><p style="color:#ff7777;font-size:12px;overflow-wrap:anywhere">${esc(e.message || e)}</p><button onclick="location.reload()" style="background:#FF2DCC;color:white;border:0;border-radius:22px;padding:12px 22px">Retry</button></div>`;
   } finally { loading = false; }
 }
 
-/* COMMENTS - ✅ v1044 CORRECT - display:flex da - comment.css ku Match da */
 window.openComment = function(id) {
+  id = String(id);
   window._CUR = id;
   window.CURRENT_COMMENT_POST = id;
   window.LAST_CLICKED_POST_ID = id;
@@ -279,13 +291,12 @@ window.closeComment = function() {
 
 window.__pixoroCommentLikeGuard = true;
 
-/* POST MENU */
 window.openPostMenu = function(id, owner, username) {
   window._CUR = id; window._CUR_OWNER = owner; window.CUR_USER = username;
   const box = document.getElementById("postMenuBox");
   const sheet = document.getElementById("postMenu");
   if (box) {
-    box.innerHTML = `<div style="padding:16px;color:white;text-align:center"><div data-menu-action="comment" style="padding:14px;border-bottom:1px solid #333">💬 Comments</div><div data-menu-action="share" style="padding:14px;border-bottom:1px solid #333">✈️ Share</div><div data-menu-action="close" style="padding:14px;color:#aaa">Cancel</div></div>`;
+    box.innerHTML = `<div style="padding:16px;color:white;text-align:center"><div data-menu-action="comment" style="padding:14px;border-bottom:1px solid #333">Comments</div><div data-menu-action="share" style="padding:14px;border-bottom:1px solid #333">Share</div><div data-menu-action="close" style="padding:14px;color:#aaa">Cancel</div></div>`;
     box.querySelectorAll("[data-menu-action]").forEach(el => {
       el.addEventListener("click", () => {
         const action = el.dataset.menuAction;
@@ -302,7 +313,6 @@ window.closePostMenu = function() {
   if (sheet) sheet.style.display = "none";
 };
 
-/* SAVE POST */
 window.savePostFeed = async function(id, btn) {
   try {
     if (typeof window.pixoroSave !== "function") { console.warn("PIXORO SAVE MODULE NOT FOUND"); return; }
@@ -311,7 +321,6 @@ window.savePostFeed = async function(id, btn) {
   } catch (e) { console.error("SAVE ERROR:", e); }
 };
 
-/* FEED TABS - ✅ v1044 CORRECT - tabIds[mode] da */
 window.setFeedMode = function(mode) {
   window.PIXORO_FEED_MODE = mode || "foryou";
   document.querySelectorAll(".feedTab").forEach(tab => tab.classList.remove("active"));
@@ -321,13 +330,10 @@ window.setFeedMode = function(mode) {
   loadPixoroFeed();
 };
 
-/* GLOBAL FUNCTIONS */
 window.loadPixoroFeed = loadPixoroFeed;
 
-/* SUPABASE READY */
 window.addEventListener("pixoro-supa-ready", () => { retryCount = 0; loadPixoroFeed(); });
 
-/* INITIAL LOAD */
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", loadPixoroFeed, { once: true });
 } else { loadPixoroFeed(); }
