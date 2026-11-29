@@ -1,8 +1,9 @@
-/* ===== PIXORO COMMENTS.CSS - V38 FINAL DA ===== */
-/* ✅ V38 - STICKER OPTION DELETE DA - ⏫ OUTLINE SVG DA */
-/* ✅ V38 - SEND GRADIENT DELETE DA - ⚽ OUTLINE SVG DA - Fill Illa da */
-/* ✅ V38 - STICKER PANEL - Grid Mattum da - Send Button Illa da */
-/* ✅ V38 - V86 JS KU MATCH DA - B FLOW DA */
+/* ===== PIXORO COMMENTS.CSS - V39 FINAL DA ===== */
+/* ✅ V39 - SEND PERUSA DA - 38px da - ⏫ PERUSA DA - 36px da */
+/* ✅ V39 - MAGIC BOX CHINNA DA - Max 300px da - Photo / Video / Sticker Chinna Box da */
+/* ✅ V39 - STICKER PANEL - Side Block Illa da - Oru Box kulla Correct da - Search + Back da */
+/* ✅ V39 - STICKER PANEL - Image Mattum da - Emoji / Font Hide da */
+/* ✅ V39 - V87 JS KU MATCH DA */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
@@ -87,7 +88,7 @@
 #cmtPixoroRow button:active{transform:scale(1.2)!important}
 #cmtEmojiStrip{display:none!important}
 .cmtInputWrap{position:relative!important;flex:1!important;display:flex!important;align-items:center!important;background:transparent!important;border:1.2px solid #555!important;border-radius:999px!important;overflow:hidden!important;min-width:0!important;height:48px!important;box-sizing:border-box!important}
-.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 92px 11px 18px!important;font-size:16px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
+.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 98px 11px 18px!important;font-size:16px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
 .cmtBox input:focus,#commentInput:focus{border:none!important;background:transparent!important}
 .cmtBox input::placeholder,#commentInput::placeholder{color:#999!important;font-weight:400!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;cursor:pointer!important;flex-shrink:0!important;color:#fff!important}
@@ -97,57 +98,58 @@
 }
 .cmtVideoBtn svg,.cmtStickerBtn svg{display:none!important}
 
-/* ✅ V38 - ⏫ - STICKER DELETE DA - White Outline Circle + Up Arrow da */
+/* ✅ V39 - ⏫ PERUSA DA - 36px da - White Outline da */
 .cmtMagicBtn{
-  position:absolute!important;right:52px!important;top:50%!important;transform:translateY(-50%)!important;
-  width:30px!important;height:30px!important;min-width:30px!important;
+  position:absolute!important;right:56px!important;top:50%!important;transform:translateY(-50%)!important;
+  width:36px!important;height:36px!important;min-width:36px!important;
   background:transparent!important;border:none!important;cursor:pointer!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   z-index:2!important;padding:0!important;
 }
-.cmtMagicBtn svg{width:26px!important;height:26px!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
+.cmtMagicBtn svg{width:30px!important;height:30px!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .cmtMagicBtn svg *{fill:none!important;stroke:#fff!important}
 .cmtMagicBtn:active{transform:translateY(-50%) scale(0.9)!important}
 
-/* ✅ V38 - SEND - Gradient DELETE da - ⚽ Outline da - White Circle + Arrow Outline da - Fill Illa da */
+/* ✅ V39 - SEND PERUSA DA - 38px da - ⚽ Outline da - Fill Illa da */
 .sendBtn{
   position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;
-  width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;
+  width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;
   background:transparent!important; background-image:none!important;
   border:none!important;box-shadow:none!important;
   padding:0!important;margin:0!important;cursor:pointer!important;
   display:none!important;align-items:center!important;justify-content:center!important;
   color:#fff!important;font-size:0!important;line-height:0!important;z-index:3!important;
 }
-.sendBtn svg{width:26px!important;height:26px!important;display:block!important;flex-shrink:0!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.sendBtn svg{width:32px!important;height:32px!important;display:block!important;flex-shrink:0!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .sendBtn svg *{fill:none!important;stroke:#fff!important}
 .cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important}
 .sendBtn:active{transform:translateY(-50%) scale(0.92)!important}
 
+/* ✅ V39 - MAGIC BOX CHINNA DA - Max 300px da - Perusa Illa da */
 #cmtMagicBox{
   display:none!important;background:#111!important;border:1px solid #222!important;
-  border-radius:20px!important;padding:6px!important;margin:0 0 10px 42px!important;
-  width:calc(100% - 42px)!important;box-sizing:border-box!important;
-  box-shadow:0 8px 30px rgba(0,0,0,.6)!important;
+  border-radius:16px!important;padding:4px 6px!important;
+  margin:0 0 8px 42px!important;width:calc(100% - 52px)!important;max-width:300px!important;
+  box-sizing:border-box!important;box-shadow:0 8px 30px rgba(0,0,0,.6)!important;
 }
 #cmtMagicBox.show{display:block!important}
 #cmtMagicBox button{
-  display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;
+  display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;
   background:transparent!important;border:none!important;border-bottom:1px solid #1e1e1e!important;
-  padding:12px 8px!important;cursor:pointer!important;text-align:left!important;
+  padding:9px 6px!important;cursor:pointer!important;text-align:left!important;
 }
 #cmtMagicBox button:last-child{border-bottom:none!important}
 #cmtMagicBox button:active{background:#1a1a1a!important;border-radius:14px!important}
-.magicIconBox{width:40px!important;height:40px!important;min-width:40px!important;border-radius:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;background:#000!important;border:1.5px solid transparent!important}
+.magicIconBox{width:32px!important;height:32px!important;min-width:32px!important;border-radius:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;background:#000!important;border:1.5px solid transparent!important}
 .magicIconBox.photo{border-color:#00c6ff!important;box-shadow:0 0 12px rgba(0,198,255,.35)!important}
 .magicIconBox.video{border-color:#ff5e62!important;box-shadow:0 0 12px rgba(255,94,98,.35)!important}
 .magicIconBox.sticker{border-color:#ffd93d!important;box-shadow:0 0 12px rgba(255,217,61,.35)!important}
-.magicIconBox svg{width:22px!important;height:22px!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.magicIconBox svg{width:19px!important;height:19px!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .magicIconBox.photo svg{stroke:#00c6ff!important}
 .magicIconBox.video svg{stroke:#ff5e62!important}
 .magicIconBox.sticker svg{stroke:#ffd93d!important}
-.magicLabel{flex:1!important;color:#fff!important;font-family:'Outfit',sans-serif!important;font-size:14px!important;font-weight:800!important;letter-spacing:.2px!important}
-.magicArrow{color:#777!important;font-size:20px!important}
+.magicLabel{flex:1!important;color:#fff!important;font-family:'Outfit',sans-serif!important;font-size:13px!important;font-weight:800!important;letter-spacing:.2px!important}
+.magicArrow{color:#777!important;font-size:18px!important}
 #cmtVideoPreview{
   display:none!important;gap:8px!important;align-items:center!important;
   margin:0 0 10px 42px!important;position:relative!important;
@@ -161,13 +163,17 @@
 #cmtGallerySticker{display:none!important}
 #cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;line-height:1!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important}
 
-/* ✅ V38 - STICKER PANEL - Ulla Ella Remove da - Grid Mattum da - Send Button Delete da */
-#cmtStickerPanel{display:none!important;background:#111!important;border:1px solid #222!important;border-radius:16px!important;padding:10px!important;margin:0 0 10px 42px!important;width:calc(100% - 42px)!important;box-sizing:border-box!important;max-height:280px!important;overflow-y:auto!important}
+/* ✅ V39 - STICKER PANEL - Side Block Illa da - Oru Box Size kulla Correct da - Search + Back da */
+#cmtStickerPanel{display:none!important;background:#111!important;border:1px solid #222!important;border-radius:16px!important;padding:8px!important;margin:0 0 8px 42px!important;width:calc(100% - 52px)!important;box-sizing:border-box!important;max-height:280px!important;overflow-y:auto!important;overflow-x:hidden!important}
 #cmtStickerPanel.show{display:block!important}
-.cmtStickerTop,.cmtStickerTabs,.cmtStickerBottom,.cmtStickerMediaRow,#cmtStickerSend{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;border:none!important}
-.cmtStickerGrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
-.cmtStickerImg{width:100%!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:12px!important;background:#222!important;cursor:pointer}
-.cmtStickerEmoji{font-size:28px!important;text-align:center!important;padding:8px!important;background:#1a1a1a!important;border-radius:12px!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cmtStickerTop{display:flex!important;gap:6px!important;align-items:center!important;margin-bottom:8px!important;width:100%!important;box-sizing:border-box!important}
+.cmtStickerTop input{flex:1!important;min-width:0!important;background:#222!important;border:none!important;border-radius:20px!important;padding:9px 12px!important;color:#fff!important;outline:none!important;font-size:13px!important;font-family:'Outfit',sans-serif!important;box-sizing:border-box!important}
+.cmtStickerTop input::placeholder{color:#888!important}
+.cmtStickerTop button{width:30px!important;height:30px!important;min-width:30px!important;background:#222!important;border:none!important;border-radius:50%!important;color:#fff!important;font-size:16px!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+.cmtStickerTabs,.cmtStickerBottom,.cmtStickerMediaRow,#cmtStickerSend{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;border:none!important}
+.cmtStickerGrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;width:100%!important;box-sizing:border-box!important}
+.cmtStickerImg{width:100%!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:10px!important;background:#222!important;cursor:pointer;display:block!important}
+.cmtStickerEmoji{display:none!important}
 #cmtStickerRow{display:none!important}
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
