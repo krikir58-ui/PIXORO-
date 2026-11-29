@@ -1,6 +1,6 @@
-/* ===== PIXORO COMMENTS.CSS - V29 FINAL DA ===== */
-/* ✅ V29 - SEND KULLA DA - AVATAR LEFT DA - GALLERY KULLA DA - PREVIEW MELLA DA */
-/* ✅ V29 - V75 JS KU MATCH DA */
+/* ===== PIXORO COMMENTS.CSS - V30 FINAL DA ===== */
+/* ✅ V30 - ⏫ REMOVE DA - STICKER ULLA DA - SEND ULLA DA - IMAGE VELIYA DA */
+/* ✅ V30 - V77 / V78 JS KU MATCH DA - B FLOW DA */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
@@ -15,7 +15,7 @@
 .cmtList:empty::after{content:"No comments yet\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 .cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:transparent!important;background-color:transparent!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 
-/* ✅ V29 - LEFT SIDE - MINI CIRCLE PHOTO DA */
+/* ✅ V30 - LEFT SIDE - MINI CIRCLE PHOTO DA */
 .cmtAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;padding:1.5px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;color:#fff!important;overflow:hidden!important;flex-shrink:0!important}
 .cmtAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important;border:2px solid #000!important;filter:none!important}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -54,42 +54,91 @@
 .cmtViewReplies{margin:10px 0 2px 44px!important;font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:600!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
 
-/* ✅ V29 - INPUT AREA DA */
+/* ✅ V30 - COMMENT PHOTO / VIDEO - LIST LA DA */
+.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;display:block!important;margin-top:6px!important;cursor:pointer!important;background:#111!important;border:1px solid #222!important}
+.cmtVideoWrap{position:relative!important;width:110px!important;height:150px!important;border-radius:12px!important;overflow:hidden!important;margin-top:6px!important;background:#000!important;cursor:pointer!important;border:1px solid #222!important;flex-shrink:0!important}
+.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:none!important}
+.cmtVideoPlay svg{width:32px!important;height:32px!important}
+.cmtVideoPlay.hidden{display:none!important}
+.cmtVideoTime{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,.7)!important;color:#fff!important;font-size:11px!important;padding:2px 6px!important;border-radius:8px!important}
+.cmtVideoMute{position:absolute!important;right:6px!important;bottom:6px!important;width:26px!important;height:26px!important;border-radius:50%!important;background:rgba(0,0,0,.7)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.cmtVideoMute svg{width:16px!important;height:16px!important}
+
+/* ✅ V30 - INPUT AREA DA */
 .cmtInputArea{background:#000!important;border-top:1px solid #222!important;padding:8px 10px 12px!important;position:relative;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 .replyTag{font-size:12px;color:#fff;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px;margin-left:42px;font-weight:600!important}
 .emojiBar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
 .cmtBox{display:flex!important;gap:8px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important}
 
-/* ✅ V29 - LEFT CIRCLE AVATAR - INPUT BOX LA DA - HIDE PANNA KUDADHU DA */
+/* ✅ V30 - LEFT CIRCLE AVATAR - INPUT BOX LA DA */
 #cmtMyAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:14px!important;font-weight:700!important;overflow:hidden!important;flex-shrink:0!important}
 #cmtMyAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important}
 .cmtBox .cmtAvatar{display:none!important}
 
-/* ✅ V29 - INPUT WRAP - PILL DA - SEND + GALLERY KULLA DA */
+/* ✅ V30 - INPUT WRAP - PILL DA - STICKER + SEND KULLA DA */
 .cmtInputWrap{position:relative!important;flex:1!important;display:flex!important;align-items:center!important;background:#1c1c1e!important;border-radius:999px!important;border:1px solid #2a2a2a!important;overflow:hidden!important;min-width:0!important;height:42px!important;box-sizing:border-box!important}
-.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 76px 11px 14px!important;font-size:14.5px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
+.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 78px 11px 14px!important;font-size:14.5px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
 .cmtBox input:focus,#commentInput:focus{border:none!important;background:transparent!important}
 .cmtBox input::placeholder,#commentInput::placeholder{color:#8a8a8a!important;font-weight:400!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;cursor:pointer!important;flex-shrink:0!important;color:#fff!important}
 .cmtBox .emojiBtn:active{transform:scale(0.92)!important;background:#222!important}
-#cmtStickerRow{display:none;gap:8px;padding:8px 4px 2px 42px;overflow-x:auto;flex-wrap:wrap}
-#cmtStickerRow.show{display:flex!important}
-#cmtStickerRow span{font-size:28px;cursor:pointer;flex-shrink:0}
-#cmtStickerRow span:active{transform:scale(1.2)}
 
-/* ✅ V29 - GALLERY ⏫ - KULLA RIGHT LA DA */
-.cmtVideoBtn{position:absolute!important;right:42px!important;top:50%!important;transform:translateY(-50%)!important;width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%!important;background:transparent!important;border:none!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important;z-index:2!important;padding:0!important}
-.cmtVideoBtn svg{width:20px!important;height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
-.cmtVideoBtn:active{transform:translateY(-50%) scale(0.92)!important;background:#222!important}
+/* ✅ V30 - ⏫ REMOVE DA - FULL AH MARAI DA */
+#cmtGalleryBtn,.cmtVideoBtn,#cmtGallerySheet,.cmtGalleryBox,.cmtGalleryBox button{
+  display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;border:none!important;
+}
+.cmtVideoBtn svg{display:none!important}
 
-/* ✅ V29 - SEND - KULLA RIGHT LA DA - TYPE PANNA MATTUM DA - OUTLINE SVG DA */
-.sendBtn{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%!important;background:#fff!important;background-color:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer!important;display:none!important;align-items:center!important;justify-content:center!important;color:#000!important;font-size:0!important;line-height:0!important;z-index:2!important}
-.sendBtn svg{width:18px!important;height:18px!important;display:block!important;fill:none!important;stroke:#000!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;background:none!important;flex-shrink:0!important;transition:.15s!important}
-.sendBtn svg *{fill:none!important;stroke:#000!important}
-.cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important;background:#fff!important}
-.cmtBox:has(input:not(:placeholder-shown)) .sendBtn svg,.sendBtn.show svg{stroke:#000!important;stroke-width:2.2!important}
+/* ✅ V30 - STICKER - ULLA DA - Type Box Kulla Right la da */
+.cmtStickerBtn{
+  position:absolute!important;right:42px!important;top:50%!important;transform:translateY(-50%)!important;
+  width:30px!important;height:30px!important;min-width:30px!important;
+  background:transparent!important;border:none!important;cursor:pointer!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:19px!important;line-height:1!important;z-index:2!important;padding:0!important;
+}
+.cmtStickerBtn:active{transform:translateY(-50%) scale(0.9)!important}
 
-/* ✅ V29 - HOLD OPTION - SAME DA */
+/* ✅ V30 - SEND - ULLA DA - Chinna White Outline da - Type Panna Mattum da */
+.sendBtn{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:28px!important;height:28px!important;min-width:28px!important;border-radius:50%!important;background:transparent!important;border:1.5px solid #fff!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer!important;display:none!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:0!important;line-height:0!important;z-index:2!important}
+.sendBtn svg{width:16px!important;height:16px!important;display:block!important;fill:none!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;background:none!important;flex-shrink:0!important;transition:.15s!important}
+.sendBtn svg *{fill:none!important;stroke:#fff!important}
+.cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important;background:transparent!important;border-color:#fff!important}
+.cmtBox:has(input:not(:placeholder-shown)) .sendBtn svg,.sendBtn.show svg{stroke:#fff!important;stroke-width:2.2!important}
+
+/* ✅ V30 - IMAGE - VELIYA DA - Type Box ku Mella - Veliya Box la da - Kulla Illa da */
+#cmtVideoPreview{
+  display:none!important;gap:8px!important;align-items:center!important;
+  margin:0 0 10px 42px!important;position:relative!important;
+  width:calc(100% - 42px)!important;box-sizing:border-box!important;
+  background:#111!important;border:1px solid #333!important;border-radius:14px!important;padding:8px!important;
+}
+#cmtVideoPreview.show{display:flex!important}
+#cmtVideoPreview img,#cmtVideoPreview video{width:70px!important;height:90px!important;object-fit:cover!important;border-radius:10px!important;background:#000!important;flex-shrink:0!important;display:block!important}
+#cmtVideoPreview::after{content:"Ready to send";color:#a8a8a8;font-size:12px;font-weight:600}
+#cmtVideoTimeLabel{font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:8px}
+#cmtGallerySticker{display:none!important}
+#cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;line-height:1!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important}
+
+/* ✅ V30 - STICKER PANEL - WhatsApp / Insta Maari da - B FLOW da */
+#cmtStickerPanel{display:none!important;background:#111!important;border-top:1px solid #222!important;padding:10px!important;max-height:280px!important;overflow-y:auto!important}
+#cmtStickerPanel.show{display:block!important}
+.cmtStickerTop{display:flex;gap:8px;margin-bottom:10px}
+.cmtStickerTop input{flex:1;background:#222;border:none;border-radius:20px;padding:8px 12px;color:#fff;outline:none;font-size:13px}
+.cmtStickerTop button{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.cmtStickerTabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.cmtStickerTabs button{background:#222;border:none;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.cmtStickerTabs button.active{background:#fff;color:#000}
+.cmtStickerMediaRow{display:flex;gap:8px;margin-bottom:10px}
+.cmtStickerMediaRow button{flex:1;background:#222;border:none;color:#fff;padding:10px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer}
+.cmtStickerGrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+.cmtStickerImg{width:100%!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:12px!important;background:#222!important;cursor:pointer}
+.cmtStickerEmoji{font-size:28px!important;text-align:center!important;padding:8px!important;background:#1a1a1a!important;border-radius:12px!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cmtStickerBottom{display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid #222;font-size:20px;margin-top:10px}
+#cmtStickerRow{display:none!important}
+
+/* ✅ V30 - HOLD OPTION - SAME DA */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#111!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:6px 0 14px!important;border-top:1px solid #222}
@@ -97,67 +146,19 @@
 #cmtOptContent button{display:flex!important;align-items:center!important;gap:14px!important;padding:14px 18px!important;background:transparent!important;border:0!important;border-bottom:1px solid #222!important;color:#fff!important;text-align:left!important;font-size:15px!important;font-weight:600!important;letter-spacing:.2px!important;font-family:'Outfit',sans-serif!important;cursor:pointer!important;width:100%!important}
 #cmtOptContent button:active{background:#222!important}
 #cmtOptContent button::before{content:""!important;width:22px!important;height:22px!important;min-width:22px!important;display:block!important;flex-shrink:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:22px 22px!important}
-#cmtOptContent button[data-opt="edit"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="share"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4Z'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="delete"]{color:#FF3B30!important;font-weight:800!important}
-#cmtOptContent button[data-opt="delete"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF3B30' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4h8v2'/%3E%3Cpath d='M19 6l-1 14H6L5 6'/%3E%3Cpath d='M10 11v6M14 11v6'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="report"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="block"]{font-weight:800!important}
-#cmtOptContent button[data-opt="block"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M4.9 4.9l14.2 14.2'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="copy"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15V3h12'/%3E%3C/svg%3E")!important}
-#cmtOptContent button[data-opt="cancel"]{color:#a8a8a8!important;justify-content:center!important;font-weight:700!important;border-bottom:0!important}
-#cmtOptContent button[data-opt="cancel"]::before{display:none!important}
-.cmtHolding{background:#1a1a1a!important;transform:scale(0.98)!important;border-radius:12px}
-.cmtUndoToast{display:none;position:absolute;left:12px;right:12px;bottom:76px;background:#fff!important;color:#000!important;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
-.cmtUndoToast button{background:none!important;border:0!important;color:#000!important;font-weight:800!important;font-size:13px!important;cursor:pointer!important;padding:0!important}
-.cmtVideoWrap{position:relative;width:110px!important;height:150px!important;min-width:110px!important;border-radius:12px!important;overflow:hidden!important;background:#111!important;margin-top:6px!important;cursor:pointer!important;flex-shrink:0!important}
-.cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;background:#111!important;filter:none!important}
-.cmtVideoTime{position:absolute!important;right:6px!important;bottom:6px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:10px!important;padding:2px 5px!important;border-radius:6px!important;font-weight:600!important;z-index:3;pointer-events:none!important}
-.cmtReplyRow .cmtVideoWrap{width:90px!important;height:125px!important;min-width:90px!important;border-radius:10px!important}
-.cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;margin-top:6px!important;display:block!important;background:#111!important;cursor:pointer!important;filter:none!important}
-.cmtReplyRow .cmtPhoto{width:90px!important;height:125px!important;border-radius:10px!important}
-.cmtVideoPlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,0.25)!important;pointer-events:none!important;z-index:2}
-.cmtVideoPlay svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.5!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6))!important;display:block!important}
-.cmtVideoPlay.hidden{display:none!important}
-.cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.65)!important;backdrop-filter:blur(4px)!important;color:#fff!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
-.cmtVideoMute svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
+#cmtOptContent button[data-opt="edit"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'/%3E%3C/svg%3E")}
+#cmtOptContent button[data-opt="delete"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4h8v2'/%3E%3Cpath d='M19 6l-1 14H6L5 6'/%3E%3C/svg%3E")}
+#cmtOptContent button[data-opt="share"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 10.5l6.8-4M8.6 13.5l6.8 4'/%3E%3C/svg%3E")}
+#cmtOptContent button[data-opt="block"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M4.9 4.9l14.2 14.2'/%3E%3C/svg%3E")}
+#cmtOptContent button[data-opt="report"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M4 22V4c4-2.5 8 2.5 16 0v12c-8 2.5-12-2.5-16 0'/%3E%3C/svg%3E")}
+#cmtOptContent button[data-opt="cancel"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E")}
 
-/* ✅ V29 - ⏫ THOTTA GALLERY DA */
-#cmtGallerySheet{display:none;position:fixed;inset:0;background:transparent!important;z-index:11000;align-items:flex-end;justify-content:center;pointer-events:auto!important}
-#cmtGallerySheet.open{display:flex!important}
-.cmtGalleryBox{background:#1a1a1a!important;width:210px!important;max-width:210px!important;border-radius:16px!important;padding:6px!important;margin:0 12px 78px auto!important;border:1px solid #333!important;box-shadow:0 8px 30px rgba(0,0,0,.7)!important;animation:slideUp .2s ease!important;pointer-events:auto!important}
-.cmtGalleryHandle,.cmtGalleryTitle{display:none!important}
-.cmtGalleryBox button{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;padding:13px 12px!important;background:transparent!important;border:0!important;border-bottom:1px solid #222!important;color:#fff!important;text-align:left!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important;border-radius:0!important;font-family:'Outfit',sans-serif!important}
-.cmtGalleryBox button:last-child{border-bottom:0!important}
-.cmtGalleryBox button:active{background:#222!important}
-.cmtGalleryBox button::before{content:""!important;width:22px!important;height:22px!important;min-width:22px!important;display:block!important;flex-shrink:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:22px 22px!important}
-.cmtGalleryBox button:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.9-3.9a2 2 0 0 0-2.8 0L6 19'/%3E%3C/svg%3E")!important}
-.cmtGalleryBox button:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 8-6 4 6 4V8Z'/%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3C/svg%3E")!important}
-.cmtGalleryBox button:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z'/%3E%3Ccircle cx='12' cy='13' r='3'/%3E%3C/svg%3E")!important}
-.cmtGalleryCancel{display:none!important}
-#cmtGallerySticker{display:none;position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;z-index:10;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-#cmtGallerySticker.show{display:flex!important}
-
-/* ✅ V29 - TYPE MELA IMAGE - BLOCK BOX DA */
-#cmtVideoPreview{
-  display:none!important;gap:8px!important;align-items:center!important;
-  margin:0 0 10px 42px!important;position:relative!important;
-  width:calc(100% - 42px)!important;box-sizing:border-box!important;
-  background:#111!important;background-color:#111!important;
-  border:1px solid #333!important;border-radius:14px!important;
-  padding:8px!important;
-}
-#cmtVideoPreview.show{display:flex!important}
-#cmtVideoPreview video{width:70px!important;height:90px!important;object-fit:cover!important;border-radius:10px!important;background:#000!important;flex-shrink:0!important}
-#cmtVideoPreview img{width:70px!important;height:90px!important;object-fit:cover!important;border-radius:10px!important;background:#000!important;flex-shrink:0!important}
-#cmtVideoPreview::after{content:"Ready to send";color:#a8a8a8;font-size:12px;font-weight:600;font-family:'Outfit',sans-serif}
-#cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5}
-#cmtVideoTimeLabel{position:absolute!important;left:14px!important;bottom:14px!important;background:rgba(0,0,0,0.7)!important;color:#fff!important;font-size:11px!important;padding:3px 7px!important;border-radius:10px!important;font-weight:600!important}
-#cmtMediaViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:12000;align-items:center;justify-content:center;flex-direction:column}
+/* ✅ V30 - MEDIA VIEWER + UNDO + GALLERY STICKER DA */
+#cmtMediaViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10001;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #cmtMediaViewer.open{display:flex!important}
-#cmtMediaHolder{position:relative;display:flex;align-items:center;justify-content:center}
-#cmtMediaViewer img, #cmtMediaViewer video{max-width:92vw;max-height:78vh;object-fit:contain;border-radius:16px;background:#000;display:block}
-#cmtMediaSticker{position:absolute;top:14px;left:14px;background:#fff;color:#000;font-size:12px;font-weight:800;padding:6px 10px;border-radius:20px;display:flex;gap:5px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,0.5);z-index:5}
-#cmtMediaSticker i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976)!important;display:block;flex-shrink:0}
-#cmtMediaClose{position:absolute;top:12px;right:14px;background:rgba(255,255,255,0.15);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;z-index:6}
-#cmtMediaCaption{color:#fff;font-size:13px;margin-top:12px;max-width:90vw;text-align:center;word-break:break-word}
+#cmtMediaClose{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#222;border:none;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+#cmtMediaSticker{color:#fff;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+#cmtMediaCaption{color:#ccc;font-size:13px;max-width:90vw;text-align:center}
+.cmtUndoToast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:600;display:none;align-items:center;gap:10px;z-index:20;white-space:nowrap}
+.cmtUndoToast button{background:#000;color:#fff;border:none;padding:4px 10px;border-radius:12px;cursor:pointer;font-weight:700}
+.cmtRow.cmtHolding{background:#1a1a1a!important;transform:scale(.98)}
