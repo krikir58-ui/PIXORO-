@@ -1,9 +1,9 @@
 /* =====================================================
-   PIXORO REELS V1036 - HOME FLOAT HEART DA
-   1. Like = Reels Thaan Boss da - Home ku Delegate Illa da
-   2. Truth = Button la Irukka Red da
+   PIXORO REELS V1037 - COUNT + DOUBLE LISTENER FIX DA
+   1. Click Listener 1 Vaati Mattum da - 2 Vaati Toggle Aagaadhu da
+   2. Count = Server Count Thaan da - Phone Count Illa da
    3. Side Heart = Red Fill + White Border da
-   4. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da - Home Mariye da
+   4. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da
    ===================================================== */
 (function () {
   "use strict";
@@ -55,7 +55,6 @@
     st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important}.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
-  // ✅ V1036 - HOME MARIYE - TAP PANNA EDATHULA FLOAT HEART DA
   function spawnReelHeart(reel, x, y){
     if(!reel) return;
     let r = reel.getBoundingClientRect();
@@ -68,7 +67,6 @@
     setTimeout(()=> h.remove(), 1250);
   }
   window.spawnReelHeart = spawnReelHeart;
-  // ✅ FIX 1 - paintBtn - Fill Red - Stroke Eppovum WHITE da - White Border Thaan Mukkiyam da
   function paintBtn(btn, liked) {
     if (!btn) return;
     btn.classList.toggle("liked", liked);
@@ -109,7 +107,6 @@
   }
   setInterval(syncQueue, 5000);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
-  // ✅ FIX 2 - likeReel - Home ku Delegate Illa da - Button Thaan Truth da
   window.likeReel = function (id, el, e) {
     if (e) { e.stopPropagation(); e.preventDefault(); }
     if (!el || _likeLock) return;
@@ -130,7 +127,6 @@
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
     syncQueue();
   };
-  // ✅ FIX 3 - Home Paint Vandhalum - Reels ah Marubadiyum Paint Pannu da
   (function(){
     let _old = window.pixoroPaintAllLikes;
     if(_old && !_old._reelsWrapped){
@@ -278,9 +274,10 @@
           let likeMap = {}; let myLiked = new Set();
           (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
           myLiked.forEach(id=>likes.add(String(id)));
+          // ✅ V1037 - Count = Server Thaan da - Phone 1 ah Azhichidu da
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
-            if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = counts[v.id]!==undefined ? counts[v.id] : (likeMap[v.id]||0); if(counts[v.id]===undefined) counts[v.id]=likeMap[v.id]||0; }
+            if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = (likeMap[v.id]!==undefined ? likeMap[v.id] : (Number(v.likes_count)||0)); counts[v.id] = Number(c.textContent); }
             let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]');
             if(cc && commentCountMap[v.id]!==undefined) cc.textContent=commentCountMap[v.id];
           });
@@ -301,7 +298,6 @@
           const now = Date.now();
           if (now - lastTap < 320) {
             clearTimeout(singleTimer); lastTap = 0;
-            // ✅ HOME MARIYE - TAP PANNA EDATHULA HEART DA
             let tx = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
             let ty = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0;
             spawnReelHeart(item, tx, ty);
@@ -317,19 +313,23 @@
           }
         }, { passive: true });
       });
-      wrap.addEventListener("click", e => {
-        let btn = e.target.closest("[data-action]"); if (!btn) return;
-        e.stopPropagation();
-        const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
-        switch (btn.dataset.action) {
-          case "like": window.likeReel(id, btn, e); break;
-          case "comments": window.openReelComments(id); break;
-          case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
-          case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
-          case "follow": if (window.toggleFollow) window.toggleFollow(btn); else if(window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); break;
-          case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
-        }
-      });
+      // ✅ V1037 - Click Listener 1 Vaati Mattum da - 2 Vaati Add Aana Thaan 1 la Nikkum da
+      if(!wrap.dataset.reelsClickBound){
+        wrap.dataset.reelsClickBound = "1";
+        wrap.addEventListener("click", e => {
+          let btn = e.target.closest("[data-action]"); if (!btn) return;
+          e.stopPropagation();
+          const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
+          switch (btn.dataset.action) {
+            case "like": window.likeReel(id, btn, e); break;
+            case "comments": window.openReelComments(id); break;
+            case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
+            case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
+            case "follow": if (window.toggleFollow) window.toggleFollow(btn); else if(window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); break;
+            case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
+          }
+        });
+      }
       wrap.querySelectorAll("[data-profile]").forEach(el => { el.addEventListener("click", () => { window.openFriendProfile(el.dataset.profile); }); });
       window.dispatchEvent(new Event("pixoro-reels-rendered"));
       if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
