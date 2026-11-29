@@ -1,8 +1,8 @@
-/* ===== PIXORO COMMENTS.CSS - V37 FINAL DA ===== */
-/* ✅ V37 - MELLA ROW CHINNA DA - 24px da - Scroll Mudiyum da */
-/* ✅ V37 - SEND ⏫ REMOVE DA - PIXORO GRADIENT PAPER PLANE DA */
-/* ✅ V37 - PHOTO / VIDEO / STICKER - Pixoro Gradient Border + Outline SVG da - Instagram Illa da */
-/* ✅ V37 - V85 JS KU MATCH DA - B FLOW DA */
+/* ===== PIXORO COMMENTS.CSS - V38 FINAL DA ===== */
+/* ✅ V38 - STICKER OPTION DELETE DA - ⏫ OUTLINE SVG DA */
+/* ✅ V38 - SEND GRADIENT DELETE DA - ⚽ OUTLINE SVG DA - Fill Illa da */
+/* ✅ V38 - STICKER PANEL - Grid Mattum da - Send Button Illa da */
+/* ✅ V38 - V86 JS KU MATCH DA - B FLOW DA */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
@@ -16,14 +16,10 @@
 .cmtList{flex:1;overflow-y:auto;padding:10px 12px;background:#000!important}
 .cmtList:empty::after{content:"No comments yet\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 .cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:transparent!important;background-color:transparent!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
-
-/* ✅ V37 - LEFT SIDE - MINI CIRCLE PHOTO DA */
 .cmtAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;padding:1.5px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;color:#fff!important;overflow:hidden!important;flex-shrink:0!important}
 .cmtAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important;border:2px solid #000!important;filter:none!important}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .cmtTop{display:flex;align-items:center;gap:6px}
-
-/* ✅ V37 - NAME FONT - MASS LOOK DA */
 .cmtUser{font-size:14px!important;font-weight:800!important;letter-spacing:.3px!important;line-height:1.2!important;color:#fff!important;background:none!important;background-image:none!important;-webkit-background-clip:unset!important;background-clip:unset!important;-webkit-text-fill-color:#fff!important}
 .cmtUser::before{content:""!important;display:none!important}
 .cmtTime{font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:400!important}
@@ -57,8 +53,6 @@
 .cmtReplyRow .cmtLikeCount{font-size:10px!important;color:#a8a8a8!important}
 .cmtViewReplies{margin:10px 0 2px 44px!important;font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:600!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
-
-/* ✅ V37 - COMMENT PHOTO / VIDEO - LIST LA DA */
 .cmtPhoto{width:110px!important;height:150px!important;object-fit:cover!important;border-radius:12px!important;display:block!important;margin-top:6px!important;cursor:pointer!important;background:#111!important;border:1px solid #222!important}
 .cmtVideoWrap{position:relative!important;width:110px!important;height:150px!important;border-radius:12px!important;overflow:hidden!important;margin-top:6px!important;background:#000!important;cursor:pointer!important;border:1px solid #222!important;flex-shrink:0!important}
 .cmtVideo{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
@@ -68,19 +62,13 @@
 .cmtVideoTime{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,.7)!important;color:#fff!important;font-size:11px!important;padding:2px 6px!important;border-radius:8px!important}
 .cmtVideoMute{position:absolute!important;right:6px!important;bottom:6px!important;width:26px!important;height:26px!important;border-radius:50%!important;background:rgba(0,0,0,.7)!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .cmtVideoMute svg{width:16px!important;height:16px!important}
-
-/* ✅ V37 - INPUT AREA DA */
 .cmtInputArea{background:#000!important;border-top:1px solid #222!important;padding:8px 10px 12px!important;position:relative;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 .replyTag{font-size:12px;color:#fff;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px;margin-left:42px;font-weight:600!important}
 .emojiBar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
 .cmtBox{display:flex!important;gap:8px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important}
-
-/* ✅ V37 - LEFT CIRCLE AVATAR - INPUT BOX LA DA */
 #cmtMyAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:14px!important;font-weight:700!important;overflow:hidden!important;flex-shrink:0!important}
 #cmtMyAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important}
 .cmtBox .cmtAvatar{display:none!important}
-
-/* ✅ V37 - MELLA ROW - CHINNA DA - 24px da - Scroll Panna Mudiyum da - Correct Size da */
 #cmtPixoroRow{
   display:flex!important;gap:14px!important;align-items:center!important;
   padding:8px 12px 10px 12px!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -98,22 +86,18 @@
 #cmtPixoroRow button span{font-size:24px!important;line-height:1!important}
 #cmtPixoroRow button:active{transform:scale(1.2)!important}
 #cmtEmojiStrip{display:none!important}
-
-/* ✅ V37 - INPUT WRAP - Photo Maariye Transparent + Grey Border da */
 .cmtInputWrap{position:relative!important;flex:1!important;display:flex!important;align-items:center!important;background:transparent!important;border:1.2px solid #555!important;border-radius:999px!important;overflow:hidden!important;min-width:0!important;height:48px!important;box-sizing:border-box!important}
 .cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 92px 11px 18px!important;font-size:16px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
 .cmtBox input:focus,#commentInput:focus{border:none!important;background:transparent!important}
 .cmtBox input::placeholder,#commentInput::placeholder{color:#999!important;font-weight:400!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;cursor:pointer!important;flex-shrink:0!important;color:#fff!important}
 .cmtBox .emojiBtn:active{transform:scale(0.92)!important;background:#222!important}
-
-/* ✅ V37 - 😀 + 🪄 + 🌟 REMOVE DA - FULL AH MARAI DA */
 #cmtGalleryBtn,.cmtVideoBtn,#cmtGallerySheet,.cmtGalleryBox,.cmtGalleryBox button,.cmtStickerBtn,#cmtStickerBtn{
   display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;border:none!important;
 }
 .cmtVideoBtn svg,.cmtStickerBtn svg{display:none!important}
 
-/* ✅ V37 - STICKER BOX ICON - Right la da - Yellow Outline da */
+/* ✅ V38 - ⏫ - STICKER DELETE DA - White Outline Circle + Up Arrow da */
 .cmtMagicBtn{
   position:absolute!important;right:52px!important;top:50%!important;transform:translateY(-50%)!important;
   width:30px!important;height:30px!important;min-width:30px!important;
@@ -121,17 +105,25 @@
   display:flex!important;align-items:center!important;justify-content:center!important;
   z-index:2!important;padding:0!important;
 }
-.cmtMagicBtn svg{width:26px!important;height:26px!important;fill:none!important;stroke:#ffd93d!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
+.cmtMagicBtn svg{width:26px!important;height:26px!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
+.cmtMagicBtn svg *{fill:none!important;stroke:#fff!important}
 .cmtMagicBtn:active{transform:translateY(-50%) scale(0.9)!important}
 
-/* ✅ V37 - SEND - ⏫ REMOVE DA - PIXORO GRADIENT PAPER PLANE DA - Makkal Kekkanum da */
-.sendBtn{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%!important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;border:none!important;box-shadow:0 4px 14px rgba(214,41,118,.5)!important;padding:0!important;margin:0!important;cursor:pointer!important;display:none!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:0!important;line-height:0!important;z-index:3!important}
-.sendBtn svg{width:20px!important;height:20px!important;display:block!important;flex-shrink:0!important;transition:.15s!important}
-.sendBtn svg *{fill:none!important}
+/* ✅ V38 - SEND - Gradient DELETE da - ⚽ Outline da - White Circle + Arrow Outline da - Fill Illa da */
+.sendBtn{
+  position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;
+  width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;
+  background:transparent!important; background-image:none!important;
+  border:none!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;cursor:pointer!important;
+  display:none!important;align-items:center!important;justify-content:center!important;
+  color:#fff!important;font-size:0!important;line-height:0!important;z-index:3!important;
+}
+.sendBtn svg{width:26px!important;height:26px!important;display:block!important;flex-shrink:0!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.sendBtn svg *{fill:none!important;stroke:#fff!important}
 .cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important}
 .sendBtn:active{transform:translateY(-50%) scale(0.92)!important}
 
-/* ✅ V37 - MAGIC BOX - Pixoro Style da - Gradient Border Box da */
 #cmtMagicBox{
   display:none!important;background:#111!important;border:1px solid #222!important;
   border-radius:20px!important;padding:6px!important;margin:0 0 10px 42px!important;
@@ -146,7 +138,6 @@
 }
 #cmtMagicBox button:last-child{border-bottom:none!important}
 #cmtMagicBox button:active{background:#1a1a1a!important;border-radius:14px!important}
-/* ✅ Ella Option kum - Pixoro Gradient Border + Outline SVG da - Instagram Plain Illa da */
 .magicIconBox{width:40px!important;height:40px!important;min-width:40px!important;border-radius:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;background:#000!important;border:1.5px solid transparent!important}
 .magicIconBox.photo{border-color:#00c6ff!important;box-shadow:0 0 12px rgba(0,198,255,.35)!important}
 .magicIconBox.video{border-color:#ff5e62!important;box-shadow:0 0 12px rgba(255,94,98,.35)!important}
@@ -157,8 +148,6 @@
 .magicIconBox.sticker svg{stroke:#ffd93d!important}
 .magicLabel{flex:1!important;color:#fff!important;font-family:'Outfit',sans-serif!important;font-size:14px!important;font-weight:800!important;letter-spacing:.2px!important}
 .magicArrow{color:#777!important;font-size:20px!important}
-
-/* ✅ V37 - IMAGE - VELIYA DA - Type Box ku Mella da */
 #cmtVideoPreview{
   display:none!important;gap:8px!important;align-items:center!important;
   margin:0 0 10px 42px!important;position:relative!important;
@@ -172,18 +161,14 @@
 #cmtGallerySticker{display:none!important}
 #cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;line-height:1!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important}
 
-/* ✅ V37 - STICKER PANEL - Search Illa - Good Morning Tab Illa - Grid + Send Mattum da */
+/* ✅ V38 - STICKER PANEL - Ulla Ella Remove da - Grid Mattum da - Send Button Delete da */
 #cmtStickerPanel{display:none!important;background:#111!important;border:1px solid #222!important;border-radius:16px!important;padding:10px!important;margin:0 0 10px 42px!important;width:calc(100% - 42px)!important;box-sizing:border-box!important;max-height:280px!important;overflow-y:auto!important}
 #cmtStickerPanel.show{display:block!important}
-.cmtStickerTop,.cmtStickerTabs,.cmtStickerBottom,.cmtStickerMediaRow{display:none!important}
+.cmtStickerTop,.cmtStickerTabs,.cmtStickerBottom,.cmtStickerMediaRow,#cmtStickerSend{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;border:none!important}
 .cmtStickerGrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
 .cmtStickerImg{width:100%!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:12px!important;background:#222!important;cursor:pointer}
 .cmtStickerEmoji{font-size:28px!important;text-align:center!important;padding:8px!important;background:#1a1a1a!important;border-radius:12px!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#cmtStickerSend{width:100%!important;margin-top:10px!important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf)!important;color:#fff!important;border:none!important;border-radius:999px!important;padding:11px!important;font-family:'Outfit',sans-serif!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
-#cmtStickerSend:active{transform:scale(0.98)!important}
 #cmtStickerRow{display:none!important}
-
-/* ✅ V37 - HOLD OPTION - SAME DA */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#111!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:6px 0 14px!important;border-top:1px solid #222}
@@ -197,8 +182,6 @@
 #cmtOptContent button[data-opt="block"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M4.9 4.9l14.2 14.2'/%3E%3C/svg%3E")}
 #cmtOptContent button[data-opt="report"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M4 22V4c4-2.5 8 2.5 16 0v12c-8 2.5-12-2.5-16 0'/%3E%3C/svg%3E")}
 #cmtOptContent button[data-opt="cancel"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E")}
-
-/* ✅ V37 - MEDIA VIEWER + UNDO + GALLERY STICKER DA */
 #cmtMediaViewer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10001;align-items:center;justify-content:center;flex-direction:column;gap:12px}
 #cmtMediaViewer.open{display:flex!important}
 #cmtMediaClose{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#222;border:none;color:#fff;font-size:22px;cursor:pointer;z-index:2}
