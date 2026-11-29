@@ -1,6 +1,6 @@
-/* ===== PIXORO COMMENTS.CSS - V28 FINAL DA ===== */
-/* ✅ V28 - MINI CIRCLE AVATAR + GALLERY OUTLINE SVG + PREVIEW BLOCK BOX DA */
-/* ✅ V28 - 2nd PHOTO MAARI DA - INSTA STYLE DA */
+/* ===== PIXORO COMMENTS.CSS - V29 FINAL DA ===== */
+/* ✅ V29 - SEND KULLA DA - AVATAR LEFT DA - GALLERY KULLA DA - PREVIEW MELLA DA */
+/* ✅ V29 - V75 JS KU MATCH DA */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
@@ -15,7 +15,7 @@
 .cmtList:empty::after{content:"No comments yet\A Be the first to comment!";white-space:pre;text-align:center;display:block;padding:60px 20px;color:#888;font-size:14px;line-height:1.6;font-weight:600!important}
 .cmtRow{display:flex;gap:12px;margin:14px 0;cursor:pointer;align-items:flex-start;padding:8px 6px;background:transparent!important;background-color:transparent!important;border-radius:12px;transition:background .2s, transform .2s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 
-/* ✅ V28 - LEFT SIDE - MINI CIRCLE PHOTO DA - Chinna da */
+/* ✅ V29 - LEFT SIDE - MINI CIRCLE PHOTO DA */
 .cmtAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;padding:1.5px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;color:#fff!important;overflow:hidden!important;flex-shrink:0!important}
 .cmtAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important;border:2px solid #000!important;filter:none!important}
 .cmtContent{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -53,28 +53,43 @@
 .cmtReplyRow .cmtLikeCount{font-size:10px!important;color:#a8a8a8!important}
 .cmtViewReplies{margin:10px 0 2px 44px!important;font-size:12.5px!important;color:#a8a8a8!important;background:none!important;-webkit-text-fill-color:#a8a8a8!important;opacity:1!important;font-weight:600!important;cursor:pointer!important;text-align:left!important}
 .cmtReplyBox{display:flex!important;flex-direction:column!important}
-.cmtInputArea{background:#000!important;border-top:1px solid #222!important;padding:10px 10px 12px!important;position:relative}
-.replyTag{font-size:12px;color:#fff;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px;font-weight:600!important}
+
+/* ✅ V29 - INPUT AREA DA */
+.cmtInputArea{background:#000!important;border-top:1px solid #222!important;padding:8px 10px 12px!important;position:relative;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+.replyTag{font-size:12px;color:#fff;padding:6px 10px;display:flex;justify-content:space-between;background:#111!important;border-radius:10px;margin-bottom:8px;margin-left:42px;font-weight:600!important}
 .emojiBar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
-.cmtBox{display:flex!important;gap:8px!important;align-items:center!important}
-.cmtBox input{flex:1!important;background:#1a1a1a!important;border:1px solid #333!important;border-radius:22px!important;padding:12px 16px!important;color:#fff!important;outline:none!important;font-size:14.5px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important}
-.cmtBox input:focus{border-color:#fff!important;background:#222!important}
-.cmtBox input::placeholder{color:#8a8a8a!important;font-weight:400!important}
+.cmtBox{display:flex!important;gap:8px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important}
+
+/* ✅ V29 - LEFT CIRCLE AVATAR - INPUT BOX LA DA - HIDE PANNA KUDADHU DA */
+#cmtMyAvatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%!important;background:#222!important;border:1px solid #333!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:14px!important;font-weight:700!important;overflow:hidden!important;flex-shrink:0!important}
+#cmtMyAvatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border-radius:50%!important}
+.cmtBox .cmtAvatar{display:none!important}
+
+/* ✅ V29 - INPUT WRAP - PILL DA - SEND + GALLERY KULLA DA */
+.cmtInputWrap{position:relative!important;flex:1!important;display:flex!important;align-items:center!important;background:#1c1c1e!important;border-radius:999px!important;border:1px solid #2a2a2a!important;overflow:hidden!important;min-width:0!important;height:42px!important;box-sizing:border-box!important}
+.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 76px 11px 14px!important;font-size:14.5px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
+.cmtBox input:focus,#commentInput:focus{border:none!important;background:transparent!important}
+.cmtBox input::placeholder,#commentInput::placeholder{color:#8a8a8a!important;font-weight:400!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;cursor:pointer!important;flex-shrink:0!important;color:#fff!important}
 .cmtBox .emojiBtn:active{transform:scale(0.92)!important;background:#222!important}
-.cmtBox .cmtAvatar{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
-.cmtBox .cmtAvatar img{display:none!important}
-#cmtStickerRow{display:none;gap:8px;padding:8px 4px;overflow-x:auto}
+#cmtStickerRow{display:none;gap:8px;padding:8px 4px 2px 42px;overflow-x:auto;flex-wrap:wrap}
 #cmtStickerRow.show{display:flex!important}
 #cmtStickerRow span{font-size:28px;cursor:pointer;flex-shrink:0}
 #cmtStickerRow span:active{transform:scale(1.2)}
-.sendBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:#fff!important;background-color:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer!important;display:none!important;align-items:center!important;justify-content:center!important;color:#000!important;font-size:0!important;line-height:0!important}
-.sendBtn svg{width:20px!important;height:20px!important;display:block!important;fill:none!important;stroke:#000!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;background:none!important;flex-shrink:0!important;transition:.15s!important}
+
+/* ✅ V29 - GALLERY ⏫ - KULLA RIGHT LA DA */
+.cmtVideoBtn{position:absolute!important;right:42px!important;top:50%!important;transform:translateY(-50%)!important;width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%!important;background:transparent!important;border:none!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important;z-index:2!important;padding:0!important}
+.cmtVideoBtn svg{width:20px!important;height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
+.cmtVideoBtn:active{transform:translateY(-50%) scale(0.92)!important;background:#222!important}
+
+/* ✅ V29 - SEND - KULLA RIGHT LA DA - TYPE PANNA MATTUM DA - OUTLINE SVG DA */
+.sendBtn{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%!important;background:#fff!important;background-color:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;cursor:pointer!important;display:none!important;align-items:center!important;justify-content:center!important;color:#000!important;font-size:0!important;line-height:0!important;z-index:2!important}
+.sendBtn svg{width:18px!important;height:18px!important;display:block!important;fill:none!important;stroke:#000!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;background:none!important;flex-shrink:0!important;transition:.15s!important}
 .sendBtn svg *{fill:none!important;stroke:#000!important}
 .cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important;background:#fff!important}
-.cmtBox:has(input:not(:placeholder-shown)) .sendBtn svg,.sendBtn.show svg{stroke:#000!important;stroke-width:2.2!important;transform:translateX(1px) scale(1.05)!important}
+.cmtBox:has(input:not(:placeholder-shown)) .sendBtn svg,.sendBtn.show svg{stroke:#000!important;stroke-width:2.2!important}
 
-/* ✅ V28 - HOLD OPTION - SAME DA */
+/* ✅ V29 - HOLD OPTION - SAME DA */
 #cmtOptionModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:flex-end;justify-content:center}
 #cmtOptionModal.open,#cmtOptionModal.show{display:flex!important}
 #cmtOptBox{background:#111!important;width:100%;max-width:450px;border-radius:20px 20px 0 0;padding:6px 0 14px!important;border-top:1px solid #222}
@@ -107,12 +122,7 @@
 .cmtVideoMute{position:absolute!important;left:6px!important;bottom:6px!important;background:rgba(0,0,0,0.65)!important;backdrop-filter:blur(4px)!important;color:#fff!important;width:22px!important;height:22px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:3;cursor:pointer!important;padding:3px!important}
 .cmtVideoMute svg{width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
 
-/* ✅ V28 - ⏫ BUTTON - OUTLINE SVG DA */
-.cmtVideoBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important}
-.cmtVideoBtn svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
-.cmtVideoBtn:active{transform:scale(0.92)!important;background:#222!important}
-
-/* ✅ V28 - ⏫ THOTTA GALLERY - SIDE PHOTO OUTLINE SVG DA */
+/* ✅ V29 - ⏫ THOTTA GALLERY DA */
 #cmtGallerySheet{display:none;position:fixed;inset:0;background:transparent!important;z-index:11000;align-items:flex-end;justify-content:center;pointer-events:auto!important}
 #cmtGallerySheet.open{display:flex!important}
 .cmtGalleryBox{background:#1a1a1a!important;width:210px!important;max-width:210px!important;border-radius:16px!important;padding:6px!important;margin:0 12px 78px auto!important;border:1px solid #333!important;box-shadow:0 8px 30px rgba(0,0,0,.7)!important;animation:slideUp .2s ease!important;pointer-events:auto!important}
@@ -121,21 +131,18 @@
 .cmtGalleryBox button:last-child{border-bottom:0!important}
 .cmtGalleryBox button:active{background:#222!important}
 .cmtGalleryBox button::before{content:""!important;width:22px!important;height:22px!important;min-width:22px!important;display:block!important;flex-shrink:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:22px 22px!important}
-/* Photo - Outline Image SVG da */
 .cmtGalleryBox button:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.9-3.9a2 2 0 0 0-2.8 0L6 19'/%3E%3C/svg%3E")!important}
-/* Video - Outline Play SVG da */
 .cmtGalleryBox button:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 8-6 4 6 4V8Z'/%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3C/svg%3E")!important}
-/* Camera - Outline Camera SVG da */
 .cmtGalleryBox button:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z'/%3E%3Ccircle cx='12' cy='13' r='3'/%3E%3C/svg%3E")!important}
 .cmtGalleryCancel{display:none!important}
 #cmtGallerySticker{display:none;position:absolute;top:10px;left:10px;background:#fff;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;z-index:10;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #cmtGallerySticker.show{display:flex!important}
 
-/* ✅ V28 - TYPE MELA IMAGE - OFF BOX AH BLOCK BOX DA - Full Block da */
+/* ✅ V29 - TYPE MELA IMAGE - BLOCK BOX DA */
 #cmtVideoPreview{
   display:none!important;gap:8px!important;align-items:center!important;
-  margin:0 0 10px!important;position:relative!important;
-  width:100%!important;box-sizing:border-box!important;
+  margin:0 0 10px 42px!important;position:relative!important;
+  width:calc(100% - 42px)!important;box-sizing:border-box!important;
   background:#111!important;background-color:#111!important;
   border:1px solid #333!important;border-radius:14px!important;
   padding:8px!important;
