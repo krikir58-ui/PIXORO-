@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Pixoro — Reels</title>
-<!-- ✅ HOME Head Apdiye da - feed.css ku Badhila reels.css da -->
 <link rel="stylesheet" href="style.css?v=1054">
 <link rel="stylesheet" href="css/comments.css?v=32">
 <link rel="stylesheet" href="css/pixoro-style.css?v=1054">
@@ -19,6 +18,18 @@
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
+/* ✅ V1033 FIX - like.css ah Adikkum da - Idhu Thaan Red da */
+#reelWrap .reel .vBtn[data-action="like"].liked svg,
+#reelWrap .reel .vBtn[data-action="like"].liked svg path,
+#reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg,
+#reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg path{
+  fill:#FF3040 !important; stroke:#FF3040 !important;
+}
+#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,
+#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{
+  fill:none !important; stroke:#fff !important;
+}
+#reelWrap .reel .vBtn[data-action="like"].liked .rCount{ color:#fff !important; }
 </style>
 <script>
   try{
@@ -30,22 +41,14 @@
 </script>
 </head>
 <body>
-
-<!-- ✅ HOME Top Apdiye da + Reels Volume Button da -->
 <div class="top"><b>Pixoro</b><div class="topRight"><div class="topPlus" onclick="location.href='./create.html'">+</div><div class="volBtn" onclick="toggleMuteAll()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><div class="bellWhite" onclick="location.href='./notification.html'"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div></div></div>
-
-<!-- REELS -->
 <div id="reelWrap" class="reelWrap"></div>
 <div id="toast" class="toast"></div>
-
-<!-- MINI UPLOAD BOX - HOME Mariye da -->
 <div id="miniBox" style="display:none">
 <img id="miniImg">
 <div><div>Uploading Reel... <span id="miniPct">0%</span></div><div id="miniTxt">Mella Upload Aaguthu da - Reels Paakalam da</div><div><div id="miniFill"></div></div></div>
 <span onclick="if(window.pixoroCancelUpload) window.pixoroCancelUpload(); else document.getElementById('miniBox').style.display='none'">X</span>
 </div>
-
-<!-- ✅ HOME Bottom Nav Apdiye da - 5 Item da - Reels Active da -->
 <div class="bottom-nav">
 <a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
 <a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
@@ -53,12 +56,8 @@
 <a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
 <a href="./profile.html"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
-
-<!-- HOME Comment Modal - comments.js ku Theva da - Delete Panna Koodadhu da -->
 <div id="commentModal"></div>
 <div id="postMenu" class="postMenuSheet" onclick="if(event.target==this)closePostMenu()"><div class="postMenuBox" id="postMenuBox"></div></div>
-
-<!-- OWNER SHEET -->
 <div class="sheet" id="ownerSheet" onclick="closeSheet('ownerSheet')">
   <div class="sheetBox" onclick="event.stopPropagation()">
     <div class="sheetHandle"></div>
@@ -70,8 +69,6 @@
     </div>
   </div>
 </div>
-
-<!-- VIEWER SHEET -->
 <div class="sheet" id="viewerSheet" onclick="closeSheet('viewerSheet')">
   <div class="sheetBox" onclick="event.stopPropagation()">
     <div class="sheetHandle"></div>
@@ -86,8 +83,6 @@
     </div>
   </div>
 </div>
-
-<!-- COMMENT SHEET -->
 <div class="sheet" id="commentSheet" onclick="closeSheet('commentSheet')">
   <div class="sheetBox" onclick="event.stopPropagation()">
     <div class="sheetHandle"></div>
@@ -99,8 +94,6 @@
     </div>
   </div>
 </div>
-
-<!-- SHARE SHEET -->
 <div class="sheet" id="shareSheet" onclick="closeSheet('shareSheet')">
   <div class="sheetBox" onclick="event.stopPropagation()">
     <div class="sheetHandle"></div>
@@ -111,8 +104,6 @@
     </div>
   </div>
 </div>
-
-<!-- ✅ HOME Script Order Apdiye da - story.js + like.js + reels.js Last da -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="js/supabase.js?v=1054"></script>
 <script src="js/pixoro-core.js?v=1054"></script>
@@ -125,23 +116,86 @@
 <script src="js/like.js?v=93"></script>
 <script src="js/reels.js?v=1031"></script>
 <script>
-// ✅ FIX - Load la Sheet Open Aagaadhu da
-document.addEventListener('DOMContentLoaded', ()=>{
-  ['commentSheet','ownerSheet','viewerSheet','shareSheet'].forEach(id=>{
-    document.getElementById(id)?.classList.remove('open','show');
-  });
-  let cm=document.getElementById('commentModal');
-  if(cm) cm.style.display='none';
-});
-window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); closeSheet('commentSheet'); };
-window.closeComments = window.closeComment;
-// ❌ window.openCommentModal = undefined - Idha Poda Koodadhu da - Adhu Thaan Comment ah Kedduthu da
+// ✅ V1033 FIX - reels.js ku Appuram - Reels Like ah Naan Thaan Own Pannuven da
+// Home like.js - Reels Button ah Thoda Koodadhu da
 (function(){
-  try{
-    var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
-    if(!p) return;
-    var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
-  }catch(e){}
+  "use strict";
+  function cleanId(id){ return String(id||'').replace(/^reel-/,''); }
+  function paint(btn, liked){
+    if(!btn) return;
+    btn.classList.toggle('liked', liked);
+    btn.setAttribute('data-liked', liked ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var svg = btn.querySelector('svg'); if(svg){ svg.setAttribute('fill', liked?'#FF3040':'none'); svg.setAttribute('stroke', liked?'#FF3040':'#fff'); svg.style.fill = liked?'#FF3040':'none'; svg.style.stroke = liked?'#FF3040':'#fff'; }
+    var p = btn.querySelector('svg path'); if(p){ p.setAttribute('fill', liked?'#FF3040':'none'); p.style.fill = liked?'#FF3040':'none'; }
+  }
+  function getLikes(){ try{ return new Set(JSON.parse(localStorage.getItem('pixoro_likes')||'[]').map(String)); }catch(e){ return new Set(); } }
+  function getCounts(){ try{ return JSON.parse(localStorage.getItem('pixoro_counts')||'{}'); }catch(e){ return {}; } }
+  var _lock = false;
+  // ✅ FINAL likeReel - Home ku Delegate Illa da - Button Thaan Truth da
+  window.likeReel = function(id, el, e){
+    if(e){ e.stopPropagation(); e.preventDefault(); }
+    if(!el || _lock) return;
+    _lock = true; setTimeout(function(){ _lock=false; }, 300);
+    var clean = cleanId(id || el.closest('.reel')?.dataset?.id || '');
+    if(!clean) return;
+    var liked = !el.classList.contains('liked'); // ✅ Button la Red Irundha Unlike - Illana Like da
+    paint(el, liked);
+    if(liked){ try{ var h=el.querySelector('.vIcon, svg'); h.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(0.95)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'}); }catch(_){} }
+    var cnt = el.querySelector('.rCount');
+    var oldC = Number(cnt?.textContent || 0);
+    var newC = liked ? oldC+1 : Math.max(0, oldC-1);
+    if(cnt) cnt.textContent = newC;
+    try{
+      var likes = getLikes(); var counts = getCounts();
+      if(liked) likes.add(clean); else likes.delete(clean);
+      counts[clean] = newC;
+      localStorage.setItem('pixoro_likes', JSON.stringify([...likes]));
+      localStorage.setItem('pixoro_counts', JSON.stringify(counts));
+      var q = JSON.parse(localStorage.getItem('pixoro_sync_queue')||'[]');
+      q.push({type:'like', post_id:clean, liked:liked, t:Date.now()});
+      localStorage.setItem('pixoro_sync_queue', JSON.stringify(q));
+    }catch(_){}
+    // Sync ah reels.js syncQueue ku Vittudu da - Illana Ingaye Sync Pannadha da
+  };
+  // ✅ Home like.js Paint - Reels ah Azhikka Koodadhu da - Reels ah Marubadiyum Paint Pannu da
+  var _oldPaint = window.pixoroPaintAllLikes;
+  window.pixoroPaintAllLikes = function(){
+    if(_oldPaint) { try{ _oldPaint(); }catch(_){} }
+    setTimeout(function(){
+      var likes = getLikes();
+      document.querySelectorAll('#reelWrap .reel').forEach(function(r){
+        var btn = r.querySelector('[data-action="like"]'); if(!btn) return;
+        paint(btn, likes.has(cleanId(r.dataset.id)));
+      });
+    }, 50);
+  };
+  // ✅ Double Tap Fix - Reels Render Aana Pinna - Heart Burst ku Appuram Red Varum da
+  document.addEventListener('pixoro-reels-rendered', function(){
+    var likes = getLikes();
+    document.querySelectorAll('#reelWrap .reel').forEach(function(r){
+      var btn = r.querySelector('[data-action="like"]'); if(!btn) return;
+      // Server la Liked na - Local la yum Liked nu Vei da - Adhaan Marubadiyum Click Panna Unlike Aagaadhu da
+      if(btn.classList.contains('liked')) likes.add(cleanId(r.dataset.id));
+    });
+    try{ localStorage.setItem('pixoro_likes', JSON.stringify([...likes])); }catch(_){}
+  });
+  document.addEventListener('DOMContentLoaded', ()=>{
+    ['commentSheet','ownerSheet','viewerSheet','shareSheet'].forEach(function(id){
+      document.getElementById(id)?.classList.remove('open','show');
+    });
+    var cm=document.getElementById('commentModal');
+    if(cm) cm.style.display='none';
+  });
+  window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); closeSheet('commentSheet'); };
+  window.closeComments = window.closeComment;
+  (function(){
+    try{
+      var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
+      if(!p) return;
+      var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
+    }catch(e){}
+  })();
 })();
 </script>
 </body>
