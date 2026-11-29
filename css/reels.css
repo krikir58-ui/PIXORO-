@@ -6,33 +6,33 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:2!important;display:block!important;background:#000}
 .reel .reel-main + .reel-main{display:none!important}
 .progress{position:absolute;top:0;left:0;height:2px;background:#FF4D8D;width:0%;z-index:20}
-.vBar{position:absolute!important;right:10px!important;bottom:90px!important;display:flex!important;flex-direction:column!important;gap:15px!important;align-items:center!important;z-index:50!important;pointer-events:auto!important}
-.vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;width:38px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important}
-.vBtn span{font-size:11px!important;font-weight:600!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
-.vBtn svg{width:24px!important;height:24px!important}
-.vBtn:not(.liked) svg{width:24px!important;height:24px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
-.vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.vBar{position:absolute!important;right:10px!important;bottom:90px!important;display:flex!important;flex-direction:column!important;gap:18px!important;align-items:center!important;z-index:50!important;pointer-events:auto!important}
+.vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;width:44px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+.vBtn span{font-size:13px!important;font-weight:600!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
+.vBtn svg{width:30px!important;height:30px!important}
+.vBtn:not(.liked) svg{width:30px!important;height:30px!important;stroke:#fff!important;fill:none!important;stroke-width:2.0!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
+.vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
-.vBtn .rCount{font-size:11px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
+.vBtn .rCount{font-size:13px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .vBtn:active{transform:none!important;background:transparent!important;box-shadow:none!important}
 .vBtn:active .vIcon{transform:scale(0.94)!important}
-.vBtn.liked svg{width:24px!important;height:24px!important;fill:#ff3040!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
-.vBtn.liked svg path{fill:#ff3040!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.vBtn.liked svg{width:30px!important;height:30px!important;fill:#ff3040!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
+.vBtn.liked svg path{fill:#ff3040!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .vBtn.saved svg{fill:#fff!important;stroke:#fff!important}
-.vBtn.tildeBtn{background:transparent!important;border:none!important;width:38px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.vBtn.tildeBtn svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important}
-.vBtn.tildeBtn svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important}
+.vBtn.tildeBtn{background:transparent!important;border:none!important;width:44px!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.vBtn.tildeBtn svg{width:30px!important;height:30px!important;fill:none!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linecap:round!important}
+.vBtn.tildeBtn svg path{fill:none!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linecap:round!important}
 .vBtn.tildeBtn span{display:none!important}
 .audioDiscInBar{width:34px!important;height:34px!important;border-radius:50%!important;border:2px solid #fff!important;overflow:hidden!important;animation:spin 3.5s linear infinite!important;background:#111!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:14px!important;margin-bottom:0!important}
 .audioWrap{display:flex!important;flex-direction:column!important;align-items:center!important;margin:0!important;padding:0!important;order:10!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .btm{position:absolute!important;left:12px!important;right:82px!important;bottom:82px!important;z-index:10!important;text-shadow:none!important;background:none!important;background-image:none!important;padding:20px 0 0 0;box-shadow:none!important}
-.reel-pfp-wrap{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%!important;overflow:hidden!important;border:1.5px solid #fff!important;cursor:pointer;flex-shrink:0}
-.reel-pfp-wrap img{width:100%!important;height:100%!important;object-fit:cover}
-/* ✅ V1054 - @ REMOVE da - Reels Page la @ Engayum Vara Kudathu da */
-.reel-username{display:none!important;visibility:hidden!important;width:0!important;height:0!important;font-size:0!important}
+/* ✅ V1055 - Photo Circle + ID Name - Thirumba Varum da - Maraikka Maatom da */
+.reel-pfp-wrap{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;overflow:hidden!important;border:1.5px solid #fff!important;cursor:pointer;flex-shrink:0;display:block!important;visibility:visible!important;opacity:1!important}
+.reel-pfp-wrap img{width:100%!important;height:100%!important;object-fit:cover;display:block!important}
+.reel-username{font-size:14px!important;font-weight:700!important;cursor:pointer;max-width:130px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;visibility:visible!important;opacity:1!important;color:#fff!important}
 .reel-caption{margin-top:5px!important;font-size:13px!important;color:#ddd!important;line-height:1.4;display:block!important;max-height:42px!important;overflow:hidden!important}
-.reel-caption b{display:none!important;visibility:hidden!important}
+.reel-caption b{display:inline!important;visibility:visible!important}
 .followBtnPerusa,[data-follow-user]{height:30px!important;min-width:80px!important;padding:0 14px!important;margin-left:10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;border-radius:8px!important;font-size:14px!important;font-weight:600!important;line-height:1!important;white-space:nowrap!important;-webkit-tap-highlight-color:transparent!important;outline:none!important;transition:all .2s ease!important;text-shadow:none!important;position:relative!important;overflow:hidden!important;isolation:isolate!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:#fff!important;border:1.5px solid #fff!important}
 .followBtnPerusa.following,[data-follow-user].following{color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important;opacity:1!important;background:transparent!important;background-color:transparent!important}
 .followBtnPerusa.following::after,[data-follow-user].following::after,.followBtnPerusa.flash::after,[data-follow-user].flash::after{content:''!important;position:absolute!important;top:0!important;bottom:0!important;width:60%!important;left:-60%!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg, transparent, #FF004C, #FF8A00, #FFEE00, #00E676, #00B0FF, #7A00FF, transparent)!important;animation:rainbowLight .7s linear 6 forwards!important}
@@ -92,29 +92,31 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-bottom b { font-size:14px; }
 .reel-bottom p { font-size:13px; margin-top:5px; }
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
-.vBtn .rCount{font-size:11px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
+.vBtn .rCount{font-size:13px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .pixoro-big-heart{pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important}
 #commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 #commentSheet .sheetBox{max-height:62vh!important}
-/* ✅ V1054 - Heart Dance da - Mella Poi Nikkum - Speed ah Maraidum da */
-.reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroHeartDance 1.6s cubic-bezier(.22,.9,.35,1) forwards!important}
-.reel-float-heart svg{width:100%!important;height:100%!important;display:block!important;filter:drop-shadow(0 0 12px rgba(255,48,64,.9)) !important}
-.reel-float-heart svg path{stroke:#fff!important;stroke-width:2.0!important}
-@keyframes pixoroHeartDance{0%{transform:translate(-50%,-50%) scale(0) rotate(-10deg);opacity:0}15%{transform:translate(-50%,-55%) scale(1.25) rotate(6deg);opacity:1}30%{transform:translate(-58%,-70%) scale(1.1) rotate(-5deg);opacity:1}45%{transform:translate(-42%,-85%) scale(1.05) rotate(4deg);opacity:1}60%{transform:translate(-55%,-95%) scale(1) rotate(-3deg);opacity:1}80%{transform:translate(-40%,-160%) scale(0.95) rotate(5deg);opacity:0.8}100%{transform:translate(-55%,-230%) scale(0.7) rotate(-4deg);opacity:0}}
-/* ✅ V1054 - SHARE / SAVE NAME REMOVE - Icon Mattum da */
+/* ✅ V1055 - Heart Burst - Thin Border + 1 Vaati Mattum da */
+.reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:42px!important;height:42px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroHeartDance 1.4s ease-out forwards!important}
+.reel-float-heart svg{width:100%!important;height:100%!important;display:block!important;filter:drop-shadow(0 0 8px rgba(255,48,64,.7)) !important}
+.reel-float-heart svg path{stroke:#fff!important;stroke-width:1.0!important}
+@keyframes pixoroHeartDance{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}20%{transform:translate(-50%,-60%) scale(1.15) rotate(5deg);opacity:1}55%{transform:translate(-50%,-95%) scale(1) rotate(-3deg);opacity:1}100%{transform:translate(-50%,-190%) scale(0.85) rotate(3deg);opacity:0}}
+/* ✅ V1055 - SHARE / SAVE NAME REMOVE - Icon Mattum da */
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,
 #reelWrap .reel .vBar .vBtn[data-action="save"] span{ display:none !important; visibility:hidden !important; width:0 !important; height:0 !important; font-size:0 !important; line-height:0 !important; }
-/* ✅ V1054 - Chinna da - 24px + 1.8 da - = Thaan da */
-#reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:24px !important; height:24px !important; fill:none !important; stroke:#fff !important; stroke-width:1.8 !important; stroke-linecap:round !important; stroke-linejoin:round !important; paint-order:stroke !important; }
-#reelWrap .reel .vBar .vBtn svg path, #reelWrap .reel .vBar .vBtn .vIcon svg path{ fill:none !important; stroke:#fff !important; stroke-width:1.8 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
-#reelWrap .reel .vBar .vBtn[data-action="more"] svg, #reelWrap .reel .vBar .vBtn[data-action="more"] svg path{ stroke-width:1.8 !important; stroke-linecap:round !important; }
+/* ✅ V1055 - Perusa da - 30px + 2.0 da - = Thaan da */
+#reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:30px !important; height:30px !important; fill:none !important; stroke:#fff !important; stroke-width:2.0 !important; stroke-linecap:round !important; stroke-linejoin:round !important; paint-order:stroke !important; }
+#reelWrap .reel .vBar .vBtn svg path, #reelWrap .reel .vBar .vBtn .vIcon svg path{ fill:none !important; stroke:#fff !important; stroke-width:2.0 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+#reelWrap .reel .vBar .vBtn[data-action="more"] svg, #reelWrap .reel .vBar .vBtn[data-action="more"] svg path{ stroke-width:2.0 !important; stroke-linecap:round !important; }
 #reelWrap .reel .vBar .vBtn[data-action="more"] span{ display:none !important; }
-/* ✅ V1054 - LAST LINE - Like Panna Mattum Red da + @ Engayum Illa da */
-#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
-#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linejoin:round!important;stroke-linecap:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
-#reelWrap .reel .reel-username, #reelWrap .reel .reel-caption b, #reelWrap .reel .btm [data-profile]{ display:none !important; visibility:hidden !important; }
-
-Floating Hearts / Heart Burst da
+/* ✅ V1055 - LAST LINE - Like Panna Mattum Red da */
+#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
+#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:2.0!important;stroke-linejoin:round!important;stroke-linecap:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
+/* ✅ V1055 - Photo + Name - Kattayama Kaattum da - Hide Illa da */
+#reelWrap .reel .btm{ display:block !important; visibility:visible !important; opacity:1 !important; }
+#reelWrap .reel .reel-pfp-wrap{ display:block !important; visibility:visible !important; opacity:1 !important; }
+#reelWrap .reel .reel-username{ display:block !important; visibility:visible !important; opacity:1 !important; }
+#reelWrap .reel .reel-caption, #reelWrap .reel .reel-caption b{ display:block !important; visibility:visible !important; }
