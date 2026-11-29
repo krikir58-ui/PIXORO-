@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="css/profile.css?v=1018">
+<link rel="stylesheet" href="css/profile.css?v=1019">
 </head>
 <body>
 <div class="top">
 <b class="topName" id="topUsername"></b>
 <div class="topRight">
-<span class="topIcon" onclick="location.href='upload.html'">+</span>
+<span class="topIcon" onclick="openCreate()">+</span>
 <span class="topIcon" onclick="openSettings()">☰</span>
 </div>
 </div>
@@ -50,9 +50,21 @@ This user is blocked da<br>
 <div id="myGrid" class="grid"></div>
 </div>
 <div id="pixoroMenu" class="pixoroMenu"></div>
-<div id="followModal" class="followModal" onclick="if(event.target==this) this.classList.remove('show')">
-<div style="background:#111; width:100%; max-width:100%; border-radius:22px 22px 0 0; border:1px solid #333; max-height:70vh; overflow-y:auto; padding:10px 0 30px">
-<div id="followModalTitle" style="text-align:center; font-weight:900; padding:10px">Followers</div>
+<div id="followModal" class="followModal">
+<div style="background:#000; width:100%; max-width:100%; height:100%; overflow-y:auto; padding:0">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;position:sticky;top:0;background:#000;z-index:5">
+<span onclick="document.getElementById('followModal').classList.remove('show')" style="font-size:22px;cursor:pointer">←</span>
+<b id="followModalUser" style="font-size:16px"></b>
+<span style="margin-left:auto;font-size:20px">👤+</span>
+</div>
+<div style="display:flex;gap:0;padding:10px 14px;color:#aaa;font-size:14px;border-bottom:1px solid #222">
+<span onclick="pixoroOpenFollowList('followers')" style="cursor:pointer"><b id="followModalFollowersCount" style="color:#fff">0</b> followers</span>
+<span onclick="pixoroOpenFollowList('following')" style="margin-left:14px;cursor:pointer"><b id="followModalFollowingCount" style="color:#fff">0</b> following</span>
+<span style="margin-left:14px">0 Subscriptions</span>
+</div>
+<div style="padding:10px 14px"><input id="followSearchInput" oninput="pixoroFilterFollowList(this.value)" placeholder="🔍 Search" style="width:100%;background:#1a1a1a;border:0;color:#fff;padding:10px 14px;border-radius:10px;outline:none"></div>
+<div style="display:flex;justify-content:space-between;padding:6px 14px;color:#fff;font-size:14px;font-weight:700"><span>Sorted by Default</span><span>⇅</span></div>
+<div id="followModalTitle" style="display:none">Followers</div>
 <div id="followModalList"></div>
 </div>
 </div>
@@ -117,10 +129,10 @@ This user is blocked da<br>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1018"></script>
+<script src="js/supabase.js?v=1019"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1018"></script>
-<script src="js/profile-sync.js?v=1018"></script>
-<script src="js/profile.js?v=1018"></script>
+<script src="js/pixoro-core.js?v=1019"></script>
+<script src="js/profile-sync.js?v=1019"></script>
+<script src="js/profile.js?v=1019"></script>
 </body>
 </html>
