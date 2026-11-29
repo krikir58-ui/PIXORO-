@@ -1,10 +1,11 @@
 /* =====================================================
-   PIXORO REELS V1041 - KONCHAM PERUSA + SHARE/SAVE NAME REMOVE DA
-   1. JS Inject CSS = 26px da - CSS ah Adikkaadhu da
+   PIXORO REELS V1046 - THANI JS FILE da
+   1. JS Inject CSS = 28px da - 2px Kami la Irundhu Correct da
    2. Count = Server Count Thaan da
    3. Click Listener 1 Vaati Mattum da
-   4. Like = Red Fill + White Border + Shadow da - Sky la yum Theriyum da
-   5. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da
+   4. Like = Red Fill + White Border + Shadow da
+   5. Double Tap = Tap Panna Edathula Heart - Chinna 44px da
+   6. Audio = Kezha Thaan da - 34px da
    ===================================================== */
 (function () {
   "use strict";
@@ -51,10 +52,10 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1041 FIX - JS Inject CSS um Koncham Perusa da + Share/Save Name Hide da
+  // ✅ V1046 FIX - JS Inject CSS um 28px da - CSS oda Same da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:9px !important;bottom:88px !important;gap:14px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:44px !important;gap:3px !important}.vBtn svg{width:26px !important;height:26px !important}.vBtn span{font-size:13px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}.vBtn.tildeBtn{width:36px !important;height:36px !important}.vBtn.tildeBtn span{font-size:18px !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important}.audioDiscInBar{width:32px !important;height:32px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:15px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:46px !important;gap:3px !important}.vBtn svg{width:28px !important;height:28px !important}.vBtn span{font-size:13px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}.vBtn.tildeBtn{width:38px !important;height:38px !important}.vBtn.tildeBtn span{font-size:19px !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
   function spawnReelHeart(reel, x, y){
