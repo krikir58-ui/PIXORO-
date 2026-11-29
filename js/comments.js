@@ -1,17 +1,18 @@
 /* =========================================
-   PIXORO COMMENTS V86 FINAL CORRECT DA
-   ✅ V86 - GIPHY API CONNECT DA - Key: JJ3T... da
-   ✅ V86 - SEND ⏫ REMOVE DA - GRADIENT PAPER PLANE DA
-   ✅ V86 - MELLA ROW CHINNA DA - 24px da - Scroll Mudiyum da
-   ✅ V86 - PHOTO / VIDEO / STICKER - Pixoro Colour Outline SVG da
-   ✅ V86 - STICKER PANEL - Search + Stickers / GIFs / Emoji da
-   ✅ V86 - B FLOW DA - GIPHY Sticker Thotta -> Preview Veliya -> Send Thotta Poidum da
+   PIXORO COMMENTS V87 FINAL CORRECT DA
+   ✅ V87 - STICKER OPTION DELETE DA - ⏫ OUTLINE SVG DA
+   ✅ V87 - SEND GRADIENT DELETE DA - ⚽ OUTLINE SVG DA - Fill Illa da
+   ✅ V87 - STICKER PANEL - Grid Mattum da - Search / Tab / Send Illa da
+   ✅ V87 - GIPHY API CONNECT DA - Key: JJ3T... da
+   ✅ V87 - MELLA ROW CHINNA DA - 24px da - Scroll Mudiyum da
+   ✅ V87 - PHOTO / VIDEO / STICKER - Pixoro Colour Outline SVG da
+   ✅ V87 - B FLOW DA - Sticker Thotta -> Preview Veliya -> Send Thotta Poidum da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V86) return;
+  if (window.PIXORO_COMMENTS_V87) return;
+  window.PIXORO_COMMENTS_V87 = true;
   window.PIXORO_COMMENTS_V86 = true;
-  window.PIXORO_COMMENTS_V85 = true;
 
   const TABLE = "comments";
   const TABLE_LIKES = "comment_likes";
@@ -28,7 +29,6 @@
   let selectedMediaFile = null, selectedMediaType = null, selectedMediaURL = null, selectedMediaDuration = 0;
   let selectedStickerURL = null;
 
-  // ✅ V86 - GIPHY KEY DA
   const GIPHY_KEY = "JJ3TmefJhVx2mzFhk07L8rLUGgS5khf8";
   let giphyCache = {};
   let giphyTab = "stickers";
@@ -40,23 +40,31 @@
 
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-  const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="pixSendGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#pixSendGrad)"/><path d="M7.5 12.2L17.5 7.5l-2.2 9.5-3.2-3.5-4.6 1.5 1.5-3.5z" fill="#fff"/><path d="M12.1 13.5L17.5 7.5" stroke="#d62976" stroke-width="1.2" stroke-linecap="round"/></svg>';
+
+  // ✅ V87 - ⏫ OUTLINE SVG DA - Circle + Up Arrow Outline da - White da
+  const ICON_UP = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/></svg>';
+  // ✅ V87 - SEND ⚽ OUTLINE SVG DA - Circle + Paper Plane Outline da - Fill Illa da - White Outline Mattum da
+  const ICON_SEND = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.1L16.5 8.5l-2 8.3-2.6-2.9-3.7 1.2 1-3z"/><path d="M11.9 13.9L16.5 8.5"/></svg>';
+
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
   const ICON_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
   const ICON_PHOTO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00c6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.5-3.5L12 17"/></svg>';
   const ICON_VIDEO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5e62" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="M16 10l6-3v10l-6-3"/><circle cx="7" cy="12" r="1.5" fill="#ff5e62" stroke="none"/></svg>';
-  const ICON_STICKER_BOX = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd93d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h9.5L21 15V6a2.5 2.5 0 0 0-2.5-2.5H6z"/><path d="M15.5 20.5V15H21"/><circle cx="9" cy="10" r="1" fill="#ffd93d" stroke="none"/><circle cx="14" cy="10" r="1" fill="#ffd93d" stroke="none"/><path d="M8.5 13.5c.8 1.2 1.8 1.8 3.5 1.8s2.7-.6 3.5-1.8"/></svg>';
-  const ICON_MAGIC = ICON_STICKER_BOX;
-  const ICON_STICKER = ICON_STICKER_BOX;
+
+  // ✅ V87 - STICKER BOX DELETE DA - ⏫ Tha Magic Button da
+  const ICON_STICKER_BOX = ICON_UP;
+  const ICON_MAGIC = ICON_UP;
+  // Magic Box Ulla Sticker Option ku - Pazhaya Yellow Sticker Icon Venum da - Adhu Mattum Vechen da
+  const ICON_STICKER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd93d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h9.5L21 15V6a2.5 2.5 0 0 0-2.5-2.5H6z"/><path d="M15.5 20.5V15H21"/><circle cx="9" cy="10" r="1" fill="#ffd93d" stroke="none"/><circle cx="14" cy="10" r="1" fill="#ffd93d" stroke="none"/><path d="M8.5 13.5c.8 1.2 1.8 1.8 3.5 1.8s2.7-.6 3.5-1.8"/></svg>';
 
   const PIXORO_EMOJI_ROW = ["❤️","🙌","🔥","👏","😢","😍","😮","😂","🥰","🎉"];
   const PIXORO_EMOJIS = ["❤️","🔥","😂","😍","👏","🎉","💯","✨","🌹","🐻","☀️","🙏","💐","🎂","😘","🥰"];
 
-  function injectV86CSS(){
-    if(document.getElementById("pixoro-v86-css")) return;
+  function injectV87CSS(){
+    if(document.getElementById("pixoro-v87-css")) return;
     const s=document.createElement("style");
-    s.id="pixoro-v86-css";
+    s.id="pixoro-v87-css";
     s.textContent=`
     #commentModal .cmtInputArea{display:flex !important;flex-direction:column !important;gap:0 !important;background:#000 !important;border-top:1px solid #222 !important;padding:8px 10px 10px !important;box-sizing:border-box !important}
     #commentModal #cmtVideoPreview{display:none !important;gap:8px !important;align-items:center !important;margin:0 0 10px 42px !important;position:relative !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;background:#111 !important;border:1px solid #333 !important;border-radius:14px !important;padding:8px !important}
@@ -76,11 +84,15 @@
     #commentModal #commentInput{flex:1 !important;background:transparent !important;border:none !important;outline:none !important;color:#fff !important;padding:11px 92px 11px 18px !important;font-size:16px !important;min-width:0 !important;width:100% !important;box-sizing:border-box !important}
     #commentModal #commentInput::placeholder{color:#999}
     #commentModal #cmtGalleryBtn,#commentModal .cmtVideoBtn,#commentModal #cmtGallerySheet,#commentModal .cmtGalleryBox,#commentModal .cmtStickerBtn,#commentModal #cmtStickerBtn{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important}
+    /* ✅ V87 - ⏫ OUTLINE DA */
     #commentModal .cmtMagicBtn{position:absolute !important;right:52px !important;top:50% !important;transform:translateY(-50%) !important;width:30px !important;height:30px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:transparent !important;border:none !important;cursor:pointer !important;padding:0 !important;z-index:2}
-    #commentModal .cmtMagicBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#ffd93d !important;stroke-width:1.7 !important}
-    #commentModal #cmtSendBtn{position:absolute !important;right:6px !important;top:50% !important;transform:translateY(-50%) !important;width:34px !important;height:34px !important;min-width:34px !important;border-radius:50% !important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) !important;border:none !important;box-shadow:0 4px 14px rgba(214,41,118,.5) !important;display:none !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;padding:0 !important;z-index:3}
+    #commentModal .cmtMagicBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.7 !important}
+    #commentModal .cmtMagicBtn svg *{fill:none !important;stroke:#fff !important}
+    /* ✅ V87 - SEND ⚽ OUTLINE DA - Gradient Illa da */
+    #commentModal #cmtSendBtn{position:absolute !important;right:6px !important;top:50% !important;transform:translateY(-50%) !important;width:32px !important;height:32px !important;min-width:32px !important;border-radius:50% !important;background:transparent !important;background-image:none !important;border:none !important;box-shadow:none !important;display:none !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;padding:0 !important;z-index:3}
     #commentModal #cmtSendBtn.show{display:flex !important}
-    #commentModal #cmtSendBtn svg{width:20px !important;height:20px !important}
+    #commentModal #cmtSendBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.7 !important}
+    #commentModal #cmtSendBtn svg *{fill:none !important;stroke:#fff !important}
     #commentModal #cmtMagicBox{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:20px !important;padding:6px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;box-shadow:0 8px 30px rgba(0,0,0,.6) !important}
     #commentModal #cmtMagicBox.show{display:block !important}
     #commentModal #cmtMagicBox button{display:flex !important;align-items:center !important;gap:12px !important;width:100% !important;background:transparent !important;border:none !important;border-bottom:1px solid #1e1e1e !important;padding:12px 8px !important;cursor:pointer !important;text-align:left !important}
@@ -95,18 +107,13 @@
     #commentModal .magicIconBox.sticker svg{stroke:#ffd93d !important}
     #commentModal .magicLabel{flex:1 !important;color:#fff !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:800 !important;letter-spacing:.2px !important}
     #commentModal .magicArrow{color:#777 !important;font-size:20px !important}
-    #commentModal #cmtStickerPanel{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:16px !important;padding:10px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;max-height:320px !important;overflow-y:auto !important}
+    /* ✅ V87 - STICKER PANEL - Grid Mattum da */
+    #commentModal #cmtStickerPanel{display:none !important;background:#111 !important;border:1px solid #222 !important;border-radius:16px !important;padding:10px !important;margin:0 0 10px 42px !important;width:calc(100% - 42px) !important;box-sizing:border-box !important;max-height:280px !important;overflow-y:auto !important}
     #commentModal #cmtStickerPanel.show{display:block !important}
-    #commentModal .cmtStickerTop{display:flex !important;gap:8px !important;margin-bottom:10px !important}
-    #commentModal .cmtStickerTop input{flex:1 !important;background:#222 !important;border:none !important;border-radius:20px !important;padding:9px 12px !important;color:#fff !important;outline:none !important;font-size:13px !important;font-family:'Outfit',sans-serif !important}
-    #commentModal .cmtStickerTop button{background:none !important;border:none !important;color:#fff !important;font-size:22px !important;cursor:pointer !important}
-    #commentModal .cmtStickerTabs{display:flex !important;gap:8px !important;overflow-x:auto !important;margin-bottom:10px !important;padding-bottom:2px !important}
-    #commentModal .cmtStickerTabs button{background:#222 !important;border:none !important;color:#fff !important;padding:6px 14px !important;border-radius:20px !important;font-size:12px !important;font-weight:700 !important;white-space:nowrap !important;cursor:pointer !important;flex-shrink:0 !important}
-    #commentModal .cmtStickerTabs button.active{background:#fff !important;color:#000 !important}
+    #commentModal .cmtStickerTop,#commentModal .cmtStickerTabs,#commentModal #cmtStickerSend{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;padding:0 !important;margin:0 !important;overflow:hidden !important;border:none !important}
     #commentModal .cmtStickerGrid{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:8px !important}
     #commentModal .cmtStickerImg{width:100% !important;aspect-ratio:1 !important;object-fit:cover !important;border-radius:12px !important;background:#222 !important;cursor:pointer}
     #commentModal .cmtStickerEmoji{font-size:28px !important;text-align:center !important;padding:8px !important;background:#1a1a1a !important;border-radius:12px !important;cursor:pointer;display:flex;align-items:center;justify-content:center}
-    #commentModal #cmtStickerSend{width:100% !important;margin-top:10px !important;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf) !important;color:#fff !important;border:none !important;border-radius:999px !important;padding:11px !important;font-family:'Outfit',sans-serif !important;font-size:14px !important;font-weight:800 !important;cursor:pointer !important}
     #commentModal #cmtStickerRow{display:none !important}
     #commentModal #replyTag{margin-left:42px}
     `;
@@ -146,61 +153,41 @@
     if(type === "sticker"){ openCmtStickerPanel(); return; }
     const inp=document.getElementById("cmtMediaInput"); if(!inp) return; inp.value=""; inp.accept = type === "image" ? "image/*" : "video/*"; inp.click();
   }
-
-  // ✅ V86 - GIPHY LOAD DA
   async function loadGiphyStickers(query="trending", type="stickers"){
     const cacheKey = type + ":" + (query || "trending");
     if(giphyCache[cacheKey]) return giphyCache[cacheKey];
     try{
       let url = "";
-      if(!query || query === "trending"){
-        url = `https://api.giphy.com/v1/${type}/trending?api_key=${GIPHY_KEY}&limit=24&rating=g`;
-      } else {
-        url = `https://api.giphy.com/v1/${type}/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(query)}&limit=24&rating=g`;
-      }
-      const res = await fetch(url);
-      const data = await res.json();
-      const list = (data.data || []).map(g => ({
-        id: g.id, name: g.title || "sticker",
-        img: g.images?.fixed_width_small?.url || g.images?.fixed_width?.url || g.images?.original?.url,
-        big: g.images?.original?.url || g.images?.fixed_width?.url
-      })).filter(s => s.img);
-      giphyCache[cacheKey] = list;
-      return list;
+      if(!query || query === "trending"){ url = `https://api.giphy.com/v1/${type}/trending?api_key=${GIPHY_KEY}&limit=24&rating=g`; }
+      else { url = `https://api.giphy.com/v1/${type}/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(query)}&limit=24&rating=g`; }
+      const res = await fetch(url); const data = await res.json();
+      const list = (data.data || []).map(g => ({ id: g.id, name: g.title || "sticker", img: g.images?.fixed_width_small?.url || g.images?.fixed_width?.url || g.images?.original?.url, big: g.images?.original?.url || g.images?.fixed_width?.url })).filter(s => s.img);
+      giphyCache[cacheKey] = list; return list;
     }catch(e){ console.log("GIPHY FAIL:", e); return []; }
   }
 
+  // ✅ V87 - STICKER PANEL - Grid Mattum da - Search / Tab / Send Illa da
   function openCmtStickerPanel(){
     let panel = document.getElementById("cmtStickerPanel");
     if(!panel){
       panel = document.createElement("div"); panel.id = "cmtStickerPanel";
-      panel.innerHTML = `<div class="cmtStickerTop"><input id="cmtStickerSearch" placeholder="Search GIPHY stickers..." /><button id="cmtStickerClose" type="button">×</button></div><div class="cmtStickerTabs"><button data-tab="stickers" class="active" type="button">Stickers</button><button data-tab="gifs" type="button">GIFs</button><button data-tab="emoji" type="button">Emoji</button></div><div class="cmtStickerGrid" id="cmtStickerGrid"></div><button id="cmtStickerSend" type="button">Send</button>`;
+      panel.innerHTML = `<div class="cmtStickerGrid" id="cmtStickerGrid"></div>`;
       const area=document.querySelector("#commentModal .cmtInputArea"); const box=document.querySelector("#commentModal .cmtBox");
       if(area && box) area.insertBefore(panel, box); else area?.appendChild(panel);
-      let searchTimer = null;
-      panel.querySelector("#cmtStickerSearch").addEventListener("input", (e)=>{ clearTimeout(searchTimer); searchTimer = setTimeout(()=> renderStickers(e.target.value.trim()), 400); });
-      panel.querySelector("#cmtStickerClose").onclick = ()=>{ panel.classList.remove("show"); panel.style.display="none"; };
-      panel.querySelectorAll("[data-tab]").forEach(b=>{ b.onclick = ()=>{ panel.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); giphyTab = b.dataset.tab; panel.querySelector("#cmtStickerSearch").value=""; renderStickers(""); }; });
-      panel.querySelector("#cmtStickerSend").onclick = ()=>{ panel.classList.remove("show"); panel.style.display="none"; if(selectedMediaFile || selectedStickerURL) addComment(); };
     }
     const willShow = !panel.classList.contains("show");
     panel.classList.toggle("show", willShow); panel.style.display = willShow ? "block" : "none";
     if(willShow) renderStickers("");
   }
-
   async function renderStickers(search=""){
     const grid = document.getElementById("cmtStickerGrid"); if(!grid) return;
     grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#888;padding:20px;font-size:13px">Loading stickers...</div>`;
     let list = [];
-    if(giphyTab === "emoji"){
-      list = PIXORO_EMOJIS.map(e => ({ name:e, isEmoji:true, img:e }));
-    } else if(giphyTab === "gifs"){
-      list = await loadGiphyStickers(search || "trending", "gifs");
-    } else {
-      list = await loadGiphyStickers(search || "trending", "stickers");
-    }
+    if(giphyTab === "emoji"){ list = PIXORO_EMOJIS.map(e => ({ name:e, isEmoji:true, img:e })); }
+    else if(giphyTab === "gifs"){ list = await loadGiphyStickers(search || "trending", "gifs"); }
+    else { list = await loadGiphyStickers(search || "trending", "stickers"); }
     grid.innerHTML = "";
-    if(!list.length){ grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#888;padding:20px">No stickers found da - Vera word try pannu da</div>`; return; }
+    if(!list.length){ grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#888;padding:20px">No stickers found da</div>`; return; }
     list.forEach(s=>{
       if(s.isEmoji){
         const d=document.createElement("span"); d.textContent=s.img; d.className="cmtStickerEmoji";
@@ -208,28 +195,20 @@
         grid.appendChild(d);
       } else {
         const d=document.createElement("img"); d.src=s.img; d.className="cmtStickerImg"; d.alt=s.name; d.loading="lazy";
-        d.onerror=()=>{ d.style.display="none"; };
-        d.onclick = ()=> selectStickerForPreview(s.big);
-        grid.appendChild(d);
+        d.onerror=()=>{ d.style.display="none"; }; d.onclick = ()=> selectStickerForPreview(s.big); grid.appendChild(d);
       }
     });
   }
-
-  // ✅ V86 - GIPHY FIX DA - Fetch Panna CORS Varum da - Direct URL ah Save Pannu da
   function selectStickerForPreview(imgUrl){
     const panel = document.getElementById("cmtStickerPanel");
     if(panel){ panel.classList.remove("show"); panel.style.display="none"; }
-    selectedStickerURL = imgUrl;
-    selectedMediaFile = null; // ✅ GIPHY ku File Theva Illa da - URL Podhum da
-    selectedMediaType = "photo";
-    selectedMediaDuration = 0;
+    selectedStickerURL = imgUrl; selectedMediaFile = null; selectedMediaType = "photo"; selectedMediaDuration = 0;
     if(selectedMediaURL && !selectedMediaURL.includes("giphy")) URL.revokeObjectURL(selectedMediaURL);
     selectedMediaURL = imgUrl;
     const prev=document.getElementById("cmtVideoPreview"); if(!prev) return; prev.style.display="flex"; prev.classList.add("show");
     prev.innerHTML=`<img src="${escapeHtml(imgUrl)}"><button id="cmtVideoCancel" type="button">×</button>`;
     document.getElementById("cmtVideoCancel").onclick=clearMedia; updateSendState(); focusInput();
   }
-
   function renderPixoroRow(){
     const row = document.getElementById("cmtPixoroRow"); if(!row) return; row.innerHTML = "";
     PIXORO_EMOJI_ROW.forEach(em=>{
@@ -239,7 +218,6 @@
     });
   }
   window.pixoroOpenStickerPanel = openCmtStickerPanel; window.pixoroOpenMagicBox = openCmtMagicBox;
-
   function syncFeedCommentCount(postId){ if(!postId) return; const count = commentsCache.filter(c=>String(c.post_id)===String(postId)).length; document.querySelectorAll(`[data-post-id="${postId}"]`).forEach(post=>{ const el = post.querySelector("[data-comment-count], .comment-count, .commentCount, .cmtCount"); if(el) el.textContent = count; }); const allPosts = document.querySelectorAll("article.post, .post"); allPosts.forEach(p=>{ if(String(p.dataset?.postId||"")===String(postId)){ const btn = p.querySelector("[data-comment-btn], .comment-btn, .cmt-open"); if(btn){ const s = btn.querySelector("span"); if(s && !isNaN(Number(s.textContent))) s.textContent = count; } } }); window.PIXORO_COMMENT_COUNTS = window.PIXORO_COMMENT_COUNTS || {}; window.PIXORO_COMMENT_COUNTS[postId] = count; }
   function updateSendState(){ const inp=getInput(); const btn=getSendBtn(); if(!inp||!btn) return; inputEl=inp; sendBtnEl=btn; const has=inp.value.trim().length>0 || !!selectedMediaFile || !!selectedStickerURL; btn.classList.toggle("show",has); btn.style.display=has?"flex":"none"; btn.style.pointerEvents=has?"auto":"none"; const box=document.querySelector("#commentModal .cmtBox"); if(box) box.classList.toggle("has-text",has); const area=document.querySelector("#commentModal .cmtInputArea"); if(area) area.classList.toggle("has-text",has); }
   function focusInput(){ const inp=getInput(); if(!inp) return; try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } }
@@ -271,7 +249,7 @@
   function subscribeRealtime(postId){ const s=getSupa(); if(!s) return; unsubscribeRealtime(); try{ commentChannel=s.channel("pixoro-comments-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE, filter:`post_id=eq.${postId}`}, async (payload)=>{ if(payload.eventType==="INSERT"){ const row=payload.new; await fetchProfiles([row.user_id]); if(!commentsCache.some((c)=>String(c.id)===String(row.id))){ commentsCache.push(row); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); } } if(payload.eventType==="DELETE"){ commentsCache=commentsCache.filter((c)=>String(c.id)!==String(payload.old.id)); saveLocal(postId); renderComments(); syncFeedCommentCount(postId); } if(payload.eventType==="UPDATE"){ const idx=commentsCache.findIndex((c)=>String(c.id)===String(payload.new.id)); if(idx>=0){ commentsCache[idx]=payload.new; saveLocal(postId); renderComments(); } } }).subscribe(); likeChannel=s.channel("pixoro-comment-likes-"+postId).on("postgres_changes",{event:"*", schema:"public", table:TABLE_LIKES},()=>{ syncCommentLikes(); }).subscribe(); }catch(e){ console.error("PIXORO COMMENT REALTIME:", e); } }
   function unsubscribeRealtime(){ try{ if(commentChannel) getSupa()?.removeChannel(commentChannel); }catch(e){} try{ if(likeChannel) getSupa()?.removeChannel(likeChannel); }catch(e){} commentChannel=null; likeChannel=null; }
   function layout(){
-    injectV86CSS();
+    injectV87CSS();
     const modal=getCommentModal(); if(!modal) return;
     if(modal.dataset.pixoroBuilt){ inputEl=getInput(); sendBtnEl=getSendBtn(); listEl=getList(); bindHoldOption(); updateSendState(); loadMyAvatar(); renderPixoroRow(); return; }
     modal.dataset.pixoroBuilt="1";
@@ -288,12 +266,12 @@
             <button data-magic="sticker" type="button"><span class="magicIconBox sticker">${ICON_STICKER}</span><span class="magicLabel">Sticker</span><span class="magicArrow">›</span></button>
           </div>
           <div id="cmtPixoroRow"></div>
-          <div id="cmtStickerPanel" style="display:none"><div class="cmtStickerTop"><input id="cmtStickerSearch" placeholder="Search GIPHY stickers..." /><button id="cmtStickerClose" type="button">×</button></div><div class="cmtStickerTabs"><button data-tab="stickers" class="active" type="button">Stickers</button><button data-tab="gifs" type="button">GIFs</button><button data-tab="emoji" type="button">Emoji</button></div><div class="cmtStickerGrid" id="cmtStickerGrid"></div><button id="cmtStickerSend" type="button">Send</button></div>
+          <div id="cmtStickerPanel" style="display:none"><div class="cmtStickerGrid" id="cmtStickerGrid"></div></div>
           <div class="cmtBox">
             <div id="cmtMyAvatar">U</div>
             <div class="cmtInputWrap">
               <input id="commentInput" type="text" placeholder="Join the conversation..." autocomplete="off" />
-              <button class="cmtMagicBtn" id="cmtMagicBtn" type="button">${ICON_STICKER_BOX}</button>
+              <button class="cmtMagicBtn" id="cmtMagicBtn" type="button">${ICON_UP}</button>
               <button class="sendBtn pixoro-c-send-arrow" id="cmtSendBtn" type="button" style="display:none">${ICON_SEND}</button>
             </div>
             <input id="cmtMediaInput" type="file" accept="image/*,video/*" style="display:none" />
@@ -309,12 +287,6 @@
     modal.querySelector("#cmtOptionModal")?.addEventListener("click", (e)=>{ if(e.target.id==="cmtOptionModal") closeCommentOptions(); });
     modal.querySelector("#cmtMagicBtn")?.addEventListener("click", (e)=>{ e.preventDefault(); e.stopPropagation(); openCmtMagicBox(); });
     modal.querySelector("#cmtMagicBox")?.addEventListener("click", (e)=>{ const b=e.target.closest("[data-magic]"); if(!b) return; e.preventDefault(); e.stopPropagation(); handleMagic(b.dataset.magic); });
-    modal.querySelector("#cmtStickerSend")?.addEventListener("click", ()=>{ const p=document.getElementById("cmtStickerPanel"); if(p){ p.classList.remove("show"); p.style.display="none"; } if(selectedMediaFile || selectedStickerURL) addComment(); });
-    // ✅ V86 - Search + Tab Bind da - layout la Irukkura Panel ku da
-    let _st = null;
-    modal.querySelector("#cmtStickerSearch")?.addEventListener("input", (e)=>{ clearTimeout(_st); _st = setTimeout(()=> renderStickers(e.target.value.trim()), 400); });
-    modal.querySelector("#cmtStickerClose")?.addEventListener("click", ()=>{ const p=document.getElementById("cmtStickerPanel"); if(p){ p.classList.remove("show"); p.style.display="none"; } });
-    modal.querySelectorAll("#cmtStickerPanel [data-tab]").forEach(b=>{ b.onclick = ()=>{ modal.querySelectorAll("#cmtStickerPanel [data-tab]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); giphyTab = b.dataset.tab; const si = modal.querySelector("#cmtStickerSearch"); if(si) si.value=""; renderStickers(""); }; });
     modal.addEventListener("click", (e)=>{ const goBtn=e.target.closest("[data-go-profile]"); if(goBtn){ e.stopPropagation(); goToProfile(goBtn.dataset.goProfile, goBtn.dataset.goName); return; } const likeBtn=e.target.closest("[data-like]"); if(likeBtn){ e.stopPropagation(); toggleCommentLike(likeBtn.dataset.like, likeBtn); return; } const replyBtn=e.target.closest("[data-reply]"); if(replyBtn){ const c=commentsCache.find((x)=>String(x.id)===String(replyBtn.dataset.reply)); if(c) focusReply(c); return; } });
     modal.querySelector("#cmtOptContent")?.addEventListener("click", (e)=>{ const b=e.target.closest("[data-opt]"); if(b) handleOption(b.dataset.opt); });
     modal.querySelector("#cmtMediaInput")?.addEventListener("change", (e)=>{ handleMediaSelect(e.target.files[0]); });
@@ -338,5 +310,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V86 READY 💬 GIPHY CONNECTED");
+  console.log("PIXORO COMMENTS V87 READY 💬 ⏫ + ⚽ OUTLINE");
 })();
