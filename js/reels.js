@@ -1,11 +1,12 @@
 /* =====================================================
-   PIXORO REELS V1060 - THANI JS FILE da
+   PIXORO REELS V1061 - THANI JS FILE da
    1. Koncham Chinna da - 26px + 1.8 da
    2. Share = Triangle da
    3. Like Pannum Pothu Heart Thudikkum da - 1.08 / 140ms da
-   4. Photo Circle + ID Name - Varum da - @ Illa da
-   5. 1 Heart Mattum da - 52px Chinnatha da
-   6. Double Click - Unlike Eppovum Aagaadhu da - localStorage Check da
+   4. Photo Circle + ID Name - 1 Time Mattum da - @ Illa da
+   5. Caption la Name Illa da - Caption Mattum da
+   6. 1 Heart Mattum da - 52px Chinnatha da
+   7. Double Click - Unlike Eppovum Aagaadhu da - localStorage Check da
    ===================================================== */
 (function () {
   "use strict";
@@ -54,7 +55,7 @@
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:16px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:40px !important;gap:3px !important}.vBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:40px !important;height:26px !important}.vBtn.tildeBtn svg{width:26px !important;height:26px !important;stroke-width:1.8 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:1.5px solid #fff !important;display:block !important;visibility:visible !important}.reel-username{font-size:14px !important;display:block !important;visibility:visible !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:inline !important;visibility:visible !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:16px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:40px !important;gap:3px !important}.vBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:40px !important;height:26px !important}.vBtn.tildeBtn svg{width:26px !important;height:26px !important;stroke-width:1.8 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:1.5px solid #fff !important;display:block !important;visibility:visible !important}.reel-username{font-size:14px !important;display:block !important;visibility:visible !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}`;
     document.head.appendChild(st);
   }
   let _heartLock = false;
@@ -134,18 +135,16 @@
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
     syncQueue();
   };
-  // ✅ V1060 - Double Click ku Mattum da - DOM ah Nambaadha da - localStorage ah Nambanum da
   let _dblTapLock = 0;
   window.likeOnlyReel = function(id, el){
     if(!el) return;
     let now = Date.now();
     if(now - _dblTapLock < 600) { playLikeAnim(el); return; }
     _dblTapLock = now;
-    window._justDoubleTapped = now; // ✅ Click Double Fire Aanaalum Ignore Pannum da
+    window._justDoubleTapped = now;
     let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
     let alreadyLiked = el.classList.contains('liked') || el.getAttribute("data-liked") === "true" || getLikes().has(clean);
     if(alreadyLiked){
-      // ✅ Already Liked - DOM ah Thirumba Red Aakku da - Unlike Pannaadhu da
       paintBtn(el, true);
       playLikeAnim(el);
       return;
@@ -279,7 +278,7 @@
               <span class="reel-username" data-profile="${username}">${username}</span>
               ${isMine ? `` : `<button class="followBtnPerusa" data-action="follow" data-user="${owner}">Follow</button>`}
             </div>
-            <div class="reel-caption"><b>${username}</b> ${caption}</div>
+            <div class="reel-caption">${caption}</div>
           </div>
           <div class="vBar">
             <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
@@ -343,7 +342,6 @@
         wrap.addEventListener("click", e => {
           let btn = e.target.closest("[data-action]"); if (!btn) return;
           e.stopPropagation();
-          // ✅ V1060 - Double Tap ku Appuram Vara Fake Click ah Ignore Pannu da
           if(btn.dataset.action === "like" && window._justDoubleTapped && (Date.now() - window._justDoubleTapped < 600)) return;
           const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
           switch (btn.dataset.action) {
