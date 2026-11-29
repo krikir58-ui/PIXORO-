@@ -1,9 +1,8 @@
-/* ===== PIXORO COMMENTS.CSS - V41 FINAL DA ===== */
-/* ✅ V41 - SEND LEFT DA - ⏫ RIGHT DA */
-/* ✅ V41 - STICKER PANEL / MAGIC BOX - Left Block Delete da - Full Width da */
-/* ✅ V41 - SEND PERUSA DA - 38px da - ⏫ PERUSA DA - 36px da */
-/* ✅ V41 - MAGIC BOX CHINNA DA - Photo / Video / Sticker da */
-/* ✅ V41 - STICKER PANEL - Search + Back da - Image Mattum da */
+/* ===== PIXORO COMMENTS.CSS - V42 FINAL DA ===== */
+/* ✅ V42 - SEND - ⏫ PAKKATHULA LEFT DA - Rendu Perum Right la da */
+/* ✅ V42 - ⏫ RIGHT CORNER DA */
+/* ✅ V42 - STICKER PANEL / MAGIC BOX - Left Block Delete da - Full Width da */
+/* ✅ V42 - SEND PERUSA DA - 38px da - ⏫ PERUSA DA - 36px da */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 #commentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-end;justify-content:center}
 #commentModal.open, #commentModal.show{display:flex!important}
@@ -88,7 +87,7 @@
 #cmtPixoroRow button:active{transform:scale(1.2)!important}
 #cmtEmojiStrip{display:none!important}
 .cmtInputWrap{position:relative!important;flex:1!important;display:flex!important;align-items:center!important;background:transparent!important;border:1.2px solid #555!important;border-radius:999px!important;overflow:hidden!important;min-width:0!important;height:48px!important;box-sizing:border-box!important}
-.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 48px 11px 48px!important;font-size:16px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
+.cmtBox input,#commentInput{flex:1!important;background:transparent!important;border:none!important;outline:none!important;color:#fff!important;padding:11px 90px 11px 18px!important;font-size:16px!important;font-weight:500!important;font-family:'Outfit',sans-serif!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;border-radius:0!important}
 .cmtBox input:focus,#commentInput:focus{border:none!important;background:transparent!important}
 .cmtBox input::placeholder,#commentInput::placeholder{color:#999!important;font-weight:400!important}
 .cmtBox .emojiBtn,.cmtEmojiBtn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:transparent!important;border:1px solid #444!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:20px!important;cursor:pointer!important;flex-shrink:0!important;color:#fff!important}
@@ -98,7 +97,7 @@
 }
 .cmtVideoBtn svg,.cmtStickerBtn svg{display:none!important}
 
-/* ✅ V41 - ⏫ RIGHT SIDE DA - Corner la da - 36px da */
+/* ✅ V42 - ⏫ RIGHT CORNER DA - 36px da */
 .cmtMagicBtn{
   position:absolute!important;right:6px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;
   width:36px!important;height:36px!important;min-width:36px!important;
@@ -110,9 +109,9 @@
 .cmtMagicBtn svg *{fill:none!important;stroke:#fff!important}
 .cmtMagicBtn:active{transform:translateY(-50%) scale(0.9)!important}
 
-/* ✅ V41 - SEND LEFT SIDE DA - 38px da - ⚽ Outline da */
+/* ✅ V42 - SEND - ⏫ PAKKATHULA LEFT DA - right:48px da - 38px da */
 .sendBtn{
-  position:absolute!important;left:6px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+  position:absolute!important;left:auto!important;right:48px!important;top:50%!important;transform:translateY(-50%)!important;
   width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;
   background:transparent!important; background-image:none!important;
   border:none!important;box-shadow:none!important;
@@ -125,7 +124,7 @@
 .cmtBox:has(input:not(:placeholder-shown)) .sendBtn,.cmtBox.has-text .sendBtn,.sendBtn.show{display:flex!important}
 .sendBtn:active{transform:translateY(-50%) scale(0.92)!important}
 
-/* ✅ V41 - MAGIC BOX - Left Block Delete da - Full Width da - Chinna da */
+/* ✅ V42 - MAGIC BOX - Left Block Delete da - Full Width da */
 #cmtMagicBox{
   display:none!important;background:#111!important;border:1px solid #222!important;
   border-radius:16px!important;padding:4px 6px!important;
@@ -163,7 +162,7 @@
 #cmtGallerySticker{display:none!important}
 #cmtVideoCancel{position:absolute!important;top:-8px!important;right:-8px!important;background:#fff!important;border:0!important;color:#000!important;border-radius:50%!important;width:24px!important;height:24px!important;font-size:14px!important;line-height:1!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:5!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important}
 
-/* ✅ V41 - STICKER PANEL - Left Block Delete da - Full Width da - Search + Back da */
+/* ✅ V42 - STICKER PANEL - Left Block Delete da - Full Width da */
 #cmtStickerPanel{display:none!important;background:#111!important;border:1px solid #222!important;border-radius:16px!important;padding:8px!important;margin:0 0 8px 0!important;width:100%!important;box-sizing:border-box!important;max-height:280px!important;overflow-y:auto!important;overflow-x:hidden!important}
 #cmtStickerPanel.show{display:block!important}
 .cmtStickerTop{display:flex!important;gap:6px!important;align-items:center!important;margin-bottom:8px!important;width:100%!important;box-sizing:border-box!important}
