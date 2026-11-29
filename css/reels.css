@@ -12,7 +12,6 @@ body{background:#0b141a;color:#e9edef;width:100vw;height:100dvh;overflow:hidden}
 .vBtn svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
 .vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important}
-/* ✅ CORRECTED - Button Full ah Illa da - Heart Mattum Chinna Thudikkum da */
 .vBtn:active{transform:none!important;background:transparent!important;box-shadow:none!important}
 .vBtn:active .vIcon{transform:scale(0.90)!important}
 .vBtn.liked svg{fill:#ff3040!important;stroke:#ff3040!important}
@@ -90,3 +89,10 @@ body{background:#0b141a;color:#e9edef;width:100vw;height:100dvh;overflow:hidden}
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important}
 .pixoro-big-heart{pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
+
+/* ✅ V1028 FIX - Idhu Mattum Pudhusha da - Vera Edhuvum Maatala da */
+#commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
+#commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important}
+#commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
+#commentSheet .sheetBox{max-height:62vh!important}
