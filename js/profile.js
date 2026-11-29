@@ -1,4 +1,5 @@
-// ===== PIXORO PROFILE - v1009 - OREY PHOTO ELLA PAGE KUM + KARUPPU BLOCK REMOVE DA =====
+// ===== PIXORO PROFILE - v1010 - FULL CORRECT DA =====
+// ✅ V1010 - Profile Ready Fix - Posts / Followers / Following / Photo Ellam Varum da
 function getSupa(){return window.supa}
 function cleanUser(u){if(!u)return'';u=String(u).trim();if(u.includes('@'))u=u.split('@')[0];u=u.replace(/[^a-zA-Z0-9_.]/g,'').toLowerCase();return u||''}
 function pixoroIsUuidLocal(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||'')); }
@@ -10,16 +11,14 @@ function isReelPost(p){ if(p._from==='reels') return true; if(p.media_type==='re
 function getBestMedia(p){ if(p._from==='reels') return {url:p.video_url||p.media_url||'',isVid:true}; let m=(p.media_url||p.video_url||'').toLowerCase().split('?')[0]; if(m.endsWith('.mp4')||m.endsWith('.mov')||m.endsWith('.webm')||m.endsWith('.m4v')) return {url:p.media_url||p.video_url,isVid:true}; return {url:p.media_url||p.video_url||p.image_url||p.image||'',isVid:false}; }
 function isRealPhoto(url){ if(!url) return false; if(url.includes('ui-avatars')||url.includes('placeholder')||url.includes('undefined')) return false; return true; }
 function letterFor(uname){ let l=(cleanUser(uname||'P').charAt(0).toUpperCase()||'P'); if(!/[A-Z]/.test(l)) l='P'; return l; }
-// ✅ FIX 1 DA - OREY PHOTO - Photo illa na '' thaan da, Karuppu ui-avatars vendaam da
 function getPfpFrom(p){
-  if(!p) return '';
-  // ✅ En profile na En Profile Photo thaan da - ID vachu check pannurom da
+  if(!p) return localStorage.getItem("pixoro_avatar")||'';
   if(String(p.id)===String(ME_ID) && window.MY_PFP) return window.MY_PFP;
   if(p.avatar_url||p.profile_pic||p.photo_url) return p.avatar_url||p.profile_pic||p.photo_url;
+  if(String(p.id)===String(ME_ID)) return localStorage.getItem("pixoro_avatar")||'';
   if(p && window._PIXORO_PFP_CACHE){ let cached = window._PIXORO_PFP_CACHE[cleanUser(p.username||'')] || window._PIXORO_PFP_CACHE[String(p.id||'')]; if(cached) return cached; }
-  return ''; // ✅ Karuppu photo vendaam da - Letter thaan kaamikum da
+  return '';
 }
-// ✅ FIX 2 DA - Photo broken na hide pannu da, Letter kaamikum da
 function pfpErr(el,uname){ if(el.dataset.errDone) return; el.dataset.errDone='1'; el.onerror=null; el.style.display='none'; let letterEl = el.parentElement?.querySelector('.avaLetterHome, .pfpLetter'); if(letterEl) letterEl.style.display='grid'; }
 window.pfpErr=pfpErr;
 function displayNameFor(u){ if(!u) return ME_RAW||'user'; let p=allProfiles.find(x=>String(x.id)===String(u))||allProfiles.find(x=>cleanUser(x.username)===cleanUser(u)); if(p&&p.username) return cleanUser(p.username); if(String(u)===String(ME_ID)) return ME_RAW||'user'; let cu=cleanUser(u); if(cu.length>20) return ME_RAW||'user'; return cu||ME_RAW||'user'; }
@@ -40,8 +39,10 @@ function buildFollowMaps(){
 async function syncProfileFollow(){
   if(!VIEW_PROFILE || !ME_ID) return;
   let supa=getSupa(); if(!supa) return;
-  let {count: followers} = await supa.from('follows').select('*',{count:'exact',head:true}).eq('following_id', VIEW_PROFILE.id).eq('status','accepted');
-  let {count: following} = await supa.from('follows').select('*',{count:'exact',head:true}).eq('follower_id', VIEW_PROFILE.id).eq('status','accepted');
+  let followersRes = await supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status','accepted');
+  let followingRes = await supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status','accepted');
+  let followers = (followersRes.data||[]).length;
+  let following = (followingRes.data||[]).length;
   let {data: myFollow} = await supa.from('follows').select('*').eq('follower_id', ME_ID).eq('following_id', VIEW_PROFILE.id).eq('status','accepted').maybeSingle();
   let isFollow = !!myFollow;
   let btn=document.getElementById('followBtnMain') || document.querySelector('[data-follow-user]');
@@ -61,11 +62,17 @@ async function init(){
   let {data:{session}}=await supa.auth.getSession();
   if(!session){ await new Promise(r=>setTimeout(r,800)); let s2=await supa.auth.getSession(); session=s2.data.session; }
   if(!session){location.href='login.html';return}
-  let {data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle(); if(!myProfile){location.href='setup-username.html';return}
+  let {data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+  if(!myProfile){
+    let defName = cleanUser(session.user.email.split('@')[0]);
+    let {data:created} = await supa.from('profiles').insert({id:session.user.id, username:defName, avatar_url:''}).select('*').single();
+    myProfile = created || {id:session.user.id, username:defName, avatar_url:''};
+  }
+  if(!myProfile){document.getElementById('topUsername').innerText='User Not Found';return}
   ME_RAW=cleanUser(myProfile.username||session.user.email.split('@')[0]); ME_ID=session.user.id; window.ME_ID=ME_ID; window.ME_RAW=ME_RAW;
-  // ✅ Orey Photo va global la save pannu da - Feed / Story / Profile ellathukum ithu thaan da
-  let _myP = String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();
+  let _myP = String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||localStorage.getItem("pixoro_avatar")||'').trim();
   window.MY_PFP=_myP; window.ME_PFP=_myP;
+  if(_myP) try{ localStorage.setItem("pixoro_avatar", _myP); }catch(e){}
   if(window.pixoroLoadFollowing) await window.pixoroLoadFollowing();
   let rawParam = new URLSearchParams(location.search).get('u') || new URLSearchParams(location.search).get('user') || '';
   let vp=null;
@@ -73,26 +80,26 @@ async function init(){
   if(!vp){ let urlU=cleanUser(rawParam); VIEW_USER=urlU||ME_RAW; if(urlU===''||urlU===ME_RAW) vp=myProfile; else { let {data}=await supa.from('profiles').select('*').eq('username',VIEW_USER).maybeSingle(); if(data) vp=data; else { let {data:allP}=await supa.from('profiles').select('id,username,avatar_url,bio,link,website,full_name,display_name').limit(100); vp=(allP||[]).find(p=>cleanUser(p.username)===VIEW_USER)||null } } }
   if(!vp){document.getElementById('topUsername').innerText='User Not Found';return}
   VIEW_PROFILE=vp; VIEW_USER=cleanUser(vp.username);
+  console.log("VIEW_PROFILE:", VIEW_PROFILE, "ME_ID:", ME_ID);
   let isMine=String(VIEW_PROFILE.id)===String(ME_ID);
   let t=document.getElementById('tabSaved'); if(t) t.style.display='block';
   let tick = window.goldTickHTML ? window.goldTickHTML(VIEW_PROFILE) : '';
   document.getElementById('topUsername').innerHTML=cleanUser(VIEW_PROFILE.username)+tick;
   document.getElementById('bioText').innerText=VIEW_PROFILE.bio||''; document.getElementById('linkText').innerText=VIEW_PROFILE.link||VIEW_PROFILE.website||'';
-  // ✅ Profile Photo - Orey Photo da
-  let pfpEl=document.getElementById('pfpImg'); pfpEl.dataset.errDone=''; let _pfp = getPfpFrom(VIEW_PROFILE); if(_pfp){ pfpEl.src=_pfp; pfpEl.style.display='block'; } else { pfpEl.style.display='none'; } pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER);
+  let pfpEl=document.getElementById('pfpImg'); if(pfpEl){ pfpEl.dataset.errDone=''; let _pfp = getPfpFrom(VIEW_PROFILE); if(_pfp){ pfpEl.src=_pfp; pfpEl.style.display='block'; let _l = pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter'); if(_l) _l.style.display='none'; } else { pfpEl.style.display='none'; let _l2 = pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter'); if(_l2){ _l2.textContent=letterFor(VIEW_USER); _l2.style.display='grid'; } } pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER); }
   let _ep = document.getElementById('editPfpPreview'); if(_ep){ let _epP = getPfpFrom(VIEW_PROFILE); if(_epP) _ep.src=_epP; }
   let navEl=document.getElementById('navPfp'); if(navEl){ navEl.dataset.errDone=''; let _navP = getPfpFrom(myProfile); if(_navP){ navEl.src=_navP; navEl.style.display='block'; } navEl.onerror=()=>pfpErr(navEl,ME_RAW); }
   let [myFollowsRes, viewFollowersRes, viewFollowingRes, allP2Res, blRes, blMeRes, postsRes, postsByNameRes, reelsRes, reelsByNameRes] = await Promise.all([
     supa.from('follows').select('follower_id,following_id,status').eq('follower_id', ME_ID).eq('status','accepted').then(r=>r).catch(()=>({data:[]})),
-    supa.from('follows').select('*', {count:'exact', head:true}).eq('following_id', VIEW_PROFILE.id).eq('status','accepted').then(r=>r).catch(()=>({count:0})),
-    supa.from('follows').select('*', {count:'exact', head:true}).eq('follower_id', VIEW_PROFILE.id).eq('status','accepted').then(r=>r).catch(()=>({count:0})),
+    supa.from('follows').select('id').eq('following_id', VIEW_PROFILE.id).eq('status','accepted').then(r=>r).catch(()=>({data:[]})),
+    supa.from('follows').select('id').eq('follower_id', VIEW_PROFILE.id).eq('status','accepted').then(r=>r).catch(()=>({data:[]})),
     supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url').limit(100).then(r=>r).catch(()=>({data:[]})),
     supa.from('blocked_users').select('blocked_user_id').eq('user_id',ME_ID).then(r=>r).catch(()=>({data:[]})),
     supa.from('blocked_users').select('user_id').eq('blocked_user_id',ME_ID).then(r=>r).catch(()=>({data:[]})),
-    supa.from('posts').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at',{ascending:false}).limit(30).then(r=>r).catch(()=>({data:[]})),
-    supa.from('posts').select('*').eq('username', VIEW_PROFILE.username).order('created_at',{ascending:false}).limit(30).then(r=>r).catch(()=>({data:[]})),
-    supa.from('reels').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at',{ascending:false}).limit(30).then(r=>r).catch(()=>({data:[]})),
-    supa.from('reels').select('*').eq('username', VIEW_PROFILE.username).order('created_at',{ascending:false}).limit(30).then(r=>r).catch(()=>({data:[]})),
+    supa.from('posts').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at',{ascending:false}).limit(100).then(r=>r).catch(()=>({data:[]})),
+    supa.from('posts').select('*').eq('username', VIEW_PROFILE.username).order('created_at',{ascending:false}).limit(100).then(r=>r).catch(()=>({data:[]})),
+    supa.from('reels').select('*').eq('user_id', VIEW_PROFILE.id).order('created_at',{ascending:false}).limit(100).then(r=>r).catch(()=>({data:[]})),
+    supa.from('reels').select('*').eq('username', VIEW_PROFILE.username).order('created_at',{ascending:false}).limit(100).then(r=>r).catch(()=>({data:[]})),
   ]);
   allFollows=myFollowsRes.data||[];
   allProfiles=allP2Res.data||[];
@@ -110,16 +117,16 @@ async function init(){
   updateFollowMsg();
   let all=[]; if(postsRes.data) all=all.concat(postsRes.data.map(p=>({...p,_from:'posts'}))); if(postsByNameRes.data) all=all.concat(postsByNameRes.data.map(p=>({...p,_from:'posts'}))); if(reelsRes.data) all=all.concat(reelsRes.data.map(p=>({...p,_from:'reels'}))); if(reelsByNameRes.data) all=all.concat(reelsByNameRes.data.map(p=>({...p,_from:'reels'})));
   let seenUrl=new Set(),seenId=new Set(),deduped=[];
-  for(let p of all){ let raw=(p.media_url||p.video_url||p.image_url||p.image||'').trim(); if(!raw) continue; if(p.is_archived === true) continue; let u=raw.split('?')[0].split('#')[0].toLowerCase().trim(); let fileKey=u.includes('/storage/')?u.split('/storage/')[1]:u; if(seenUrl.has(u)||seenUrl.has(fileKey)) continue; if(seenId.has(String(p.id))) continue; seenUrl.add(u); seenUrl.add(fileKey); seenId.add(String(p.id)); deduped.push(p); }
+  for(let p of all){ let raw=(p.media_url||p.video_url||p.image_url||p.image||'').trim(); if(p.is_archived === true) continue; if(!raw){ if(p.id) { if(seenId.has(String(p.id))) continue; seenId.add(String(p.id)); deduped.push(p); } continue; } let u=raw.split('?')[0].split('#')[0].toLowerCase().trim(); let fileKey=u.includes('/storage/')?u.split('/storage/')[1]:u; if(seenUrl.has(u)||seenUrl.has(fileKey)) continue; if(seenId.has(String(p.id))) continue; seenUrl.add(u); seenUrl.add(fileKey); seenId.add(String(p.id)); deduped.push(p); }
   all=deduped;
   let posts2=all.filter(p=> (String(p.user_id)===String(VIEW_PROFILE.id) || cleanUser(p.username)===cleanUser(VIEW_PROFILE.username)) );
-  posts2=posts2.filter(p=> isRealPhoto(p.media_url||p.video_url||p.image_url||p.image) );
+  posts2=posts2.filter(p=>{ let m=p.media_url||p.video_url||p.image_url||p.image||''; return !m || isRealPhoto(m); });
   posts2.forEach(p=>{ if(!p.username||p.username.length>20) p.username=VIEW_USER; else p.username=cleanUser(p.username); });
   if(isBlocked || isBlockedByThem) posts2=[];
   myPosts=posts2;
   document.getElementById('postCount').textContent=myPosts.length; document.getElementById('tabPosts').innerHTML=`⊞ Posts`; document.getElementById('tabReels').innerHTML=`Reels`; document.getElementById('tabSaved').innerHTML=`Saved`;
   renderGrid(myPosts); loadHighlights();
-  document.getElementById('followerCount').textContent = viewFollowersRes.count||0; document.getElementById('followingCount').textContent = viewFollowingRes.count||0;
+  document.getElementById('followerCount').textContent = (viewFollowersRes.data||[]).length||0; document.getElementById('followingCount').textContent = (viewFollowingRes.data||[]).length||0;
   if(new URLSearchParams(location.search).get('tab')==='saved'){ showTab('saved'); }
 }
 async function pixoroOpenFollowList(type){
@@ -207,7 +214,7 @@ async function showTab(type){ currentTab=type; document.getElementById('tabPosts
 function openSettings(){document.getElementById('setSheet').style.display='flex'}
 function openEditSheet(){ if(String(VIEW_PROFILE.id)!==String(ME_ID)) return; document.getElementById('editName').value=VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||''; document.getElementById('editUsername').value=VIEW_USER; document.getElementById('editBio').value=VIEW_PROFILE.bio||''; document.getElementById('editLink').value=VIEW_PROFILE.link||VIEW_PROFILE.website||''; document.getElementById('editSheet').style.display='flex' }
 async function doPixoroLogout(){let supa=getSupa();await supa.auth.signOut();location.href='login.html'}
-async function saveEdit(){ let supa=getSupa(); let n=document.getElementById('editName').value.trim(),u=cleanUser(document.getElementById('editUsername').value.trim()),b=document.getElementById('editBio').value,l=document.getElementById('editLink').value.trim(),np=document.getElementById('editPfpPreview').dataset.new; if(!u) return; let oldU=ME_RAW; let avatarUrl=VIEW_PROFILE?.avatar_url||''; if(np&&np.startsWith('data:')){ try{let res=await fetch(np);let blob=await res.blob();let fileName=Date.now()+'_'+ME_RAW+'.jpg';let {error:upErr}=await supa.storage.from('avatars').upload(fileName,blob,{contentType:'image/jpeg'}); if(!upErr){let {data}=supa.storage.from('avatars').getPublicUrl(fileName); avatarUrl=data.publicUrl}}catch(e){} } let update={username:u,display_name:n,full_name:n,bio:b,avatar_url:avatarUrl}; let {error}=await supa.from('profiles').update(update).eq('id',ME_ID); if(error){ if(error.message.includes('full_name')){ let {error:e2}=await supa.from('profiles').update({username:u,display_name:n,bio:b,avatar_url:avatarUrl}).eq('id',ME_ID); if(e2) return showToast('Save Aagala da')} else return showToast('Save Aagala da')} if(l){try{await supa.from('profiles').update({link:l}).eq('id',ME_ID)}catch(e){} try{await supa.from('profiles').update({website:l}).eq('id',ME_ID)}catch(e){}} if(u!==oldU){supa.from('posts').update({username:u}).eq('username',oldU).then(()=>{}); supa.from('stories').update({username:u}).eq('username',oldU).then(()=>{});} document.getElementById('editSheet').style.display='none'; setTimeout(()=>{location.href='profile.html?u='+ME_ID},600) }
+async function saveEdit(){ let supa=getSupa(); let n=document.getElementById('editName').value.trim(),u=cleanUser(document.getElementById('editUsername').value.trim()),b=document.getElementById('editBio').value,l=document.getElementById('editLink').value.trim(),np=document.getElementById('editPfpPreview').dataset.new; if(!u) return; let oldU=ME_RAW; let avatarUrl=VIEW_PROFILE?.avatar_url||localStorage.getItem("pixoro_avatar")||''; if(np&&np.startsWith('data:')){ try{let res=await fetch(np);let blob=await res.blob();let fileName=ME_ID+'/'+Date.now()+'_'+ME_RAW+'.jpg';let {error:upErr}=await supa.storage.from('avatars').upload(fileName,blob,{contentType:'image/jpeg',upsert:true}); if(!upErr){let {data}=supa.storage.from('avatars').getPublicUrl(fileName); avatarUrl=data.publicUrl} else { showToast('Photo Upload Fail: '+upErr.message); }}catch(e){} } let update={username:u,display_name:n,full_name:n,bio:b,avatar_url:avatarUrl}; let {error}=await supa.from('profiles').update(update).eq('id',ME_ID); if(error){ if(error.message.includes('full_name')){ let {error:e2}=await supa.from('profiles').update({username:u,display_name:n,bio:b,avatar_url:avatarUrl}).eq('id',ME_ID); if(e2) return showToast('Save Aagala da')} else return showToast('Save Aagala da')} if(avatarUrl){ window.MY_PFP=avatarUrl; try{localStorage.setItem("pixoro_avatar",avatarUrl)}catch(e){} } if(l){try{await supa.from('profiles').update({link:l}).eq('id',ME_ID)}catch(e){} try{await supa.from('profiles').update({website:l}).eq('id',ME_ID)}catch(e){}} if(u!==oldU){supa.from('posts').update({username:u}).eq('username',oldU).then(()=>{}); supa.from('stories').update({username:u}).eq('username',oldU).then(()=>{});} document.getElementById('editSheet').style.display='none'; setTimeout(()=>{location.href='profile.html?u='+ME_ID},600) }
 function shareProfile(){ navigator.clipboard.writeText(location.origin+'/profile.html?u='+VIEW_PROFILE.id); }
 let cropX=0,cropY=0,cropScale=1,cropDragging=false,cropStartX=0,cropStartY=0,cropOrigX=0,cropOrigY=0,cropImgEl=document.getElementById('cropImg');
 function updateCropTransform(){cropImgEl.style.transform=`translate(-50%,-50%) translate(${cropX}px,${cropY}px) scale(${cropScale})`}
