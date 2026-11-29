@@ -1,17 +1,18 @@
 /* =====================================================
-   PIXORO REELS V1027 - FINAL CORRECTED DA
-   Home Like / Comment = Reels Like / Comment - Same Table da
-   Like = DB Thaan Truth da - localStorage Illa da
-   id = Real UUID da - reel- Prefix DB ku Pogaadhu da
+   PIXORO REELS V1028 - OFFLINE FIRST - SPEED DA
+   1. Click -> Mobile Storage la Odane Save da - Instant da
+   2. Pinna Silent ah Server ku Sync Aagum da
+   3. Like Unlike - Oru Vaati Mattum da - Double Illa da
+   4. Audio - Oru Video Mattum Kekkum da
    ===================================================== */
 (function () {
   "use strict";
   let loading = false;
   let reelObserver = null;
+  let _likeLock = false;
   function getClient() { return window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : (window.getSupa ? window.getSupa() : window.supa || window.supabaseClient || null); }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
   function safeURL(v) { try { const u = new URL(v, location.href); return ["https:", "http:"].includes(u.protocol) ? escapeHTML(u.href) : ""; } catch (e) { return ""; } }
-  // ✅ FIX - reel- Prefix ah Remove Pannu da - DB ku Real UUID Thaan Pogum da
   function cleanId(id){ return String(id||'').replace(/^reel-/,''); }
   function isUuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||'')); }
   function isVideo(p) {
@@ -23,83 +24,123 @@
   }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
-  window.toggleMuteAll = function () { window._MUTED = !window._MUTED; document.querySelectorAll(".reel-main").forEach(v => { v.muted = !!window._MUTED; }); };
   window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u); };
+
+  // ✅ AUDIO - Oru Video Mattum da
+  function playOnlyOne(activeReel){
+    document.querySelectorAll(".reel video").forEach(v=>{
+      let r = v.closest(".reel");
+      if(r === activeReel){ v.muted = !!window._MUTED; v.play().catch(()=>{}); }
+      else { v.pause(); v.muted = true; }
+    });
+  }
+  window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
 
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
     st.textContent = `.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.vBtn.liked svg,.vBtn.liked svg path{fill:#FF3040 !important;stroke:#FF3040 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
-
   function paintBtn(btn, liked) {
     if (!btn) return;
     btn.classList.toggle("liked", liked);
     let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", liked ? "#FF3040" : "#fff"); svg.style.fill = liked ? "#FF3040" : "none"; }
     let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.style.fill = liked ? "#FF3040" : "none"; }
   }
-
   function playLikeAnim(btn){
     if(!btn) return;
     let heartIcon = btn.querySelector(".vIcon, svg");
     if(!heartIcon) return;
     try{ heartIcon.getAnimations().forEach(a=>a.cancel()); }catch(_){}
-    heartIcon.animate([
-      { transform: "scale(1)" },
-      { transform: "scale(1.25)" },
-      { transform: "scale(0.95)" },
-      { transform: "scale(1)" }
-    ], { duration: 280, easing: "ease-out" });
+    heartIcon.animate([{ transform: "scale(1)" },{ transform: "scale(1.25)" },{ transform: "scale(0.95)" },{ transform: "scale(1)" }], { duration: 280, easing: "ease-out" });
   }
 
-  // ✅ FIX - Home Mariye Like da - DB Thaan Truth da
-  window.likeReel = async function (id, el, e) {
-    if (e) { e.stopPropagation(); e.preventDefault(); }
-    if (!el) return;
-    let reel = el.closest(".reel");
-    let clean = cleanId(id || reel?.dataset?.id || "");
-    if (!clean) return;
-    // Home Function Irundha - Adhe Koopdu da - Duplicate Logic Vendaam da
-    if(typeof window.pixoroToggleLike === 'function' && window.pixoroToggleLike !== window.likeReel){
-      // pixoroToggleLike ku Real UUID Kudukanum da
-      let r = window.pixoroToggleLike(clean, el);
-      if(r && r.then) await r;
-      paintBtn(el, el.classList.contains('liked'));
-      playLikeAnim(el);
-      return;
+  // ✅ STORAGE - Mobile la First Save da
+  function getLikes(){ try{ return new Set(JSON.parse(localStorage.getItem("pixoro_likes")||"[]").map(String)); }catch(_){ return new Set(); } }
+  function getCounts(){ try{ return JSON.parse(localStorage.getItem("pixoro_counts")||"{}"); }catch(_){ return {}; } }
+  function saveLikes(set, counts){ try{ localStorage.setItem("pixoro_likes", JSON.stringify([...set])); localStorage.setItem("pixoro_counts", JSON.stringify(counts)); }catch(_){} }
+  function pushQueue(item){ try{ let q = JSON.parse(localStorage.getItem("pixoro_sync_queue")||"[]"); q.push(item); localStorage.setItem("pixoro_sync_queue", JSON.stringify(q)); }catch(_){} }
+  // ✅ SILENT SYNC - Background la Server ku Pogum da - User Wait Panna Maatan da
+  async function syncQueue(){
+    let supa = getClient(); if(!supa) return;
+    let q = []; try{ q = JSON.parse(localStorage.getItem("pixoro_sync_queue")||"[]"); }catch(_){}
+    if(!q.length) return;
+    let {data:{session}} = await supa.auth.getSession(); let uid = session?.user?.id; if(!uid) return;
+    let remaining = [];
+    for(let item of q){
+      try{
+        if(item.type==='like' && isUuid(item.post_id)){
+          if(item.liked) await supa.from("likes").insert({post_id:item.post_id, user_id:uid});
+          else await supa.from("likes").delete().eq("post_id",item.post_id).eq("user_id",uid);
+        }
+        if(item.type==='comment' && isUuid(item.post_id)){
+          await supa.from("comments").insert({post_id:item.post_id, user_id:uid, username:item.username||'user', text:item.text});
+        }
+      }catch(e){ remaining.push(item); }
     }
-    let liked = !el.classList.contains('liked');
-    paintBtn(el, liked);
-    playLikeAnim(el);
-    let cntEl = el.querySelector(".rCount");
-    let oldC = Number(cntEl?.textContent || 0);
-    if(cntEl) cntEl.textContent = liked ? oldC + 1 : Math.max(0, oldC - 1);
-    try {
-      let supa = getClient();
-      if (!supa || !isUuid(clean)) return;
-      let {data:{session}} = await supa.auth.getSession();
-      let uid = session?.user?.id; if (!uid) return;
-      if (liked) await supa.from("likes").insert({ post_id: clean, user_id: uid });
-      else await supa.from("likes").delete().eq("post_id", clean).eq("user_id", uid);
-      // Count ah DB la Irundhu Confirm Pannu da - Home ku Sync Aagum da
-      let {data:all} = await supa.from("likes").select("id").eq("post_id", clean);
-      if(cntEl) cntEl.textContent = (all||[]).length;
-      document.querySelectorAll('[data-like-count="'+clean+'"]').forEach(x=>x.innerText=(all||[]).length);
-    } catch (_) {}
-  };
-  // Home Name ku Alias da
-  window.pixoroToggleLike = window.pixoroToggleLike || window.likeReel;
-  window.toggleLike = window.toggleLike || window.likeReel;
+    try{ localStorage.setItem("pixoro_sync_queue", JSON.stringify(remaining)); }catch(_){}
+  }
+  setInterval(syncQueue, 5000);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
 
-  // ✅ FIX - Comment Open - Real UUID Thaan Pogum da
-  window.openComments = function(id){
-    let clean = cleanId(id);
-    window._CUR = clean; window._currentPostId = clean; window._commentPostId = clean;
-    if(window.pixoroOpenComments && window.pixoroOpenComments !== window.openComments) return window.pixoroOpenComments(clean);
-    window.openSheet("commentSheet");
-    if(typeof window.loadComments === 'function') window.loadComments(clean);
+  // ✅ LIKE - 1. Mobile la Odane - 2. Pinna Server ku da - Double Illa da
+  window.likeReel = function (id, el, e) {
+    if (e) { e.stopPropagation(); e.preventDefault(); }
+    if (!el || _likeLock) return;
+    _likeLock = true; setTimeout(()=>_likeLock=false, 300);
+    let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
+    if (!clean) return;
+    let likes = getLikes(); let counts = getCounts();
+    let liked = !likes.has(clean);
+    if(liked) likes.add(clean); else likes.delete(clean);
+    let oldC = Number(counts[clean] ?? el.querySelector(".rCount")?.textContent ?? 0);
+    let newC = liked ? oldC + 1 : Math.max(0, oldC - 1);
+    counts[clean] = newC;
+    saveLikes(likes, counts); // ✅ Odane Mobile Save da
+    paintBtn(el, liked);
+    if(liked) playLikeAnim(el);
+    let cnt = el.querySelector(".rCount"); if(cnt) cnt.textContent = newC;
+    pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
+    syncQueue(); // Silent ah Pogum da - Wait Pannadhu da
   };
-  window.pixoroOpenComments = window.pixoroOpenComments || window.openComments;
+  window.pixoroToggleLike = window.likeReel;
+  window.toggleLike = window.likeReel;
+
+  // ✅ COMMENT - 1. Mobile la Odane Kaanum - 2. Pinna Server ku da
+  window.openReelComments = async function(id){
+    let clean = cleanId(id);
+    window._CUR = clean; window._commentPostId = clean;
+    window.openSheet("commentSheet");
+    let list = document.getElementById("commentList"); if(!list) return;
+    // Local Comment ah Odane Kaanbi da
+    let local = []; try{ local = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); }catch(_){}
+    let render = (server)=>{
+      let all = [...local, ...(server||[])];
+      list.innerHTML = all.length ? all.map(c=>`<div style="display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #eee"><b>${escapeHTML(c.username||'user')}</b><span>${escapeHTML(c.text||c.content||c.comment||'')}</span></div>`).join('') : '<p style="text-align:center;color:#999;padding:20px">Innum Comment Illa da - First Comment Nee Podu da ❤️</p>';
+    };
+    render([]);
+    let supa = getClient(); if(!supa || !isUuid(clean)) return;
+    let {data} = await supa.from("comments").select("*").eq("post_id", clean).order("created_at",{ascending:true}).limit(50);
+    render(data||[]);
+  };
+  window.openComments = window.openReelComments;
+  window.pixoroOpenComments = window.openReelComments;
+
+  window.postComment = function(){
+    let inp = document.getElementById("commentInput");
+    let txt = (inp?.value||'').trim(); if(!txt) return;
+    let clean = cleanId(window._commentPostId || window._CUR);
+    let uname = window.MY_USERNAME || 'user';
+    let obj = {username:uname, text:txt, t:Date.now()};
+    // ✅ Odane Mobile Save + List la Kaanbi da
+    try{ let arr = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); arr.push(obj); localStorage.setItem("pixoro_comments_"+clean, JSON.stringify(arr)); }catch(_){}
+    if(inp) inp.value='';
+    window.openReelComments(clean);
+    let cc = document.querySelector('[data-comment-count="'+clean+'"]');
+    if(cc) cc.textContent = Number(cc.textContent||0)+1;
+    pushQueue({type:'comment', post_id:clean, username:uname, text:txt, t:Date.now()});
+    syncQueue(); // Silent da
+  };
 
   async function loadReels() {
     const wrap = document.getElementById("reelWrap");
@@ -167,28 +208,27 @@
           </div>
         </div>`;
       }).join("");
-      // ✅ FIX - Like / Comment Count ah DB la Irundhu Edu da - Home Mariye da
+      // Like / Comment Count - Server la Irundhu - Local ah Merge Pannu da
       try{
         let ids = videos.map(v=>String(v.id)).filter(isUuid);
+        let likes = getLikes(); let counts = getCounts();
         if(ids.length){
-          let {data:likes} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
+          let {data:likesData} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
           let likeMap = {}; let myLiked = new Set();
-          (likes||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
+          (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
           let {data:cmts} = await supa.from("comments").select("post_id").in("post_id", ids);
           let cmtMap = {}; (cmts||[]).forEach(c=>{ cmtMap[c.post_id]=(cmtMap[c.post_id]||0)+1; });
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
-            if(btn){ paintBtn(btn, myLiked.has(String(v.id))); let c=btn.querySelector('.rCount'); if(c && likeMap[v.id]!==undefined) c.textContent=likeMap[v.id]; }
+            if(btn){ let isLiked = likes.has(String(v.id)) || myLiked.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = counts[v.id]!==undefined ? counts[v.id] : (likeMap[v.id]||0); if(counts[v.id]===undefined) counts[v.id]=likeMap[v.id]||0; }
             let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]');
             if(cc && cmtMap[v.id]!==undefined) cc.textContent=cmtMap[v.id];
           });
+          saveLikes(likes, counts);
         }
       }catch(e){}
       reelObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const video = entry.target.querySelector("video"); if (!video) return;
-          if (entry.isIntersecting) { video.muted = !!window._MUTED; window._CUR = cleanId(entry.target.dataset.id); video.play().catch(() => {}); } else { video.pause(); }
-        });
+        entries.forEach(entry => { if(!entry.isIntersecting) return; window._CUR = cleanId(entry.target.dataset.id); playOnlyOne(entry.target); });
       }, { threshold: 0.6 });
 
       wrap.querySelectorAll(".reel").forEach(item => {
@@ -204,7 +244,6 @@
             heart.innerHTML = `<svg viewBox="0 0 24 24" fill="#ff3040" stroke="#fff" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
             heart.classList.remove("show"); void heart.offsetWidth; heart.classList.add("show");
             const likeBtn = item.querySelector('[data-action="like"]');
-            // Double Tap = Like Mattum da - Already Liked na Unlike Panna Koodadhu da - Instagram Mariye da
             if (likeBtn && !likeBtn.classList.contains('liked')) window.likeReel(item.dataset.id, likeBtn, null);
             if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); }
           } else {
@@ -217,34 +256,25 @@
         }, { passive: true });
       });
 
-      wrap.addEventListener("touchend", e => {
-        let btn = e.target.closest('[data-action="like"]'); if (!btn) return;
-        e.stopPropagation(); e.preventDefault();
-        let reel = btn.closest(".reel");
-        window.likeReel(reel?.dataset.id, btn, e);
-      }, { passive: false });
+      // ✅ CLICK MATTUM DA - touchend Like Illa da - Double Aagaadhu da
       wrap.addEventListener("click", e => {
         let btn = e.target.closest("[data-action]"); if (!btn) return;
-        if (btn.dataset.action === "like" && btn.dataset.touched === "1") { btn.dataset.touched = ""; return; }
         e.stopPropagation();
         const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
         switch (btn.dataset.action) {
           case "like": window.likeReel(id, btn, e); break;
-          case "comments": window.openComments(id); break;
+          case "comments": window.openReelComments(id); break;
           case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
           case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
           case "follow": if (window.toggleFollow) window.toggleFollow(btn); else console.warn("toggleFollow() missing"); break;
           case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
         }
       });
-      wrap.addEventListener("touchend", e => {
-        let btn = e.target.closest('[data-action="like"]'); if (btn) btn.dataset.touched = "1";
-        setTimeout(() => { if (btn) btn.dataset.touched = ""; }, 500);
-      }, { passive: true });
 
       wrap.querySelectorAll("[data-profile]").forEach(el => { el.addEventListener("click", () => { window.openFriendProfile(el.dataset.profile); }); });
       window.dispatchEvent(new Event("pixoro-reels-rendered"));
       if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
+      syncQueue();
     } catch (error) {
       console.error("PIXORO REELS ERROR:", error);
       wrap.innerHTML = `<div style="color:#ff5ea8;text-align:center;padding-top:40vh">Reels load failed<br>${escapeHTML(error.message || "Database error")}</div>`;
