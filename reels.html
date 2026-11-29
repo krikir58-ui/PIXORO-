@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/comments.css?v=32">
 <link rel="stylesheet" href="css/pixoro-style.css?v=1054">
 <link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/reels.css?v=1037">
+<link rel="stylesheet" href="css/reels.css?v=1039">
 <link rel="stylesheet" href="css/top-fix.css?v=1054">
 <link rel="stylesheet" href="css/feed-fix.css?v=1054">
 <link rel="stylesheet" href="css/like.css?v=93">
@@ -18,20 +18,21 @@
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
-/* ✅ V1037 FIX - Red Fill + WHITE Border da - Red Border Illa da */
-#reelWrap .reel .vBtn[data-action="like"].liked svg,
-#reelWrap .reel .vBtn[data-action="like"].liked svg path,
-#reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg,
-#reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg path{
-  fill:#FF3040 !important; stroke:#fff !important;
-  stroke-width:2.2 !important; stroke-linejoin:round !important; paint-order:stroke !important;
-}
-#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,
-#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{
-  fill:none !important; stroke:#fff !important; stroke-width:2.2 !important;
-}
-#reelWrap .reel .vBtn[data-action="like"].liked .rCount{ color:#fff !important; }
-/* ✅ V1037 - FLOAT HEART - transform !important Poda Koodadhu da - Adhu Thaan Heart ah Nikkavechuchu da */
+/* ✅ V1039 - SMALL ICONS + LIKE THERIYUM + AUDIO KEZHA da */
+#reelWrap .reel .vBar{ right:8px !important; bottom:82px !important; gap:12px !important; }
+#reelWrap .reel .vBar .vBtn{ width:38px !important; gap:2px !important; }
+#reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:22px !important; height:22px !important; }
+#reelWrap .reel .vBar .vBtn span{ font-size:12px !important; text-shadow:0 1px 3px rgba(0,0,0,.8) !important; }
+#reelWrap .reel .vBar .vBtn .rCount{ font-size:12px !important; }
+#reelWrap .reel .vBar .vBtn[data-action="like"] svg, #reelWrap .reel .vBar .vBtn[data-action="like"] svg path, #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon svg, #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon svg path{ display:block !important; visibility:visible !important; opacity:1 !important; filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) drop-shadow(0 0 1px rgba(0,0,0,.9)) !important; }
+#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg, #reelWrap .reel .vBar .vBtn[data-action="like"].liked svg path, #reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg, #reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{ fill:#FF3040 !important; stroke:#fff !important; stroke-width:2.2 !important; stroke-linejoin:round !important; paint-order:stroke !important; }
+#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg, #reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg path{ fill:none !important; stroke:#fff !important; stroke-width:2.2 !important; }
+#reelWrap .reel .vBar .vBtn[data-action="like"].liked .rCount{ color:#fff !important; }
+#reelWrap .reel .vBar .vBtn:not([data-action="like"]) svg{ filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important; }
+#reelWrap .reel .vBar .vBtn.tildeBtn{ width:32px !important; height:32px !important; }
+#reelWrap .reel .vBar .vBtn.tildeBtn span{ font-size:16px !important; }
+#reelWrap .reel .vBar .audioWrap{ margin-top:0 !important; margin-bottom:0 !important; padding-bottom:0 !important; }
+#reelWrap .reel .vBar .audioDiscInBar{ width:28px !important; height:28px !important; margin-bottom:0 !important; border:1.5px solid #fff !important; }
 .reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroFloatUp 1.2s ease-out forwards!important}
 .reel-float-heart svg{width:52px!important;height:52px!important;display:block!important;fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linejoin:round!important;paint-order:stroke!important;filter:drop-shadow(0 0 12px rgba(255,48,64,.9)) drop-shadow(0 0 2px rgba(255,255,255,.9))!important}
 .reel-float-heart svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important}
@@ -121,10 +122,9 @@
 <script src="js/save.js?v=1054"></script>
 <script src="js/story.js?v=1054"></script>
 <script src="js/like.js?v=93"></script>
-<script src="js/reels.js?v=1037"></script>
+<script src="js/reels.js?v=1039"></script>
 <script>
-// ✅ V1037 - likeReel ah Inga Marubadiyum Define Panna Koodadhu da - reels.js Thaan Boss da
-// ✅ Pazhaya likeReel Override ah Thookiten da - Adhu Thaan 2 Vaati Toggle Pannichu da
+// ✅ V1039 - likeReel ah Inga Define Panna Koodadhu da - reels.js Thaan Boss da
 (function(){
   "use strict";
   document.addEventListener('DOMContentLoaded', ()=>{
