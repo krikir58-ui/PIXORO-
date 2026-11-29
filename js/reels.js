@@ -1,9 +1,10 @@
 /* =====================================================
-   PIXORO REELS V1037 - COUNT + DOUBLE LISTENER FIX DA
-   1. Click Listener 1 Vaati Mattum da - 2 Vaati Toggle Aagaadhu da
-   2. Count = Server Count Thaan da - Phone Count Illa da
-   3. Side Heart = Red Fill + White Border da
-   4. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da
+   PIXORO REELS V1039 - SMALL ICONS + COUNT + FLOAT DA
+   1. JS Inject CSS = Chinna Size da - CSS ah Adikkaadhu da
+   2. Count = Server Count Thaan da
+   3. Click Listener 1 Vaati Mattum da
+   4. Like = Red Fill + White Border + Shadow da - Sky la yum Theriyum da
+   5. Double Tap = Tap Panna Edathula Heart - Mella Mela Poi Maraidum da
    ===================================================== */
 (function () {
   "use strict";
@@ -50,9 +51,10 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
+  // ✅ V1039 FIX - JS Inject CSS um Chinna Size Thaan da - Perusa Illa da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important}.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:2.2 !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:8px !important;bottom:82px !important;gap:12px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:38px !important;gap:2px !important}.vBtn svg{width:22px !important;height:22px !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:32px !important;height:32px !important}.vBtn.tildeBtn span{font-size:16px !important}.audioWrap{margin:0 !important;padding:0 !important}.audioDiscInBar{width:28px !important;height:28px !important;border:1.5px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
   function spawnReelHeart(reel, x, y){
@@ -274,7 +276,6 @@
           let likeMap = {}; let myLiked = new Set();
           (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
           myLiked.forEach(id=>likes.add(String(id)));
-          // ✅ V1037 - Count = Server Thaan da - Phone 1 ah Azhichidu da
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
             if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = (likeMap[v.id]!==undefined ? likeMap[v.id] : (Number(v.likes_count)||0)); counts[v.id] = Number(c.textContent); }
@@ -313,7 +314,6 @@
           }
         }, { passive: true });
       });
-      // ✅ V1037 - Click Listener 1 Vaati Mattum da - 2 Vaati Add Aana Thaan 1 la Nikkum da
       if(!wrap.dataset.reelsClickBound){
         wrap.dataset.reelsClickBound = "1";
         wrap.addEventListener("click", e => {
