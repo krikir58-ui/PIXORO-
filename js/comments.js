@@ -54,7 +54,6 @@
   ];
   // ✅ V84 - MELLA ROW - Photo Maariye 8 Emoji da
   const PIXORO_EMOJI_ROW = ["❤️","🙌","🔥","👏","😢","😍","😮","😂"];
-  const PIXORO_EMOJIS = ["❤️","🔥","😂","😍","👏","🎉","💯","✨","🌹","🐻","☀️","🙏","💐","🎂","😘","🥰"];
 
   function injectV84CSS(){
     if(document.getElementById("pixoro-v84-css")) return;
