@@ -1,10 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1046 - FULL CORRECT CODE DA
-   LIKE REMOVED DA - LIKE ONLY IN like.js V93 DA
-   FEED = RENDER MATTUM DA
-   V1046 FIX - Comment Count Comments Table la Irundhu da
-   V1046 FIX - Comment Button ku data-comment-btn Add da
-   V1046 FIX - PIXORO_FEED_POSTS Expose da
+   PIXORO FEED V1047 - FULL CORRECT CODE DA
+   V1047 FIX - Story Circle Full Theriyum da - Cut Aagaadhu da
+   V1047 FIX - Left Black Gap Pochu da - Feed 100% Width da
+   V1047 FIX - Like/Comment/Share Pakkathula da - Gap 12px da
+   V1047 FIX - Ella ID Profile Photo Varum da - Letter Fallback Fix da
+   LIKE ONLY IN like.js V93 DA - FEED = RENDER MATTUM DA
    ===================================================== */
 
 (function () {
@@ -36,47 +36,77 @@ function cleanName(v) {
 function safeURL(v) {
   try {
     const u = new URL(v, location.href);
-    return ["https:", "http:"].includes(u.protocol)
-      ? u.href
-      : "";
-  } catch {
-    return "";
-  }
+    return ["https:", "http:"].includes(u.protocol) ? u.href : "";
+  } catch { return ""; }
 }
 
 function getMyPhoto() {
   return window.MY_PFP ||
     localStorage.getItem("pixoro_avatar") ||
     localStorage.getItem("pixoro_pfp") ||
-    localStorage.getItem("my_avatar") ||
-    "";
+    localStorage.getItem("my_avatar") || "";
 }
 
 function getAvatar(owner, profile, post, myId) {
   if (myId && String(owner) === String(myId)) {
-    return safeURL(
-      getMyPhoto() ||
-      profile?.avatar_url ||
-      post?.avatar_url ||
-      ""
-    );
+    return safeURL(getMyPhoto() || profile?.avatar_url || post?.avatar_url || "");
   }
-  return safeURL(
-    profile?.avatar_url ||
-    post?.avatar_url ||
-    ""
-  );
+  return safeURL(profile?.avatar_url || post?.avatar_url || "");
 }
+
+/* V1047 - Home Fix CSS da - Story + Left Black + Actions Gap + Avatar da */
+function injectHomeFixCSS(){
+  if(document.getElementById("pixoro-home-v1047")) return;
+  const s = document.createElement("style");
+  s.id = "pixoro-home-v1047";
+  s.textContent = `
+    /* V1047 - Left Black Gap Delete da - Feed Full Width da */
+    html, body{ margin:0 !important; padding:0 !important; width:100% !important; overflow-x:hidden !important; background:#000 !important; }
+    main, .container, .home-container, .feed-wrap, #app, #root{ width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important; box-sizing:border-box !important; }
+    #feed{ width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important; box-sizing:border-box !important; }
+
+    /* V1047 - Story Circle Mela Maraiya Koodadhu da - Cut Aaga Koodadhu da */
+    .storyRow, .stories, #storyRow, .storyBar, .story-row, #stories, .storiesRow{
+      display:flex !important; gap:12px !important; overflow-x:auto !important; overflow-y:visible !important;
+      padding:10px 12px 10px 12px !important; margin:0 !important; width:100% !important; max-width:100% !important;
+      box-sizing:border-box !important; scrollbar-width:none !important; flex-wrap:nowrap !important;
+    }
+    .storyRow::-webkit-scrollbar, .stories::-webkit-scrollbar, #storyRow::-webkit-scrollbar{ display:none !important; }
+    .story, .story-item, .storyItem, .storyCircle{
+      flex:0 0 auto !important; width:64px !important; min-width:64px !important; text-align:center !important; overflow:visible !important; cursor:pointer !important;
+    }
+    .story img, .story-item img, .storyItem img, .storyCircle img, #myStoryImg{
+      width:58px !important; height:58px !important; min-width:58px !important; border-radius:50% !important;
+      object-fit:cover !important; border:2.5px solid #ff3040 !important; padding:2px !important; background:#000 !important; display:block !important; margin:0 auto !important;
+    }
+    .story span, .story-item span, .storyItem span{ font-size:11px !important; color:#fff !important; display:block !important; margin-top:4px !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; max-width:64px !important; }
+
+    /* V1047 - Post Full Width da - Left Black Illa da */
+    .post, article.post{ width:100% !important; max-width:100% !important; margin:0 0 8px 0 !important; padding:0 0 12px 0 !important; box-sizing:border-box !important; background:#000 !important; }
+    .post-media{ width:100% !important; margin:0 !important; padding:0 !important; }
+    .post-media img.main, .post-media video.main{ width:100% !important; max-width:100% !important; margin:0 !important; display:block !important; }
+
+    /* V1047 - Profile Photo - Ella ID kum Varum da */
+    .pfpRing{ width:38px !important; height:38px !important; min-width:38px !important; border-radius:50% !important; overflow:hidden !important; background:#222 !important; flex-shrink:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+    .pfpInner{ width:36px !important; height:36px !important; border-radius:50% !important; overflow:hidden !important; display:flex !important; align-items:center !important; justify-content:center !important; background:#333 !important; }
+    .feedPfpImg{ width:100% !important; height:100% !important; object-fit:cover !important; display:block !important; }
+    .feedPfpLetter{ width:100% !important; height:100% !important; display:flex !important; align-items:center !important; justify-content:center !important; color:#fff !important; font-weight:800 !important; font-size:16px !important; background:#333 !important; }
+
+    /* V1047 - Like / Comment / Share Pakkathula da */
+    .postActionsBar{ display:flex !important; gap:12px !important; padding:8px 12px 4px 12px !important; align-items:center !important; }
+    .postActionsBar button{ gap:4px !important; padding:0 !important; }
+    .postActionsBar svg{ width:24px !important; height:24px !important; }
+    .postActionsBar .rCount, .postActionsBar .cmtCount{ font-size:13px !important; }
+  `;
+  document.head.appendChild(s);
+}
+injectHomeFixCSS();
 
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient();
   if (!supa || !myId) return;
   try {
-    const { data, error } = await supa
-      .from("profiles")
-      .select("avatar_url,username")
-      .eq("id", myId)
-      .single();
+    const { data, error } = await supa.from("profiles").select("avatar_url,username").eq("id", myId).single();
     if (error) throw error;
     const photo = data?.avatar_url || getMyPhoto();
     if (!photo) return;
@@ -149,12 +179,10 @@ async function loadPixoroFeed() {
     clean.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     if (!clean.length) { showEmpty(feed); return; }
 
-    // V1046 - Feed Posts ah Global la Vei da - Comments.js Real ID Resolve Pannum da
     window.PIXORO_FEED_POSTS = clean;
     window.__pixoroPosts = clean;
     window.pixoroPosts = clean;
 
-    // V1046 - Comment Count - Comments Table la Irundhu da - Posts Table la Irundhu Illa da
     const commentCountMap = {};
     try {
       const allIds = clean.map(p => String(p.id));
@@ -209,7 +237,7 @@ async function loadPixoroFeed() {
         <div style="display:flex;align-items:center;gap:10px;padding:12px">
           <div class="pfpRing" data-profile-owner="${esc(owner)}" style="cursor:pointer">
             <div class="pfpInner">
-              ${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="feedPfpLetter" style="display:none;color:white;font-weight:800">${letter}</span>` : `<span class="feedPfpLetter" style="color:white;font-weight:800">${letter}</span>`}
+              ${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.style.display='none';if(this.nextElementSibling) this.nextElementSibling.style.display='flex'"><span class="feedPfpLetter" style="display:none">${letter}</span>` : `<span class="feedPfpLetter">${letter}</span>`}
             </div>
           </div>
           <div style="flex:1;min-width:0">
@@ -223,20 +251,20 @@ async function loadPixoroFeed() {
           <div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden">
             ${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="metadata"></video>` : `<img class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}
           </div>` : ""}
-        <div style="display:flex;gap:18px;padding:10px 12px;align-items:center">
-          <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span class="rCount like-count" data-like-count="true" style="color:white;font-size:14px">${likes}</span>
+        <div class="postActionsBar" style="display:flex;gap:12px;padding:8px 12px 4px 12px;align-items:center">
+          <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <span class="rCount like-count" data-like-count="true" style="color:white;font-size:13px">${likes}</span>
           </button>
-          <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-            <span class="cmtCount" data-comment-count="${esc(id)}" style="color:white;font-size:14px">${comments}</span>
+          <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+            <span class="cmtCount" data-comment-count="${esc(id)}" style="color:white;font-size:13px">${comments}</span>
           </button>
           <button data-action="share" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
           </button>
           <button data-action="save" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer;margin-left:auto">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           </button>
         </div>
         <div style="padding:0 12px 10px;color:white;font-size:14px"><b>${esc(username)}</b> ${caption}</div>
