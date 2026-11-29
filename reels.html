@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/comments.css?v=32">
 <link rel="stylesheet" href="css/pixoro-style.css?v=1054">
 <link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/reels.css?v=1030">
+<link rel="stylesheet" href="css/reels.css?v=1037">
 <link rel="stylesheet" href="css/top-fix.css?v=1054">
 <link rel="stylesheet" href="css/feed-fix.css?v=1054">
 <link rel="stylesheet" href="css/like.css?v=93">
@@ -18,18 +18,25 @@
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
-/* ✅ V1033 FIX - like.css ah Adikkum da - Idhu Thaan Red da */
+/* ✅ V1037 FIX - Red Fill + WHITE Border da - Red Border Illa da */
 #reelWrap .reel .vBtn[data-action="like"].liked svg,
 #reelWrap .reel .vBtn[data-action="like"].liked svg path,
 #reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg,
 #reelWrap .reel .vBtn[data-action="like"].liked .vIcon svg path{
-  fill:#FF3040 !important; stroke:#FF3040 !important;
+  fill:#FF3040 !important; stroke:#fff !important;
+  stroke-width:2.2 !important; stroke-linejoin:round !important; paint-order:stroke !important;
 }
 #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,
 #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{
-  fill:none !important; stroke:#fff !important;
+  fill:none !important; stroke:#fff !important; stroke-width:2.2 !important;
 }
 #reelWrap .reel .vBtn[data-action="like"].liked .rCount{ color:#fff !important; }
+/* ✅ V1037 - FLOAT HEART - transform !important Poda Koodadhu da - Adhu Thaan Heart ah Nikkavechuchu da */
+.reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroFloatUp 1.2s ease-out forwards!important}
+.reel-float-heart svg{width:52px!important;height:52px!important;display:block!important;fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linejoin:round!important;paint-order:stroke!important;filter:drop-shadow(0 0 12px rgba(255,48,64,.9)) drop-shadow(0 0 2px rgba(255,255,255,.9))!important}
+.reel-float-heart svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:2.2!important}
+@keyframes pixoroFloatUp{0%{transform:translate(-50%,-50%) scale(0);opacity:0}15%{transform:translate(-50%,-50%) scale(1.3);opacity:1}30%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) translateY(-80px) scale(1.05);opacity:0}}
+.reel .heartBurst{ display:none !important; }
 </style>
 <script>
   try{
@@ -114,72 +121,12 @@
 <script src="js/save.js?v=1054"></script>
 <script src="js/story.js?v=1054"></script>
 <script src="js/like.js?v=93"></script>
-<script src="js/reels.js?v=1031"></script>
+<script src="js/reels.js?v=1037"></script>
 <script>
-// ✅ V1033 FIX - reels.js ku Appuram - Reels Like ah Naan Thaan Own Pannuven da
-// Home like.js - Reels Button ah Thoda Koodadhu da
+// ✅ V1037 - likeReel ah Inga Marubadiyum Define Panna Koodadhu da - reels.js Thaan Boss da
+// ✅ Pazhaya likeReel Override ah Thookiten da - Adhu Thaan 2 Vaati Toggle Pannichu da
 (function(){
   "use strict";
-  function cleanId(id){ return String(id||'').replace(/^reel-/,''); }
-  function paint(btn, liked){
-    if(!btn) return;
-    btn.classList.toggle('liked', liked);
-    btn.setAttribute('data-liked', liked ? 'true' : 'false');
-    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
-    var svg = btn.querySelector('svg'); if(svg){ svg.setAttribute('fill', liked?'#FF3040':'none'); svg.setAttribute('stroke', liked?'#FF3040':'#fff'); svg.style.fill = liked?'#FF3040':'none'; svg.style.stroke = liked?'#FF3040':'#fff'; }
-    var p = btn.querySelector('svg path'); if(p){ p.setAttribute('fill', liked?'#FF3040':'none'); p.style.fill = liked?'#FF3040':'none'; }
-  }
-  function getLikes(){ try{ return new Set(JSON.parse(localStorage.getItem('pixoro_likes')||'[]').map(String)); }catch(e){ return new Set(); } }
-  function getCounts(){ try{ return JSON.parse(localStorage.getItem('pixoro_counts')||'{}'); }catch(e){ return {}; } }
-  var _lock = false;
-  // ✅ FINAL likeReel - Home ku Delegate Illa da - Button Thaan Truth da
-  window.likeReel = function(id, el, e){
-    if(e){ e.stopPropagation(); e.preventDefault(); }
-    if(!el || _lock) return;
-    _lock = true; setTimeout(function(){ _lock=false; }, 300);
-    var clean = cleanId(id || el.closest('.reel')?.dataset?.id || '');
-    if(!clean) return;
-    var liked = !el.classList.contains('liked'); // ✅ Button la Red Irundha Unlike - Illana Like da
-    paint(el, liked);
-    if(liked){ try{ var h=el.querySelector('.vIcon, svg'); h.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(0.95)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'}); }catch(_){} }
-    var cnt = el.querySelector('.rCount');
-    var oldC = Number(cnt?.textContent || 0);
-    var newC = liked ? oldC+1 : Math.max(0, oldC-1);
-    if(cnt) cnt.textContent = newC;
-    try{
-      var likes = getLikes(); var counts = getCounts();
-      if(liked) likes.add(clean); else likes.delete(clean);
-      counts[clean] = newC;
-      localStorage.setItem('pixoro_likes', JSON.stringify([...likes]));
-      localStorage.setItem('pixoro_counts', JSON.stringify(counts));
-      var q = JSON.parse(localStorage.getItem('pixoro_sync_queue')||'[]');
-      q.push({type:'like', post_id:clean, liked:liked, t:Date.now()});
-      localStorage.setItem('pixoro_sync_queue', JSON.stringify(q));
-    }catch(_){}
-    // Sync ah reels.js syncQueue ku Vittudu da - Illana Ingaye Sync Pannadha da
-  };
-  // ✅ Home like.js Paint - Reels ah Azhikka Koodadhu da - Reels ah Marubadiyum Paint Pannu da
-  var _oldPaint = window.pixoroPaintAllLikes;
-  window.pixoroPaintAllLikes = function(){
-    if(_oldPaint) { try{ _oldPaint(); }catch(_){} }
-    setTimeout(function(){
-      var likes = getLikes();
-      document.querySelectorAll('#reelWrap .reel').forEach(function(r){
-        var btn = r.querySelector('[data-action="like"]'); if(!btn) return;
-        paint(btn, likes.has(cleanId(r.dataset.id)));
-      });
-    }, 50);
-  };
-  // ✅ Double Tap Fix - Reels Render Aana Pinna - Heart Burst ku Appuram Red Varum da
-  document.addEventListener('pixoro-reels-rendered', function(){
-    var likes = getLikes();
-    document.querySelectorAll('#reelWrap .reel').forEach(function(r){
-      var btn = r.querySelector('[data-action="like"]'); if(!btn) return;
-      // Server la Liked na - Local la yum Liked nu Vei da - Adhaan Marubadiyum Click Panna Unlike Aagaadhu da
-      if(btn.classList.contains('liked')) likes.add(cleanId(r.dataset.id));
-    });
-    try{ localStorage.setItem('pixoro_likes', JSON.stringify([...likes])); }catch(_){}
-  });
   document.addEventListener('DOMContentLoaded', ()=>{
     ['commentSheet','ownerSheet','viewerSheet','shareSheet'].forEach(function(id){
       document.getElementById(id)?.classList.remove('open','show');
