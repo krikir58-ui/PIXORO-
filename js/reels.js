@@ -1,11 +1,11 @@
 /* =====================================================
-   PIXORO REELS V1057 - THANI JS FILE da
+   PIXORO REELS V1060 - THANI JS FILE da
    1. Koncham Chinna da - 26px + 1.8 da
    2. Share = Triangle da
-   3. Like / Unlike - Less Zoom da - 1.08 / 140ms da
+   3. Like Pannum Pothu Heart Thudikkum da - 1.08 / 140ms da
    4. Photo Circle + ID Name - Varum da - @ Illa da
    5. 1 Heart Mattum da - 52px Chinnatha da
-   6. Double Click - Unlike Aagaadhu da - Heart Thudikkum da
+   6. Double Click - Unlike Eppovum Aagaadhu da - localStorage Check da
    ===================================================== */
 (function () {
   "use strict";
@@ -52,13 +52,11 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1057 FIX - Inject um Koncham Chinna da - 26px + 1.8 da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
     st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:16px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:40px !important;gap:3px !important}.vBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:40px !important;height:26px !important}.vBtn.tildeBtn svg{width:26px !important;height:26px !important;stroke-width:1.8 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:1.5px solid #fff !important;display:block !important;visibility:visible !important}.reel-username{font-size:14px !important;display:block !important;visibility:visible !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:inline !important;visibility:visible !important}`;
     document.head.appendChild(st);
   }
-  // ✅ V1057 - 1 Heart Mattum da - 52px Chinnatha da
   let _heartLock = false;
   function spawnReelHeart(reel, x, y){
     if(!reel || _heartLock) return;
@@ -84,7 +82,6 @@
     let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "1.8"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
     let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "1.8"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
   }
-  // ✅ V1057 - Like / Unlike - Less Zoom da - 1.08 / 140ms da - Heart Thudikkum da
   function playLikeAnim(btn){
     if(!btn) return;
     let heartIcon = btn.querySelector(".vIcon, svg");
@@ -136,6 +133,24 @@
     saveLikes(likes, counts);
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
     syncQueue();
+  };
+  // ✅ V1060 - Double Click ku Mattum da - DOM ah Nambaadha da - localStorage ah Nambanum da
+  let _dblTapLock = 0;
+  window.likeOnlyReel = function(id, el){
+    if(!el) return;
+    let now = Date.now();
+    if(now - _dblTapLock < 600) { playLikeAnim(el); return; }
+    _dblTapLock = now;
+    window._justDoubleTapped = now; // ✅ Click Double Fire Aanaalum Ignore Pannum da
+    let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
+    let alreadyLiked = el.classList.contains('liked') || el.getAttribute("data-liked") === "true" || getLikes().has(clean);
+    if(alreadyLiked){
+      // ✅ Already Liked - DOM ah Thirumba Red Aakku da - Unlike Pannaadhu da
+      paintBtn(el, true);
+      playLikeAnim(el);
+      return;
+    }
+    window.likeReel(id, el, null);
   };
   (function(){
     let _old = window.pixoroPaintAllLikes;
@@ -307,18 +322,12 @@
           const now = Date.now();
           if (now - lastTap < 320) {
             clearTimeout(singleTimer); lastTap = 0;
+            e.preventDefault();
             let tx = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
             let ty = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0;
             spawnReelHeart(item, tx, ty);
-            // ✅ V1057 - Double Click - Unlike Aagaadhu da - Heart Thudikkum da
             const likeBtn = item.querySelector('[data-action="like"]');
-            if (likeBtn) {
-              if (!likeBtn.classList.contains('liked')) {
-                window.likeReel(item.dataset.id, likeBtn, null);
-              } else {
-                playLikeAnim(likeBtn);
-              }
-            }
+            if (likeBtn) window.likeOnlyReel(item.dataset.id, likeBtn);
             if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); }
           } else {
             lastTap = now; clearTimeout(singleTimer);
@@ -327,13 +336,15 @@
               else { video.pause(); center?.classList.add("show"); }
             }, 330);
           }
-        }, { passive: true });
+        }, { passive: false });
       });
       if(!wrap.dataset.reelsClickBound){
         wrap.dataset.reelsClickBound = "1";
         wrap.addEventListener("click", e => {
           let btn = e.target.closest("[data-action]"); if (!btn) return;
           e.stopPropagation();
+          // ✅ V1060 - Double Tap ku Appuram Vara Fake Click ah Ignore Pannu da
+          if(btn.dataset.action === "like" && window._justDoubleTapped && (Date.now() - window._justDoubleTapped < 600)) return;
           const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
           switch (btn.dataset.action) {
             case "like": window.likeReel(id, btn, e); break;
