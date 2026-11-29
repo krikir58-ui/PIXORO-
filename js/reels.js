@@ -1,8 +1,9 @@
 /* =====================================================
-   PIXORO REELS V1031 - V1028 OFFLINE + HOME feed V1049 MERGED DA
-   1. Click -> Mobile la Odane Save da - Silent Sync da
-   2. Home Avatar / Filter / Comment Count - Apdiye da
-   3. Like - 1 Vaati Mattum da - Audio - 1 Video Mattum da
+   PIXORO REELS V1032 - RED FIX FINAL DA
+   1. Like = Reels Thaan Boss da - Home ku Delegate Illa da
+   2. Truth = Button la Irukka Red da
+   3. Server Liked -> Local la yum Save da
+   4. Home Paint - Reels ah Azhikka Mudiyaadhu da
    ===================================================== */
 (function () {
   "use strict";
@@ -12,7 +13,6 @@
   function getClient() { return typeof window.getSupa === "function" ? window.getSupa() : window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : window.supa || window.supabaseClient || null; }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
   function cleanName(v){ return String(v||"").replace(/^@+/,"").trim(); }
-  // ✅ HOME safeURL - Short Path um Full URL Aagum da
   function safeURL(v) {
     if(!v) return ""; v = String(v).trim(); if(!v) return "";
     if(v.startsWith("http")) return v;
@@ -30,7 +30,6 @@
     const m = String(p.media_url || "").trim(); if (!m) return false;
     try { const u = new URL(m, location.href); return /\.(mp4|mov|webm|m4v|ogv)$/i.test(u.pathname); } catch (e) { return /\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i.test(m); }
   }
-  // ✅ HOME Avatar - Ella Column um Paakku da
   function getMyPhoto(){ return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || ""; }
   function pickAvatar(profile, post){
     return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
@@ -53,13 +52,16 @@
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.vBtn.liked svg,.vBtn.liked svg path{fill:#FF3040 !important;stroke:#FF3040 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#FF3040 !important}.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
     document.head.appendChild(st);
   }
+  // ✅ FIX 1 - paintBtn - class + data-liked + inline style - Moonume Set Pannu da - like.css Adikka Mudiyaadhu da
   function paintBtn(btn, liked) {
     if (!btn) return;
     btn.classList.toggle("liked", liked);
-    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", liked ? "#FF3040" : "#fff"); svg.style.fill = liked ? "#FF3040" : "none"; }
+    btn.setAttribute("data-liked", liked ? "true" : "false");
+    btn.setAttribute("aria-pressed", liked ? "true" : "false");
+    let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", liked ? "#FF3040" : "#fff"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = liked ? "#FF3040" : "#fff"; }
     let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.style.fill = liked ? "#FF3040" : "none"; }
   }
   function playLikeAnim(btn){
@@ -94,32 +96,48 @@
   }
   setInterval(syncQueue, 5000);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
-  // ✅ LIKE - V1028 Offline First - Home like.js Irundha Adhu Thaan da
+  // ✅ FIX 2 - likeReel - Home ku Delegate Illa da - Button Thaan Truth da
   window.likeReel = function (id, el, e) {
     if (e) { e.stopPropagation(); e.preventDefault(); }
     if (!el || _likeLock) return;
     _likeLock = true; setTimeout(()=>_likeLock=false, 300);
     let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
     if (!clean) return;
-    if(typeof window.pixoroToggleLike==='function' && window.pixoroToggleLike!==window.likeReel){
-      let r = window.pixoroToggleLike(clean, el); if(r && r.then) r.catch(()=>{});
-      return;
-    }
-    let likes = getLikes(); let counts = getCounts();
-    let liked = !likes.has(clean);
-    if(liked) likes.add(clean); else likes.delete(clean);
-    let oldC = Number(counts[clean] ?? el.querySelector(".rCount")?.textContent ?? 0);
-    let newC = liked ? oldC + 1 : Math.max(0, oldC - 1);
-    counts[clean] = newC;
-    saveLikes(likes, counts);
+    let liked = !el.classList.contains('liked'); // ✅ Button la Red Irundha Unlike - Illana Like da
     paintBtn(el, liked);
     if(liked) playLikeAnim(el);
-    let cnt = el.querySelector(".rCount"); if(cnt) cnt.textContent = newC;
+    let cnt = el.querySelector(".rCount");
+    let oldC = Number(cnt?.textContent || 0);
+    let newC = liked ? oldC + 1 : Math.max(0, oldC - 1);
+    if(cnt) cnt.textContent = newC;
+    let likes = getLikes(); let counts = getCounts();
+    if(liked) likes.add(clean); else likes.delete(clean);
+    counts[clean] = newC;
+    saveLikes(likes, counts);
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
     syncQueue();
   };
-  if(typeof window.pixoroToggleLike!=='function') window.pixoroToggleLike = window.likeReel;
-  if(typeof window.toggleLike!=='function') window.toggleLike = window.likeReel;
+  // ❌ Idha Podadha da - Home like.js ah Overwrite Panna Koodadhu da
+  // window.pixoroToggleLike = window.likeReel; <- DELETE
+  // window.toggleLike = window.likeReel; <- DELETE
+  // ✅ FIX 3 - Home Paint Vandhalum - Reels ah Marubadiyum Paint Pannu da
+  (function(){
+    let _old = window.pixoroPaintAllLikes;
+    if(_old && !_old._reelsWrapped){
+      let wrapped = function(){
+        try{ _old(); }catch(_){}
+        setTimeout(()=>{
+          let likes = getLikes();
+          document.querySelectorAll('#reelWrap .reel').forEach(r=>{
+            let btn = r.querySelector('[data-action="like"]'); if(!btn) return;
+            paintBtn(btn, likes.has(cleanId(r.dataset.id)));
+          });
+        }, 50);
+      };
+      wrapped._reelsWrapped = true;
+      window.pixoroPaintAllLikes = wrapped;
+    }
+  })();
   window.openReelComments = async function(id){
     let clean = cleanId(id);
     window._CUR = clean; window._commentPostId = clean; window.CURRENT_COMMENT_POST = clean; window.LAST_CLICKED_POST_ID = clean;
@@ -176,7 +194,6 @@
           });
         }
       } catch (e) {}
-      // ✅ HOME FILTER - Blocked / Archived / Private / pixoro da
       let blocked = [];
       try { if (MY_ID && typeof window.pixoroGetBlockedIds === "function") blocked = await window.pixoroGetBlockedIds(); } catch(e){}
       if(!Array.isArray(blocked)) blocked = [];
@@ -191,7 +208,6 @@
       const videos = cleanPosts.filter(isVideo).filter(p => p.video_url || p.media_url).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
       if (!videos.length) { wrap.innerHTML = `<div style="color:white;text-align:center;padding-top:40vh">Innum Reels Illa da 😅<br>Post la Video Upload Pannu da</div>`; return; }
       window.PIXORO_REELS_POSTS = videos; window.__pixoroPosts = videos;
-      // ✅ HOME Comment Count Map da
       const commentCountMap = {};
       try {
         const allIds = videos.map(p => String(p.id));
@@ -202,7 +218,6 @@
       const userIds = [...new Set(videos.map(p => p.user_id).filter(Boolean))];
       const profileMap = {};
       if (userIds.length) {
-        // ✅ HOME - select("*") da - Avatar Miss Aagaadhu da
         const pr = await supa.from("profiles").select("*").in("id", userIds);
         if (!pr.error) (pr.data || []).forEach(p => { profileMap[String(p.id)] = p; });
       }
@@ -237,7 +252,7 @@
             <div class="reel-caption"><b>@${username}</b> ${caption}</div>
           </div>
           <div class="vBar">
-            <div class="vBtn" data-action="like"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
+            <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
             <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
             <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Share</span></div>
             <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Save</span></div>
@@ -253,14 +268,17 @@
           let {data:likesData} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
           let likeMap = {}; let myLiked = new Set();
           (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
+          // ✅ Server Liked ah Local la yum Add Pannu da - Illana Adutha Click Unlike Aayidum da
+          myLiked.forEach(id=>likes.add(String(id)));
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
-            if(btn){ let isLiked = likes.has(String(v.id)) || myLiked.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = counts[v.id]!==undefined ? counts[v.id] : (likeMap[v.id]||0); if(counts[v.id]===undefined) counts[v.id]=likeMap[v.id]||0; }
+            if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = counts[v.id]!==undefined ? counts[v.id] : (likeMap[v.id]||0); if(counts[v.id]===undefined) counts[v.id]=likeMap[v.id]||0; }
             let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]');
             if(cc && commentCountMap[v.id]!==undefined) cc.textContent=commentCountMap[v.id];
           });
           saveLikes(likes, counts);
         }
+        // ✅ Home Paint ku Appuram - Reels ah Marubadiyum Paint Pannu da - Adhaan Red Nikkum da
         if(window.pixoroPaintAllLikes) setTimeout(()=>window.pixoroPaintAllLikes(),100);
         if(window.pixoroSyncLikes) setTimeout(()=>window.pixoroSyncLikes(),150);
       }catch(e){}
