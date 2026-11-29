@@ -9,7 +9,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBar{position:absolute!important;right:10px!important;bottom:110px!important;display:flex!important;flex-direction:column!important;gap:18px!important;align-items:center!important;z-index:50!important;pointer-events:auto!important}
 .vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;width:48px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important}
 .vBtn span{font-size:14px!important;font-weight:600!important;color:#fff!important;text-shadow:none!important}
-.vBtn svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
+.vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
+.vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important}
 .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
 .vBtn .rCount{font-size:14px!important;line-height:1!important;transform:none!important;animation:none!important}
 .vBtn:active{transform:none!important;background:transparent!important;box-shadow:none!important}
@@ -94,3 +95,6 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important}
 #commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 #commentSheet .sheetBox{max-height:62vh!important}
+/* ✅ V1032 RED FIX - LAST LINE - Idha Thandi Yaarum Poga Mudiyaadhu da */
+#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#FF3040!important}
+#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important}
