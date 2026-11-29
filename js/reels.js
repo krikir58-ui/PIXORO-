@@ -1,18 +1,26 @@
 /* =====================================================
-   PIXORO REELS V1028 - OFFLINE FIRST - SPEED DA
-   1. Click -> Mobile Storage la Odane Save da - Instant da
-   2. Pinna Silent ah Server ku Sync Aagum da
-   3. Like Unlike - Oru Vaati Mattum da - Double Illa da
-   4. Audio - Oru Video Mattum Kekkum da
+   PIXORO REELS V1031 - V1028 OFFLINE + HOME feed V1049 MERGED DA
+   1. Click -> Mobile la Odane Save da - Silent Sync da
+   2. Home Avatar / Filter / Comment Count - Apdiye da
+   3. Like - 1 Vaati Mattum da - Audio - 1 Video Mattum da
    ===================================================== */
 (function () {
   "use strict";
   let loading = false;
   let reelObserver = null;
   let _likeLock = false;
-  function getClient() { return window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : (window.getSupa ? window.getSupa() : window.supa || window.supabaseClient || null); }
+  function getClient() { return typeof window.getSupa === "function" ? window.getSupa() : window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : window.supa || window.supabaseClient || null; }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
-  function safeURL(v) { try { const u = new URL(v, location.href); return ["https:", "http:"].includes(u.protocol) ? escapeHTML(u.href) : ""; } catch (e) { return ""; } }
+  function cleanName(v){ return String(v||"").replace(/^@+/,"").trim(); }
+  // ✅ HOME safeURL - Short Path um Full URL Aagum da
+  function safeURL(v) {
+    if(!v) return ""; v = String(v).trim(); if(!v) return "";
+    if(v.startsWith("http")) return v;
+    if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/")){
+      try{ const supa = getClient(); const base = supa?.supabaseUrl || supa?.supabase_url || ""; if(base) return base + "/storage/v1/object/public/" + v; }catch(e){}
+    }
+    try { const u = new URL(v, location.href); return ["https:", "http:"].includes(u.protocol) ? u.href : ""; } catch(e){ return ""; }
+  }
   function cleanId(id){ return String(id||'').replace(/^reel-/,''); }
   function isUuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||'')); }
   function isVideo(p) {
@@ -22,11 +30,19 @@
     const m = String(p.media_url || "").trim(); if (!m) return false;
     try { const u = new URL(m, location.href); return /\.(mp4|mov|webm|m4v|ogv)$/i.test(u.pathname); } catch (e) { return /\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i.test(m); }
   }
+  // ✅ HOME Avatar - Ella Column um Paakku da
+  function getMyPhoto(){ return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || ""; }
+  function pickAvatar(profile, post){
+    return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
+           post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
+  }
+  function getAvatar(owner, profile, post, myId){
+    if(myId && String(owner)===String(myId)) return safeURL(getMyPhoto() || pickAvatar(profile, post));
+    return safeURL(pickAvatar(profile, post));
+  }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
   window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u); };
-
-  // ✅ AUDIO - Oru Video Mattum da
   function playOnlyOne(activeReel){
     document.querySelectorAll(".reel video").forEach(v=>{
       let r = v.closest(".reel");
@@ -35,7 +51,6 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
     st.textContent = `.vBar{position:absolute !important;right:10px !important;bottom:110px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important}.vBtn.liked svg,.vBtn.liked svg path{fill:#FF3040 !important;stroke:#FF3040 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}`;
@@ -54,13 +69,10 @@
     try{ heartIcon.getAnimations().forEach(a=>a.cancel()); }catch(_){}
     heartIcon.animate([{ transform: "scale(1)" },{ transform: "scale(1.25)" },{ transform: "scale(0.95)" },{ transform: "scale(1)" }], { duration: 280, easing: "ease-out" });
   }
-
-  // ✅ STORAGE - Mobile la First Save da
   function getLikes(){ try{ return new Set(JSON.parse(localStorage.getItem("pixoro_likes")||"[]").map(String)); }catch(_){ return new Set(); } }
   function getCounts(){ try{ return JSON.parse(localStorage.getItem("pixoro_counts")||"{}"); }catch(_){ return {}; } }
   function saveLikes(set, counts){ try{ localStorage.setItem("pixoro_likes", JSON.stringify([...set])); localStorage.setItem("pixoro_counts", JSON.stringify(counts)); }catch(_){} }
   function pushQueue(item){ try{ let q = JSON.parse(localStorage.getItem("pixoro_sync_queue")||"[]"); q.push(item); localStorage.setItem("pixoro_sync_queue", JSON.stringify(q)); }catch(_){} }
-  // ✅ SILENT SYNC - Background la Server ku Pogum da - User Wait Panna Maatan da
   async function syncQueue(){
     let supa = getClient(); if(!supa) return;
     let q = []; try{ q = JSON.parse(localStorage.getItem("pixoro_sync_queue")||"[]"); }catch(_){}
@@ -82,37 +94,37 @@
   }
   setInterval(syncQueue, 5000);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
-
-  // ✅ LIKE - 1. Mobile la Odane - 2. Pinna Server ku da - Double Illa da
+  // ✅ LIKE - V1028 Offline First - Home like.js Irundha Adhu Thaan da
   window.likeReel = function (id, el, e) {
     if (e) { e.stopPropagation(); e.preventDefault(); }
     if (!el || _likeLock) return;
     _likeLock = true; setTimeout(()=>_likeLock=false, 300);
     let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
     if (!clean) return;
+    if(typeof window.pixoroToggleLike==='function' && window.pixoroToggleLike!==window.likeReel){
+      let r = window.pixoroToggleLike(clean, el); if(r && r.then) r.catch(()=>{});
+      return;
+    }
     let likes = getLikes(); let counts = getCounts();
     let liked = !likes.has(clean);
     if(liked) likes.add(clean); else likes.delete(clean);
     let oldC = Number(counts[clean] ?? el.querySelector(".rCount")?.textContent ?? 0);
     let newC = liked ? oldC + 1 : Math.max(0, oldC - 1);
     counts[clean] = newC;
-    saveLikes(likes, counts); // ✅ Odane Mobile Save da
+    saveLikes(likes, counts);
     paintBtn(el, liked);
     if(liked) playLikeAnim(el);
     let cnt = el.querySelector(".rCount"); if(cnt) cnt.textContent = newC;
     pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
-    syncQueue(); // Silent ah Pogum da - Wait Pannadhu da
+    syncQueue();
   };
-  window.pixoroToggleLike = window.likeReel;
-  window.toggleLike = window.likeReel;
-
-  // ✅ COMMENT - 1. Mobile la Odane Kaanum - 2. Pinna Server ku da
+  if(typeof window.pixoroToggleLike!=='function') window.pixoroToggleLike = window.likeReel;
+  if(typeof window.toggleLike!=='function') window.toggleLike = window.likeReel;
   window.openReelComments = async function(id){
     let clean = cleanId(id);
-    window._CUR = clean; window._commentPostId = clean;
+    window._CUR = clean; window._commentPostId = clean; window.CURRENT_COMMENT_POST = clean; window.LAST_CLICKED_POST_ID = clean;
     window.openSheet("commentSheet");
     let list = document.getElementById("commentList"); if(!list) return;
-    // Local Comment ah Odane Kaanbi da
     let local = []; try{ local = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); }catch(_){}
     let render = (server)=>{
       let all = [...local, ...(server||[])];
@@ -124,24 +136,22 @@
     render(data||[]);
   };
   window.openComments = window.openReelComments;
+  window.openComment = window.openReelComments;
   window.pixoroOpenComments = window.openReelComments;
-
   window.postComment = function(){
     let inp = document.getElementById("commentInput");
     let txt = (inp?.value||'').trim(); if(!txt) return;
     let clean = cleanId(window._commentPostId || window._CUR);
-    let uname = window.MY_USERNAME || 'user';
+    let uname = window.MY_USERNAME || window.ME_RAW || 'user';
     let obj = {username:uname, text:txt, t:Date.now()};
-    // ✅ Odane Mobile Save + List la Kaanbi da
     try{ let arr = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); arr.push(obj); localStorage.setItem("pixoro_comments_"+clean, JSON.stringify(arr)); }catch(_){}
     if(inp) inp.value='';
     window.openReelComments(clean);
     let cc = document.querySelector('[data-comment-count="'+clean+'"]');
     if(cc) cc.textContent = Number(cc.textContent||0)+1;
     pushQueue({type:'comment', post_id:clean, username:uname, text:txt, t:Date.now()});
-    syncQueue(); // Silent da
+    syncQueue();
   };
-
   async function loadReels() {
     const wrap = document.getElementById("reelWrap");
     if (!wrap || loading) return;
@@ -151,7 +161,7 @@
     try {
       let MY_ID = "";
       try { const s = await supa.auth.getSession(); MY_ID = s.data?.session?.user?.id || ""; } catch (e) {}
-      window.MY_ID = MY_ID;
+      window.MY_ID = MY_ID; window.ME_ID = MY_ID;
       const postResult = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
       if (postResult.error) throw postResult.error;
       let posts = Array.isArray(postResult.data) ? [...postResult.data] : [];
@@ -166,21 +176,49 @@
           });
         }
       } catch (e) {}
-      const videos = posts.filter(isVideo).filter(p => p.video_url || p.media_url).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      // ✅ HOME FILTER - Blocked / Archived / Private / pixoro da
+      let blocked = [];
+      try { if (MY_ID && typeof window.pixoroGetBlockedIds === "function") blocked = await window.pixoroGetBlockedIds(); } catch(e){}
+      if(!Array.isArray(blocked)) blocked = [];
+      const blockedSet = new Set(blocked.map(String));
+      let cleanPosts = posts.filter(p => {
+        if(p.is_archived === true) return false;
+        if(p.visibility === "private_share") return false;
+        if(p.user_id && blockedSet.has(String(p.user_id))) return false;
+        if(cleanName(p.username).toLowerCase() === "pixoro") return false;
+        return true;
+      });
+      const videos = cleanPosts.filter(isVideo).filter(p => p.video_url || p.media_url).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
       if (!videos.length) { wrap.innerHTML = `<div style="color:white;text-align:center;padding-top:40vh">Innum Reels Illa da 😅<br>Post la Video Upload Pannu da</div>`; return; }
+      window.PIXORO_REELS_POSTS = videos; window.__pixoroPosts = videos;
+      // ✅ HOME Comment Count Map da
+      const commentCountMap = {};
+      try {
+        const allIds = videos.map(p => String(p.id));
+        if(allIds.length){ const cres = await supa.from("comments").select("post_id").in("post_id", allIds); if(!cres.error) (cres.data||[]).forEach(r=>{ const k=String(r.post_id); commentCountMap[k]=(commentCountMap[k]||0)+1; }); }
+      }catch(e){}
+      window.PIXORO_COMMENT_COUNTS = commentCountMap;
+      videos.forEach(p=>{ p.comments_count = commentCountMap[String(p.id)] || 0; });
       const userIds = [...new Set(videos.map(p => p.user_id).filter(Boolean))];
       const profileMap = {};
       if (userIds.length) {
-        const pr = await supa.from("profiles").select("id,username,avatar_url").in("id", userIds);
+        // ✅ HOME - select("*") da - Avatar Miss Aagaadhu da
+        const pr = await supa.from("profiles").select("*").in("id", userIds);
         if (!pr.error) (pr.data || []).forEach(p => { profileMap[String(p.id)] = p; });
+      }
+      window.profileMap = profileMap;
+      if (MY_ID && profileMap[String(MY_ID)]) {
+        window.ME_RAW = cleanName(profileMap[String(MY_ID)].username || window.ME_RAW);
+        const myPhoto = pickAvatar(profileMap[String(MY_ID)], {});
+        if(myPhoto){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar", window.MY_PFP); }catch(e){} }
       }
       if (MY_ID && profileMap[MY_ID]?.avatar_url) { window.MY_PFP = profileMap[MY_ID].avatar_url; document.querySelectorAll("#navPfp,.navPfp").forEach(img => { img.src = window.MY_PFP; }); }
       if (reelObserver) { reelObserver.disconnect(); reelObserver = null; }
       wrap.innerHTML = videos.map(post => {
         const id = escapeHTML(post.id); const owner = escapeHTML(post.user_id || "");
         const profile = profileMap[String(post.user_id)] || {};
-        const username = escapeHTML(profile.username || post.username || "Pixoro User");
-        const caption = escapeHTML(post.caption || ""); const avatar = safeURL(profile.avatar_url || post.avatar_url || "");
+        const username = escapeHTML(cleanName(profile.username || post.username || "Pixoro User"));
+        const caption = escapeHTML(post.caption || ""); const avatar = getAvatar(owner, profile, post, MY_ID);
         const media = safeURL(post.video_url || post.media_url || ""); if (!media) return "";
         const letter = username.charAt(0).toUpperCase();
         const isMine = MY_ID && String(post.user_id) === String(MY_ID);
@@ -208,7 +246,6 @@
           </div>
         </div>`;
       }).join("");
-      // Like / Comment Count - Server la Irundhu - Local ah Merge Pannu da
       try{
         let ids = videos.map(v=>String(v.id)).filter(isUuid);
         let likes = getLikes(); let counts = getCounts();
@@ -216,21 +253,20 @@
           let {data:likesData} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
           let likeMap = {}; let myLiked = new Set();
           (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
-          let {data:cmts} = await supa.from("comments").select("post_id").in("post_id", ids);
-          let cmtMap = {}; (cmts||[]).forEach(c=>{ cmtMap[c.post_id]=(cmtMap[c.post_id]||0)+1; });
           videos.forEach(v=>{
             let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
             if(btn){ let isLiked = likes.has(String(v.id)) || myLiked.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = counts[v.id]!==undefined ? counts[v.id] : (likeMap[v.id]||0); if(counts[v.id]===undefined) counts[v.id]=likeMap[v.id]||0; }
             let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]');
-            if(cc && cmtMap[v.id]!==undefined) cc.textContent=cmtMap[v.id];
+            if(cc && commentCountMap[v.id]!==undefined) cc.textContent=commentCountMap[v.id];
           });
           saveLikes(likes, counts);
         }
+        if(window.pixoroPaintAllLikes) setTimeout(()=>window.pixoroPaintAllLikes(),100);
+        if(window.pixoroSyncLikes) setTimeout(()=>window.pixoroSyncLikes(),150);
       }catch(e){}
       reelObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => { if(!entry.isIntersecting) return; window._CUR = cleanId(entry.target.dataset.id); playOnlyOne(entry.target); });
       }, { threshold: 0.6 });
-
       wrap.querySelectorAll(".reel").forEach(item => {
         const video = item.querySelector("video"); const center = item.querySelector(".centerCtrl");
         reelObserver.observe(item);
@@ -255,8 +291,6 @@
           }
         }, { passive: true });
       });
-
-      // ✅ CLICK MATTUM DA - touchend Like Illa da - Double Aagaadhu da
       wrap.addEventListener("click", e => {
         let btn = e.target.closest("[data-action]"); if (!btn) return;
         e.stopPropagation();
@@ -266,14 +300,14 @@
           case "comments": window.openReelComments(id); break;
           case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
           case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
-          case "follow": if (window.toggleFollow) window.toggleFollow(btn); else console.warn("toggleFollow() missing"); break;
+          case "follow": if (window.toggleFollow) window.toggleFollow(btn); else if(window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); break;
           case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
         }
       });
-
       wrap.querySelectorAll("[data-profile]").forEach(el => { el.addEventListener("click", () => { window.openFriendProfile(el.dataset.profile); }); });
       window.dispatchEvent(new Event("pixoro-reels-rendered"));
       if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
+      if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
       syncQueue();
     } catch (error) {
       console.error("PIXORO REELS ERROR:", error);
@@ -287,5 +321,6 @@
   window.hideReelSafe = function () { window.closeSheet("viewerSheet"); };
   window.reportSafe = function () { window.closeSheet("viewerSheet"); };
   window.loadPixoroReels = loadReels;
+  window.addEventListener("pixoro-supa-ready", () => { loadReels(); });
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", loadReels, { once: true }); } else { loadReels(); }
 })();
