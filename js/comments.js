@@ -1,13 +1,17 @@
 /* =========================================
-   PIXORO COMMENTS V74 FINAL CORRECT DA
-   ✅ V74 - LEFT CIRCLE AVATAR DA - Type Box Kulla Left la da
-   ✅ V74 - PREVIEW MELLA DA - Photo/Video Select Panna Type Box Mella Varum da
-   ✅ V74 - STICKER FIX DA - Sticker Thotta Image Varaadhu da - Emoji Mattum da
-   ✅ V74 - V73 ELLAM SAME DA - ID + Time + Reply + Heart + Hold + Safety + Refresh Save da
+   PIXORO COMMENTS V75 FINAL CORRECT DA
+   ✅ V75 - SEND INSIDE BOX DA - Comment Box Kulla da - Veliya Illa da
+   ✅ V75 - TYPE PANNA MATTUM SEND DA - Illana Theriyaadhu da
+   ✅ V75 - OUTLINE SVG DA - White Circle + Black Outline Up Arrow da
+   ✅ V75 - LEFT CIRCLE AVATAR DA - Type Box Kulla Left la da
+   ✅ V75 - PREVIEW MELLA DA - Photo/Video Select Panna Type Box Mella Varum da
+   ✅ V75 - STICKER FIX DA - Sticker Thotta Image Varaadhu da
+   ✅ V75 - V74 ELLAM SAME DA - ID + Time + Reply + Heart + Hold + Safety + Refresh Save da
    ========================================= */
 (() => {
   "use strict";
-  if (window.PIXORO_COMMENTS_V74) return;
+  if (window.PIXORO_COMMENTS_V75) return;
+  window.PIXORO_COMMENTS_V75 = true;
   window.PIXORO_COMMENTS_V74 = true;
   window.PIXORO_COMMENTS_V73 = true;
 
@@ -32,29 +36,38 @@
 
   const ICON_HEART = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const ICON_HEART_FILLED = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-  const ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+  // ✅ V75 - SEND OUTLINE SVG DA - White Circle la Black Outline Up Arrow da
+  const ICON_SEND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   const ICON_GALLERY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="#fff" stroke="none"/></svg>';
   const ICON_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
-  // ✅ V74 - CSS INJECT DA - Preview Mella + Avatar Circle + Sticker Fix da
-  function injectV74CSS(){
-    if(document.getElementById("pixoro-v74-css")) return;
+  // ✅ V75 - CSS INJECT DA - SEND KULLA DA
+  function injectV75CSS(){
+    if(document.getElementById("pixoro-v75-css")) return;
     const s=document.createElement("style");
-    s.id="pixoro-v74-css";
+    s.id="pixoro-v75-css";
     s.textContent=`
-    #commentModal .cmtInputArea{display:flex;flex-direction:column;gap:0;background:#000;border-top:1px solid #222;padding:8px 10px 10px !important}
+    #commentModal .cmtInputArea{display:flex !important;flex-direction:column !important;gap:0 !important;background:#000 !important;border-top:1px solid #222 !important;padding:8px 10px 10px !important;box-sizing:border-box !important}
     #commentModal #cmtVideoPreview{display:none !important;width:100%;padding:2px 2px 8px 42px;box-sizing:border-box;align-items:center;gap:8px;position:relative}
     #commentModal #cmtVideoPreview.show{display:flex !important}
     #commentModal #cmtVideoPreview img,#commentModal #cmtVideoPreview video{width:80px !important;height:80px !important;border-radius:12px;object-fit:cover;background:#111}
     #commentModal #cmtVideoCancel{position:absolute;top:-2px;left:112px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;border:none;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
     #commentModal #cmtVideoTimeLabel{font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:8px;margin-left:-38px;margin-top:52px}
     #commentModal #cmtGallerySticker{font-size:10px;color:#aaa}
-    #commentModal .cmtBox{display:flex !important;align-items:center !important;gap:8px !important;width:100%}
+    #commentModal .cmtBox{display:flex !important;align-items:center !important;gap:8px !important;width:100% !important;box-sizing:border-box !important;overflow:visible !important}
     #commentModal #cmtMyAvatar{width:32px !important;height:32px !important;min-width:32px;border-radius:50% !important;object-fit:cover;background:#222;border:1px solid #333;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;overflow:hidden}
     #commentModal #cmtMyAvatar img{width:100%;height:100%;object-fit:cover}
-    #commentModal #commentInput{flex:1 !important}
+    /* ✅ V75 - INPUT WRAP - PILL DA - SEND + GALLERY KULLA DA */
+    #commentModal .cmtInputWrap{position:relative !important;flex:1 !important;display:flex !important;align-items:center !important;background:#1c1c1e !important;border-radius:999px !important;border:1px solid #2a2a2a !important;overflow:hidden !important;min-width:0 !important;height:42px !important;box-sizing:border-box !important}
+    #commentModal #commentInput{flex:1 !important;background:transparent !important;border:none !important;outline:none !important;color:#fff !important;padding:11px 76px 11px 14px !important;font-size:14px !important;min-width:0 !important;width:100% !important;box-sizing:border-box !important}
+    #commentModal #commentInput::placeholder{color:#777}
+    #commentModal #cmtGalleryBtn{position:absolute !important;right:42px !important;top:50% !important;transform:translateY(-50%) !important;width:30px !important;height:30px !important;display:flex !important;align-items:center !important;justify-content:center !important;background:transparent !important;border:none !important;cursor:pointer !important;padding:0 !important;flex-shrink:0 !important;z-index:2}
+    #commentModal #cmtGalleryBtn svg{width:20px !important;height:20px !important}
+    #commentModal #cmtSendBtn{position:absolute !important;right:6px !important;top:50% !important;transform:translateY(-50%) !important;width:30px !important;height:30px !important;min-width:30px !important;border-radius:50% !important;background:#fff !important;border:none !important;display:none !important;align-items:center !important;justify-content:center !important;cursor:pointer !important;padding:0 !important;flex-shrink:0 !important;z-index:2}
+    #commentModal #cmtSendBtn.show{display:flex !important}
+    #commentModal #cmtSendBtn svg{width:18px !important;height:18px !important}
     #commentModal #cmtStickerRow{display:none !important;padding:8px 4px 2px 42px;gap:10px;flex-wrap:wrap;font-size:24px;line-height:1}
     #commentModal #cmtStickerRow.show{display:flex !important}
     #commentModal #cmtStickerRow span{cursor:pointer}
@@ -122,7 +135,6 @@
   function getProfile(userId){ return profileMap[String(userId)] || { username:"user", avatar_url:"" }; }
   async function getUserById(userId){ await fetchProfiles([userId]); return getProfile(userId); }
 
-  // ✅ V74 - LEFT CIRCLE AVATAR LOAD DA
   async function loadMyAvatar(){
     const av=document.getElementById("cmtMyAvatar");
     if(!av) return;
@@ -171,18 +183,15 @@
   }
   function closeCmtGallery(){ document.getElementById("cmtGallerySheet")?.classList.remove("open"); }
 
-  // ✅ V74 - STICKER FIX - Sticker Thotta Image Varaadhu da - Emoji Mattum Type Box Mella Varum da
   function openCmtGallery(type){
     if(type === "cancel"){ closeCmtGallery(); return; }
     if(type === "sticker"){
       closeCmtGallery();
-      // ✅ Sticker Thotta - Preview ah Thodadha da - Preview Irundha Apdiye Vei da
       let row = document.getElementById("cmtStickerRow");
       if(!row){
         row = document.createElement("div");
         row.id = "cmtStickerRow";
         row.innerHTML = `<span data-sticker="❤️">❤️</span><span data-sticker="🔥">🔥</span><span data-sticker="😂">😂</span><span data-sticker="😍">😍</span><span data-sticker="👏">👏</span><span data-sticker="🎉">🎉</span><span data-sticker="💯">💯</span><span data-sticker="✨">✨</span>`;
-        // ✅ FIX - prepend Illa da - cmtBox ku Munnadi Podu da - Preview ku Keezha Varum da
         const area=document.querySelector("#commentModal .cmtInputArea");
         const box=document.querySelector("#commentModal .cmtBox");
         if(area && box) area.insertBefore(row, box);
@@ -201,7 +210,6 @@
       return;
     }
     closeCmtGallery();
-    // ✅ Photo/Video Thotta - Sticker ah Moodidu da
     document.getElementById("cmtStickerRow")?.classList.remove("show");
     const input = document.getElementById("cmtMediaInput");
     if(!input) return;
@@ -242,9 +250,11 @@
     window.PIXORO_COMMENT_COUNTS[postId] = count;
   }
 
+  // ✅ V75 - Type Panna Mattum Send da
   function updateSendState(){
     const inp=getInput(); const btn=getSendBtn(); if(!inp||!btn) return; inputEl=inp; sendBtnEl=btn;
-    const has=inp.value.trim().length>0 || !!selectedMediaFile; btn.classList.toggle("show",has); btn.style.display=has?"flex":"none"; btn.style.pointerEvents=has?"auto":"none";
+    const has=inp.value.trim().length>0 || !!selectedMediaFile;
+    btn.classList.toggle("show",has); btn.style.display=has?"flex":"none"; btn.style.pointerEvents=has?"auto":"none";
     const box=document.querySelector("#commentModal .cmtBox"); if(box) box.classList.toggle("has-text",has);
     const area=document.querySelector("#commentModal .cmtInputArea"); if(area) area.classList.toggle("has-text",has);
   }
@@ -321,7 +331,6 @@
     selectedMediaFile=file; selectedMediaType=isVideo?"video":"photo"; selectedMediaDuration=dur;
     if(selectedMediaURL) URL.revokeObjectURL(selectedMediaURL); selectedMediaURL=URL.createObjectURL(file);
     const prev=document.getElementById("cmtVideoPreview"); if(!prev) return;
-    // ✅ V74 - Preview Type Box MELLA Varum da - Sticker ah Moodidu da
     document.getElementById("cmtStickerRow")?.classList.remove("show");
     prev.style.display="flex"; prev.classList.add("show");
     if(isVideo) prev.innerHTML=`<video src="${selectedMediaURL}" muted playsinline></video><span id="cmtVideoTimeLabel">0:${String(Math.round(dur)).padStart(2,"0")}</span><button id="cmtVideoCancel" type="button">×</button>`;
@@ -574,7 +583,6 @@
     const headerName=document.getElementById("cmtHeaderName"); if(headerName){ const name=getPostUsername(postId); headerName.textContent=name?"Comments - "+name:"Comments"; }
     commentsCache = loadLocal(postId);
     renderComments(); loadComments(postId); subscribeRealtime(postId);
-    // ✅ V74 - Open Panna - Avatar Load + Pazhaya Preview Clear da
     loadMyAvatar();
     clearMedia();
     document.getElementById("cmtStickerRow")?.classList.remove("show");
@@ -675,7 +683,7 @@
   function unsubscribeRealtime(){ try{ if(commentChannel) getSupa()?.removeChannel(commentChannel); }catch(e){} try{ if(likeChannel) getSupa()?.removeChannel(likeChannel); }catch(e){} commentChannel=null; likeChannel=null; }
 
   function layout(){
-    injectV74CSS();
+    injectV75CSS();
     const modal=getCommentModal(); if(!modal) return;
     if(modal.dataset.pixoroBuilt){ inputEl=getInput(); sendBtnEl=getSendBtn(); listEl=getList(); bindHoldOption(); updateSendState(); loadMyAvatar(); return; }
     modal.dataset.pixoroBuilt="1";
@@ -688,10 +696,12 @@
           <div id="cmtVideoPreview"></div>
           <div class="cmtBox">
             <div id="cmtMyAvatar">U</div>
-            <input id="commentInput" type="text" placeholder="Add a comment..." autocomplete="off" />
-            <button class="cmtVideoBtn" id="cmtGalleryBtn" type="button">${ICON_GALLERY}</button>
+            <div class="cmtInputWrap">
+              <input id="commentInput" type="text" placeholder="Add a comment..." autocomplete="off" />
+              <button class="cmtVideoBtn" id="cmtGalleryBtn" type="button">${ICON_GALLERY}</button>
+              <button class="sendBtn pixoro-c-send-arrow" id="cmtSendBtn" type="button" style="display:none">${ICON_SEND}</button>
+            </div>
             <input id="cmtMediaInput" type="file" accept="image/*,video/*" style="display:none" />
-            <button class="sendBtn pixoro-c-send-arrow" id="cmtSendBtn" type="button" style="display:none">${ICON_SEND}</button>
           </div>
         </div>
       </div>
@@ -741,5 +751,5 @@
   window.addEventListener("pixoro:login", ()=>{ setTimeout(layout, 100); });
   window.addEventListener("pixoro:logout", ()=>{ closeCommentModal(); });
   if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", startComments, {once:true}); } else { startComments(); }
-  console.log("PIXORO COMMENTS V74 READY 💬");
+  console.log("PIXORO COMMENTS V75 READY 💬");
 })();
