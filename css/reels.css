@@ -41,7 +41,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .followBtnPerusa.following::after,[data-follow-user].following::after,.followBtnPerusa.flash::after,[data-follow-user].flash::after{content:''!important;position:absolute!important;top:0!important;bottom:0!important;width:60%!important;left:-60%!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg, transparent, #FF004C, #FF8A00, #FFEE00, #00E676, #00B0FF, #7A00FF, transparent)!important;animation:rainbowLight .7s linear 6 forwards!important}
 @keyframes rainbowLight{0%{left:-60%;opacity:0}20%{opacity:1}100%{left:110%;opacity:0}}
 .followBtnPerusa:active,[data-follow-user]:active{transform:scale(.96)!important;box-shadow:none!important;background:transparent!important}
-.reelsTop{position:fixed;top:0;left:0;right:0;width:100vw;z-index:90;display:flex!important;justify-content:space-between!important;align-items:center!important;height:56px;padding:0 16px;background:#000!important;background-image:none!important;pointer-events:none}
+.reelsTop{position:fixed;top:0;left:0;right:0;width:100vw;z-index:90;display:flex!important;justify-content:space-between!important;align-items:center!important;height:56px;padding:0 16px;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent)!important;background-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent)!important;pointer-events:none}
 .reelsTop b{color:#fff!important;font-size:24px!important;font-weight:800!important}
 .reelsTop b span{color:#FF4D8D!important}
 .topRight{display:flex!important;gap:18px!important;align-items:center!important;pointer-events:auto}
@@ -108,7 +108,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 @keyframes pixoroOneHeart{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{transform:translate(-50%,-50%) scale(1.08);opacity:1}55%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-150%) scale(0.95);opacity:0}}
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,
 #reelWrap .reel .vBar .vBtn[data-action="save"] span{ display:none !important; visibility:hidden !important; width:0 !important; height:0 !important; font-size:0 !important; line-height:0 !important; }
-/* ✅ V1081 - Gap Keppu da - 18px da */
+/* ✅ V1082 - Gap Keppu da - 18px da */
 #reelWrap .reel .vBar{ gap:18px !important; }
 #reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:27px !important; height:27px !important; fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; paint-order:stroke !important; }
 #reelWrap .reel .vBar .vBtn svg path, #reelWrap .reel .vBar .vBtn .vIcon svg path{ fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
@@ -121,7 +121,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linejoin:round!important;stroke-linecap:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon{transform-origin:center!important;will-change:transform!important}
-/* ✅ V1081 - PFP + Audio - Gradient Ring 0.9px Mellisa + Gap 6px + Photo Circle da */
+/* ✅ V1082 - PFP - Ne Sonna 0.3px + 4px + 111deg da - Audio - 0.9px + 6px da */
 #reelWrap .reel .btm{ display:block !important; visibility:visible !important; opacity:1 !important; }
 #reelWrap .reel .reel-pfp-wrap{ display:block !important; visibility:visible !important; opacity:1 !important; width:46px !important; height:46px !important; min-width:46px !important; border:0.3px solid transparent !important; background:linear-gradient(transparent,transparent) padding-box,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) border-box !important; outline:none !important; box-shadow:none !important; padding:4px !important; background-color:transparent !important; }
 #reelWrap .reel .reel-pfp-wrap .pfp-gap{ background:transparent !important; padding:0 !important; display:block !important; }
@@ -135,3 +135,6 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 /* ✅ V1063 - Like Thudikkum - Slow ah Theriyanum da */
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{ animation:pixoroThudikku 380ms ease-out !important; }
 @keyframes pixoroThudikku{ 0%{transform:scale(1)} 30%{transform:scale(1.35)} 55%{transform:scale(0.92)} 75%{transform:scale(1.12)} 100%{transform:scale(1)} }
+/* ✅ V1082 - Left Side Mela - Mass REELS Title da */
+.reelsTitleLeft{font-size:26px !important;font-weight:900 !important;letter-spacing:-0.5px !important;line-height:1 !important;text-transform:uppercase !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;background:linear-gradient(135deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(0 2px 8px rgba(255,45,204,.45)) !important;pointer-events:auto !important;display:block !important;visibility:visible !important}
+.reelsTitleLeft span{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;font-size:30px !important;line-height:1 !important}
