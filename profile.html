@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
 <link rel="stylesheet" href="style.css?v=1054">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1091">
-<link rel="stylesheet" href="css/profile.css?v=1091">
-<!-- ✅ V1091 - pixoro-circle.css DELETE dha da - Thirumba Sera Koodadhu da -->
+<link rel="stylesheet" href="css/pixoro-style.css?v=1094">
+<link rel="stylesheet" href="css/profile.css?v=1094">
+<!-- ✅ V1094 - pixoro-circle.css DELETE dha da -->
 <style>
-/* ✅ V1091 - INLINE FORCE - 96px LOCK da - Yaarum Adikka Mudiyadhu da */
-.pfpBig{width:96px !important;height:96px !important;min-width:96px !important;max-width:96px !important;min-height:96px !important;border-radius:50% !important;position:relative !important;display:block !important;flex-shrink:0 !important;overflow:visible !important}
-.pfpBigInner{position:absolute !important;inset:6px !important;border-radius:50% !important;overflow:hidden !important;background:#000 !important}
+/* ✅ V1094 - INLINE FORCE - 77px LOCK da */
+.pfpBig{width:77px !important;height:77px !important;min-width:77px !important;max-width:77px !important;min-height:77px !important;border-radius:50% !important;position:relative !important;display:block !important;flex-shrink:0 !important;overflow:visible !important}
+.pfpBigInner{position:absolute !important;inset:5px !important;border-radius:50% !important;overflow:hidden !important;background:#000 !important}
 .pfpBigInner img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:50% !important}
-.pfpBigInner .pfpLetter{font-size:34px !important;width:100% !important;height:100% !important;display:grid !important;place-items:center !important}
+.pfpBigInner .pfpLetter{font-size:28px !important;width:100% !important;height:100% !important;display:grid !important;place-items:center !important}
 </style>
 <script>
   try{
@@ -37,7 +37,7 @@
 <div class="pfpBig" onclick="openEditSheet()">
 <div class="pfpBigInner">
 <img id="pfpImg" style="display:none" onerror="pfpErr(this,'')">
-<div class="avaLetterHome pfpLetter" id="pfpLetter" style="display:grid; width:100%; height:100%; border-radius:50%; background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF); place-items:center; font-weight:900; font-size:34px; color:#fff">P</div>
+<div class="avaLetterHome pfpLetter" id="pfpLetter" style="display:grid; width:100%; height:100%; border-radius:50%; background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF); place-items:center; font-weight:900; font-size:28px; color:#fff">P</div>
 </div>
 </div>
 <div class="stats">
@@ -109,7 +109,7 @@ This user is blocked da<br>
 <div class="sheetBox">
 <b style="display:block; text-align:center">Edit Profile</b>
 <div style="text-align:center; margin:14px">
-<div style="width:96px;height:96px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111"><img id="editPfpPreview" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background:#111"></div>
+<div style="width:77px;height:77px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111"><img id="editPfpPreview" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background:#111"></div>
 <br>
 <button onclick="document.getElementById('pfpInput').click()" style="margin-top:8px; background:transparent; border:1.2px solid #fff; color:#fff; padding:6px 14px; border-radius:20px">Change Photo</button>
 <input type="file" id="pfpInput" accept="image/*" style="display:none">
@@ -147,12 +147,12 @@ This user is blocked da<br>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1091"></script>
+<script src="js/supabase.js?v=1094"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1091"></script>
+<script src="js/pixoro-core.js?v=1094"></script>
 <script src="js/avatar.js?v=1054"></script>
-<script src="js/profile-sync.js?v=1091"></script>
-<script src="js/profile.js?v=1091"></script>
+<script src="js/profile-sync.js?v=1094"></script>
+<script src="js/profile.js?v=1094"></script>
 <script>
 (function(){
   try{
