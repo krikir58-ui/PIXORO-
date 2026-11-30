@@ -1,4 +1,4 @@
-/* ===== PIXORO PROFILE.CSS - v1122 - FULL CORRECT + STATS PERUSA + RIGHT GAP ILLA + REELS CLAPPER + @ REMOVE + THEME FULL APP da ===== */
+/* ===== PIXORO PROFILE.CSS - v1124 - FULL CORRECT + 50 SETTINGS + STATS PERUSA + RIGHT GAP ILLA + REELS CLAPPER + @ REMOVE + THEME FULL APP da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -127,8 +127,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer}
 .saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
-
-/* ===== ✅ V1112 - SETTINGS FULL SCREEN + OUTLINE SVG + COLOUR NAME + ALLOW PILL da ===== */
 .setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:#000!important}
 .setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:#000!important}
 .setTopBar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 18px}
@@ -181,8 +179,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .slider:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
 .switch input:checked + .slider{background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)}
 .switch input:checked + .slider:before{transform:translateX(20px)}
-
-/* ===== ✅ v1119 CORRECT ADD - Pudhu Setting ku - Ithu Kadasiya Irukkanum da - Mela Irukka .setRow ah Override Pannum da ===== */
 .setNameGrad{font-weight:900!important;font-size:20px!important;letter-spacing:.3px!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;font-family:'Segoe UI',system-ui,sans-serif!important}
 .setBioGrad{font-size:12px!important;color:#aaa!important;font-style:italic!important}
 .pixSwitch{position:relative!important;display:inline-block!important;width:42px!important;height:24px!important;flex-shrink:0!important;cursor:pointer!important}
@@ -197,8 +193,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .setRowLeft b{font-size:14.5px!important;font-weight:600!important;color:#fff!important;font-family:'Segoe UI',system-ui,sans-serif!important}
 .setRowLeft small{display:block!important;font-size:11px!important;color:#888!important;font-weight:400!important}
 .setHead{font-size:11px!important;color:#888!important;padding:16px 4px 6px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
-
-/* ===== ✅ v1121 CORRECT ADD - THEME FULL APP + SETTING TOP REAL PHOTO + WELCOME + FULL PAGE da ===== */
 :root{--pixBg:#000;--pixText:#fff;--pixMuted:#aaa;--pixCard:#111;--pixInput:#1a1a1a;--pixLine:#1a1a1a}
 body[data-theme="white"]{--pixBg:#fff;--pixText:#000;--pixMuted:#555;--pixCard:#f2f2f2;--pixInput:#eee;--pixLine:#ddd;background:#fff!important;color:#000!important}
 body[data-theme="pink"]{--pixBg:#FF2DCC;--pixText:#fff;--pixMuted:#ffd6f2;--pixCard:#E81AB8;--pixInput:#D115A6;--pixLine:#FF6FE0;background:#FF2DCC!important;color:#fff!important}
@@ -228,8 +222,6 @@ body[data-theme="white"] #setDisplayName{color:#000!important}
 #setPfpImg{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:none!important}
 #setPfpImg[src^="http"],#setPfpImg[src^="data:"]{display:block!important}
 #setPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-weight:900!important}
-
-/* ===== ✅ v1122 CORRECT ADD - STATS PERUSA + RIGHT GAP ILLA + REELS 🎬 CLAPPER + @ REMOVE da ===== */
 .topName{font-size:21px!important;font-weight:900!important;max-width:280px!important;letter-spacing:-.3px!important}
 .stats{display:flex!important;gap:0!important;flex:1!important;justify-content:space-between!important;padding-right:0!important;margin-right:0!important;width:100%!important}
 .stats div{flex:1!important;text-align:center!important;padding:0 2px!important}
@@ -237,6 +229,16 @@ body[data-theme="white"] #setDisplayName{color:#000!important}
 .stats span{font-size:12.5px!important;font-weight:600!important;margin-top:2px!important}
 .gridReelIcon{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;top:6px!important;right:6px!important;box-shadow:none!important}
 .gridReelIcon svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))!important}
-/* ✅ Bottom Nav Reels Kooda Clapper Outline da - Play Illa da */
 .bottom-nav a[href="./reels.html"] svg{fill:none!important;stroke:#8e8e8e!important}
 .bottom-nav a[href="./reels.html"].active svg{stroke:#fff!important}
+
+/* ===== ✅ v1124 CORRECT ADD - 50 SETTINGS - ULLA ROW + SEG BUTTON + PURPLE ON/OFF da ===== */
+.inRow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:14px 6px!important;border-bottom:1px solid var(--pixLine,#1a1a1a)!important;gap:12px!important}
+.inRow div{flex:1!important;min-width:0!important}
+.inRow b{font-size:14.5px!important;font-weight:600!important;color:var(--pixText,#fff)!important;display:block!important}
+.inRow small{font-size:12px!important;color:var(--pixMuted,#888)!important;display:block!important;margin-top:2px!important}
+.inRow span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
+.segBtn{flex:1!important;padding:10px 6px!important;border-radius:20px!important;border:1px solid var(--pixLine,#333)!important;background:var(--pixCard,#111)!important;color:var(--pixMuted,#888)!important;font-size:12px!important;font-weight:800!important;cursor:pointer!important;white-space:nowrap!important}
+.segBtn.active{background:linear-gradient(90deg,#ff2e63,#a855f7)!important;color:#fff!important;border-color:transparent!important}
+.pixSwitch input:checked + .pixSlider{background:linear-gradient(90deg,#a855f7,#ff2e63)!important;border-color:transparent!important}
+.setRow > span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
