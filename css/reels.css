@@ -6,8 +6,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:2!important;display:block!important;background:#000}
 .reel .reel-main + .reel-main{display:none!important}
 .progress{position:absolute;top:0;left:0;height:2px;background:#FF4D8D;width:0%;z-index:20}
-.vBar{position:absolute!important;right:10px!important;bottom:90px!important;display:flex!important;flex-direction:column!important;gap:12px!important;align-items:center!important;z-index:50!important;pointer-events:auto!important}
-.vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;width:41px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+.vBar{position:absolute!important;right:10px!important;bottom:90px!important;display:flex!important;flex-direction:column!important;gap:15px!important;align-items:center!important;z-index:50!important;pointer-events:auto!important}
+.vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;width:41px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important}
 .vBtn span{font-size:12px!important;font-weight:600!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
 .vBtn svg{width:27px!important;height:27px!important}
 .vBtn:not(.liked) svg{width:27px!important;height:27px!important;stroke:#fff!important;fill:none!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
@@ -27,8 +27,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .audioWrap{display:flex!important;flex-direction:column!important;align-items:center!important;margin:0!important;padding:0!important;order:10!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .btm{position:absolute!important;left:12px!important;right:82px!important;bottom:82px!important;z-index:10!important;text-shadow:none!important;background:none!important;background-image:none!important;padding:20px 0 0 0;box-shadow:none!important}
-.reel-pfp-wrap{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;overflow:hidden!important;border:1.5px solid #fff!important;cursor:pointer;flex-shrink:0;display:block!important;visibility:visible!important;opacity:1!important}
-.reel-pfp-wrap img{width:100%!important;height:100%!important;object-fit:cover;display:block!important}
+.reel-pfp-wrap{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;overflow:hidden!important;border:1.5px solid #000!important;outline:1.5px solid #FF4D8D!important;outline-offset:1px!important;box-shadow:0 0 0 1px #000,0 0 0 2.5px #FF4D8D!important;cursor:pointer;flex-shrink:0;display:block!important;visibility:visible!important;opacity:1!important}
+.reel-pfp-wrap img{width:100%!important;height:100%!important;object-fit:cover;display:block!important;border-radius:50%!important}
 .reel-username{font-size:14px!important;font-weight:700!important;cursor:pointer;max-width:130px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;visibility:visible!important;opacity:1!important;color:#fff!important}
 .reel-caption{margin-top:5px!important;font-size:13px!important;color:#ddd!important;line-height:1.4;display:block!important;max-height:42px!important;overflow:hidden!important}
 .reel-caption b{display:none!important;visibility:hidden!important}
@@ -94,8 +94,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn .rCount{font-size:12px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .pixoro-big-heart{pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
-#commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
-#commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important}
+#commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
+#commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
 #commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 #commentSheet .sheetBox{max-height:62vh!important}
 .reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroOneHeart 0.9s ease-out forwards!important}
@@ -104,18 +104,22 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 @keyframes pixoroOneHeart{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{transform:translate(-50%,-50%) scale(1.08);opacity:1}55%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-150%) scale(0.95);opacity:0}}
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,
 #reelWrap .reel .vBar .vBtn[data-action="save"] span{ display:none !important; visibility:hidden !important; width:0 !important; height:0 !important; font-size:0 !important; line-height:0 !important; }
-/* ✅ V1063 - Icons 27px + 1.9 da - Gap Less 12px da */
+/* ✅ V1064 - Gap Koncham Keppu da - 12 -> 15px da */
+#reelWrap .reel .vBar{ gap:15px !important; }
 #reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:27px !important; height:27px !important; fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; paint-order:stroke !important; }
 #reelWrap .reel .vBar .vBtn svg path, #reelWrap .reel .vBar .vBtn .vIcon svg path{ fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
 #reelWrap .reel .vBar .vBtn[data-action="more"] svg, #reelWrap .reel .vBar .vBtn[data-action="more"] svg path{ stroke-width:1.9 !important; stroke-linecap:round !important; }
 #reelWrap .reel .vBar .vBtn[data-action="more"] span{ display:none !important; }
+/* ✅ V1064 - Comment Button - Click Block Aagaadhu da */
+#reelWrap .reel .vBar .vBtn[data-action="comments"]{ pointer-events:auto !important; cursor:pointer !important; z-index:60 !important; }
+#reelWrap .reel .vBar .vBtn[data-action="comments"] svg, #reelWrap .reel .vBar .vBtn[data-action="comments"] svg path{ pointer-events:none !important; }
 /* ✅ V1063 - Like Panna Mattum Red da */
 #reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg *,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked .vIcon svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linejoin:round!important;stroke-linecap:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon{transform-origin:center!important;will-change:transform!important}
-/* ✅ V1063 - Photo + Name 1 Time Mattum da - Caption la Name Illa da */
+/* ✅ V1064 - PFP Circle Suthi - Kuti Black + Rose Line da */
 #reelWrap .reel .btm{ display:block !important; visibility:visible !important; opacity:1 !important; }
-#reelWrap .reel .reel-pfp-wrap{ display:block !important; visibility:visible !important; opacity:1 !important; }
+#reelWrap .reel .reel-pfp-wrap{ display:block !important; visibility:visible !important; opacity:1 !important; border:1.5px solid #000 !important; outline:1.5px solid #FF4D8D !important; outline-offset:1px !important; box-shadow:0 0 0 1px #000,0 0 0 2.5px #FF4D8D !important; }
 #reelWrap .reel .reel-username{ display:block !important; visibility:visible !important; opacity:1 !important; }
 #reelWrap .reel .reel-caption{ display:block !important; visibility:visible !important; }
 #reelWrap .reel .reel-caption b{ display:none !important; visibility:hidden !important; }
