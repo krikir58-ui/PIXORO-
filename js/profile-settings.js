@@ -1,5 +1,6 @@
-// ===== PIXORO PROFILE-SETTINGS - v1113 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
-// ===== FIXED - Supa + OpenSettings 404 Guard + No Loop + Theme da =====
+// ===== PIXORO PROFILE-SETTINGS - v1114 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
+// ===== FIXED - NO DUPLICATE da - Supa / openSettings / Logout - profile.js la Mattum da =====
+// ===== settings.js la - Setting Toggle / Privacy / Allow / Theme / DM Check Mattum da =====
 
 function getMySettingKey(key){
   try{
@@ -9,16 +10,16 @@ function getMySettingKey(key){
 }
 window.getMySettingKey = getMySettingKey;
 
-// ✅ FIX 1 - Supa Function Define Panniten da
-function pixoroProfileGetSupa(){
+// ✅ PUDHU - Ullukulla Mattum Use Pannum Helper da - window.pixoroProfileGetSupa ah Overwrite Pannaadhu da
+function getSupaSafe(){
   try{
-    if(typeof window.getSupa === 'function') return window.getSupa();
+    if(typeof window.pixoroProfileGetSupa === 'function') return window.pixoroProfileGetSupa();
     if(typeof window.__pixoroRealGetSupa === 'function') return window.__pixoroRealGetSupa();
+    if(typeof window.getSupa === 'function') return window.getSupa();
     if(window.supabase) return window.supabase;
     return null;
   }catch(e){ return null; }
 }
-window.pixoroProfileGetSupa = pixoroProfileGetSupa;
 
 function isSafetyOn(key, def){
   try{
@@ -33,7 +34,7 @@ window.mySettingIsOn = isSafetyOn;
 async function getOtherUserSetting(userId, key){
   if(!userId || userId===window.ME_ID) return null;
   try{
-    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+    let supa = getSupaSafe();
     if(!supa) return null;
     let { data, error } = await supa.from('profiles').select('*').eq('id', userId).single();
     if(error || !data) return null;
@@ -44,45 +45,9 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
-// ✅ FIX 2 - openSettings - 404 Guard + No Infinite Loop da
-function openSettings(){
-  try{
-    let s = document.getElementById('setSheet');
-    if(!s){
-      if(window.__settingsLoading) return;
-      window.__settingsLoading = true;
-      fetch('settings.html?v=1113').then(function(r){
-        if(!r.ok) throw new Error('settings.html 404 da - File Illa da');
-        return r.text();
-      }).then(function(html){
-        if(!html || html.indexOf('setSheet') === -1) throw new Error('settings.html la setSheet Illa da');
-        let h = document.getElementById('settingsHolder');
-        if(h) h.innerHTML = html;
-        window.__settingsLoading = false;
-        setTimeout(openSettings, 100);
-      }).catch(function(e){
-        window.__settingsLoading = false;
-        try{ showToast('Setting file illa da - settings.html upload pannu da'); }catch(err){}
-        alert('Setting file illa da: ' + e.message + '\n\nGitHub la settings.html file profile.html kooda irukka nu paaru da');
-      });
-      return;
-    }
-    s.style.display='flex';
-    let nameEl = document.getElementById('setNameStyle');
-    if(nameEl) nameEl.innerText = window.VIEW_USER || window.ME_RAW || document.getElementById('topName')?.innerText || 'Pixoro User';
-    let bioEl = document.getElementById('setBioStyle');
-    if(bioEl){ let b = window.VIEW_PROFILE ? window.VIEW_PROFILE.bio : document.getElementById('bioText')?.innerText; bioEl.innerText = b || 'Un Profile - Un Control da'; }
-    let pfpBox = document.getElementById('setPfpMini');
-    if(pfpBox){
-      let src = window.MY_PFP || '';
-      if(src && (src.indexOf('http')===0 || src.indexOf('data:')===0)){
-        pfpBox.innerHTML = '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-      } else { pfpBox.innerText = (window.ME_RAW || 'P').charAt(0).toUpperCase(); }
-    }
-    updatePrivacyUI(); loadAllSwitches(); paintAllowBoxes();
-  }catch(e){}
-}
-window.openSettings = openSettings;
+// ❌ openSettings - Inga Illa da - profile.js la Irukku da - Adhu Dhaan Use Aagum da
+// ❌ pixoroProfileGetSupa - Inga Illa da - profile.js la Irukku da
+// ❌ doPixoroLogout - Inga Illa da - profile.js la Irukku da
 
 const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','editSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
@@ -118,7 +83,7 @@ async function saveSafetyReal(key, isOn){
   try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
   if(key==='limit'){ let lv=document.getElementById('limitVal'); if(lv) lv.innerText = isOn ? 'On ›' : 'Off ›'; }
   try{
-    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+    let supa = getSupaSafe();
     if(supa && window.ME_ID){
       let r = await supa.from('profiles').update({ ['safety_'+key]: isOn }).eq('id', window.ME_ID);
       if(r && r.error) console.log('Server skip da - Phone la save aachu da');
@@ -129,7 +94,7 @@ async function saveSafetyReal(key, isOn){
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
 
-// ===== ✅ PUDHU - v1113 - ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
+// ===== ✅ ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
 function paintAllowBoxes(){
   try{
     document.querySelectorAll('[data-allow]').forEach(box=>{
@@ -164,7 +129,6 @@ window.paintAllowBoxes = paintAllowBoxes;
 function setAllow(btn, key, isOn){ saveSafetyReal(key, isOn); setTimeout(paintAllowBoxes, 50); }
 window.setAllow = setAllow;
 
-// ✅ FIX 3 - Theme Fix da
 function setOnOff(btn, key, isOn){
   if(key==='profileLock'){ togglePrivateSwitch({checked:isOn}); }
   else if(key==='theme_dark'){ setTheme(isOn ? 'dark' : 'white'); }
@@ -179,7 +143,7 @@ async function togglePrivateSwitch(el){
   try{ localStorage.setItem(getMySettingKey('profileLock'), now); localStorage.setItem(getMySettingKey('private'), now); }catch(e){}
   updatePrivacyUI(); paintAllowBoxes();
   try{ showToast(now==='1' ? '🔒 Un Profile mattum Private aachu da' : '🌍 Un Profile mattum Public aachu da'); }catch(e){}
-  try{ let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null; if(supa && window.ME_ID) await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID); }catch(e){}
+  try{ let supa = getSupaSafe(); if(supa && window.ME_ID) await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID); }catch(e){}
 }
 window.togglePrivateSwitch = togglePrivateSwitch;
 async function togglePrivate(){
@@ -208,19 +172,16 @@ function toggleThemeSwitch(el){
 window.toggleThemeSwitch = toggleThemeSwitch;
 function setTheme(mode){ try{ localStorage.setItem(getMySettingKey('theme_dark'), mode!=='white'?'1':'0'); let dark=document.getElementById('darkToggle'); if(dark) dark.checked=(mode!=='white'); toggleThemeSwitch({checked:(mode!=='white')}); }catch(e){} }
 window.setTheme = setTheme;
-function doPixoroLogout(){ try{ localStorage.removeItem('pixoro_my_id'); }catch(e){} window.ME_ID=null; location.reload(); }
-window.doPixoroLogout = doPixoroLogout;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); showToast(v+' min limit vechiten da'); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ FIX 4 - Supa Null Check da - Crash Aagadhu da
 async function canMessageUserReal(targetId){
   try{
     if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
     let others = await getOtherUserSetting(targetId, 'msg_others');
     let followers = await getOtherUserSetting(targetId, 'msg_followers');
     if(others===null && followers===null) return { ok:true, mode:'direct' };
-    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+    let supa = getSupaSafe();
     if(!supa) return { ok:true, mode:'direct' };
     let { data: follow } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', targetId).maybeSingle();
     let isFollower = !!follow;
@@ -236,7 +197,7 @@ async function openDMReal(targetId){
   let check = await canMessageUserReal(targetId);
   if(!check.ok){ try{ showToast(check.msg); }catch(e){} return; }
   if(check.mode==='request'){
-    try{ let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null; if(supa) await supa.from('message_requests').insert({ from_id: window.ME_ID, to_id: targetId, status:'pending' }); }catch(e){}
+    try{ let supa=getSupaSafe(); if(supa) await supa.from('message_requests').insert({ from_id: window.ME_ID, to_id: targetId, status:'pending' }); }catch(e){}
     try{ showToast('Request anuppitom da - Avanga OK sonna mattum chat varum da'); }catch(e){}
     return;
   }
@@ -248,7 +209,7 @@ async function canCommentReal(ownerId){
     if(!ownerId || ownerId===window.ME_ID) return true;
     let followersOnly = await getOtherUserSetting(ownerId, 'comment_followers');
     if(followersOnly===true){
-      let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+      let supa = getSupaSafe();
       if(!supa) return true;
       let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
       if(!f) return false;
@@ -262,7 +223,7 @@ async function checkProfileAccessReal(ownerId){
     if(!ownerId || ownerId===window.ME_ID) return true;
     let isPrivate = await getOtherUserSetting(ownerId, 'profileLock');
     if(isPrivate===true){
-      let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+      let supa = getSupaSafe();
       if(!supa) return true;
       let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
       if(!f) return false;
