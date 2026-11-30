@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE-SETTINGS - v1122 - FINAL + NO ALERT + @ REMOVE + REELS CLAPPER + THEME FULL APP + SETTING TOP REAL PHOTO + FULL PAGE da =====
+// ===== PIXORO PROFILE-SETTINGS - v1124 - FINAL + 50 REAL SETTINGS + NO ALERT + @ REMOVE + REELS CLAPPER + THEME FULL APP + SETTING TOP REAL PHOTO + FULL PAGE da =====
 // ===== openSettings / Logout - profile.js + profile.html la Irukku da - Inga Illa da =====
 // ✅ ALERT / TOAST ELLAAM REMOVE da - Setting la Edhuvum Kuthadhu da
 function _noAlert(){}
@@ -46,7 +46,8 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
-const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
+// ✅ v1124 - 50 SETTINGS - Ella Sheets um Inga Irukkanum da - Illana Back Button Work Aagadhu da
+const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet','s1','s2','s3','s4','s5','s6','sBlocked','sHelp'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
 
@@ -54,8 +55,8 @@ function openSubSheet(id){
   try{
     let m=document.getElementById('setSheet'); if(m) m.style.display='none';
     let el=document.getElementById(id); if(el) el.style.display='flex';
-    if(id==='privacySheet') updatePrivacyUI();
-    loadAllSwitches(); paintAllowBoxes(); syncSettingTop();
+    if(id==='privacySheet' || id==='s2') updatePrivacyUI();
+    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop();
   }catch(e){}
 }
 window.openSubSheet = openSubSheet;
@@ -65,7 +66,7 @@ function backToMain(){
     ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; });
     let m=document.getElementById('setSheet'); if(m) m.style.display='flex';
     let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›';
-    loadAllSwitches(); paintAllowBoxes(); syncSettingTop();
+    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop();
   }catch(e){}
 }
 window.backToMain = backToMain;
@@ -106,10 +107,45 @@ window.updatePrivacyUI = updatePrivacyUI;
 function loadAllSwitches(){
   try{
     document.querySelectorAll('input[data-skey]').forEach(inp=>{ let k=inp.getAttribute('data-skey'); let v=localStorage.getItem(getMySettingKey(k)); if(v!==null) inp.checked=(v==='1'); });
-    updatePrivacyUI();
+    updatePrivacyUI(); paintSegBoxes();
   }catch(e){}
 }
 window.loadAllSwitches = loadAllSwitches;
+
+// ✅ v1124 - 50 SETTINGS REAL - SEG BUTTON - Everyone / Followers / No One da
+function setSeg(btn, key, val){
+  try{
+    if(!btn || !key) return;
+    let wrap = btn.parentElement;
+    if(wrap) wrap.querySelectorAll('.segBtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    try{ localStorage.setItem(getMySettingKey(key), val); }catch(e){}
+    try{ localStorage.setItem(getMySettingKey(key+'_seg'), val); }catch(e){}
+    // ✅ Real Save - Comment / Msg ku - ON/OFF aave Maathu da
+    if(key==='comment_followers') saveSafetyReal('comment_followers', val!=='none');
+    if(key==='msg_others') saveSafetyReal('msg_others', val!=='none');
+    // ✅ ALERT ILLA da - Silent ah Save Aagum da
+  }catch(e){}
+}
+window.setSeg = setSeg;
+
+function paintSegBoxes(){
+  try{
+    // ✅ Reload Panna Kooda - Seg Button Active ah Irukkanum da
+    document.querySelectorAll('.segBtn').forEach(b=>{
+      let m = b.getAttribute('onclick') || '';
+      let keyMatch = m.match(/setSeg\(this,'([^']+)'/);
+      if(!keyMatch) return;
+      let key = keyMatch[1];
+      let saved = localStorage.getItem(getMySettingKey(key)) || localStorage.getItem(getMySettingKey(key+'_seg'));
+      if(!saved) return;
+      let valMatch = m.match(/,'([^']+)'\)/);
+      let val = valMatch ? valMatch[1] : '';
+      b.classList.toggle('active', val===saved);
+    });
+  }catch(e){}
+}
+window.paintSegBoxes = paintSegBoxes;
 
 async function saveSafetyReal(key, isOn){
   try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
@@ -209,13 +245,13 @@ window.toggleThemeSwitch = toggleThemeSwitch;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ v1122 - SETTING MELA REAL PHOTO + ID NAME SYNC - @ REMOVE da
+// ✅ v1124 - SETTING MELA REAL PHOTO + ID NAME SYNC - @ REMOVE da
 function syncSettingTop(){
   try{
     let photo = window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || "";
     let pfpEl = document.getElementById("pfpImg");
     if(!photo && pfpEl && pfpEl.src) photo = pfpEl.src;
-    let user = window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "giri_office";
+    let user = window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "kirik_giri";
     user = String(user).replace('@','').trim();
     let disp = document.getElementById("displayName")?.innerText?.trim() || user;
     let bio = document.getElementById("bioText")?.innerText?.trim() || "Summa";
@@ -230,7 +266,7 @@ function syncSettingTop(){
 }
 window.syncSettingTop = syncSettingTop;
 
-// ✅ v1122 - @ REMOVE + REELS 🎬 CLAPPER - Auto Fix da - profile.js la Irundhu Vara Play Button ah Maathu da
+// ✅ v1124 - @ REMOVE + REELS 🎬 CLAPPER - Auto Fix da
 function fixPixoroAtAndReels(){
   try{
     let t=document.getElementById('topUsername'); if(t && t.innerText && t.innerText.includes('@')) t.innerText=t.innerText.replace('@','').trim();
@@ -310,4 +346,4 @@ function filterTextReal(text){
 }
 window.filterTextReal = filterTextReal;
 
-document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(syncSettingTop, 500); setTimeout(fixPixoroAtAndReels, 500); }catch(e){} });
+document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(paintSegBoxes, 300); setTimeout(syncSettingTop, 500); setTimeout(fixPixoroAtAndReels, 500); }catch(e){} });
