@@ -4,26 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1100">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1100">
-<link rel="stylesheet" href="css/profile.css?v=1100">
-<!-- ✅ V1100 - pixoro-circle.css DELETE dha da -->
-<style>
-/* ✅ V1100 - INLINE FORCE - 77px LOCK da */
-.pfpBig{width:77px !important;height:77px !important;min-width:77px !important;max-width:77px !important;min-height:77px !important;border-radius:50% !important;position:relative !important;display:block !important;flex-shrink:0 !important;overflow:visible !important}
-.pfpBigInner{position:absolute !important;inset:5px !important;border-radius:50% !important;overflow:hidden !important;background:#000 !important}
-.pfpBigInner img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:50% !important}
-.pfpBigInner .pfpLetter{font-size:28px !important;width:100% !important;height:100% !important;display:grid !important;place-items:center !important}
-/* ✅ V1100 - ELLAM KUTTY da - Top Chinna + Right Box Remove + Reels Icon Kutty da */
-.topName{font-size:17px !important;font-weight:700 !important;}
-.topIcon{width:26px !important;height:26px !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:22px !important;}
-.stats b{font-size:15px !important;}
-.stats span{font-size:11px !important;}
-.tab{font-size:11px !important;padding:10px 0 !important;}
-.btn{height:30px !important;font-size:12px !important;}
-.gridReelIcon{width:18px !important;height:18px !important;border:1px solid #fff !important;right:4px !important;top:4px !important;}
-.gridReelIcon svg{width:8px !important;height:8px !important;}
-</style>
+<link rel="stylesheet" href="style.css?v=1106">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1106">
+<link rel="stylesheet" href="css/profile.css?v=1106">
+<link rel="stylesheet" href="css/profile-edit.css?v=1106">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -37,8 +21,8 @@
 <div class="top">
 <b class="topName" id="topUsername"></b>
 <div class="topRight">
-<span class="topIcon" onclick="openCreate()" style="border:0 !important;background:transparent !important">+</span>
-<span class="topIcon" onclick="openSettings()" style="border:0 !important;background:transparent !important">☰</span>
+<span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="topIcon" onclick="openSettings()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
 </div>
 </div>
 <div style="padding:15px">
@@ -46,7 +30,7 @@
 <div class="pfpBig" onclick="openEditSheet()">
 <div class="pfpBigInner">
 <img id="pfpImg" style="display:none" onerror="pfpErr(this,'')">
-<div class="avaLetterHome pfpLetter" id="pfpLetter" style="display:grid; width:100%; height:100%; border-radius:50%; background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF); place-items:center; font-weight:900; font-size:28px; color:#fff">P</div>
+<div class="avaLetterHome pfpLetter" id="pfpLetter">P</div>
 </div>
 </div>
 <div class="stats">
@@ -56,21 +40,18 @@
 </div>
 </div>
 <div style="margin-top:14px">
-<div id="displayName" style="font-size:13px;font-weight:700;color:#fff"></div>
-<div id="bioText" style="font-size:13px; margin-top:4px"></div>
-<div id="linkText" style="font-size:12px; color:#fff; margin-top:6px"></div>
+<div id="displayName"></div>
+<div id="bioText"></div>
+<div id="linkText"></div>
 </div>
 <div class="highlights" id="highlightList" style="display:none"></div>
 <div style="display:flex; gap:8px; margin-top:12px" id="actionArea">
 <button class="btn btnPrimary" onclick="openEditSheet()">Edit Profile</button>
 <button class="btn" onclick="shareProfile()">Share Profile</button>
 </div>
-<div id="blockedBanner" style="display:none; text-align:center; padding:20px; color:#888">
-This user is blocked da<br>
-<button onclick="unblockUserMain()" style="margin-top:10px; background:transparent; border:1.2px solid #fff; color:#fff; padding:10px 20px; border-radius:20px">Unblock</button>
-</div>
+<div id="blockedBanner">This user is blocked da<br><button onclick="unblockUserMain()">Unblock</button></div>
 <div style="display:flex; border-top:1px solid #222; margin-top:18px">
-<div class="tab active" id="tabPosts" onclick="showTab('all')">⊞ Posts</div>
+<div class="tab active" id="tabPosts" onclick="showTab('all')">Posts</div>
 <div class="tab" id="tabReels" onclick="showTab('reels')">Reels</div>
 <div class="tab" id="tabSaved" onclick="showTab('saved')">Saved</div>
 </div>
@@ -78,98 +59,106 @@ This user is blocked da<br>
 </div>
 <div id="pixoroMenu" class="pixoroMenu"></div>
 <div id="followModal" class="followModal">
-<div style="background:#000; width:100%; max-width:100%; height:100%; overflow-y:auto; padding:0">
-<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;position:sticky;top:0;background:#000;z-index:5">
-<span onclick="document.getElementById('followModal').classList.remove('show')" style="font-size:22px;cursor:pointer">←</span>
-<b id="followModalUser" style="font-size:16px"></b>
-<span style="margin-left:auto;font-size:20px">👤+</span>
+<div class="followModalBox">
+<div class="followModalTop">
+<span onclick="document.getElementById('followModal').classList.remove('show')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+<b id="followModalUser"></b>
+<span class="followModalPlus"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
 </div>
-<div style="display:flex;gap:0;padding:10px 14px;color:#aaa;font-size:14px;border-bottom:1px solid #222">
-<span onclick="pixoroOpenFollowList('followers')" style="cursor:pointer"><b id="followModalFollowersCount" style="color:#fff">0</b> followers</span>
-<span onclick="pixoroOpenFollowList('following')" style="margin-left:14px;cursor:pointer"><b id="followModalFollowingCount" style="color:#fff">0</b> following</span>
-<span style="margin-left:14px">0 Subscriptions</span>
+<div class="followModalCounts">
+<span onclick="pixoroOpenFollowList('followers')"><b id="followModalFollowersCount">0</b> followers</span>
+<span onclick="pixoroOpenFollowList('following')"><b id="followModalFollowingCount">0</b> following</span>
+<span>0 Subscriptions</span>
 </div>
-<div style="padding:10px 14px"><input id="followSearchInput" oninput="pixoroFilterFollowList(this.value)" placeholder="🔍 Search" style="width:100%;background:#1a1a1a;border:0;color:#fff;padding:10px 14px;border-radius:10px;outline:none"></div>
-<div style="display:flex;justify-content:space-between;padding:6px 14px;color:#fff;font-size:14px;font-weight:700"><span>Sorted by Default</span><span>⇅</span></div>
+<div class="followSearchBox"><input id="followSearchInput" oninput="pixoroFilterFollowList(this.value)" placeholder="Search"></div>
+<div class="followSort"><span>Sorted by Default</span><span><svg viewBox="0 0 24 24"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 20V7"/></svg></span></div>
 <div id="followModalTitle" style="display:none">Followers</div>
 <div id="followModalList"></div>
 </div>
 </div>
-<div id="hlEditSheet" style="position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:9999; display:none; align-items:flex-end; justify-content:center">
-<div style="background:#111; width:100%; max-width:100%; border-radius:22px 22px 0 0; padding:18px; border:1px solid #333">
-<div style="text-align:center; font-weight:900">⭐ Edit Highlight</div>
-<div style="display:flex; gap:10px; margin:14px 0; overflow-x:auto" id="hlCoverPicker"></div>
-<input id="hlEditName" placeholder="Highlight Name" style="width:100%; background:#222; border:1px solid #fff; color:#fff; padding:12px; border-radius:12px; outline:none">
-<button onclick="saveHighlightEdit()" class="whiteBtn" style="width:100%; margin-top:10px">Save Changes</button>
-<button onclick="deleteHighlight()" style="width:100%; background:transparent; color:#ff3040; border:1.2px solid #ff3040; padding:12px; border-radius:12px; font-weight:800; margin-top:8px">🗑️ Delete Highlight</button>
-<div onclick="document.getElementById('hlEditSheet').style.display='none'" style="text-align:center; padding:12px; color:#888">Cancel</div>
-</div>
-</div>
+<div id="hlEditSheet"><div class="hlEditBox">
+<div class="hlEditTitle">Edit Highlight</div>
+<div id="hlCoverPicker"></div>
+<input id="hlEditName" placeholder="Highlight Name">
+<button onclick="saveHighlightEdit()" class="whiteBtn">Save Changes</button>
+<button onclick="deleteHighlight()" class="hlDeleteBtn">Delete Highlight</button>
+<div onclick="document.getElementById('hlEditSheet').style.display='none'" class="hlCancel">Cancel</div>
+</div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
-<div id="setSheet" class="setSheet">
-<div class="sheetBox">
-<div style="text-align:center; font-weight:900; padding-bottom:12px">Pixoro Settings ⚙️</div>
-<div class="sItem" onclick="openEditSheet()"><span>👤 Edit Profile</span><span>›</span></div>
-<div class="sItem" onclick="doPixoroLogout()" style="color:#ff3b30"><span>🚪 Log Out</span><span>›</span></div>
-<div onclick="document.getElementById('setSheet').style.display='none'" style="margin:14px; background:#111; padding:12px; border-radius:12px; text-align:center; color:#888">Cancel</div>
-</div>
-</div>
-<div id="editSheet" class="editSheet">
-<div class="sheetBox">
-<b style="display:block; text-align:center">Edit Profile</b>
-<div style="text-align:center; margin:14px">
-<div style="width:77px;height:77px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111"><img id="editPfpPreview" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background:#111"></div>
-<br>
-<button onclick="document.getElementById('pfpInput').click()" style="margin-top:8px; background:transparent; border:1.2px solid #fff; color:#fff; padding:6px 14px; border-radius:20px">Change Photo</button>
-<input type="file" id="pfpInput" accept="image/*" style="display:none">
-</div>
+<div id="setSheet" class="setSheet"><div class="sheetBox">
+<div class="sheetTitle">Pixoro Settings</div>
+<div class="sItem" onclick="openEditSheet()"><span class="sItemLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Edit Profile</span><span>›</span></div>
+<div class="sItem" onclick="location.href='profile.html?tab=saved'"><span class="sItemLeft"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('privacySheet')"><span class="sItemLeft"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Privacy</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('notifSheet')"><span class="sItemLeft"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Notifications</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('themeSheet')"><span class="sItemLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Theme</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('helpSheet')"><span class="sItemLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><path d="M12 17h.01"/></svg>Help</span><span>›</span></div>
+<div class="sItem logoutItem" onclick="doPixoroLogout()"><span class="sItemLeft"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Log Out</span><span>›</span></div>
+<div onclick="closeAllSheets()" class="sheetCancel">Cancel</div>
+</div></div>
+<div id="privacySheet" class="setSheet" style="display:none"><div class="sheetBox">
+<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Privacy</b></div>
+<div class="privacyCard"><div><b>Private Account</b><br><small>Follow Panna Mattum Paakkalaam da</small></div><button id="privateToggleBtn" onclick="togglePrivate()">OFF</button></div>
+<div class="sItem" onclick="showToast('Blocked List Soon da')"><span>Blocked Users</span><span>›</span></div>
+<div class="sItem" onclick="showToast('Close Friends Soon da')"><span>Close Friends</span><span>›</span></div>
+<div id="privacyStatusText">Ippo : Public da</div>
+<div onclick="backToMain()" class="sheetCancel">Back</div>
+</div></div>
+<div id="notifSheet" class="setSheet" style="display:none"><div class="sheetBox">
+<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Notifications</b></div>
+<div class="sItem"><span>Likes</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
+<div class="sItem"><span>Follows</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
+<div class="sItem"><span>Comments</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
+<div class="sItem"><span>Messages</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
+<div onclick="backToMain()" class="sheetCancel">Back</div>
+</div></div>
+<div id="themeSheet" class="setSheet" style="display:none"><div class="sheetBox">
+<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Theme</b></div>
+<div class="sItem" onclick="setTheme('black')"><span>Black</span><span>✓</span></div>
+<div class="sItem" onclick="setTheme('white')"><span>White</span><span>›</span></div>
+<div onclick="backToMain()" class="sheetCancel">Back</div>
+</div></div>
+<div id="helpSheet" class="setSheet" style="display:none"><div class="sheetBox">
+<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Help</b></div>
+<div class="sItem" onclick="showToast('Report Sent da')"><span>Report a Problem</span><span>›</span></div>
+<div class="sItem" onclick="showToast('Pixoro v1106 da')"><span>About Pixoro</span><span>›</span></div>
+<div onclick="backToMain()" class="sheetCancel">Back</div>
+</div></div>
+<div id="editSheet" class="editSheet"><div class="sheetBox">
+<b class="editTitle">Edit Profile</b>
+<div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="document.getElementById('pfpInput').click()" class="changePhotoBtn">Change Photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
 <div class="fieldBox"><span>Name</span><input id="editName"></div>
 <div class="fieldBox"><span>Username</span><input id="editUsername"></div>
 <div class="fieldBox"><span>Bio</span><textarea id="editBio" rows="2"></textarea></div>
 <div class="fieldBox"><span>Link</span><input id="editLink"></div>
-<button onclick="saveEdit()" style="width:100%; background:transparent; color:#fff; padding:12px; border-radius:20px; font-weight:700; margin-top:16px; border:1.2px solid #fff">Save - Server Sync</button>
-<div onclick="document.getElementById('editSheet').style.display='none'" style="text-align:center; padding:12px; color:#888">Cancel</div>
-</div>
-</div>
+<button onclick="saveEdit()" class="saveBtn">Save - Server Sync</button>
+<div onclick="document.getElementById('editSheet').style.display='none'" class="sheetCancelText">Cancel</div>
+</div></div>
 <div id="cropOverlay" class="cropOverlay">
-<div style="padding:14px; display:flex; justify-content:space-between">
-<span onclick="closeCrop()" style="font-size:20px; cursor:pointer">✕</span>
-<b>Adjust Profile Photo</b>
-<span onclick="applyCrop()" style="color:#fff; font-weight:900; cursor:pointer">Done</span>
-</div>
+<div class="cropTop"><span onclick="closeCrop()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div>
 <div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div>
-<div style="padding:18px">
-<input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1">
-<div style="display:flex; gap:8px; margin-top:14px">
-<button onclick="resetCrop()" style="flex:1; background:transparent; color:#fff; padding:12px; border-radius:12px; border:1.2px solid #fff">Reset</button>
-<button onclick="applyCrop()" style="flex:2; background:transparent; color:#fff; padding:12px; border-radius:20px; font-weight:700; border:1.2px solid #fff">Crop & Save</button>
-</div>
-</div>
+<div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropReset">Reset</button><button onclick="applyCrop()" class="cropSave">Crop & Save</button></div></div>
 </div>
 <div class="bottom-nav">
 <a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
 <a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z" fill="none"/></svg><span>Reels</span></a>
+<a href="./reels.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
 <a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
 <a href="./profile.html" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1100"></script>
+<script src="js/supabase.js?v=1106"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1100"></script>
-<script src="js/avatar.js?v=1100"></script>
-<script src="js/profile-sync.js?v=1100"></script>
-<script src="js/profile.js?v=1100"></script>
+<script src="js/pixoro-core.js?v=1106"></script>
+<script src="js/avatar.js?v=1106"></script>
+<script src="js/profile-sync.js?v=1106"></script>
+<script src="js/profile.js?v=1106"></script>
+<script src="js/profile-settings.js?v=1106"></script>
+<script src="js/profile-edit.js?v=1106"></script>
 <script>
-(function(){
-  try{
-    var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
-    if(!p) return;
-    var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
-  }catch(e){}
-})();
+(function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
 </body>
 </html>
