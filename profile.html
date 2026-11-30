@@ -4,16 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1054">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1094">
-<link rel="stylesheet" href="css/profile.css?v=1094">
-<!-- ✅ V1094 - pixoro-circle.css DELETE dha da -->
+<link rel="stylesheet" href="style.css?v=1100">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1100">
+<link rel="stylesheet" href="css/profile.css?v=1100">
+<!-- ✅ V1100 - pixoro-circle.css DELETE dha da -->
 <style>
-/* ✅ V1094 - INLINE FORCE - 77px LOCK da */
+/* ✅ V1100 - INLINE FORCE - 77px LOCK da */
 .pfpBig{width:77px !important;height:77px !important;min-width:77px !important;max-width:77px !important;min-height:77px !important;border-radius:50% !important;position:relative !important;display:block !important;flex-shrink:0 !important;overflow:visible !important}
 .pfpBigInner{position:absolute !important;inset:5px !important;border-radius:50% !important;overflow:hidden !important;background:#000 !important}
 .pfpBigInner img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:50% !important}
 .pfpBigInner .pfpLetter{font-size:28px !important;width:100% !important;height:100% !important;display:grid !important;place-items:center !important}
+/* ✅ V1100 - ELLAM KUTTY da - Top Chinna + Right Box Remove + Reels Icon Kutty da */
+.topName{font-size:17px !important;font-weight:700 !important;}
+.topIcon{width:26px !important;height:26px !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:22px !important;}
+.stats b{font-size:15px !important;}
+.stats span{font-size:11px !important;}
+.tab{font-size:11px !important;padding:10px 0 !important;}
+.btn{height:30px !important;font-size:12px !important;}
+.gridReelIcon{width:18px !important;height:18px !important;border:1px solid #fff !important;right:4px !important;top:4px !important;}
+.gridReelIcon svg{width:8px !important;height:8px !important;}
 </style>
 <script>
   try{
@@ -28,8 +37,8 @@
 <div class="top">
 <b class="topName" id="topUsername"></b>
 <div class="topRight">
-<span class="topIcon" onclick="openCreate()">+</span>
-<span class="topIcon" onclick="openSettings()">☰</span>
+<span class="topIcon" onclick="openCreate()" style="border:0 !important;background:transparent !important">+</span>
+<span class="topIcon" onclick="openSettings()" style="border:0 !important;background:transparent !important">☰</span>
 </div>
 </div>
 <div style="padding:15px">
@@ -47,9 +56,9 @@
 </div>
 </div>
 <div style="margin-top:14px">
-<div id="displayName" style="font-size:14px;font-weight:700;color:#fff"></div>
-<div id="bioText" style="font-size:14px; margin-top:4px"></div>
-<div id="linkText" style="font-size:13px; color:#fff; margin-top:6px"></div>
+<div id="displayName" style="font-size:13px;font-weight:700;color:#fff"></div>
+<div id="bioText" style="font-size:13px; margin-top:4px"></div>
+<div id="linkText" style="font-size:12px; color:#fff; margin-top:6px"></div>
 </div>
 <div class="highlights" id="highlightList" style="display:none"></div>
 <div style="display:flex; gap:8px; margin-top:12px" id="actionArea">
@@ -147,12 +156,12 @@ This user is blocked da<br>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1094"></script>
+<script src="js/supabase.js?v=1100"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1094"></script>
-<script src="js/avatar.js?v=1054"></script>
-<script src="js/profile-sync.js?v=1094"></script>
-<script src="js/profile.js?v=1094"></script>
+<script src="js/pixoro-core.js?v=1100"></script>
+<script src="js/avatar.js?v=1100"></script>
+<script src="js/profile-sync.js?v=1100"></script>
+<script src="js/profile.js?v=1100"></script>
 <script>
 (function(){
   try{
