@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1113">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1113">
-<link rel="stylesheet" href="css/profile.css?v=1113">
-<link rel="stylesheet" href="css/profile-edit.css?v=1113">
-<link rel="stylesheet" href="css/settings.css?v=1113">
+<link rel="stylesheet" href="style.css?v=1114">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1114">
+<link rel="stylesheet" href="css/profile.css?v=1114">
+<link rel="stylesheet" href="css/profile-edit.css?v=1114">
+<link rel="stylesheet" href="css/settings.css?v=1114">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -112,37 +112,19 @@
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1113"></script>
+<script src="js/supabase.js?v=1114"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1113"></script>
-<script src="js/avatar.js?v=1113"></script>
-<script src="js/profile-sync.js?v=1113"></script>
-<script src="js/profile.js?v=1113"></script>
-<script src="js/settings.js?v=1113"></script>
-<script src="js/profile-edit.js?v=1113"></script>
+<script src="js/pixoro-core.js?v=1114"></script>
+<script src="js/avatar.js?v=1114"></script>
+<script src="js/profile-sync.js?v=1114"></script>
+<script src="js/profile.js?v=1107"></script>
+<script src="js/settings.js?v=1114"></script>
+<script src="js/profile-edit.js?v=1114"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
-<script>
-// ✅ FIXED v1113 - Profile la openSettings ah Overwrite Panna Koodadhu da
-// ✅ settings.js la Ye openSettings Irukku da - Adhu Dhaan Fetch Pannum da
-// ✅ Page Load la Alert Vara Koodadhu da - Silent ah Preload Mattum da - 404 na Console la Mattum da
-// ✅ User Mela Petten na Mattum Dhaan - settings.js la Alert Varum da
-(function(){
-  try{
-    if(document.getElementById('setSheet')) return;
-    fetch('settings.html?v=1113')
-      .then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); })
-      .then(function(html){
-        if(!html || html.indexOf('setSheet') === -1) return;
-        var h = document.getElementById('settingsHolder');
-        if(h) h.innerHTML = html;
-        if(window.paintAllowBoxes) setTimeout(paintAllowBoxes, 100);
-        if(window.updatePrivacyUI) updatePrivacyUI();
-      })
-      .catch(function(e){ console.log('Setting preload fail da - Click panna try pannum da:', e.message); });
-  }catch(e){}
-})();
-</script>
+<!-- ✅ v1114 - profile.html la Fetch Illa da - openSettings Overwrite Illa da -->
+<!-- ✅ Fetch - profile.js la Mattum Dhaan Irukku da - Mela Petten na Mattum Fetch Pannum da -->
+<!-- ✅ Page Load la Alert Varaadhu da - Silent da -->
 </body>
 </html>
