@@ -6,12 +6,13 @@
 <title>Pixoro - Final Mass Killa</title>
 <link rel="stylesheet" href="style.css?v=1054">
 <link rel="stylesheet" href="css/comments.css?v=32">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1054">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1086">
 <link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/feed.css?v=1045">
+<link rel="stylesheet" href="css/feed.css?v=1086">
 <link rel="stylesheet" href="css/top-fix.css?v=1054">
 <link rel="stylesheet" href="css/feed-fix.css?v=1054">
 <link rel="stylesheet" href="css/like.css?v=93">
+<link rel="stylesheet" href="css/pixoro-circle.css?v=1086">
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
@@ -26,15 +27,18 @@
 </script>
 </head>
 <body>
+<!-- ✅ V1086 - Home Top - Pixoro + & Bell - Right Ooram la da -->
 <div class="top"><b>Pixoro</b><div class="topRight"><div class="topPlus" onclick="location.href='./create.html'">+</div><div class="bellWhite" onclick="location.href='./notification.html'"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div></div></div>
 
 <div id="singleBanner" class="singleBanner" style="display:none">Single Post View - <span onclick="location.href='./index.html'">Back to Feed</span></div>
 
 <div class="storyBar" id="storyBar"><div id="storyBox"><div id="storyRow" class="story-row">
   <div class="sItem" onclick="location.href='./story-upload.html'">
-    <div class="sAddWrap">
-      <img id="myStoryImg" class="sAddImg myPfp" src="" alt="" onerror="this.style.display='none';document.getElementById('myStoryLetter').style.display='grid'">
-      <div class="sLetter" id="myStoryLetter">G</div>
+    <div class="sAddWrap pixoro-ring">
+      <div class="pfp-gap">
+        <img id="myStoryImg" class="sAddImg myPfp" src="" alt="" onerror="this.style.display='none';document.getElementById('myStoryLetter').style.display='grid'">
+        <div class="sLetter" id="myStoryLetter">G</div>
+      </div>
       <div class="sAddPlus">+</div>
     </div>
     <div class="sName">My Story</div>
@@ -70,7 +74,7 @@
     <video id="storyViewerVid" playsinline loop></video>
     <div id="storyStickerLayer"></div>
     <div id="storyViewerTop">
-      <img id="storyViewerPfp" src="">
+      <div class="pixoro-ring"><div class="pfp-gap"><img id="storyViewerPfp" src=""></div></div>
       <div><b id="storyViewerName">User</b><div id="storyViewerTime">Now</div></div>
       <div id="storyViewerClose" onclick="closeStoryViewer()">×</div>
     </div>
@@ -80,7 +84,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="js/supabase.js?v=1054"></script>
-<script src="js/pixoro-core.js?v=1054"></script>
+<script src="js/pixoro-core.js?v=1086"></script>
 <script src="js/avatar.js?v=1054"></script>
 <script src="js/follow.js?v=1054"></script>
 <script src="js/comments.js?v=102"></script>
@@ -88,7 +92,7 @@
 <script src="js/save.js?v=1054"></script>
 <script src="js/story.js?v=1054"></script>
 <script src="js/like.js?v=93"></script>
-<script src="js/feed.js?v=1047"></script>
+<script src="js/feed.js?v=1086"></script>
 <script>
 window.PIXORO_FEED_MODE = 'foryou';
 window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); };
