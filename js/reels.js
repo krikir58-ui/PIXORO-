@@ -1,12 +1,14 @@
 /* =====================================================
-   PIXORO REELS V1063 - THANI JS FILE da
-   1. Icons - 27px + 1.9 da - 1px Extra da - Gap 12px Less da
+   PIXORO REELS V1064 - THANI JS FILE da
+   1. Icons - 27px + 1.9 da - Gap 15px Koncham Keppu da
    2. Share = Triangle da
    3. Like Pannum Pothu Heart Nalla Thudikkum da - Slow ah - 1.35 / 380ms da
-   4. Photo Circle + ID Name - 1 Time Mattum da - @ Illa da
-   5. Caption la Name Illa da - Caption Mattum da
-   6. 1 Heart Mattum da - 52px Chinnatha da
-   7. Double Click - Unlike Eppovum Aagaadhu da - localStorage Check da
+   4. Photo Circle Suthi - Kuti Black + Rose Line da
+   5. Photo Circle + ID Name - 1 Time Mattum da - @ Illa da
+   6. Caption la Name Illa da - Caption Mattum da
+   7. 1 Heart Mattum da - 52px Chinnatha da
+   8. Double Click - Unlike Eppovum Aagaadhu da - localStorage Check da
+   9. Comment - Direct Click da - Work Aagum da
    ===================================================== */
 (function () {
   "use strict";
@@ -53,10 +55,10 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1063 - Inject - 27px + 1.9 + Gap 12px da
+  // ✅ V1064 - Inject - 27px + 1.9 + Gap 15px + PFP Black + Rose Line da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:12px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:41px !important;gap:2px !important}.vBtn svg{width:27px !important;height:27px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:41px !important;height:27px !important}.vBtn.tildeBtn svg{width:27px !important;height:27px !important;stroke-width:1.9 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:1.5px solid #fff !important;display:block !important;visibility:visible !important}.reel-username{font-size:14px !important;display:block !important;visibility:visible !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}#reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out !important}@keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(0.92)}75%{transform:scale(1.12)}100%{transform:scale(1)}}`;
+    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:15px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:41px !important;gap:3px !important}.vBtn svg{width:27px !important;height:27px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:41px !important;height:27px !important}.vBtn.tildeBtn svg{width:27px !important;height:27px !important;stroke-width:1.9 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}.vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:34px !important;height:34px !important;border:2px solid #fff !important;margin-bottom:0 !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:1.5px solid #000 !important;outline:1.5px solid #FF4D8D !important;outline-offset:1px !important;box-shadow:0 0 0 1px #000,0 0 0 2.5px #FF4D8D !important;display:block !important;visibility:visible !important}.reel-username{font-size:14px !important;display:block !important;visibility:visible !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}#reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out !important}@keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(0.92)}75%{transform:scale(1.12)}100%{transform:scale(1)}}`;
     document.head.appendChild(st);
   }
   let _heartLock = false;
@@ -84,7 +86,6 @@
     let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "1.9"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
     let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "1.9"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
   }
-  // ✅ V1063 - Like Thudikkum da - Slow ah Kannula Theriyum da - 1.35 / 380ms da
   function playLikeAnim(btn){
     if(!btn) return;
     let heartIcon = btn.querySelector(".vIcon, svg");
@@ -181,9 +182,13 @@
       window.pixoroPaintAllLikes = wrapped;
     }
   })();
+  // ✅ V1064 - Comment - Kattayama Open Aagum da
   window.openReelComments = async function(id){
     let clean = cleanId(id);
     window._CUR = clean; window._commentPostId = clean; window.CURRENT_COMMENT_POST = clean; window.LAST_CLICKED_POST_ID = clean;
+    let sheet = document.getElementById("commentSheet");
+    if(sheet){ sheet.classList.add("open","show"); sheet.style.display = "flex"; sheet.style.visibility = "visible"; sheet.style.opacity = "1"; sheet.style.zIndex = "9999"; }
+    else { console.log("PIXORO - commentSheet ID Illa da - reels.html la Paaru da"); return; }
     window.openSheet("commentSheet");
     let list = document.getElementById("commentList"); if(!list) return;
     let local = []; try{ local = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); }catch(_){}
@@ -367,6 +372,18 @@
           }
         });
       }
+      // ✅ V1064 - Comment Button - Direct Fix da - Clone Panni Fresh Listener da
+      wrap.querySelectorAll('[data-action="comments"]').forEach(cbtn=>{
+        let fresh = cbtn.cloneNode(true);
+        cbtn.parentNode.replaceChild(fresh, cbtn);
+        let goComment = (e)=>{
+          if(e){ e.preventDefault(); e.stopPropagation(); }
+          let reel = fresh.closest(".reel");
+          window.openReelComments(cleanId(reel?.dataset?.id));
+        };
+        fresh.addEventListener("click", goComment);
+        fresh.addEventListener("touchend", goComment, { passive:false });
+      });
       wrap.querySelectorAll("[data-profile]").forEach(el => { el.addEventListener("click", () => { window.openFriendProfile(el.dataset.profile); }); });
       window.dispatchEvent(new Event("pixoro-reels-rendered"));
       if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
