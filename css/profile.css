@@ -1,4 +1,4 @@
-/* ===== PIXORO PROFILE.CSS - v1108 - FULL CORRECT DA ===== */
+/* ===== PIXORO PROFILE.CSS - v1111 - FULL CORRECT + OUTLINE SVG + COLOUR NAME + ALLOW PILL da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -68,7 +68,7 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 .privacyCard{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid #222;border-radius:12px;margin-bottom:12px}
 .privacyCard small{color:#888}
 #privateToggleBtn{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
-#privacyStatusText{text-align:center;color:#888;font-size:12px;padding:10px}
+#privacyStatusText{text-align:center;color:#888;font-size:14px;padding:10px}
 .miniToggle{background:transparent;color:#fff;border:1.2px solid #fff;padding:6px 12px;border-radius:20px;font-weight:700;cursor:pointer}
 .fieldBox{border:1px solid #333;border-radius:14px;padding:10px 14px 12px;margin-top:12px;background:#111}
 .fieldBox span{display:block;font-size:12px;color:#888}
@@ -128,35 +128,57 @@ input[type=range]{width:100%;accent-color:#fff}
 .saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
 
-/* ===== ✅ V1108 - SETTINGS FULL SCREEN + TOGGLE + STYLISH NAME - CORRECTED da ===== */
+/* ===== ✅ V1111 - SETTINGS FULL SCREEN + OUTLINE SVG + COLOUR NAME + ALLOW PILL da ===== */
 .setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:#000!important}
-.setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:18px 18px 30px!important;background:#000!important}
+.setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:#000!important}
 .setTopBar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 18px}
 .setTopBar span{cursor:pointer;display:flex}
 .setTopBar span svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
-.setTitleStyle{font-size:22px!important;font-weight:900!important;letter-spacing:-.5px!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
+.setTitleStyle{font-size:23px!important;font-weight:900!important;letter-spacing:-.5px!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
 .setProfileCard{display:flex;gap:12px;align-items:center;padding:14px;background:#111;border:1px solid #222;border-radius:16px;margin-bottom:14px}
 .setPfpMini{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff}
 .setPfpMini img{width:100%;height:100%;object-fit:cover;display:none}
 .setPfpMini img[src^="http"],.setPfpMini img[src^="data:"]{display:block}
-.setNameStyle{font-size:20px!important;font-weight:900!important;letter-spacing:-.3px!important;display:block!important;background:linear-gradient(111deg,#fff,#FF8A00,#FF2DCC)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
-.setBioStyle{font-size:12px;color:#888;display:block;margin-top:2px}
-/* ✅ CORRECTED - Section + Search - Pudhu da */
-.setSectionTitle{font-size:13px;font-weight:700;color:#888;padding:22px 4px 8px;text-transform:capitalize;letter-spacing:.2px}
+.setNameStyle{font-size:21px!important;font-weight:900!important;letter-spacing:-.3px!important;display:block!important;background:linear-gradient(111deg,#fff,#FF8A00,#FF2DCC)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
+.setBioStyle{font-size:13px!important;color:#888;display:block;margin-top:2px}
+/* ✅ SECTION - Perusa Theriyum da */
+.setSectionTitle{font-size:11px!important;font-weight:800!important;color:#888!important;letter-spacing:1px!important;text-transform:uppercase!important;padding:22px 4px 8px!important}
 .setSearch{padding:0 0 10px}
 .setSearch input{width:100%;background:#1a1a1a;border:0;color:#fff;padding:11px 14px;border-radius:12px;outline:none;font-size:15px;font-family:sans-serif}
-.setRowDesc{font-size:13px;color:#888;line-height:1.6;padding:10px 4px}
-/* ✅ CORRECTED - sItem - Oru Thadava Mattum da - Ippo Correct da */
-.sItem{padding:16px 6px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.sItemLeft{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:400;color:#fff}
-.sItemLeft svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}
-.sItem span:last-child{color:#888;font-size:15px;font-weight:400}
-/* ✅ CORRECTED - setRow - align flex-start da - Toggle Mela Pogaadhu da */
-.setRow{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 6px;border-bottom:1px solid #1a1a1a;gap:12px}
-.setRow b{font-size:15px;font-weight:500;display:block;color:#fff}
-.setRow small{font-size:12px;color:#888;display:block;margin-top:4px;line-height:1.5}
-.setRow select{background:#111;color:#fff;border:1px solid #333;padding:8px;border-radius:10px;font-family:sans-serif}
-/* ✅ TOGGLE - Un Style Ye da */
+.setRowDesc{font-size:14px!important;color:#aaa!important;line-height:1.6!important;padding:12px 6px!important}
+/* ✅ MAIN ROW - Eluthu Perusa da - Chinna Illa da - Padikka Easy da */
+.sItem{padding:14px 6px!important;border-bottom:1px solid #1a1a1a!important;display:flex!important;justify-content:space-between!important;align-items:center!important;cursor:pointer!important;gap:10px!important}
+.sItemLeft{display:flex!important;align-items:center!important;gap:12px!important;font-size:15px!important;font-weight:600!important}
+.sItemLeft svg{width:24px!important;height:24px!important;flex-shrink:0!important;fill:none!important;stroke-width:1.8!important}
+.sItemLeft small{display:block!important;font-size:12px!important;color:#888!important;font-weight:400!important;margin-top:1px!important}
+.sItem .sArrow{color:#666!important;font-size:18px!important;font-weight:400!important}
+.sItem span:last-child{color:#888!important;font-size:14px!important;font-weight:400!important}
+/* ✅ THANITHANI COLOUR - Oru Name ku Oru Colour da - Makkalukku Easy ah Theriyum da */
+.c-blue{color:#4DA3FF!important}.c-blue svg{stroke:#4DA3FF!important}
+.c-yellow{color:#FFC107!important}.c-yellow svg{stroke:#FFC107!important}
+.c-green{color:#00E676!important}.c-green svg{stroke:#00E676!important}
+.c-red{color:#FF3040!important}.c-red svg{stroke:#FF3040!important}
+.c-pink{color:#FF2DCC!important}.c-pink svg{stroke:#FF2DCC!important}
+.c-orange{color:#FF8A00!important}.c-orange svg{stroke:#FF8A00!important}
+.c-purple{color:#B388FF!important}.c-purple svg{stroke:#B388FF!important}
+.c-cyan{color:#00E5FF!important}.c-cyan svg{stroke:#00E5FF!important}
+.c-white{color:#fff!important}.c-white svg{stroke:#fff!important}
+/* ✅ SUB ROW - Eluthu Perusa da */
+.setRow{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;padding:16px 6px!important;border-bottom:1px solid #1a1a1a!important;gap:12px!important}
+.setRow b{font-size:16px!important;font-weight:600!important;display:block!important;color:#fff!important}
+.setRow small{font-size:13px!important;color:#888!important;display:block!important;margin-top:4px!important;line-height:1.5!important}
+.setRow select{background:#111!important;color:#fff!important;border:1px solid #333!important;padding:8px!important;border-radius:10px!important;font-family:sans-serif!important}
+/* ✅ ALLOW / NOT ALLOW PILL - Switch ku Badhila - Idhu Dhaan da - Super Clear da */
+.allowBox{display:flex!important;background:#1a1a1a!important;border-radius:99px!important;padding:3px!important;gap:3px!important;flex-shrink:0!important}
+.allowBtn{padding:7px 13px!important;border-radius:99px!important;font-size:12px!important;font-weight:800!important;border:0!important;cursor:pointer!important;background:transparent!important;color:#888!important;white-space:nowrap!important}
+.allowBtn.active-allow{background:#00E676!important;color:#000!important}
+.allowBtn.active-deny{background:#FF3040!important;color:#fff!important}
+/* ✅ ON / OFF PILL - Switch ku Badhila - Idhu Dhaan da */
+.onOffBox{display:flex!important;background:#1a1a1a!important;border-radius:99px!important;padding:3px!important;gap:3px!important;flex-shrink:0!important}
+.onOffBtn{padding:7px 14px!important;border-radius:99px!important;font-size:12px!important;font-weight:800!important;border:0!important;cursor:pointer!important;background:transparent!important;color:#888!important}
+.onOffBtn.active-on{background:#00E676!important;color:#000!important}
+.onOffBtn.active-off{background:#333!important;color:#fff!important}
+/* ✅ PAZHAYA SWITCH - Backup da - Illana Kooda Work Aagum da */
 .switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0;cursor:pointer}
 .switch input{opacity:0;width:0;height:0}
 .slider{position:absolute;inset:0;background:#333;border-radius:99px;transition:.2s}
