@@ -1,42 +1,47 @@
-/* ===== PIXORO PROFILE.CSS - v1090 - FULL CORRECT DA ===== */
-/* ✅ V1090 FIX - Profile Circle - 96px + Pixoro Colour 111deg + 3px + Gap 6px da */
-/* ✅ 110px Romba Perusa Irundhuchu - 96px Neat da */
+/* ===== PIXORO PROFILE.CSS - v1106 - FULL CORRECT DA ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-.topName{font-size:22px!important;font-weight:800!important;color:#fff;letter-spacing:.2px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:230px!important;text-align:left!important}
-.topRight{position:static!important;transform:none!important;display:flex;gap:12px;align-items:center}
-.topIcon{width:32px;height:32px;border-radius:10px!important;border:1.5px solid #fff!important;display:flex;align-items:center;justify-content:center;font-size:20px!important;cursor:pointer;color:#fff;background:transparent}
-#idName{display:none!important}
-#displayName{font-size:14px!important;font-weight:700!important;color:#fff!important;line-height:1.3}
 
-/* ✅ V1090 - PROFILE CIRCLE - 96px da - Neat Size da */
-.pfpBig{width:96px!important;height:96px!important;min-width:96px!important;max-width:96px!important;min-height:96px!important;border-radius:50%;background:transparent!important;padding:0!important;cursor:pointer;border:none!important;box-shadow:none!important;flex-shrink:0;position:relative!important;display:block!important;margin-top:10px!important;overflow:visible!important}
+/* ✅ V1106 - Top Chinna da */
+.topName{font-size:17px!important;font-weight:700!important;color:#fff;letter-spacing:.2px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:230px!important;text-align:left!important}
+.topRight{position:static!important;transform:none!important;display:flex;gap:12px;align-items:center}
+.topIcon{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
+.topIcon svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
+#idName{display:none!important}
+#displayName{font-size:13px!important;font-weight:700!important;color:#fff!important;line-height:1.3}
+#bioText{font-size:13px!important;margin-top:4px!important}
+#linkText{font-size:12px!important;color:#fff!important;margin-top:6px!important}
+
+/* ✅ V1106 - PFP 77px LOCK da */
+.pfpBig{width:77px!important;height:77px!important;min-width:77px!important;max-width:77px!important;min-height:77px!important;border-radius:50%!important;position:relative!important;display:block!important;flex-shrink:0!important;overflow:visible!important;background:transparent!important;padding:0!important;cursor:pointer;border:none!important;box-shadow:none!important;margin-top:10px!important}
 .pfpBig::before{content:''!important;position:absolute!important;inset:0!important;border-radius:50%!important;padding:3px!important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important}
-.pfpBigInner{position:absolute!important;inset:6px!important;width:auto!important;height:auto!important;border-radius:50%!important;background:#000!important;padding:0!important;overflow:hidden!important;display:block!important}
-.pfpBigInner img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;background:transparent!important;position:absolute!important;top:0!important;left:0!important;z-index:2!important}
-.pfpBigInner .avaLetterHome,.pfpBigInner .pfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;color:#fff!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:34px!important;position:absolute!important;top:0!important;left:0!important;z-index:1!important}
+.pfpBigInner{position:absolute!important;inset:5px!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;width:auto!important;height:auto!important;padding:0!important;display:block!important}
+.pfpBigInner img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;position:absolute!important;top:0!important;left:0!important;z-index:2!important}
+.pfpBigInner .pfpLetter{font-size:28px!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;color:#fff!important;font-weight:900!important;border-radius:50%!important;position:absolute!important;top:0!important;left:0!important;z-index:1!important}
 .pfpBigInner img[src=""],.pfpBigInner img:not([src]){display:none!important}
 #pfpImg{position:absolute!important;top:0!important;left:0!important;z-index:2!important;display:none}
 #pfpImg[src^="http"]{display:block!important}
 #pfpImg[src^="data:"]{display:block!important}
 
+/* ✅ V1106 - Stats Chinna da */
 .stats{display:flex;gap:22px;text-align:center}
-.stats b{display:block;font-size:17px}
-.stats span{font-size:12px;color:#aaa}
+.stats b{display:block;font-size:15px!important}
+.stats span{font-size:11px!important;color:#aaa}
 .stats div{cursor:pointer!important}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:10px}
 .grid img,.grid video{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
 .gridItem{position:relative;background:#000;overflow:hidden;cursor:pointer}
-.gridReelIcon{position:absolute;right:6px;top:6px;z-index:5;width:28px!important;height:28px!important;border:1.5px solid #fff!important;border-radius:50%!important;background:rgba(0,0,0,.45)!important;display:grid!important;place-items:center!important}
-.gridReelIcon svg{width:13px!important;height:13px!important;fill:none!important;stroke:#fff!important;stroke-width:2!important;display:block!important}
-.gridReelIcon svg path{fill:#fff!important;stroke:#fff!important}
-.btn{border:1.2px solid #fff!important;background:transparent!important;background-color:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:13px!important;box-shadow:none!important;height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.btnPrimary{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:13px!important}
-.btnPrimary.following,.btn.following{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
-[data-follow-user]{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.2px solid #fff!important;height:30px!important;min-width:80px!important;font-size:14px!important;border-radius:8px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important}
-[data-follow-user].following{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
+.gridReelIcon{position:absolute;right:4px!important;top:4px!important;z-index:5;width:18px!important;height:18px!important;border:1px solid #fff!important;border-radius:50%!important;background:rgba(0,0,0,.45)!important;display:grid!important;place-items:center!important}
+.gridReelIcon svg{width:8px!important;height:8px!important;fill:#fff!important;stroke:#fff!important;stroke-width:2!important;display:block!important}
+
+/* ✅ V1106 - Button Chinna da */
+.btn{border:1.2px solid #fff!important;background:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:12px!important;box-shadow:none!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.btnPrimary{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:12px!important}
+.btnPrimary.following,.btn.following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
+[data-follow-user]{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;height:30px!important;min-width:80px!important;font-size:14px!important;border-radius:8px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important}
+[data-follow-user].following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
 [data-follow-user].following::after{content:''!important;position:absolute!important;top:0!important;bottom:0!important;width:60%!important;left:-60%!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,transparent,#FF004C,#FF8A00,#FFEE00,#00E676,#00B0FF,#7A00FF,transparent)!important;animation:rainbowLight .7s linear 6 forwards!important}
 @keyframes rainbowLight{0%{left:-60%;opacity:0}20%{opacity:1}100%{left:110%;opacity:0}}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:100%!important;margin:0 auto;width:100%;height:60px;background:#000;border-top:1px solid #262626;display:flex;justify-content:space-around;align-items:center;z-index:9999}
@@ -49,30 +54,93 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 .bottom-nav a.active svg rect{fill:none!important;stroke:#fff!important}
 .bottom-nav a.active svg path{fill:#fff!important}
 .bottom-nav a img.navPfp{width:26px!important;height:26px!important;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:transparent!important}
-.tab{padding:12px 0;flex:1;text-align:center;font-size:13px;color:#666;border-bottom:2px solid transparent;cursor:pointer;background:transparent}
+.tab{padding:10px 0!important;flex:1;text-align:center;font-size:11px!important;color:#666;border-bottom:2px solid transparent;cursor:pointer;background:transparent}
 .tab.active{color:#fff;border-bottom:2px solid #fff;background:transparent}
 .highlights{display:flex;gap:16px;margin:18px 0;overflow-x:auto}
 .h-item{text-align:center;min-width:62px}
 .h-circle{width:62px!important;height:62px!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff;overflow:hidden}
 .h-circle img{width:100%;height:100%;object-fit:cover}
 .h-text{font-size:10px;margin-top:6px}
+#blockedBanner{display:none;text-align:center;padding:20px;color:#888}
+#blockedBanner button{margin-top:10px;background:transparent;border:1.2px solid #fff;color:#fff;padding:10px 20px;border-radius:20px}
+
+/* ✅ V1106 - Sheets - Thani File la Illa da - Inga Irukku da */
 .editSheet,.setSheet{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:800;display:none;align-items:flex-end;justify-content:center;padding-bottom:60px}
 .sheetBox{background:#0a0a0a;width:100%;max-width:100%!important;border-radius:22px 22px 0 0;border:1px solid #333;max-height:calc(90vh - 60px);overflow-y:auto;padding:18px;padding-bottom:30px}
-.sItem{padding:16px 18px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center}
+.sheetTitle{text-align:center;font-weight:900;padding-bottom:12px}
+.sheetCancel{margin:14px;background:#111;padding:12px;border-radius:12px;text-align:center;color:#888;cursor:pointer}
+.sheetCancelText{text-align:center;padding:12px;color:#888;cursor:pointer}
+.sItem{padding:16px 18px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sItemLeft{display:flex;align-items:center;gap:10px}
+.sItemLeft svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}
+.logoutItem{color:#ff3b30}
+.logoutItem .sItemLeft svg{stroke:#ff3b30}
+.subTop{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+.subTop span{cursor:pointer;display:flex}
+.subTop span svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.privacyCard{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid #222;border-radius:12px;margin-bottom:12px}
+.privacyCard small{color:#888}
+#privateToggleBtn{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+#privacyStatusText{text-align:center;color:#888;font-size:12px;padding:10px}
+.miniToggle{background:transparent;color:#fff;border:1.2px solid #fff;padding:6px 12px;border-radius:20px;font-weight:700;cursor:pointer}
 .fieldBox{border:1px solid #333;border-radius:14px;padding:10px 14px 12px;margin-top:12px;background:#111}
 .fieldBox span{display:block;font-size:12px;color:#888}
 .fieldBox input,.fieldBox textarea{width:100%;background:transparent;border:0;outline:0;color:#fff;font-size:16px;font-weight:600;padding:4px 0 0;font-family:sans-serif;resize:none}
 .cropOverlay{position:fixed;inset:0;background:#000;z-index:2000;display:none;flex-direction:column}
+.cropTop{padding:14px;display:flex;justify-content:space-between;align-items:center}
+.cropTop span{cursor:pointer;display:flex}
+.cropTop span svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+.cropDone{color:#fff;font-weight:900;cursor:pointer}
 .cropStage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cropCircle{width:280px;height:280px;border-radius:50%;overflow:hidden;border:3px solid #fff;touch-action:none;background:transparent!important;box-shadow:0 0 0 9999px rgba(0,0,0,.7);position:relative}
 .cropCircle img{position:absolute;left:50%;top:50%;max-width:none;cursor:grab;transform:translate(-50%,-50%)}
+.cropBottom{padding:18px}
+.cropBtns{display:flex;gap:8px;margin-top:14px}
+.cropReset{flex:1;background:transparent;color:#fff;padding:12px;border-radius:12px;border:1.2px solid #fff}
+.cropSave{flex:2;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;border:1.2px solid #fff}
 input[type=range]{width:100%;accent-color:#fff}
 .pixoroMenu{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#111;border:1px solid #fff;border-radius:16px;width:92%;max-width:420px;z-index:9999;display:none;padding:8px}
 .pixoroMenu div{padding:14px;border:1.2px solid #fff;border-radius:12px;margin:6px;background:transparent;color:#fff;cursor:pointer;font-size:14px;font-weight:700;text-align:center}
 .pixoroMenu div.delete{color:#ff3040;border-color:#ff3040}
 .pixoroMenu div.blockBtn{color:#fff;border-color:#fff}
 .hlCover{width:62px!important;height:62px!important;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer}
+
+/* ✅ V1106 - Follow Modal - Full CSS da */
 .followModal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999!important;display:none;align-items:flex-end;justify-content:center}
 .followModal.show{display:flex!important}
-.whiteBtn{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.2px solid #fff!important;padding:10px 14px;border-radius:20px;font-weight:700;height:30px!important;min-width:80px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.followModalBox{background:#000;width:100%;max-width:100%;height:100%;overflow-y:auto;padding:0}
+.followModalTop{display:flex;align-items:center;gap:12px;padding:12px 14px;position:sticky;top:0;background:#000;z-index:5}
+.followModalTop span{cursor:pointer;display:flex}
+.followModalTop span svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.followModalTop b{font-size:16px}
+.followModalPlus{margin-left:auto}
+.followModalPlus svg{width:20px!important;height:20px!important}
+.followModalCounts{display:flex;gap:0;padding:10px 14px;color:#aaa;font-size:14px;border-bottom:1px solid #222}
+.followModalCounts span{cursor:pointer}
+.followModalCounts span + span{margin-left:14px}
+.followModalCounts b{color:#fff}
+.followSearchBox{padding:10px 14px}
+.followSearchBox input{width:100%;background:#1a1a1a;border:0;color:#fff;padding:10px 14px;border-radius:10px;outline:none}
+.followSort{display:flex;justify-content:space-between;padding:6px 14px;color:#fff;font-size:14px;font-weight:700;align-items:center}
+.followSort svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+.followRow{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #222;align-items:center}
+.followRow b{flex:1;cursor:pointer}
+.followRow b small{display:block;color:#888;font-weight:400}
+.followMsgBtn,.followBackBtn{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}
+
+/* ✅ V1106 - Highlight Edit + Edit PFP */
+#hlEditSheet{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.hlEditBox{background:#111;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding:18px;border:1px solid #333}
+.hlEditTitle{text-align:center;font-weight:900}
+#hlCoverPicker{display:flex;gap:10px;margin:14px 0;overflow-x:auto}
+#hlEditName{width:100%;background:#222;border:1px solid #fff;color:#fff;padding:12px;border-radius:12px;outline:none}
+.whiteBtn{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;padding:10px 14px;border-radius:20px;font-weight:700;height:30px!important;min-width:80px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.hlDeleteBtn{width:100%;background:transparent;color:#ff3040;border:1.2px solid #ff3040;padding:12px;border-radius:12px;font-weight:800;margin-top:8px;cursor:pointer}
+.hlCancel{text-align:center;padding:12px;color:#888;cursor:pointer}
+.editTitle{display:block;text-align:center}
+.editPfpBox{text-align:center;margin:14px}
+.editPfpCircle{width:77px;height:77px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111}
+.editPfpCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#111}
+.changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer}
+.saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
