@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE-SETTINGS - v1110 - FINAL CORRECT + PER-USER + REAL + NO PROBLEM da =====
+// ===== PIXORO PROFILE-SETTINGS - v1112 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
 function getMySettingKey(key){
   try{
     let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || localStorage.getItem('pixoro_user_id') || 'guest';
@@ -41,14 +41,11 @@ function openSettings(){
     let pfpBox = document.getElementById('setPfpMini');
     if(pfpBox){
       let src = window.MY_PFP || '';
-      // ✅ CORRECTED - () Pottuten da
       if(src && (src.indexOf('http')===0 || src.indexOf('data:')===0)){
         pfpBox.innerHTML = '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-      } else {
-        pfpBox.innerText = (window.ME_RAW || 'P').charAt(0).toUpperCase();
-      }
+      } else { pfpBox.innerText = (window.ME_RAW || 'P').charAt(0).toUpperCase(); }
     }
-    updatePrivacyUI(); loadAllSwitches();
+    updatePrivacyUI(); loadAllSwitches(); paintAllowBoxes();
   }catch(e){}
 }
 window.openSettings = openSettings;
@@ -56,7 +53,7 @@ window.openSettings = openSettings;
 const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','editSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
-function openSubSheet(id){ try{ let m=document.getElementById('setSheet'); if(m) m.style.display='none'; let el=document.getElementById(id); if(el) el.style.display='flex'; if(id==='privacySheet') updatePrivacyUI(); loadAllSwitches(); }catch(e){} }
+function openSubSheet(id){ try{ let m=document.getElementById('setSheet'); if(m) m.style.display='none'; let el=document.getElementById(id); if(el) el.style.display='flex'; if(id==='privacySheet') updatePrivacyUI(); loadAllSwitches(); paintAllowBoxes(); }catch(e){} }
 window.openSubSheet = openSubSheet;
 function backToMain(){ try{ ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; }); let m=document.getElementById('setSheet'); if(m) m.style.display='flex'; let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›'; }catch(e){} }
 window.backToMain = backToMain;
@@ -98,22 +95,62 @@ async function saveSafetyReal(key, isOn){
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
 
+// ===== ✅ PUDHU - v1112 - ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
+function paintAllowBoxes(){
+  try{
+    document.querySelectorAll('[data-allow]').forEach(box=>{
+      let k = box.getAttribute('data-allow');
+      let v = localStorage.getItem(getMySettingKey(k));
+      let isOn = v===null ? true : v==='1';
+      if(k==='msg_others' && v===null) isOn = false;
+      if(k==='allow_download' && v===null) isOn = false;
+      if(k==='allow_remix' && v===null) isOn = false;
+      if(k==='approve_tag' && v===null) isOn = false;
+      box.querySelectorAll('.allowBtn').forEach((b,i)=>{
+        b.classList.remove('active-allow','active-deny');
+        if(i===0 && isOn) b.classList.add('active-allow');
+        if(i===1 && !isOn) b.classList.add('active-deny');
+      });
+    });
+    document.querySelectorAll('[data-onoff]').forEach(box=>{
+      let k = box.getAttribute('data-onoff');
+      let v = localStorage.getItem(getMySettingKey(k));
+      let isOn = v===null ? true : v==='1';
+      if(k==='profileLock' && v===null) isOn = false;
+      if(k==='limit' && v===null) isOn = false;
+      box.querySelectorAll('.onOffBtn').forEach((b,i)=>{
+        b.classList.remove('active-on','active-off');
+        if(i===0 && isOn) b.classList.add('active-on');
+        if(i===1 && !isOn) b.classList.add('active-off');
+      });
+    });
+  }catch(e){}
+}
+window.paintAllowBoxes = paintAllowBoxes;
+function setAllow(btn, key, isOn){ saveSafetyReal(key, isOn); setTimeout(paintAllowBoxes, 50); }
+window.setAllow = setAllow;
+function setOnOff(btn, key, isOn){
+  if(key==='profileLock'){ togglePrivateSwitch({checked:isOn}); }
+  else saveSafetyReal(key, isOn);
+  setTimeout(paintAllowBoxes, 50);
+}
+window.setOnOff = setOnOff;
+
 async function togglePrivateSwitch(el){
   if(!el) return;
   let now = el.checked ? '1' : '0';
   try{ localStorage.setItem(getMySettingKey('profileLock'), now); localStorage.setItem(getMySettingKey('private'), now); }catch(e){}
-  updatePrivacyUI();
+  updatePrivacyUI(); paintAllowBoxes();
   try{ showToast(now==='1' ? '🔒 Un Profile mattum Private aachu da' : '🌍 Un Profile mattum Public aachu da'); }catch(e){}
   try{ let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null; if(supa && window.ME_ID) await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID); }catch(e){}
 }
 window.togglePrivateSwitch = togglePrivateSwitch;
-
 async function togglePrivate(){
   let sw=document.getElementById('privateToggle');
   if(sw){ sw.checked=!sw.checked; togglePrivateSwitch(sw); return; }
   let now=localStorage.getItem(getMySettingKey('profileLock'))==='1' ? '0' : '1';
   try{ localStorage.setItem(getMySettingKey('profileLock'), now); }catch(e){}
-  updatePrivacyUI();
+  updatePrivacyUI(); paintAllowBoxes();
   try{ showToast(now==='1' ? 'Private Aayiduchu da' : 'Public Aayiduchu da'); }catch(e){}
 }
 window.togglePrivate = togglePrivate;
@@ -139,7 +176,6 @@ window.doPixoroLogout = doPixoroLogout;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); showToast(v+' min limit vechiten da'); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ===== REAL CHECK - DM / COMMENT - Error Vandha Allow Pannidu da - Problem Varaadhu da =====
 async function canMessageUserReal(targetId){
   try{
     if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
@@ -149,8 +185,8 @@ async function canMessageUserReal(targetId){
     let supa = pixoroProfileGetSupa();
     let { data: follow } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', targetId).maybeSingle();
     let isFollower = !!follow;
-    if(others===false && !isFollower) return { ok:false, msg:'Avan msg others OFF panni irukkaan da' };
-    if(followers===false) return { ok:false, msg:'Avan msg OFF panni irukkaan da' };
+    if(others===false && !isFollower) return { ok:false, msg:'Avan msg others Not Allow panni irukkaan da' };
+    if(followers===false) return { ok:false, msg:'Avan msg Not Allow panni irukkaan da' };
     let chatReq = await getOtherUserSetting(targetId, 'chatReq');
     if(chatReq===true) return { ok:true, mode:'request' };
     return { ok:true, mode:'direct' };
@@ -181,6 +217,19 @@ async function canCommentReal(ownerId){
   }catch(e){ return true; }
 }
 window.canCommentReal = canCommentReal;
+async function checkProfileAccessReal(ownerId){
+  try{
+    if(!ownerId || ownerId===window.ME_ID) return true;
+    let isPrivate = await getOtherUserSetting(ownerId, 'profileLock');
+    if(isPrivate===true){
+      let supa=pixoroProfileGetSupa();
+      let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
+      if(!f) return false;
+    }
+    return true;
+  }catch(e){ return true; }
+}
+window.checkProfileAccessReal = checkProfileAccessReal;
 function filterTextReal(text){
   try{
     if(!text) return text;
@@ -191,4 +240,4 @@ function filterTextReal(text){
 }
 window.filterTextReal = filterTextReal;
 
-document.addEventListener('DOMContentLoaded', function(){ try{ if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ document.body.style.background='#fff'; document.body.style.color='#000'; } updatePrivacyUI(); loadAllSwitches(); }catch(e){} });
+document.addEventListener('DOMContentLoaded', function(){ try{ if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ document.body.style.background='#fff'; document.body.style.color='#000'; } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); }catch(e){} });
