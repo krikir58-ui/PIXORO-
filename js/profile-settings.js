@@ -1,5 +1,5 @@
-// ===== PIXORO PROFILE-SETTINGS - v1112 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
-// ===== FIXED - Supa + OpenSettings Fetch + Theme da =====
+// ===== PIXORO PROFILE-SETTINGS - v1113 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
+// ===== FIXED - Supa + OpenSettings 404 Guard + No Loop + Theme da =====
 
 function getMySettingKey(key){
   try{
@@ -9,7 +9,7 @@ function getMySettingKey(key){
 }
 window.getMySettingKey = getMySettingKey;
 
-// ✅ FIX 1 - Supa Function Define Panniten da - Illana Vera Aalu Setting Null Dhaan Varum da
+// ✅ FIX 1 - Supa Function Define Panniten da
 function pixoroProfileGetSupa(){
   try{
     if(typeof window.getSupa === 'function') return window.getSupa();
@@ -44,16 +44,27 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
-// ✅ FIX 2 - Setting Load Aagala na - Fetch Panni Appuram Open Pannum da
+// ✅ FIX 2 - openSettings - 404 Guard + No Infinite Loop da
 function openSettings(){
   try{
     let s = document.getElementById('setSheet');
     if(!s){
-      fetch('settings.html?v=1112').then(r => r.text()).then(html => {
+      if(window.__settingsLoading) return;
+      window.__settingsLoading = true;
+      fetch('settings.html?v=1113').then(function(r){
+        if(!r.ok) throw new Error('settings.html 404 da - File Illa da');
+        return r.text();
+      }).then(function(html){
+        if(!html || html.indexOf('setSheet') === -1) throw new Error('settings.html la setSheet Illa da');
         let h = document.getElementById('settingsHolder');
         if(h) h.innerHTML = html;
+        window.__settingsLoading = false;
         setTimeout(openSettings, 100);
-      }).catch(e => {});
+      }).catch(function(e){
+        window.__settingsLoading = false;
+        try{ showToast('Setting file illa da - settings.html upload pannu da'); }catch(err){}
+        alert('Setting file illa da: ' + e.message + '\n\nGitHub la settings.html file profile.html kooda irukka nu paaru da');
+      });
       return;
     }
     s.style.display='flex';
@@ -118,7 +129,7 @@ async function saveSafetyReal(key, isOn){
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
 
-// ===== ✅ PUDHU - v1112 - ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
+// ===== ✅ PUDHU - v1113 - ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
 function paintAllowBoxes(){
   try{
     document.querySelectorAll('[data-allow]').forEach(box=>{
@@ -153,7 +164,7 @@ window.paintAllowBoxes = paintAllowBoxes;
 function setAllow(btn, key, isOn){ saveSafetyReal(key, isOn); setTimeout(paintAllowBoxes, 50); }
 window.setAllow = setAllow;
 
-// ✅ FIX 3 - Theme Fix Panniten da
+// ✅ FIX 3 - Theme Fix da
 function setOnOff(btn, key, isOn){
   if(key==='profileLock'){ togglePrivateSwitch({checked:isOn}); }
   else if(key==='theme_dark'){ setTheme(isOn ? 'dark' : 'white'); }
@@ -202,7 +213,7 @@ window.doPixoroLogout = doPixoroLogout;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); showToast(v+' min limit vechiten da'); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ FIX 4 - Supa Null Check Panniten da - Crash Aagadhu da
+// ✅ FIX 4 - Supa Null Check da - Crash Aagadhu da
 async function canMessageUserReal(targetId){
   try{
     if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
