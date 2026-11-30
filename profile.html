@@ -87,7 +87,6 @@
 </div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
 
-<!-- ✅ SETTING CODE INGA ILLA DA - SETTING FILE LA MATTUM DA -->
 <div id="settingsHolder"></div>
 
 <div id="editSheet" class="editSheet"><div class="sheetBox">
@@ -127,14 +126,49 @@
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
 <script>
-// ✅ SETTING FILE AH - PROFILE LA LOAD PANNURADHU DA - SETTING CODE INGA ILLA DA
-fetch('settings.html?v=1112')
-  .then(r => r.text())
-  .then(html => {
-    document.getElementById('settingsHolder').innerHTML = html;
-    if(window.paintAllowBoxes) setTimeout(paintAllowBoxes, 100);
-    if(window.updatePrivacyUI) updatePrivacyUI();
+// ✅ FIXED - SETTING LOAD - 404 na Theriyum da - Silent ah Fail Aagadhu da
+window.__settingsLoaded = false;
+window.__settingsLoading = false;
+function loadPixoroSettings(cb){
+  if(window.__settingsLoaded){ if(cb) cb(); return; }
+  if(window.__settingsLoading){ if(cb) setTimeout(function(){ loadPixoroSettings(cb); }, 300); return; }
+  window.__settingsLoading = true;
+  fetch('settings.html?v=1112')
+    .then(function(r){
+      if(!r.ok) throw new Error('settings.html 404 da - File Illa da - Status: ' + r.status);
+      return r.text();
+    })
+    .then(function(html){
+      if(!html || html.indexOf('setSheet') === -1) throw new Error('settings.html la setSheet Illa da - File Thappu da');
+      document.getElementById('settingsHolder').innerHTML = html;
+      window.__settingsLoaded = true;
+      window.__settingsLoading = false;
+      if(window.paintAllowBoxes) setTimeout(paintAllowBoxes, 100);
+      if(window.updatePrivacyUI) updatePrivacyUI();
+      if(cb) cb();
+    })
+    .catch(function(e){
+      window.__settingsLoading = false;
+      console.log('SETTING LOAD FAIL da:', e.message);
+      try{ showToast('Setting file illa da - settings.html upload pannu da'); }catch(err){}
+      alert('Setting file illa da: ' + e.message + '\n\nGitHub la settings.html file profile.html kooda irukka nu paaru da');
+    });
+}
+loadPixoroSettings(null);
+// ✅ FIXED - openSettings ah Override Pannu da - setSheet Illana Fetch Panni Open Pannum da
+var __realOpenSettings = window.openSettings;
+window.openSettings = function(){
+  var s = document.getElementById('setSheet');
+  if(s && window.__settingsLoaded){
+    if(typeof __realOpenSettings === 'function') __realOpenSettings();
+    else s.style.display = 'flex';
+    return;
+  }
+  loadPixoroSettings(function(){
+    if(typeof __realOpenSettings === 'function') __realOpenSettings();
+    else { var s2 = document.getElementById('setSheet'); if(s2) s2.style.display = 'flex'; }
   });
+};
 </script>
 </body>
 </html>
