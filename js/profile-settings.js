@@ -1,6 +1,5 @@
-// ===== PIXORO PROFILE-SETTINGS - v1114 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
-// ===== FIXED - NO DUPLICATE da - Supa / openSettings / Logout - profile.js la Mattum da =====
-// ===== settings.js la - Setting Toggle / Privacy / Allow / Theme / DM Check Mattum da =====
+// ===== PIXORO PROFILE-SETTINGS - v1117 - FINAL + MASS SETTING + ALL PAGES da =====
+// ===== openSettings / Logout - profile.js + profile.html la Irukku da - Inga Illa da =====
 
 function getMySettingKey(key){
   try{
@@ -10,7 +9,6 @@ function getMySettingKey(key){
 }
 window.getMySettingKey = getMySettingKey;
 
-// ✅ PUDHU - Ullukulla Mattum Use Pannum Helper da - window.pixoroProfileGetSupa ah Overwrite Pannaadhu da
 function getSupaSafe(){
   try{
     if(typeof window.pixoroProfileGetSupa === 'function') return window.pixoroProfileGetSupa();
@@ -45,18 +43,41 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
-// ❌ openSettings - Inga Illa da - profile.js la Irukku da - Adhu Dhaan Use Aagum da
-// ❌ pixoroProfileGetSupa - Inga Illa da - profile.js la Irukku da
-// ❌ doPixoroLogout - Inga Illa da - profile.js la Irukku da
-
-const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','editSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
+// ✅ v1117 FIX - editSheet ah Thaniya Vechom da - Setting Back Adicha Edit Maraadhu da
+const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
-function openSubSheet(id){ try{ let m=document.getElementById('setSheet'); if(m) m.style.display='none'; let el=document.getElementById(id); if(el) el.style.display='flex'; if(id==='privacySheet') updatePrivacyUI(); loadAllSwitches(); paintAllowBoxes(); }catch(e){} }
+
+function openSubSheet(id){
+  try{
+    let m=document.getElementById('setSheet'); if(m) m.style.display='none';
+    let el=document.getElementById(id); if(el) el.style.display='flex';
+    if(id==='privacySheet') updatePrivacyUI();
+    loadAllSwitches(); paintAllowBoxes();
+  }catch(e){}
+}
 window.openSubSheet = openSubSheet;
-function backToMain(){ try{ ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; }); let m=document.getElementById('setSheet'); if(m) m.style.display='flex'; let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›'; }catch(e){} }
+
+function backToMain(){
+  try{
+    ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; });
+    let m=document.getElementById('setSheet'); if(m) m.style.display='flex';
+    let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›';
+    loadAllSwitches(); paintAllowBoxes();
+  }catch(e){}
+}
 window.backToMain = backToMain;
-function filterSettings(q){ try{ q=(q||'').toLowerCase(); document.querySelectorAll('#setSheet .sItem').forEach(el=>{ el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); }catch(e){} }
+
+// ✅ v1117 FIX - Filter Panna Section Title Maraadhu da - Item Mattum Maraivum da
+function filterSettings(q){
+  try{
+    q=(q||'').toLowerCase().trim();
+    document.querySelectorAll('#setSheet .sItem').forEach(el=>{
+      if(!el.getAttribute('onclick') && !el.querySelector('[onclick]')){ el.style.display='flex'; return; }
+      el.style.display = !q || el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+  }catch(e){}
+}
 window.filterSettings = filterSettings;
 
 function updatePrivacyUI(){
@@ -67,6 +88,7 @@ function updatePrivacyUI(){
     let btn=document.getElementById('privateToggleBtn'); if(btn){ btn.innerText=isPrivate?'ON':'OFF'; btn.style.background=isPrivate?'#fff':'transparent'; btn.style.color=isPrivate?'#000':'#fff'; }
     let txt=document.getElementById('privacyStatusText'); if(txt) txt.innerText=isPrivate ? 'Ippo : Private da - Followers mattum paakkalaam da' : 'Ippo : Public da - Ellaarum paakkalaam da';
     let pv=document.getElementById('privacyVal'); if(pv) pv.innerText=isPrivate ? 'Private ›' : 'Public ›';
+    let txt2=document.getElementById('privacyStatusText2'); if(txt2) txt2.innerText=isPrivate ? 'Private na Followers mattum paakkalaam da' : 'Public na Ellaarum paakkalaam da';
   }catch(e){}
 }
 window.updatePrivacyUI = updatePrivacyUI;
@@ -94,7 +116,6 @@ async function saveSafetyReal(key, isOn){
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
 
-// ===== ✅ ALLOW / NOT ALLOW + ON / OFF PILL - REAL da =====
 function paintAllowBoxes(){
   try{
     document.querySelectorAll('[data-allow]').forEach(box=>{
