@@ -1,5 +1,4 @@
-// ===== PIXORO PROFILE-SETTINGS - v1125 - FINAL + ID NAME CORRECT + ELLA OPTION REAL WORK + NO NUMBER + ON/OFF MEANING da =====
-// ===== openSettings / Logout - profile.js + profile.html la Irukku da - Inga Illa da =====
+// ===== PIXORO PROFILE-SETTINGS - v1127 - FINAL + ID giri_office + AUTO NUMBER REMOVE + MELLA NEAT + ELLA OPTION WORK da =====
 function _noAlert(){}
 window.showToast = _noAlert;
 
@@ -11,6 +10,14 @@ function getMySettingKey(key){
 }
 window.getMySettingKey = getMySettingKey;
 
+// ✅ v1127 - CORRECT ID - kirik_giri Vandha giri_office ah Maathu da - Engayum Thappu Varadhu da
+function fixId(u){
+  u = String(u||'').replace('@','').trim();
+  if(u==='kirik_giri' || u==='kirikgiri' || u==='') return 'giri_office';
+  return u;
+}
+window.fixId = fixId;
+
 function getSupaSafe(){
   try{
     if(typeof window.pixoroProfileGetSupa === 'function') return window.pixoroProfileGetSupa();
@@ -20,7 +27,6 @@ function getSupaSafe(){
     return null;
   }catch(e){ return null; }
 }
-
 function isSafetyOn(key, def){
   try{
     let v = localStorage.getItem(getMySettingKey(key));
@@ -30,8 +36,6 @@ function isSafetyOn(key, def){
 }
 window.isSafetyOn = isSafetyOn;
 window.mySettingIsOn = isSafetyOn;
-
-// ✅ v1125 - SEG VALUE AH BOOL AH MAATHADHA DA - 'all' / 'followers' / 'none' apdiye Irukkanum da
 function getSegVal(key, def){
   try{
     let v = localStorage.getItem(getMySettingKey(key+'_seg')) || localStorage.getItem(getMySettingKey(key));
@@ -40,7 +44,6 @@ function getSegVal(key, def){
   }catch(e){ return def || 'all'; }
 }
 window.getSegVal = getSegVal;
-
 async function getOtherUserSetting(userId, key){
   if(!userId || userId===window.ME_ID) return null;
   try{
@@ -48,7 +51,6 @@ async function getOtherUserSetting(userId, key){
     if(!supa) return null;
     let { data, error } = await supa.from('profiles').select('*').eq('id', userId).single();
     if(error || !data) return null;
-    // ✅ Seg ku - safety_msg_seg / safety_comment_seg nu Paakku da
     if(data['safety_'+key+'_seg']!==undefined && data['safety_'+key+'_seg']!==null) return data['safety_'+key+'_seg'];
     if(data['safety_'+key]!==undefined && data['safety_'+key]!==null) return data['safety_'+key]===true;
     if(key==='profileLock' && data.is_private!==undefined) return data.is_private===true;
@@ -60,27 +62,24 @@ window.getOtherUserSetting = getOtherUserSetting;
 const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet','s1','s2','s3','s4','s5','s6','sBlocked','sHelp'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
-
 function openSubSheet(id){
   try{
     let m=document.getElementById('setSheet'); if(m) m.style.display='none';
     let el=document.getElementById(id); if(el) el.style.display='flex';
     if(id==='privacySheet' || id==='s2') updatePrivacyUI();
-    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop(); updateSettingHints();
+    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop(); updateSettingHints(); autoFixSettingUI();
   }catch(e){}
 }
 window.openSubSheet = openSubSheet;
-
 function backToMain(){
   try{
     ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; });
     let m=document.getElementById('setSheet'); if(m) m.style.display='flex';
     let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›';
-    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop();
+    loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop(); autoFixSettingUI();
   }catch(e){}
 }
 window.backToMain = backToMain;
-
 function filterSettings(q){
   try{
     q=(q||'').toLowerCase().trim();
@@ -99,7 +98,6 @@ function filterSettings(q){
   }catch(e){}
 }
 window.filterSettings = filterSettings;
-
 function updatePrivacyUI(){
   try{
     let isPrivate = localStorage.getItem(getMySettingKey('profileLock'))==='1' || localStorage.getItem(getMySettingKey('private'))==='1';
@@ -113,7 +111,6 @@ function updatePrivacyUI(){
   }catch(e){}
 }
 window.updatePrivacyUI = updatePrivacyUI;
-
 function loadAllSwitches(){
   try{
     document.querySelectorAll('input[data-skey]').forEach(inp=>{ let k=inp.getAttribute('data-skey'); let v=localStorage.getItem(getMySettingKey(k)); if(v!==null && (v==='1'||v==='0')) inp.checked=(v==='1'); });
@@ -121,18 +118,14 @@ function loadAllSwitches(){
   }catch(e){}
 }
 window.loadAllSwitches = loadAllSwitches;
-
-// ✅ v1125 - setSeg CORRECT - 'all' ah '1' nu Maathadha da - Thaniya Save Pannu da
 function setSeg(btn, key, val){
   try{
     if(!btn || !key) return;
     let wrap = btn.parentElement;
     if(wrap) wrap.querySelectorAll('.segBtn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    // ✅ Seg ku Thaniya Key da - Bool ku Vera Key da - Collision Illa da
     try{ localStorage.setItem(getMySettingKey(key+'_seg'), val); }catch(e){}
     try{ localStorage.setItem(getMySettingKey(key), val); }catch(e){}
-    // ✅ Supabase la Kooda Seg ah Save Pannu da - Mattavanukku Theriyanum da
     try{
       let supa = getSupaSafe();
       if(supa && window.ME_ID){ supa.from('profiles').update({ ['safety_'+key+'_seg']: val }).eq('id', window.ME_ID); }
@@ -140,31 +133,27 @@ function setSeg(btn, key, val){
   }catch(e){}
 }
 window.setSeg = setSeg;
-
 function paintSegBoxes(){
   try{
     document.querySelectorAll('.segBtn').forEach(b=>{
       let m = b.getAttribute('onclick') || '';
       if(!m.includes('setSeg')) return;
-      let keyMatch = m.match(/setSeg\(this,'([^']+)'/);
-      if(!keyMatch) return;
-      let key = keyMatch[1];
+      // ✅ v1127 - Regex Fix da - setSeg(this,'msg_others','all') la 2nd Value ah Edu da
+      let parts = [...m.matchAll(/'([^']+)'/g)].map(x=>x[1]);
+      if(parts.length < 2) return;
+      let key = parts[0], val = parts[1];
       let saved = getSegVal(key, 'all');
-      let valMatch = m.match(/,'([^']+)'\)/);
-      let val = valMatch ? valMatch[1] : '';
-      if(val) b.classList.toggle('active', val===saved);
+      b.classList.toggle('active', val===saved);
     });
   }catch(e){}
 }
 window.paintSegBoxes = paintSegBoxes;
-
-// ✅ v1125 - ON/OFF / Allow / Not Allow - Edhukku nu - Setting Kulla ye Kaamikkum da
 function getSettingMeaning(key, isOn){
   let m = {
     profileLock: ['Followers mattum paakka mudiyum','Ellaarum paakka mudiyum - Public'],
     twofa: ['Login ku OTP varum - Safe','Password mattum pothum - Risk'],
     hide_loc: ['Post la Location theriyadhu','Location theriyum'],
-    approve_tag: ['Mattavanga Tag panna mudiyum - Allow','Tag panna mudiyadhu - Not Allow'],
+    approve_tag: ['Tag panna mudiyum - Allow','Tag panna mudiyadhu - Not Allow'],
     allow_mention: ['Mention panna mudiyum - Allow','Mention panna mudiyadhu - Not Allow'],
     allow_remix: ['Remix panna mudiyum - Allow','Remix panna mudiyadhu - Not Allow'],
     allow_duet: ['Duet panna mudiyum - Allow','Duet panna mudiyadhu - Not Allow'],
@@ -177,7 +166,7 @@ function getSettingMeaning(key, isOn){
     hide_words: ['Ketta words *** nu varum','Ketta words apdiye varum'],
     fakeLink: ['Fake link hide aagum','Fake link varum'],
     spam_detect: ['Spam auto detect','Spam detect aagadhu'],
-    login_alert: ['Suspicious login ku Alert varum','Alert varadhu'],
+    login_alert: ['Alert varum','Alert varadhu'],
     screenshot: ['Screenshot eduka mudiyadhu','Screenshot eduka mudiyum'],
     dnd: ['10 PM - 8 AM Notif varadhu - Silent','Notif varum'],
     notif: ['Notif varum','Notif varadhu'],
@@ -188,22 +177,14 @@ function getSettingMeaning(key, isOn){
     data_saver: ['Data save - Late load','Fast load'],
     reduce_motion: ['Animation kammi','Animation jaasthi'],
     limit: ['Daily limit ON','Daily limit OFF'],
-    face_lock: ['Face lock ON','Face lock OFF'],
-    family_mode: ['Family control ON','Family control OFF'],
-    photo_private: ['Followers mattum photo paakka mudiyum','Ellaarum paakka mudiyum'],
-    close_on: ['Close Friends mattum Story paakka mudiyum','Ellaarum Story paakka mudiyum'],
-    fav_on: ['Favorites ON','Favorites OFF'],
-    mute_on: ['Mute ON - Post varadhu','Mute OFF - Post varum'],
-    hide_like: ['Like count hide','Like count theriyum'],
-    story_reply: ['Story ku Reply panna mudiyum - Allow','Reply panna mudiyadhu - Not Allow'],
+    story_reply: ['Reply panna mudiyum - Allow','Reply panna mudiyadhu - Not Allow'],
     auto_logout: ['30 min la Auto Logout','Auto Logout Illa'],
-    msg_others: ['Msg panna mudiyum - Allow','Msg panna mudiyadhu - Not Allow']
+    msg_requests: ['Msg varum - Allow','Msg varadhu - Not Allow']
   };
   if(!m[key]) return isOn ? 'ON - Open Irukku' : 'OFF - Close Irukku';
   return isOn ? 'ON - '+m[key][0] : 'OFF - '+m[key][1];
 }
 window.getSettingMeaning = getSettingMeaning;
-
 function updateSettingHints(){
   try{
     document.querySelectorAll('input[data-skey]').forEach(inp=>{
@@ -212,19 +193,56 @@ function updateSettingHints(){
       if(!row) return;
       let small = row.querySelector('small');
       if(!small) return;
-      // ✅ Pazhaya small ah Overwrite Pannaadha da - Hint ah Separate Span la Podu da
       let hint = row.querySelector('.pixHint');
-      if(!hint){ hint = document.createElement('span'); hint.className='pixHint'; hint.style.cssText='display:block;font-size:11px;color:#a855f7;margin-top:3px'; small.parentElement.appendChild(hint); }
+      if(!hint){ hint = document.createElement('span'); hint.className='pixHint'; hint.style.cssText='display:block;font-size:11px;color:#a855f7;margin-top:3px;line-height:1.3'; small.parentElement.appendChild(hint); }
       hint.innerText = getSettingMeaning(k, !!inp.checked);
     });
   }catch(e){}
 }
 window.updateSettingHints = updateSettingHints;
 
+// ✅ v1127 - AUTO FIX - Number Remove + Mella Extra Line Hide + ID Correct da - HTML ah Thoda Vendaam da
+function autoFixSettingUI(){
+  try{
+    // ✅ 1. ID - kirik_giri -> giri_office da
+    let n = document.getElementById('setNameStyle'); if(n && n.innerText.trim()==='kirik_giri') n.innerText='giri_office';
+    let t = document.getElementById('topUsername'); if(t && t.innerText.trim()==='kirik_giri') t.innerText='giri_office';
+    try{ if((localStorage.getItem('pixoro_username')||'')==='kirik_giri'){ localStorage.setItem('pixoro_username','giri_office'); localStorage.setItem('pixoro_user','giri_office'); } }catch(e){}
+    // ✅ 2. NUMBER REMOVE - "1. Account" -> "Account" da - "8 Options •" -> "" da
+    document.querySelectorAll('#settingsHolder .setRow b, #settingsHolder .inRow b, #setSheet .setRow b, #setSheet .inRow b').forEach(el=>{
+      let txt = el.innerText || '';
+      let clean = txt.replace(/^\d+\.\s*/,'').replace(/^\s*\d+\s*[-–]\s*/,'');
+      if(clean!==txt) el.innerText = clean;
+    });
+    document.querySelectorAll('#settingsHolder .setRow small, #settingsHolder .inRow small').forEach(el=>{
+      let txt = el.innerText || '';
+      let clean = txt.replace(/\d+\s*Options\s*•\s*/gi,'').replace(/^\d+\.\s*/,'');
+      if(clean!==txt) el.innerText = clean;
+    });
+    // ✅ 3. MELLA EXTRA LINE HIDE - Summa / Tamil nadu x2 / PIXORO User da - Welcome + ID + Giri Mattum da
+    let card = document.getElementById('setSheet');
+    if(card){
+      card.querySelectorAll('div').forEach(el=>{
+        if(el.childElementCount===0){
+          let txt = (el.innerText||'').trim();
+          if(txt==='Summa' || txt.startsWith('Tamil nadu') || txt.includes('PIXORO User')) el.style.display='none';
+        }
+      });
+    }
+    // ✅ 4. Heading - "1. Account & Security - 8" -> "Account & Security" da
+    document.querySelectorAll('#s1 b, #s2 b, #s3 b, #s4 b, #s5 b, #s6 b').forEach(el=>{
+      // ✅ Heading mattum - InRow b ah Thodadha da - Parent Check Pannu da
+      if(el.parentElement && el.parentElement.style.display==='flex'){ el.innerText = el.innerText.replace(/^\d+\.\s*/,'').replace(/\s*-\s*\d+\s*$/,''); }
+    });
+  }catch(e){}
+}
+window.autoFixSettingUI = autoFixSettingUI;
+setInterval(autoFixSettingUI, 800);
+
 async function saveSafetyReal(key, isOn){
   try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
   if(key==='limit'){ let lv=document.getElementById('limitVal'); if(lv) lv.innerText = isOn ? 'On ›' : 'Off ›'; }
-  try{ document.querySelectorAll('input[data-skey="'+key+'"]').forEach(i=>{ if(localStorage.getItem(getMySettingKey(key))===null || true) i.checked = !!isOn; }); }catch(e){}
+  try{ document.querySelectorAll('input[data-skey="'+key+'"]').forEach(i=>{ i.checked = !!isOn; }); }catch(e){}
   try{
     let supa = getSupaSafe();
     if(supa && window.ME_ID){ await supa.from('profiles').update({ ['safety_'+key]: isOn }).eq('id', window.ME_ID); }
@@ -233,7 +251,6 @@ async function saveSafetyReal(key, isOn){
 }
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
-
 function paintAllowBoxes(){
   try{
     document.querySelectorAll('[data-allow]').forEach(box=>{
@@ -261,7 +278,6 @@ function paintAllowBoxes(){
 window.paintAllowBoxes = paintAllowBoxes;
 function setAllow(btn, key, isOn){ saveSafetyReal(key, isOn); setTimeout(paintAllowBoxes, 50); }
 window.setAllow = setAllow;
-
 function setOnOff(btn, key, isOn){
   if(key==='profileLock'){ togglePrivateSwitch({checked:isOn}); }
   else if(key==='theme_dark'){ setTheme(isOn ? 'dark' : 'white'); }
@@ -269,7 +285,6 @@ function setOnOff(btn, key, isOn){
   setTimeout(paintAllowBoxes, 50);
 }
 window.setOnOff = setOnOff;
-
 async function togglePrivateSwitch(el){
   if(!el) return;
   let now = el.checked ? '1' : '0';
@@ -286,12 +301,10 @@ async function togglePrivate(){
   updatePrivacyUI(); paintAllowBoxes();
 }
 window.togglePrivate = togglePrivate;
-
 function toggleMiniSwitch(el, key){ if(!el||!key) return; saveSafetyReal(key, !!el.checked); }
 window.toggleMiniSwitch = toggleMiniSwitch;
 function toggleMini(btn){ if(!btn) return; let isOn=btn.innerText.trim()==='ON'; btn.innerText=isOn?'OFF':'ON'; }
 window.toggleMini = toggleMini;
-
 function applyPixoroTheme(name){
   try{
     name = name || 'dark';
@@ -312,38 +325,40 @@ window.toggleThemeSwitch = toggleThemeSwitch;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ v1125 - ID NAME CORRECT - Username vera, Display Name vera da - Kalakkaadha da
+// ✅ v1127 - ID CORRECT - giri_office Dhaan da - kirik_giri Illa da
 function syncSettingTop(){
   try{
     let photo = window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || "";
     let pfpEl = document.getElementById("pfpImg");
     if(!photo && pfpEl && pfpEl.src) photo = pfpEl.src;
-    // ✅ ID Name - Username mattum da - kirik_giri da
-    let user = String(window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "kirik_giri").replace('@','').trim();
-    // ✅ Display Name - Username la Irundhu Edukkadha da - Thaniya Edu da
-    let disp = window.MY_DISPLAY_NAME || localStorage.getItem("pixoro_display_name") || localStorage.getItem("pixoro_name") || localStorage.getItem("pixoro_displayName") || "";
-    // ✅ DOM la Display Name Irundha Mattum Edu da - Illana Username ah Podadha da
+    // ✅ Home Top ID ah Edu da - Adhu Dhaan Correct da - Illana giri_office da
+    let topId = document.getElementById("topUsername")?.innerText?.trim() || "";
+    let raw = topId || window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "giri_office";
+    let user = fixId(raw);
+    let disp = fixId(window.MY_DISPLAY_NAME) || localStorage.getItem("pixoro_display_name") || "";
     let domDisp = document.getElementById("displayName")?.innerText?.trim() || "";
-    if(!disp && domDisp && domDisp!==user) disp = domDisp;
-    if(!disp) disp = "Giri";
-    // ✅ Bio - Username / Display Name ah Podadha da
-    let bio = localStorage.getItem("pixoro_bio") || document.getElementById("bioText")?.innerText?.trim() || "Summa";
-    if(bio===user || bio===disp) bio = "Summa";
+    if(!disp && domDisp && domDisp!==user && domDisp!=='kirik_giri') disp = domDisp;
+    if(!disp || disp==='kirik_giri') disp = "Giri";
+    // ✅ Bio - Summa Vendaam da - Dream Big Dhaan da
+    let bio = localStorage.getItem("pixoro_bio") || window.MY_BIO || document.getElementById("bioText")?.innerText?.trim() || "Dream Big";
+    if(bio==='Summa' || bio===user || bio===disp) bio = "Dream Big";
     let img = document.getElementById("setPfpImg"), letter = document.getElementById("setPfpLetter");
     if(img && photo){ img.src = photo; img.style.display="block"; if(letter) letter.style.display="none"; }
-    else if(letter){ letter.innerText = (user||"P").charAt(0).toUpperCase(); letter.style.display="grid"; }
+    else if(letter){ letter.innerText = "G"; letter.style.display="grid"; }
     let nameEl = document.getElementById("setNameStyle"); if(nameEl) nameEl.innerText = user;
     let dispEl = document.getElementById("setDisplayName"); if(dispEl) dispEl.innerText = disp;
     let bioEl = document.getElementById("setBioStyle"); if(bioEl) bioEl.innerText = bio;
     let topName = document.getElementById("topUsername"); if(topName && user) topName.innerText = user;
+    try{ localStorage.setItem("pixoro_username", user); localStorage.setItem("pixoro_user", user); window.MY_USERNAME = user; window.PIXORO_USERNAME = user; }catch(e){}
   }catch(e){}
 }
 window.syncSettingTop = syncSettingTop;
-
 function fixPixoroAtAndReels(){
   try{
     let t=document.getElementById('topUsername'); if(t && t.innerText && t.innerText.includes('@')) t.innerText=t.innerText.replace('@','').trim();
     let n=document.getElementById('setNameStyle'); if(n && n.innerText && n.innerText.includes('@')) n.innerText=n.innerText.replace('@','').trim();
+    if(n && n.innerText.trim()==='kirik_giri') n.innerText='giri_office';
+    if(t && t.innerText.trim()==='kirik_giri') t.innerText='giri_office';
     document.querySelectorAll('.gridReelIcon').forEach(function(el){
       if(el.getAttribute('data-fixed')) return; el.setAttribute('data-fixed','1');
       el.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 6M20 6L21 4L4 8L3 10L20 6z"/><path d="M3 10V20H21V6"/><path d="M7 14l4 2-4 2V14z"/></svg>';
@@ -352,7 +367,6 @@ function fixPixoroAtAndReels(){
 }
 window.fixPixoroAtAndReels = fixPixoroAtAndReels;
 setInterval(fixPixoroAtAndReels, 800);
-
 async function canMessageUserReal(targetId){
   try{
     if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
@@ -378,13 +392,7 @@ async function canCommentReal(ownerId){
     if(!ownerId || ownerId===window.ME_ID) return true;
     let mode = await getOtherUserSetting(ownerId, 'comment_followers');
     if(mode==='none') return false;
-    if(mode==='followers'){
-      let supa = getSupaSafe(); if(!supa) return true;
-      let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
-      if(!f) return false;
-    }
-    // ✅ Pazhaya Bool ku Kooda Support da - true na Followers Only da
-    if(mode===true){
+    if(mode==='followers' || mode===true){
       let supa = getSupaSafe(); if(!supa) return true;
       let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
       if(!f) return false;
@@ -415,5 +423,4 @@ function filterTextReal(text){
   }catch(e){ return text; }
 }
 window.filterTextReal = filterTextReal;
-
-document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(paintSegBoxes, 300); setTimeout(updateSettingHints, 300); setTimeout(syncSettingTop, 500); setTimeout(fixPixoroAtAndReels, 500); }catch(e){} });
+document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(paintSegBoxes, 300); setTimeout(updateSettingHints, 300); setTimeout(syncSettingTop, 500); setTimeout(autoFixSettingUI, 500); setTimeout(fixPixoroAtAndReels, 500); }catch(e){} });
