@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1121">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1121">
-<link rel="stylesheet" href="css/profile.css?v=1121">
-<link rel="stylesheet" href="css/profile-edit.css?v=1121">
-<link rel="stylesheet" href="css/settings.css?v=1121">
+<link rel="stylesheet" href="style.css?v=1122">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1122">
+<link rel="stylesheet" href="css/profile.css?v=1122">
+<link rel="stylesheet" href="css/profile-edit.css?v=1122">
+<link rel="stylesheet" href="css/settings.css?v=1122">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -27,17 +27,18 @@
 </div>
 </div>
 <div style="padding:15px">
-<div style="display:flex; gap:18px; align-items:center">
+<!-- ✅ v1122 - STATS PERUSA + RIGHT GAP ILLA da - Flex Full Width da -->
+<div style="display:flex; gap:10px; align-items:center">
 <div class="pfpBig" onclick="openEditSheet()">
 <div class="pfpBigInner">
 <img id="pfpImg" style="display:none" onerror="pfpErr(this,'')">
 <div class="avaLetterHome pfpLetter" id="pfpLetter">P</div>
 </div>
 </div>
-<div class="stats">
-<div onclick="pixoroOpenFollowList('posts')"><b id="postCount">0</b><span>Posts</span></div>
-<div onclick="pixoroOpenFollowList('followers')"><b id="followerCount">0</b><span>Followers</span></div>
-<div onclick="pixoroOpenFollowList('following')"><b id="followingCount">0</b><span>Following</span></div>
+<div class="stats" style="flex:1;display:flex;gap:0;justify-content:space-between;padding-right:0;margin-right:0;width:100%">
+<div onclick="pixoroOpenFollowList('posts')" style="flex:1;text-align:center"><b id="postCount" style="font-size:19px;font-weight:900">0</b><span style="font-size:12.5px;font-weight:600">Posts</span></div>
+<div onclick="pixoroOpenFollowList('followers')" style="flex:1;text-align:center"><b id="followerCount" style="font-size:19px;font-weight:900">0</b><span style="font-size:12.5px;font-weight:600">Followers</span></div>
+<div onclick="pixoroOpenFollowList('following')" style="flex:1;text-align:center"><b id="followingCount" style="font-size:19px;font-weight:900">0</b><span style="font-size:12.5px;font-weight:600">Following</span></div>
 </div>
 </div>
 <div style="margin-top:14px">
@@ -87,11 +88,10 @@
 </div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
 
-<!-- ✅ v1121 - VELIYA SWITCH ILLA - MELLA REAL PHOTO + WELCOME + THEME FULL PAGE + ALERT ILLA da -->
+<!-- ✅ v1122 - VELIYA SWITCH ILLA - MELLA REAL PHOTO + WELCOME + THEME FULL PAGE + ALERT ILLA + @ REMOVE da -->
 <div id="settingsHolder">
 <div id="setSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px"><span onclick="document.getElementById('setSheet').style.display='none'" style="font-size:22px;cursor:pointer;color:var(--pixText,#fff)">←</span><b style="font-size:19px;background:linear-gradient(90deg,#ff2e63,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Settings and activity</b><span style="width:22px"></span></div>
-<!-- ✅ MELLA - REAL PHOTO + ID NAME + WELCOME da -->
 <div style="background:var(--pixCard,#111);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;margin:10px 0;border:1px solid var(--pixLine,#222)">
 <div style="position:relative;flex-shrink:0"><div id="setPfpMini" style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff2e63,#ff8a00,#a855f7);padding:2.5px;overflow:hidden;display:grid;place-items:center"><img id="setPfpImg" src="" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:none;background:#000"><span id="setPfpLetter" style="width:100%;height:100%;border-radius:50%;background:#111;display:grid;place-items:center;font-weight:900;font-size:24px;color:#fff">P</span></div><span style="position:absolute;right:0;bottom:0;width:14px;height:14px;background:#00E676;border:2px solid var(--pixBg,#000);border-radius:50%;display:block"></span></div>
 <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(90deg,#ff2e63,#ff8a00,#a855f7,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Segoe UI',system-ui,sans-serif">✦ Welcome Back, Killa ✦</div><div id="setNameStyle" class="setNameGrad" style="font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">giri_office</div><div style="font-size:12px;color:var(--pixMuted,#aaa);margin-top:1px"><span id="setDisplayName" style="color:var(--pixText,#fff);font-weight:700">Giri</span> • PIXORO User da 🔥</div><div id="setBioStyle" style="font-size:12px;color:var(--pixMuted,#aaa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Summa</div><div style="font-size:11px;color:var(--pixMuted,#888)">Tamil nadu • Tamil • <span style="color:#00E676;font-weight:700">● Online</span></div></div>
@@ -131,12 +131,11 @@
 <div class="setRow" onclick="openSubSheet('familySheet')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M14 20c.5-2.5 2.5-4 5-4 1.5 0 2.5.5 3 1"/></svg><div><b>Family Mode</b><small>Family control</small></div></div><span style="color:#666">›</span></div>
 <div class="setHead">More Info And Support</div>
 <div class="setRow" onclick="openSubSheet('helpSheet')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help</b><small>Support</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('aboutSheet')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5"/></svg><div><b>About Pixoro</b><small>v1121</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('aboutSheet')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5"/></svg><div><b>About Pixoro</b><small>v1122</small></div></div><span style="color:#666">›</span></div>
 <div class="setHead">Login</div>
 <div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" style="stroke:#ff3040"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#ff3040">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:12px;border-radius:12px;background:#222;color:#fff;border:0;margin:10px 0">Back</button>
 </div></div>
-<!-- ✅ ULLA MATTUM ON/OFF - Vera Edhuvum Illa da - Full Page da -->
 <div id="accountSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer;color:var(--pixText,#fff)">←</span><b>Pixoro Account</b></div><div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:14px 0">Two factor authentication <label class="pixSwitch"><input type="checkbox" data-skey="twofa" onchange="toggleMiniSwitch(this,'twofa')"><span class="pixSlider"></span></label></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 <div id="privacySheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Profile privacy</b></div><div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:14px 0">Private Account <label class="pixSwitch"><input type="checkbox" id="privateToggle" data-skey="profileLock" onchange="togglePrivateSwitch(this)"><span class="pixSlider"></span></label></div><div id="privacyStatusText" style="font-size:13px;color:var(--pixMuted,#888);margin-top:10px">Ippo : Private da</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 <div id="photoSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Photo and Reels privacy</b></div><div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:14px 0">Followers Only <label class="pixSwitch"><input type="checkbox" data-skey="photo_private" onchange="toggleMiniSwitch(this,'photo_private')"><span class="pixSlider"></span></label></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
@@ -172,7 +171,7 @@
 <div id="langSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Language</b></div><div style="margin-top:14px">Tamil da</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 <div id="permSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Device permissions</b></div><div style="margin-top:14px">Camera / Gallery da</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 <div id="helpSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Help</b></div><div style="margin-top:14px">Help da</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
-<div id="aboutSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>About Pixoro</b></div><div style="margin-top:14px">Pixoro - v1121</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+<div id="aboutSheet" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>About Pixoro</b></div><div style="margin-top:14px">Pixoro - v1122</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 </div>
 
 <div id="editSheet" class="editSheet"><div class="sheetBox">
@@ -193,21 +192,22 @@
 <div class="bottom-nav">
 <a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
 <a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<!-- ✅ v1122 - REELS - Play Illa - 🎬 Clapper Outline SVG da -->
+<a href="./reels.html"><svg viewBox="0 0 24 24"><path d="M20 6L9 6M20 6L21 4L4 8L3 10L20 6z"/><path d="M3 10V20H21V6"/><path d="M7 14l4 2-4 2V14z"/></svg><span>Reels</span></a>
 <a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
 <a href="./profile.html" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1121"></script>
+<script src="js/supabase.js?v=1122"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1121"></script>
-<script src="js/avatar.js?v=1121"></script>
-<script src="js/profile-sync.js?v=1121"></script>
+<script src="js/pixoro-core.js?v=1122"></script>
+<script src="js/avatar.js?v=1122"></script>
+<script src="js/profile-sync.js?v=1122"></script>
 <script src="js/profile.js?v=1107"></script>
-<script src="js/profile-settings.js?v=1121"></script>
-<script src="js/profile-edit.js?v=1121"></script>
+<script src="js/profile-settings.js?v=1122"></script>
+<script src="js/profile-edit.js?v=1122"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
@@ -218,6 +218,22 @@ window.openSettings = function(){
     if(s){ s.style.display='flex'; if(typeof window.syncSettingTop==='function') window.syncSettingTop(); if(typeof window.updatePrivacyUI==='function') window.updatePrivacyUI(); if(typeof window.loadAllSwitches==='function') window.loadAllSwitches(); if(typeof window.paintAllowBoxes==='function') window.paintAllowBoxes(); return; }
   }catch(e){}
 };
+</script>
+<script>
+// ✅ v1122 - @ REMOVE + GRID REELS 🎬 CLAPPER - Auto Fix da
+(function(){
+  function fixAt(){
+    var t=document.getElementById('topUsername'); if(t&&t.innerText) t.innerText=t.innerText.replace('@','').trim();
+    var n=document.getElementById('setNameStyle'); if(n&&n.innerText) n.innerText=n.innerText.replace('@','').trim();
+  }
+  function fixReelIcons(){
+    document.querySelectorAll('.gridReelIcon').forEach(function(el){
+      if(el.getAttribute('data-fixed')) return; el.setAttribute('data-fixed','1');
+      el.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 6M20 6L21 4L4 8L3 10L20 6z"/><path d="M3 10V20H21V6"/><path d="M7 14l4 2-4 2V14z"/></svg>';
+    });
+  }
+  setInterval(fixAt,800); setInterval(fixReelIcons,800);
+})();
 </script>
 </body>
 </html>
