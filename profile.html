@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
 <link rel="stylesheet" href="style.css?v=1054">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1088">
-<link rel="stylesheet" href="css/profile.css?v=1088">
-<link rel="stylesheet" href="css/pixoro-circle.css?v=1088">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1089">
+<link rel="stylesheet" href="css/profile.css?v=1089">
+<!-- ✅ V1089 - pixoro-circle.css DELETE PANNITEN DA - Adhu dha 110px ah Adichiduchu da -->
+<style>
+/* ✅ V1089 - INLINE FORCE - Ella CSS ah vida Powerful da - Yaarum Adikka Mudiyadhu da */
+.pfpBig{width:110px !important;height:110px !important;min-width:110px !important;max-width:110px !important;min-height:110px !important;border-radius:50% !important;position:relative !important;display:block !important;flex-shrink:0 !important;overflow:visible !important}
+.pfpBigInner{position:absolute !important;inset:7px !important;border-radius:50% !important;overflow:hidden !important;background:#000 !important}
+.pfpBigInner img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:50% !important}
+.pfpBigInner .pfpLetter{font-size:40px !important;width:100% !important;height:100% !important;display:grid !important;place-items:center !important}
+</style>
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -27,7 +34,6 @@
 </div>
 <div style="padding:15px">
 <div style="display:flex; gap:18px; align-items:center">
-<!-- ✅ V1088 - Profile Big PFP - 110px + Pixoro Ring da - pixoro-ring Class Delete Panniten da - Double Ring Varadhu da -->
 <div class="pfpBig" onclick="openEditSheet()">
 <div class="pfpBigInner">
 <img id="pfpImg" style="display:none" onerror="pfpErr(this,'')">
@@ -103,7 +109,6 @@ This user is blocked da<br>
 <div class="sheetBox">
 <b style="display:block; text-align:center">Edit Profile</b>
 <div style="text-align:center; margin:14px">
-<!-- ✅ V1088 - Edit Preview - Ring Illa da - Plain Circle da -->
 <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111"><img id="editPfpPreview" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background:#111"></div>
 <br>
 <button onclick="document.getElementById('pfpInput').click()" style="margin-top:8px; background:transparent; border:1.2px solid #fff; color:#fff; padding:6px 14px; border-radius:20px">Change Photo</button>
@@ -142,12 +147,12 @@ This user is blocked da<br>
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1088"></script>
+<script src="js/supabase.js?v=1089"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1088"></script>
+<script src="js/pixoro-core.js?v=1089"></script>
 <script src="js/avatar.js?v=1054"></script>
-<script src="js/profile-sync.js?v=1088"></script>
-<script src="js/profile.js?v=1088"></script>
+<script src="js/profile-sync.js?v=1089"></script>
+<script src="js/profile.js?v=1089"></script>
 <script>
 (function(){
   try{
