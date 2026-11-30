@@ -1,5 +1,15 @@
-// ===== PIXORO PROFILE - v1106 - CLEAN DA - EDIT / CROP ILLA DA =====
-function pixoroProfileGetSupa(){try{if(typeof window.__pixoroRealGetSupa==='function'){let s=window.__pixoroRealGetSupa();if(s&&s.auth)return s;}}catch(e){}if(window.supa&&window.supa.auth)return window.supa;if(window.supabaseClient&&window.supabaseClient.auth)return window.supabaseClient;return null;}
+// ===== PIXORO PROFILE - v1107 - CLEAN DA - CORRECTED - EDIT / CROP ILLA DA =====
+// ===== FIXED - openSettings Safe + Supa One + STRIPPED Fix + Logout Correct da =====
+function pixoroProfileGetSupa(){
+  try{
+    if(typeof window.__pixoroRealGetSupa==='function'){ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }
+    if(typeof window.getSupa==='function'){ let s2=window.getSupa(); if(s2&&s2.auth) return s2; }
+  }catch(e){}
+  if(window.supa&&window.supa.auth) return window.supa;
+  if(window.supabaseClient&&window.supabaseClient.auth) return window.supabaseClient;
+  return null;
+}
+window.pixoroProfileGetSupa = pixoroProfileGetSupa;
 function cleanUser(u){if(!u)return '';u=String(u).trim();if(u.includes('@'))u=u.split('@')[0];u=u.replace(/[^a-zA-Z0-9_.]/g,'').toLowerCase();return u||'';}
 function pixoroIsUuidLocal(s){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
 let ME_RAW='',ME_ID='',VIEW_USER='',VIEW_PROFILE=null;
@@ -35,6 +45,7 @@ window.syncProfileFollow=syncProfileFollow;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncProfileFollow();});
 window.addEventListener('pixoroFollowChanged',()=>{syncProfileFollow();});
 async function init(){if(_INIT_DONE)return;_INIT_DONE=true;try{for(let i=0;i<15;i++){if(pixoroProfileGetSupa())break;await new Promise(r=>setTimeout(r,200));}let supa=pixoroProfileGetSupa();if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}let{data:{session}}=await supa.auth.getSession();if(!session){await new Promise(r=>setTimeout(r,800));let s2=await supa.auth.getSession();session=s2.data.session;}if(!session){location.href='login.html';return;}let{data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();if(!myProfile){let defName=cleanUser(session.user.email.split('@')[0]);let{data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:''}).select('*').single();myProfile=created||{id:session.user.id,username:defName,avatar_url:''};}if(!myProfile){document.getElementById('topUsername').innerText='User Not Found';return;}ME_RAW=cleanUser(myProfile.username||session.user.email.split('@')[0]);ME_ID=session.user.id;window.ME_ID=ME_ID;window.ME_RAW=ME_RAW;let _myP=String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();window.MY_PFP=_myP;window.ME_PFP=_myP;if(window.pixoroLoadFollowing)await window.pixoroLoadFollowing();let rawParam=new URLSearchParams(location.search).get('u')||new URLSearchParams(location.search).get('user')||'';let vp=null;if(rawParam&&rawParam.includes('-')&&rawParam.length>20){let{data}=await supa.from('profiles').select('*').eq('id',rawParam).maybeSingle();if(data)vp=data;}if(!vp){let urlU=cleanUser(rawParam);VIEW_USER=urlU||ME_RAW;if(urlU===''||urlU===ME_RAW)vp=myProfile;else{let{data}=await supa.from('profiles').select('*').eq('username',VIEW_USER).maybeSingle();if(data)vp=data;else{let{data:allP}=await supa.from('profiles').select('*').limit(100);vp=(allP||[]).find(p=>cleanUser(p.username)===VIEW_USER)||null;}}}if(!vp){document.getElementById('topUsername').innerText='User Not Found';return;}VIEW_PROFILE=vp;VIEW_USER=cleanUser(vp.username);window.VIEW_PROFILE=VIEW_PROFILE;window.VIEW_USER=VIEW_USER;let isMine=String(VIEW_PROFILE.id)===String(ME_ID);let t=document.getElementById('tabSaved');if(t)t.style.display='block';document.getElementById('topUsername').innerText=cleanUser(VIEW_PROFILE.username)||ME_RAW||'Pixoro';let dn=document.getElementById('displayName');if(dn)dn.innerText=VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||cleanUser(VIEW_PROFILE.username);document.getElementById('bioText').innerText=VIEW_PROFILE.bio||'';document.getElementById('linkText').innerText=VIEW_PROFILE.link||VIEW_PROFILE.website||'';let pfpEl=document.getElementById('pfpImg');if(pfpEl){pfpEl.dataset.errDone='';let _pfp=getPfpFrom(VIEW_PROFILE);let _l=pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter');if(_l)_l.innerText=letterFor(VIEW_USER);if(_pfp){pfpEl.src=_pfp;pfpEl.style.display='block';if(_l)_l.style.display='none';}else{pfpEl.style.display='none';if(_l)_l.style.display='grid';}pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER);}pixoroForceBigPfp();let _ep=document.getElementById('editPfpPreview');if(_ep){let _epP=getPfpFrom(VIEW_PROFILE);if(_epP)_ep.src=_epP;}let navEl=document.getElementById('navPfp');if(navEl){navEl.dataset.errDone='';let _navP=getPfpFrom(myProfile);if(_navP){navEl.src=_navP;navEl.style.display='block';}navEl.onerror=()=>pfpErr(navEl,ME_RAW);}
+// ✅ FIX 4 - [STRIPPED] Edathula - Variable Declare Panniten da - Illana ReferenceError Varum da
 let myFollowsRes={data:[]},viewFollowersRes={data:[]},viewFollowingRes={data:[]},allP2Res={data:[]},blRes={data:[]},blMeRes={data:[]},postsRes={data:[]},postsByNameRes={data:[]},reelsRes={data:[]},reelsByNameRes={data:[]};
 try{myFollowsRes=await supa.from('follows').select('follower_id,following_id,status').eq('follower_id',ME_ID).eq('status','accepted');}catch(e){}
 try{viewFollowersRes=await supa.from('follows').select('id').eq('following_id',VIEW_PROFILE.id).eq('status','accepted');}catch(e){}
@@ -94,17 +105,36 @@ async function savePixoroPost(id){hideMenu();if(!pixoroIsUuidLocal(ME_ID)||!pixo
 window.savePixoroPost=savePixoroPost;
 async function unsaveFromProfile(id){hideMenu();let supa=pixoroProfileGetSupa();if(!supa)return;await supa.from('saves').delete().eq('post_id',id).eq('user_id',ME_ID);savedPosts=savedPosts.filter(p=>String(p.id)!==String(id));document.getElementById('tabSaved').innerHTML=`Saved`;renderGrid(savedPosts,'No saved posts da');}
 window.unsaveFromProfile=unsaveFromProfile;
-function sharePixoroPost(id){hideMenu();navigator.clipboard.writeText(location.origin+'/index.html?id='+id);}
+function sharePixoroPost(id){hideMenu();try{navigator.clipboard.writeText(location.origin+'/index.html?id='+id);}catch(e){}}
 window.sharePixoroPost=sharePixoroPost;
 async function showTab(type){currentTab=type;document.getElementById('tabPosts').classList.toggle('active',type=='all');document.getElementById('tabReels').classList.toggle('active',type=='reels');let st=document.getElementById('tabSaved');if(st)st.classList.toggle('active',type=='saved');if(type=='saved'){await loadSavedList();renderGrid(savedPosts,'No saved posts da');return;}let list=myPosts;if(type=='reels')list=myPosts.filter(isReelPost);renderGrid(list);}
 window.showTab=showTab;
 function openCreate(){location.href='upload.html';}
 window.openCreate=openCreate;
-function openSettings(){document.getElementById('setSheet').style.display='flex';}
+// ✅ FIX 2 - openSettings - Safe da - Null na Crash Illa da - settings.js Irundha Adhu Use Aagum da
+function openSettings(){
+  try{
+    let s = document.getElementById('setSheet');
+    if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); return; }
+    if(window.__settingsLoading) return;
+    window.__settingsLoading = true;
+    fetch('settings.html?v=1107').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
+      let h = document.getElementById('settingsHolder');
+      if(h && html.indexOf('setSheet')!==-1) h.innerHTML = html;
+      window.__settingsLoading = false;
+      let s2 = document.getElementById('setSheet');
+      if(s2) s2.style.display='flex';
+      if(window.updatePrivacyUI) updatePrivacyUI();
+      if(window.paintAllowBoxes) paintAllowBoxes();
+    }).catch(function(){ window.__settingsLoading = false; showToast('Setting file illa da - settings.html upload pannu da'); });
+  }catch(e){}
+}
 window.openSettings=openSettings;
-async function doPixoroLogout(){let supa=pixoroProfileGetSupa();if(!supa)return;await supa.auth.signOut();location.href='login.html';}
+// ✅ FIX 3 - doPixoroLogout - Correct da - SignOut + Login da
+async function doPixoroLogout(){try{let supa=pixoroProfileGetSupa();if(supa&&supa.auth) await supa.auth.signOut();}catch(e){}try{localStorage.removeItem('pixoro_my_id');}catch(e){}location.href='login.html';}
 window.doPixoroLogout=doPixoroLogout;
-function shareProfile(){navigator.clipboard.writeText(location.origin+'/profile.html?u='+VIEW_PROFILE.id);}
+// ✅ FIX 5 - shareProfile - Null Check da
+function shareProfile(){try{let id = VIEW_PROFILE ? VIEW_PROFILE.id : ''; if(!id) return; navigator.clipboard.writeText(location.origin+'/profile.html?u='+id);}catch(e){}}
 window.shareProfile=shareProfile;
 let _hlIn=document.getElementById('hlCoverInput');
 if(_hlIn)_hlIn.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{editingCover=ev.target.result;};r.readAsDataURL(f);});
