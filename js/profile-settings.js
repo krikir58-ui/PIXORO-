@@ -1,4 +1,6 @@
 // ===== PIXORO PROFILE-SETTINGS - v1112 - FINAL + PER-USER + ALLOW/NOT ALLOW + SERVER + REAL da =====
+// ===== FIXED - Supa + OpenSettings Fetch + Theme da =====
+
 function getMySettingKey(key){
   try{
     let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || localStorage.getItem('pixoro_user_id') || 'guest';
@@ -6,6 +8,17 @@ function getMySettingKey(key){
   }catch(e){ return 'pixoro_guest_safety_' + key; }
 }
 window.getMySettingKey = getMySettingKey;
+
+// ✅ FIX 1 - Supa Function Define Panniten da - Illana Vera Aalu Setting Null Dhaan Varum da
+function pixoroProfileGetSupa(){
+  try{
+    if(typeof window.getSupa === 'function') return window.getSupa();
+    if(typeof window.__pixoroRealGetSupa === 'function') return window.__pixoroRealGetSupa();
+    if(window.supabase) return window.supabase;
+    return null;
+  }catch(e){ return null; }
+}
+window.pixoroProfileGetSupa = pixoroProfileGetSupa;
 
 function isSafetyOn(key, def){
   try{
@@ -31,9 +44,19 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
+// ✅ FIX 2 - Setting Load Aagala na - Fetch Panni Appuram Open Pannum da
 function openSettings(){
   try{
-    let s = document.getElementById('setSheet'); if(s) s.style.display='flex';
+    let s = document.getElementById('setSheet');
+    if(!s){
+      fetch('settings.html?v=1112').then(r => r.text()).then(html => {
+        let h = document.getElementById('settingsHolder');
+        if(h) h.innerHTML = html;
+        setTimeout(openSettings, 100);
+      }).catch(e => {});
+      return;
+    }
+    s.style.display='flex';
     let nameEl = document.getElementById('setNameStyle');
     if(nameEl) nameEl.innerText = window.VIEW_USER || window.ME_RAW || document.getElementById('topName')?.innerText || 'Pixoro User';
     let bioEl = document.getElementById('setBioStyle');
@@ -129,8 +152,11 @@ function paintAllowBoxes(){
 window.paintAllowBoxes = paintAllowBoxes;
 function setAllow(btn, key, isOn){ saveSafetyReal(key, isOn); setTimeout(paintAllowBoxes, 50); }
 window.setAllow = setAllow;
+
+// ✅ FIX 3 - Theme Fix Panniten da
 function setOnOff(btn, key, isOn){
   if(key==='profileLock'){ togglePrivateSwitch({checked:isOn}); }
+  else if(key==='theme_dark'){ setTheme(isOn ? 'dark' : 'white'); }
   else saveSafetyReal(key, isOn);
   setTimeout(paintAllowBoxes, 50);
 }
@@ -176,13 +202,15 @@ window.doPixoroLogout = doPixoroLogout;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); showToast(v+' min limit vechiten da'); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
+// ✅ FIX 4 - Supa Null Check Panniten da - Crash Aagadhu da
 async function canMessageUserReal(targetId){
   try{
     if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
     let others = await getOtherUserSetting(targetId, 'msg_others');
     let followers = await getOtherUserSetting(targetId, 'msg_followers');
     if(others===null && followers===null) return { ok:true, mode:'direct' };
-    let supa = pixoroProfileGetSupa();
+    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+    if(!supa) return { ok:true, mode:'direct' };
     let { data: follow } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', targetId).maybeSingle();
     let isFollower = !!follow;
     if(others===false && !isFollower) return { ok:false, msg:'Avan msg others Not Allow panni irukkaan da' };
@@ -197,7 +225,7 @@ async function openDMReal(targetId){
   let check = await canMessageUserReal(targetId);
   if(!check.ok){ try{ showToast(check.msg); }catch(e){} return; }
   if(check.mode==='request'){
-    try{ let supa=pixoroProfileGetSupa(); await supa.from('message_requests').insert({ from_id: window.ME_ID, to_id: targetId, status:'pending' }); }catch(e){}
+    try{ let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null; if(supa) await supa.from('message_requests').insert({ from_id: window.ME_ID, to_id: targetId, status:'pending' }); }catch(e){}
     try{ showToast('Request anuppitom da - Avanga OK sonna mattum chat varum da'); }catch(e){}
     return;
   }
@@ -209,7 +237,8 @@ async function canCommentReal(ownerId){
     if(!ownerId || ownerId===window.ME_ID) return true;
     let followersOnly = await getOtherUserSetting(ownerId, 'comment_followers');
     if(followersOnly===true){
-      let supa=pixoroProfileGetSupa();
+      let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+      if(!supa) return true;
       let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
       if(!f) return false;
     }
@@ -222,7 +251,8 @@ async function checkProfileAccessReal(ownerId){
     if(!ownerId || ownerId===window.ME_ID) return true;
     let isPrivate = await getOtherUserSetting(ownerId, 'profileLock');
     if(isPrivate===true){
-      let supa=pixoroProfileGetSupa();
+      let supa=(typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+      if(!supa) return true;
       let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
       if(!f) return false;
     }
