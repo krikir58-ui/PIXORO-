@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE-SETTINGS - v1117 - FINAL + MASS SETTING + ALL PAGES da =====
+// ===== PIXORO PROFILE-SETTINGS - v1119 - FINAL + MASS SETTING + OUTLINE SVG + pixSwitch + ALL PAGES da =====
 // ===== openSettings / Logout - profile.js + profile.html la Irukku da - Inga Illa da =====
 
 function getMySettingKey(key){
@@ -43,7 +43,7 @@ async function getOtherUserSetting(userId, key){
 }
 window.getOtherUserSetting = getOtherUserSetting;
 
-// ✅ v1117 FIX - editSheet ah Thaniya Vechom da - Setting Back Adicha Edit Maraadhu da
+// ✅ v1119 FIX - editSheet ah Thaniya Vechom da - Setting Back Adicha Edit Maraadhu da
 const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
@@ -68,13 +68,22 @@ function backToMain(){
 }
 window.backToMain = backToMain;
 
-// ✅ v1117 FIX - Filter Panna Section Title Maraadhu da - Item Mattum Maraivum da
+// ✅ v1119 CORRECT ADD - Filter Panna .sItem + .setRow Rendum Filter Aagum da - Section Title Maraadhu da
 function filterSettings(q){
   try{
     q=(q||'').toLowerCase().trim();
-    document.querySelectorAll('#setSheet .sItem').forEach(el=>{
-      if(!el.getAttribute('onclick') && !el.querySelector('[onclick]')){ el.style.display='flex'; return; }
+    document.querySelectorAll('#setSheet .sItem, #setSheet .setRow').forEach(el=>{
       el.style.display = !q || el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    // ✅ Section Title - Adhukku Keela Oru Row Kooda Theriyala na Mattum Maraivum da
+    document.querySelectorAll('#setSheet .setHead, #setSheet .setSectionTitle').forEach(head=>{
+      if(!q){ head.style.display=''; return; }
+      let next = head.nextElementSibling, show = false;
+      while(next && !next.classList.contains('setHead') && !next.classList.contains('setSectionTitle')){
+        if(next.style.display!=='none'){ show = true; break; }
+        next = next.nextElementSibling;
+      }
+      head.style.display = show ? '' : 'none';
     });
   }catch(e){}
 }
@@ -85,6 +94,8 @@ function updatePrivacyUI(){
     let isPrivate = localStorage.getItem(getMySettingKey('profileLock'))==='1' || localStorage.getItem(getMySettingKey('private'))==='1';
     if(localStorage.getItem('pixoro_private')==='1' && localStorage.getItem(getMySettingKey('profileLock'))===null){ localStorage.setItem(getMySettingKey('profileLock'),'1'); isPrivate=true; }
     let sw=document.getElementById('privateToggle'); if(sw) sw.checked=isPrivate;
+    // ✅ v1119 CORRECT ADD - Ella Privacy Switch um Serndhu Maaru da - Main + Sub Sheet da
+    document.querySelectorAll('input[data-skey="profileLock"]').forEach(i=>{ i.checked = isPrivate; });
     let btn=document.getElementById('privateToggleBtn'); if(btn){ btn.innerText=isPrivate?'ON':'OFF'; btn.style.background=isPrivate?'#fff':'transparent'; btn.style.color=isPrivate?'#000':'#fff'; }
     let txt=document.getElementById('privacyStatusText'); if(txt) txt.innerText=isPrivate ? 'Ippo : Private da - Followers mattum paakkalaam da' : 'Ippo : Public da - Ellaarum paakkalaam da';
     let pv=document.getElementById('privacyVal'); if(pv) pv.innerText=isPrivate ? 'Private ›' : 'Public ›';
@@ -104,6 +115,8 @@ window.loadAllSwitches = loadAllSwitches;
 async function saveSafetyReal(key, isOn){
   try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
   if(key==='limit'){ let lv=document.getElementById('limitVal'); if(lv) lv.innerText = isOn ? 'On ›' : 'Off ›'; }
+  // ✅ v1119 CORRECT ADD - Oru Switch Maathina - Adhe Key Irukka Ella Switch um Maaru da
+  try{ document.querySelectorAll('input[data-skey="'+key+'"]').forEach(i=>{ i.checked = !!isOn; }); }catch(e){}
   try{
     let supa = getSupaSafe();
     if(supa && window.ME_ID){
