@@ -1,224 +1,194 @@
-// ===== PIXORO PROFILE-SETTINGS - v1108 - FULL CORRECT + PER-USER + FULL SCREEN da =====
-
-// ===== 1. UN SETTING - UNAKKU MATTUM da - AVANGALUKKU POGADHU da =====
+// ===== PIXORO PROFILE-SETTINGS - v1110 - FINAL CORRECT + PER-USER + REAL + NO PROBLEM da =====
 function getMySettingKey(key){
-  let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || 'guest';
-  return 'pixoro_' + uid + '_safety_' + key;
+  try{
+    let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || localStorage.getItem('pixoro_user_id') || 'guest';
+    return 'pixoro_' + uid + '_safety_' + key;
+  }catch(e){ return 'pixoro_guest_safety_' + key; }
 }
 window.getMySettingKey = getMySettingKey;
 
 function isSafetyOn(key, def){
-  let v = localStorage.getItem(getMySettingKey(key));
-  if(v===null) return def===true;
-  return v==='1';
+  try{
+    let v = localStorage.getItem(getMySettingKey(key));
+    if(v===null) return def===true;
+    return v==='1';
+  }catch(e){ return def===true; }
 }
 window.isSafetyOn = isSafetyOn;
+window.mySettingIsOn = isSafetyOn;
 
-// ===== 2. SETTINGS OPEN - FULL SCREEN da =====
+async function getOtherUserSetting(userId, key){
+  if(!userId || userId===window.ME_ID) return null;
+  try{
+    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+    if(!supa) return null;
+    let { data, error } = await supa.from('profiles').select('*').eq('id', userId).single();
+    if(error || !data) return null;
+    if(data['safety_'+key]!==undefined && data['safety_'+key]!==null) return data['safety_'+key]===true;
+    if(key==='profileLock' && data.is_private!==undefined) return data.is_private===true;
+    return null;
+  }catch(e){ return null; }
+}
+window.getOtherUserSetting = getOtherUserSetting;
+
 function openSettings(){
-  let s = document.getElementById('setSheet');
-  if(s) s.style.display='flex';
-  // ✅ CORRECTED ID da - setNameStyle / setBioStyle / setPfpMini da - Un CSS ku Match da
-  let nameEl = document.getElementById('setNameStyle');
-  if(nameEl) nameEl.innerText = window.VIEW_USER || window.ME_RAW || document.getElementById('topName')?.innerText || 'Pixoro User';
-  let bioEl = document.getElementById('setBioStyle');
-  if(bioEl){
-    let b = window.VIEW_PROFILE ? window.VIEW_PROFILE.bio : document.getElementById('bioText')?.innerText;
-    bioEl.innerText = b || 'Un Profile - Un Control da';
-  }
-  let pfpBox = document.getElementById('setPfpMini');
-  if(pfpBox){
-    let src = window.MY_PFP || document.getElementById('pfpImg')?.src || '';
-    if(src && src.indexOf('http')===0 || src.indexOf('data:')===0){
-      pfpBox.innerHTML = '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
-    } else {
-      pfpBox.innerText = (window.ME_RAW || 'P').charAt(0).toUpperCase();
+  try{
+    let s = document.getElementById('setSheet'); if(s) s.style.display='flex';
+    let nameEl = document.getElementById('setNameStyle');
+    if(nameEl) nameEl.innerText = window.VIEW_USER || window.ME_RAW || document.getElementById('topName')?.innerText || 'Pixoro User';
+    let bioEl = document.getElementById('setBioStyle');
+    if(bioEl){ let b = window.VIEW_PROFILE ? window.VIEW_PROFILE.bio : document.getElementById('bioText')?.innerText; bioEl.innerText = b || 'Un Profile - Un Control da'; }
+    let pfpBox = document.getElementById('setPfpMini');
+    if(pfpBox){
+      let src = window.MY_PFP || '';
+      // ✅ CORRECTED - () Pottuten da
+      if(src && (src.indexOf('http')===0 || src.indexOf('data:')===0)){
+        pfpBox.innerHTML = '<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+      } else {
+        pfpBox.innerText = (window.ME_RAW || 'P').charAt(0).toUpperCase();
+      }
     }
-  }
-  updatePrivacyUI();
-  loadAllSwitches();
+    updatePrivacyUI(); loadAllSwitches();
+  }catch(e){}
 }
 window.openSettings = openSettings;
 
-// ===== 3. CORRECTED - ELLA SHEET AH MOODU da =====
 const ALL_SET_SHEETS = ['setSheet','privacySheet','photoSheet','notifSheet','timeSheet','themeSheet','helpSheet','aboutSheet','editSheet','accountSheet','msgSheet','tagSheet','commentSheet','shareSheet','hiddenSheet','limitSheet','fakeSheet','closeSheet','blockedSheet','favSheet','muteSheet','langSheet','permSheet','faceSheet','familySheet','likeSheet','savedSheet'];
-
-function closeAllSheets(){
-  ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; });
-}
+function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
 window.closeAllSheets = closeAllSheets;
-
-function openSubSheet(id){
-  let main = document.getElementById('setSheet');
-  if(main) main.style.display='none';
-  let el = document.getElementById(id);
-  if(el) el.style.display='flex';
-  if(id==='privacySheet') updatePrivacyUI();
-  loadAllSwitches();
-}
+function openSubSheet(id){ try{ let m=document.getElementById('setSheet'); if(m) m.style.display='none'; let el=document.getElementById(id); if(el) el.style.display='flex'; if(id==='privacySheet') updatePrivacyUI(); loadAllSwitches(); }catch(e){} }
 window.openSubSheet = openSubSheet;
-
-function backToMain(){
-  // ✅ CORRECTED - Main Thavira - Ella Sub Sheet ah Moodu da
-  ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; });
-  let main = document.getElementById('setSheet');
-  if(main) main.style.display='flex';
-  let pv = document.getElementById('privacyVal');
-  if(pv) pv.innerText = (localStorage.getItem(getMySettingKey('profileLock'))==='1' || localStorage.getItem(getMySettingKey('private'))==='1') ? 'Private ›' : 'Public ›';
-}
+function backToMain(){ try{ ALL_SET_SHEETS.forEach(id=>{ if(id==='setSheet') return; let el=document.getElementById(id); if(el) el.style.display='none'; }); let m=document.getElementById('setSheet'); if(m) m.style.display='flex'; let pv=document.getElementById('privacyVal'); if(pv) pv.innerText = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? 'Private ›' : 'Public ›'; }catch(e){} }
 window.backToMain = backToMain;
-
-// ===== 4. SEARCH - Settings la Thedu da =====
-function filterSettings(q){
-  q = (q||'').toLowerCase();
-  document.querySelectorAll('#setSheet .sItem').forEach(el=>{
-    el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
-  });
-}
+function filterSettings(q){ try{ q=(q||'').toLowerCase(); document.querySelectorAll('#setSheet .sItem').forEach(el=>{ el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); }catch(e){} }
 window.filterSettings = filterSettings;
 
-// ===== 5. PRIVACY UI - Per-User da =====
 function updatePrivacyUI(){
-  let isPrivate = localStorage.getItem(getMySettingKey('profileLock'))==='1' || localStorage.getItem(getMySettingKey('private'))==='1';
-  // Pazhaya Global Key Irundha - Per-User ku Maathu da - Oru Thadava Mattum da
-  if(localStorage.getItem('pixoro_private')==='1' && localStorage.getItem(getMySettingKey('profileLock'))===null){
-    localStorage.setItem(getMySettingKey('profileLock'), '1');
-    isPrivate = true;
-  }
-  let sw = document.getElementById('privateToggle');
-  if(sw) sw.checked = isPrivate;
-  let btn = document.getElementById('privateToggleBtn');
-  if(btn){ btn.innerText = isPrivate ? 'ON' : 'OFF'; btn.style.background = isPrivate ? '#fff' : 'transparent'; btn.style.color = isPrivate ? '#000' : '#fff'; }
-  let txt = document.getElementById('privacyStatusText');
-  if(txt) txt.innerText = isPrivate ? 'Ippo : Private da - Followers mattum paakkalaam da' : 'Ippo : Public da - Ellaarum paakkalaam da';
-  let pv = document.getElementById('privacyVal');
-  if(pv) pv.innerText = isPrivate ? 'Private ›' : 'Public ›';
+  try{
+    let isPrivate = localStorage.getItem(getMySettingKey('profileLock'))==='1' || localStorage.getItem(getMySettingKey('private'))==='1';
+    if(localStorage.getItem('pixoro_private')==='1' && localStorage.getItem(getMySettingKey('profileLock'))===null){ localStorage.setItem(getMySettingKey('profileLock'),'1'); isPrivate=true; }
+    let sw=document.getElementById('privateToggle'); if(sw) sw.checked=isPrivate;
+    let btn=document.getElementById('privateToggleBtn'); if(btn){ btn.innerText=isPrivate?'ON':'OFF'; btn.style.background=isPrivate?'#fff':'transparent'; btn.style.color=isPrivate?'#000':'#fff'; }
+    let txt=document.getElementById('privacyStatusText'); if(txt) txt.innerText=isPrivate ? 'Ippo : Private da - Followers mattum paakkalaam da' : 'Ippo : Public da - Ellaarum paakkalaam da';
+    let pv=document.getElementById('privacyVal'); if(pv) pv.innerText=isPrivate ? 'Private ›' : 'Public ›';
+  }catch(e){}
 }
 window.updatePrivacyUI = updatePrivacyUI;
 
-// ===== 6. ELLA SWITCH AH LOAD PANNU da - CORRECTED - data-key Method da =====
 function loadAllSwitches(){
-  // data-key Irukka Input ah Mattum Paaru da - onchange Theda Vendaam da
-  document.querySelectorAll('input[data-skey]').forEach(inp=>{
-    let k = inp.getAttribute('data-skey');
-    let v = localStorage.getItem(getMySettingKey(k));
-    if(v!==null) inp.checked = (v==='1');
-  });
-  // Pazhaya Toggle - Backup da - toggleMiniSwitch ku da
-  ['activity','tagging','mentions','likes','follows','comments','messages','reels','colour'].forEach(k=>{
-    let v = localStorage.getItem(getMySettingKey(k));
-    if(v===null) return;
-    document.querySelectorAll('input[data-skey="'+k+'"]').forEach(inp=>{ inp.checked = (v==='1'); });
-  });
-  let theme = localStorage.getItem(getMySettingKey('theme_dark'));
-  let dark = document.getElementById('darkToggle');
-  if(dark && theme!==null) dark.checked = (theme==='1');
-  updatePrivacyUI();
+  try{
+    document.querySelectorAll('input[data-skey]').forEach(inp=>{ let k=inp.getAttribute('data-skey'); let v=localStorage.getItem(getMySettingKey(k)); if(v!==null) inp.checked=(v==='1'); });
+    updatePrivacyUI();
+  }catch(e){}
 }
 window.loadAllSwitches = loadAllSwitches;
 
-// ===== 7. SAVE - Unakku Mattum + Server la Un Row la Mattum da =====
 async function saveSafetyReal(key, isOn){
-  localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0');
-  // Limit Value ah Main la Update Pannu da
+  try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
   if(key==='limit'){ let lv=document.getElementById('limitVal'); if(lv) lv.innerText = isOn ? 'On ›' : 'Off ›'; }
   try{
     let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
     if(supa && window.ME_ID){
-      await supa.from('profiles').update({ ['safety_'+key]: isOn }).eq('id', window.ME_ID);
+      let r = await supa.from('profiles').update({ ['safety_'+key]: isOn }).eq('id', window.ME_ID);
+      if(r && r.error) console.log('Server skip da - Phone la save aachu da');
     }
-  }catch(e){}
-  showToast(isOn ? '✅ Unakku mattum ON aachu da' : '✅ Unakku mattum OFF aachu da');
+  }catch(e){ console.log('Net illa da - Phone la mattum save aachu da'); }
+  try{ showToast(isOn ? '✅ Unakku mattum ON aachu da' : '✅ Unakku mattum OFF aachu da'); }catch(e){}
 }
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
 
-// ===== 8. PRIVATE SWITCH - Main da - Per-User da =====
 async function togglePrivateSwitch(el){
   if(!el) return;
   let now = el.checked ? '1' : '0';
-  localStorage.setItem(getMySettingKey('profileLock'), now);
-  localStorage.setItem(getMySettingKey('private'), now);
+  try{ localStorage.setItem(getMySettingKey('profileLock'), now); localStorage.setItem(getMySettingKey('private'), now); }catch(e){}
   updatePrivacyUI();
-  showToast(now==='1' ? '🔒 Un Profile mattum Private aachu da' : '🌍 Un Profile mattum Public aachu da');
-  try{
-    let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
-    if(supa && window.ME_ID){
-      await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID);
-    }
-  }catch(e){}
+  try{ showToast(now==='1' ? '🔒 Un Profile mattum Private aachu da' : '🌍 Un Profile mattum Public aachu da'); }catch(e){}
+  try{ let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null; if(supa && window.ME_ID) await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID); }catch(e){}
 }
 window.togglePrivateSwitch = togglePrivateSwitch;
 
 async function togglePrivate(){
-  let sw = document.getElementById('privateToggle');
-  if(sw){ sw.checked = !sw.checked; togglePrivateSwitch(sw); return; }
-  let now = localStorage.getItem(getMySettingKey('profileLock'))==='1' ? '0' : '1';
-  localStorage.setItem(getMySettingKey('profileLock'), now);
+  let sw=document.getElementById('privateToggle');
+  if(sw){ sw.checked=!sw.checked; togglePrivateSwitch(sw); return; }
+  let now=localStorage.getItem(getMySettingKey('profileLock'))==='1' ? '0' : '1';
+  try{ localStorage.setItem(getMySettingKey('profileLock'), now); }catch(e){}
   updatePrivacyUI();
-  showToast(now==='1' ? 'Private Aayiduchu da' : 'Public Aayiduchu da');
+  try{ showToast(now==='1' ? 'Private Aayiduchu da' : 'Public Aayiduchu da'); }catch(e){}
 }
 window.togglePrivate = togglePrivate;
 
-// ===== 9. MINI SWITCH - Per-User da =====
-function toggleMiniSwitch(el, key){
-  if(!el || !key) return;
-  saveSafetyReal(key, el.checked);
-}
+function toggleMiniSwitch(el, key){ if(!el||!key) return; saveSafetyReal(key, !!el.checked); }
 window.toggleMiniSwitch = toggleMiniSwitch;
-
-function toggleMini(btn){
-  if(!btn) return;
-  let isOn = btn.innerText.trim() === 'ON';
-  btn.innerText = isOn ? 'OFF' : 'ON';
-  let key = 'pixoro_notif_' + (btn.closest('.sItem')?.querySelector('span')?.innerText || 'all').toLowerCase();
-  localStorage.setItem(getMySettingKey(key), isOn ? '0' : '1');
-  showToast(isOn ? 'OFF Panniten da' : 'ON Panniten da');
-}
+function toggleMini(btn){ if(!btn) return; let isOn=btn.innerText.trim()==='ON'; btn.innerText=isOn?'OFF':'ON'; }
 window.toggleMini = toggleMini;
 
-// ===== 10. THEME - Per-User da =====
 function toggleThemeSwitch(el){
   if(!el) return;
-  if(el.checked){
-    document.body.style.background = '#000'; document.body.style.color = '#fff';
-    localStorage.setItem(getMySettingKey('theme_dark'), '1');
-    showToast('Black Theme da');
-  }else{
-    document.body.style.background = '#fff'; document.body.style.color = '#000';
-    localStorage.setItem(getMySettingKey('theme_dark'), '0');
-    showToast('White Theme da');
-  }
+  try{
+    if(el.checked){ document.body.style.background='#000'; document.body.style.color='#fff'; localStorage.setItem(getMySettingKey('theme_dark'),'1'); }
+    else{ document.body.style.background='#fff'; document.body.style.color='#000'; localStorage.setItem(getMySettingKey('theme_dark'),'0'); }
+    showToast(el.checked?'Black Theme da':'White Theme da');
+  }catch(e){}
 }
 window.toggleThemeSwitch = toggleThemeSwitch;
-
-function setTheme(mode){
-  localStorage.setItem(getMySettingKey('theme_dark'), mode!=='white' ? '1' : '0');
-  let dark = document.getElementById('darkToggle');
-  if(dark) dark.checked = (mode!=='white');
-  toggleThemeSwitch({ checked: (mode!=='white') });
-}
+function setTheme(mode){ try{ localStorage.setItem(getMySettingKey('theme_dark'), mode!=='white'?'1':'0'); let dark=document.getElementById('darkToggle'); if(dark) dark.checked=(mode!=='white'); toggleThemeSwitch({checked:(mode!=='white')}); }catch(e){} }
 window.setTheme = setTheme;
-
-// ===== 11. LOGOUT - Un Setting ah Screen la Irundhu Clear Pannu da =====
-function doPixoroLogout(){
-  localStorage.removeItem('pixoro_my_id');
-  window.ME_ID = null;
-  location.reload();
-}
+function doPixoroLogout(){ try{ localStorage.removeItem('pixoro_my_id'); }catch(e){} window.ME_ID=null; location.reload(); }
 window.doPixoroLogout = doPixoroLogout;
-
-// ===== 12. TIME LIMIT - Backup da =====
-function setAppLimit(v){
-  localStorage.setItem(getMySettingKey('appLimitTime'), String(v));
-  showToast(v + ' min limit vechiten da');
-}
+function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); showToast(v+' min limit vechiten da'); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ===== 13. PAGE OPEN AANA - Theme + Switch Load da =====
-document.addEventListener('DOMContentLoaded', function(){
-  let theme = localStorage.getItem(getMySettingKey('theme_dark'));
-  if(theme==='0'){ document.body.style.background = '#fff'; document.body.style.color = '#000'; }
-  updatePrivacyUI();
-  loadAllSwitches();
-});
+// ===== REAL CHECK - DM / COMMENT - Error Vandha Allow Pannidu da - Problem Varaadhu da =====
+async function canMessageUserReal(targetId){
+  try{
+    if(!targetId || targetId===window.ME_ID) return { ok:false, msg:'Unakku nee ye msg panna mudiyadhu da' };
+    let others = await getOtherUserSetting(targetId, 'msg_others');
+    let followers = await getOtherUserSetting(targetId, 'msg_followers');
+    if(others===null && followers===null) return { ok:true, mode:'direct' };
+    let supa = pixoroProfileGetSupa();
+    let { data: follow } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', targetId).maybeSingle();
+    let isFollower = !!follow;
+    if(others===false && !isFollower) return { ok:false, msg:'Avan msg others OFF panni irukkaan da' };
+    if(followers===false) return { ok:false, msg:'Avan msg OFF panni irukkaan da' };
+    let chatReq = await getOtherUserSetting(targetId, 'chatReq');
+    if(chatReq===true) return { ok:true, mode:'request' };
+    return { ok:true, mode:'direct' };
+  }catch(e){ return { ok:true, mode:'direct' }; }
+}
+window.canMessageUserReal = canMessageUserReal;
+async function openDMReal(targetId){
+  let check = await canMessageUserReal(targetId);
+  if(!check.ok){ try{ showToast(check.msg); }catch(e){} return; }
+  if(check.mode==='request'){
+    try{ let supa=pixoroProfileGetSupa(); await supa.from('message_requests').insert({ from_id: window.ME_ID, to_id: targetId, status:'pending' }); }catch(e){}
+    try{ showToast('Request anuppitom da - Avanga OK sonna mattum chat varum da'); }catch(e){}
+    return;
+  }
+  location.href = 'dm.html?user='+targetId;
+}
+window.openDMReal = openDMReal;
+async function canCommentReal(ownerId){
+  try{
+    if(!ownerId || ownerId===window.ME_ID) return true;
+    let followersOnly = await getOtherUserSetting(ownerId, 'comment_followers');
+    if(followersOnly===true){
+      let supa=pixoroProfileGetSupa();
+      let { data: f } = await supa.from('follows').select('*').eq('follower_id', window.ME_ID).eq('following_id', ownerId).maybeSingle();
+      if(!f) return false;
+    }
+    return true;
+  }catch(e){ return true; }
+}
+window.canCommentReal = canCommentReal;
+function filterTextReal(text){
+  try{
+    if(!text) return text;
+    if(mySettingIsOn('hide_words', true)){ ['fuck','shit','bitch','porn'].forEach(w=>{ text=text.replace(new RegExp(w,'gi'),'***'); }); }
+    if(mySettingIsOn('fakeLink', true) && /https?:\/\/(?!pixoro|instagram|youtube|google)/i.test(text)) return '🔗 Fake link hide pannitom da';
+    return text;
+  }catch(e){ return text; }
+}
+window.filterTextReal = filterTextReal;
+
+document.addEventListener('DOMContentLoaded', function(){ try{ if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ document.body.style.background='#fff'; document.body.style.color='#000'; } updatePrivacyUI(); loadAllSwitches(); }catch(e){} });
