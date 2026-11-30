@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1108">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1108">
-<link rel="stylesheet" href="css/profile.css?v=1108">
-<link rel="stylesheet" href="css/profile-edit.css?v=1108">
+<link rel="stylesheet" href="style.css?v=1112">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1112">
+<link rel="stylesheet" href="css/profile.css?v=1112">
+<link rel="stylesheet" href="css/profile-edit.css?v=1112">
+<link rel="stylesheet" href="css/settings.css?v=1112">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -86,220 +87,8 @@
 </div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
 
-<!-- ===== ✅ V1108 - SETTINGS FULL SCREEN - CORRECTED ID da ===== -->
-<div id="setSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="closeAllSheets()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b class="setTitleStyle">Settings and activity</b><span style="width:22px"></span></div>
-<div class="setProfileCard"><div class="setPfpMini" id="setPfpMini">P</div><div><b id="setNameStyle" class="setNameStyle">Pixoro User</b><span id="setBioStyle" class="setBioStyle">Un Profile - Un Control da</span></div></div>
-<div class="setSearch"><input placeholder="Search" oninput="filterSettings(this.value)"></div>
-
-<div class="setSectionTitle">Your account</div>
-<div class="sItem" onclick="openSubSheet('accountSheet')"><span class="sItemLeft">👤 Pixoro Account</span><span>›</span></div>
-<div class="sItem" onclick="openEditSheet()"><span class="sItemLeft">✏️ Edit Profile</span><span>›</span></div>
-
-<div class="setSectionTitle">How you use Pixoro</div>
-<div class="sItem" onclick="openSubSheet('savedSheet')"><span class="sItemLeft">🔖 Saved</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('notifSheet')"><span class="sItemLeft">🔔 Notifications</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('timeSheet')"><span class="sItemLeft">⏰ Time management</span><span>›</span></div>
-
-<div class="setSectionTitle">Who can see your content</div>
-<div class="sItem" onclick="openSubSheet('privacySheet')"><span class="sItemLeft">🔒 Profile privacy</span><span id="privacyVal">Public ›</span></div>
-<div class="sItem" onclick="openSubSheet('photoSheet')"><span class="sItemLeft">📸 Photo and Reels privacy</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('closeSheet')"><span class="sItemLeft">⭐ Close Friends</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('blockedSheet')"><span class="sItemLeft">🚫 Blocked</span><span>›</span></div>
-
-<div class="setSectionTitle">How others can interact with you</div>
-<div class="sItem" onclick="openSubSheet('msgSheet')"><span class="sItemLeft">💬 Messages and story replies</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('tagSheet')"><span class="sItemLeft">🏷️ Tags and mentions</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('commentSheet')"><span class="sItemLeft">💭 Comments</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('shareSheet')"><span class="sItemLeft">↗️ Sharing and reuse</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('hiddenSheet')"><span class="sItemLeft">🙈 Hidden Words</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('limitSheet')"><span class="sItemLeft">🚷 Limit interactions</span><span id="limitVal">Off ›</span></div>
-<div class="sItem" onclick="openSubSheet('fakeSheet')"><span class="sItemLeft">🤖 Fake ID detect</span><span>›</span></div>
-
-<div class="setSectionTitle">What you see</div>
-<div class="sItem" onclick="openSubSheet('favSheet')"><span class="sItemLeft">⭐ Favorites</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('muteSheet')"><span class="sItemLeft">🔇 Muted</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('likeSheet')"><span class="sItemLeft">❤️ Like counts</span><span>›</span></div>
-
-<div class="setSectionTitle">Your app and media</div>
-<div class="sItem" onclick="openSubSheet('themeSheet')"><span class="sItemLeft">🎨 Theme</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('langSheet')"><span class="sItemLeft">🌐 Language</span><span>Tamil ›</span></div>
-<div class="sItem" onclick="openSubSheet('permSheet')"><span class="sItemLeft">📱 Device permissions</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('faceSheet')"><span class="sItemLeft">😀 Face ID lock</span><span>›</span></div>
-
-<div class="setSectionTitle">For families</div>
-<div class="sItem" onclick="openSubSheet('familySheet')"><span class="sItemLeft">👨‍👩‍👧 Family Mode</span><span>›</span></div>
-
-<div class="setSectionTitle">More info and support</div>
-<div class="sItem" onclick="openSubSheet('helpSheet')"><span class="sItemLeft">❓ Help</span><span>›</span></div>
-<div class="sItem" onclick="openSubSheet('aboutSheet')"><span class="sItemLeft">ℹ️ About Pixoro</span><span>›</span></div>
-
-<div class="setSectionTitle">Login</div>
-<div class="sItem logoutItem" onclick="doPixoroLogout()"><span class="sItemLeft">🚪 Log Out</span><span>›</span></div>
-<div onclick="closeAllSheets()" class="sheetCancel">Back</div>
-</div></div>
-
-<!-- ACCOUNT -->
-<div id="accountSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Pixoro Account</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Username</b><small>Un name ah maathu da</small></div><span style="color:#888">›</span></div>
-<div class="setRow"><div><b>Password</b><small>Password ah maathu da</small></div><span style="color:#888">›</span></div>
-<div class="setRow"><div><b>Two factor authentication</b><small>OTP vandha dhaan login aagum da</small></div><label class="switch"><input type="checkbox" data-skey="twofa" onchange="saveSafetyReal('twofa',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<!-- SAVED / TIME / PHOTO / CLOSE / BLOCKED -->
-<div id="savedSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Saved</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Nee save panna post / reels ellam - Inga irukkum da. Profile la Saved tab la paakkalaam da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="timeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Time management</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Daily limit</b><small>Over use panna - App lock aayidum da</small></div><label class="switch"><input type="checkbox" data-skey="appLimit" onchange="saveSafetyReal('appLimit',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Limit time</b><small>30 / 60 / 120 nimisham - Neeye mudivu pannu da</small></div><select onchange="setAppLimit(this.value)"><option value="30">30 min</option><option value="60">60 min</option><option value="120" selected>120 min</option></select></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="photoSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Photo and Reels privacy</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Photo lock</b><small>Followers mattum photo paakkalaam da</small></div><label class="switch"><input type="checkbox" data-skey="photoLock" onchange="saveSafetyReal('photoLock',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Reels lock</b><small>Followers mattum reels paakkalaam da</small></div><label class="switch"><input type="checkbox" data-skey="reelsLock" onchange="saveSafetyReal('reelsLock',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Download block</b><small>ON na - Yaarum photo download panna mudiyadhu da</small></div><label class="switch"><input type="checkbox" data-skey="downloadBlock" checked onchange="saveSafetyReal('downloadBlock',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="closeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Close Friends</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Close friends mattum paakka mudiyura story - Inga list ah vechiko da. Vera yaarukkum theriyadhu da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="blockedSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Blocked</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Nee block panna aalu list da. Inga irundhu unblock panna mudiyum da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<!-- PRIVACY -->
-<div id="privacySheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Profile privacy</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Private profile</b><small>ON na - Followers mattum paakkalaam da. OFF na - Ellaarum paakkalaam da.</small></div><label class="switch"><input type="checkbox" id="privateToggle" data-skey="profileLock" onchange="togglePrivateSwitch(this)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Show activity status</b><small>Online nu kaamikkum da</small></div><label class="switch"><input type="checkbox" data-skey="activity" checked onchange="saveSafetyReal('activity',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow tagging</b><small>Friend tag panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="tagging" checked onchange="saveSafetyReal('tagging',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow mentions</b><small>Story la mention panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="mentions" checked onchange="saveSafetyReal('mentions',this.checked)"><span class="slider"></span></label></div>
-<div id="privacyStatusText" class="setRowDesc">Ippo : Public da</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<!-- MESSAGES / TAGS / COMMENTS / SHARE / HIDDEN / LIMIT / FAKE -->
-<div id="msgSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Messages and story replies</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Allow messages from Followers</b><small>Followers - Message anuppa mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="msg_followers" checked onchange="saveSafetyReal('msg_followers',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow messages from Others</b><small>Theriyadhavanga - Message anuppa mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="msg_others" onchange="saveSafetyReal('msg_others',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Message requests only</b><small>ON na - Nera chat illa da - Request mattum dha da</small></div><label class="switch"><input type="checkbox" data-skey="chatReq" checked onchange="saveSafetyReal('chatReq',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow story replies</b><small>Story ku reply panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="story_reply" checked onchange="saveSafetyReal('story_reply',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="tagSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Tags and mentions</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Allow tags</b><small>Yaaravadhu unna tag panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="tagging" checked onchange="saveSafetyReal('tagging',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow mentions</b><small>Story la mention panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="mentions" checked onchange="saveSafetyReal('mentions',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Manually approve tags</b><small>ON na - Neenga OK sonna mattum tag theriyum da</small></div><label class="switch"><input type="checkbox" data-skey="approve_tag" onchange="saveSafetyReal('approve_tag',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="commentSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Comments</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Allow comments - Everyone</b><small>Ellaarum comment panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="comment_everyone" checked onchange="saveSafetyReal('comment_everyone',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow comments - Followers only</b><small>Followers mattum comment panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="comment_followers" onchange="saveSafetyReal('comment_followers',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Hide offensive comments</b><small>Ketta comment - Auto hide aagum da</small></div><label class="switch"><input type="checkbox" data-skey="hide_offensive" checked onchange="saveSafetyReal('hide_offensive',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="shareSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Sharing and reuse</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Allow share</b><small>Vera aalu un post ah share panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="allow_share" checked onchange="saveSafetyReal('allow_share',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow download</b><small>Photo download panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="allow_download" onchange="saveSafetyReal('allow_download',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Allow remix</b><small>Un reels ah vera aalu use panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="allow_remix" onchange="saveSafetyReal('allow_remix',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="hiddenSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Hidden Words</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Hide offensive words</b><small>Ketta word - Auto hide da</small></div><label class="switch"><input type="checkbox" data-skey="hide_words" checked onchange="saveSafetyReal('hide_words',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Hide fake links</b><small>Fake link vandha - Auto block da</small></div><label class="switch"><input type="checkbox" data-skey="fakeLink" checked onchange="saveSafetyReal('fakeLink',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="limitSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Limit interactions</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Limit interactions</b><small>ON na - Pudhu aalu / Fake ID - Comment / Msg panna mudiyadhu da</small></div><label class="switch"><input type="checkbox" data-skey="limit" onchange="saveSafetyReal('limit',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="fakeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Fake ID detect</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Fake ID detect</b><small>Fake ID na - Unakku mattum silent ah kaamikkum da. Fake ID kaaranukku theriyadhu da.</small></div><label class="switch"><input type="checkbox" data-skey="fakeDetect" checked onchange="saveSafetyReal('fakeDetect',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Silent warning</b><small>Thappa pona - Avanukku theriyama - Unakku mattum warning da</small></div><label class="switch"><input type="checkbox" data-skey="silentWarn" checked onchange="saveSafetyReal('silentWarn',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<!-- NOTIF / FAV / MUTE / LIKE -->
-<div id="notifSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Notifications</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Likes</b><small>Like panna notify varum da</small></div><label class="switch"><input type="checkbox" data-skey="likes" checked onchange="saveSafetyReal('likes',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Follows</b><small>Follow panna notify varum da</small></div><label class="switch"><input type="checkbox" data-skey="follows" checked onchange="saveSafetyReal('follows',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Comments</b><small>Comment panna notify varum da</small></div><label class="switch"><input type="checkbox" data-skey="comments" checked onchange="saveSafetyReal('comments',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Messages</b><small>DM vandha notify varum da</small></div><label class="switch"><input type="checkbox" data-skey="messages" checked onchange="saveSafetyReal('messages',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Reels</b><small>Reel notify varum da</small></div><label class="switch"><input type="checkbox" data-skey="reels" checked onchange="saveSafetyReal('reels',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="favSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Favorites</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Nee favorite panna aalu list da. Avanga post mela varum da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="muteSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Muted</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Nee mute panna aalu list da. Avanga post varadhu da. Unfollow panna vendaam da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="likeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Like counts</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Show like counts</b><small>Like count kaamikkava da</small></div><label class="switch"><input type="checkbox" data-skey="likeCount" checked onchange="saveSafetyReal('likeCount',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<!-- THEME / LANG / PERM / FACE / FAMILY / HELP / ABOUT -->
-<div id="themeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Theme</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Dark Mode</b><small>Black theme da - Neat da</small></div><label class="switch"><input type="checkbox" id="darkToggle" data-skey="theme_dark" checked onchange="toggleThemeSwitch(this)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Pixoro Colour</b><small>Colourful gradient da</small></div><label class="switch"><input type="checkbox" data-skey="colour" checked onchange="saveSafetyReal('colour',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="langSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Language</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Tamil</b><small>Tamil la paakkalaam da</small></div><span style="color:#888">✓</span></div>
-<div class="setRow"><div><b>English</b><small>English la paakkalaam da</small></div><span style="color:#888">›</span></div>
-<div class="setRow"><div><b>Tanglish</b><small>Tamil + English mix da</small></div><span style="color:#888">›</span></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="permSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Device permissions</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Camera</b><small>Photo edukka camera venum da</small></div><label class="switch"><input type="checkbox" data-skey="perm_camera" checked onchange="saveSafetyReal('perm_camera',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Gallery</b><small>Photo select panna gallery venum da</small></div><label class="switch"><input type="checkbox" data-skey="perm_gallery" checked onchange="saveSafetyReal('perm_gallery',this.checked)"><span class="slider"></span></label></div>
-<div class="setRow"><div><b>Microphone</b><small>Reels ku mic venum da</small></div><label class="switch"><input type="checkbox" data-skey="perm_mic" onchange="saveSafetyReal('perm_mic',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="faceSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Face ID lock</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Face ID lock</b><small>Neenga mattum app ah open panna mudiyum da</small></div><label class="switch"><input type="checkbox" data-skey="faceId" onchange="saveSafetyReal('faceId',this.checked)"><span class="slider"></span></label></div>
-<div class="setRowDesc">ON panna - Vera aalu phone ah thotta kooda - App open aagadhu da. Un face mattum dha open aagum da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="familySheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Family Mode</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Family Mode</b><small>ON na - Family mattum paakkalaam da - Vera yaarum mudiyadhu da</small></div><label class="switch"><input type="checkbox" data-skey="familyMode" onchange="saveSafetyReal('familyMode',this.checked)"><span class="slider"></span></label></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="helpSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Help</b><span style="width:22px"></span></div>
-<div class="setRow"><div><b>Report a Problem</b><small>Bug irundha sollu da</small></div><span onclick="showToast('Report Sent da')" style="cursor:pointer">›</span></div>
-<div class="setRow"><div><b>Pixoro AI Support</b><small>AI kitta kekkalaam da</small></div><span onclick="showToast('AI Support Soon da')" style="cursor:pointer">›</span></div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
-
-<div id="aboutSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
-<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">About Pixoro</b><span style="width:22px"></span></div>
-<div class="setRowDesc">Pixoro v1108 da - Un profile - Un control da. Un setting - Unakku mattum da.</div>
-<div onclick="backToMain()" class="sheetCancel">Back</div></div></div>
+<!-- ✅ SETTING CODE INGA ILLA DA - SETTING FILE LA MATTUM DA -->
+<div id="settingsHolder"></div>
 
 <div id="editSheet" class="editSheet"><div class="sheetBox">
 <b class="editTitle">Edit Profile</b>
@@ -326,16 +115,26 @@
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1108"></script>
+<script src="js/supabase.js?v=1112"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1108"></script>
-<script src="js/avatar.js?v=1108"></script>
-<script src="js/profile-sync.js?v=1108"></script>
-<script src="js/profile.js?v=1108"></script>
-<script src="js/profile-settings.js?v=1108"></script>
-<script src="js/profile-edit.js?v=1108"></script>
+<script src="js/pixoro-core.js?v=1112"></script>
+<script src="js/avatar.js?v=1112"></script>
+<script src="js/profile-sync.js?v=1112"></script>
+<script src="js/profile.js?v=1112"></script>
+<script src="js/settings.js?v=1112"></script>
+<script src="js/profile-edit.js?v=1112"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
+</script>
+<script>
+// ✅ SETTING FILE AH - PROFILE LA LOAD PANNURADHU DA - SETTING CODE INGA ILLA DA
+fetch('settings.html?v=1112')
+  .then(r => r.text())
+  .then(html => {
+    document.getElementById('settingsHolder').innerHTML = html;
+    if(window.paintAllowBoxes) setTimeout(paintAllowBoxes, 100);
+    if(window.updatePrivacyUI) updatePrivacyUI();
+  });
 </script>
 </body>
 </html>
