@@ -1,5 +1,7 @@
-// ===== PIXORO CORE - v1032 - CORRECTED - FULL =====
-// ✅ V1032 FIX - LIKE FINAL GUARD ah Full Delete Panniten da - Like ah V42 Mattum Thaan Paakkum da
+// ===== PIXORO CORE - v1086 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
+// ✅ V1086 FIX - Circle Ella Page layum Same da - Pixoro Colour 111deg + 2.2px + Gap 6px + 40px da
+// ✅ REELS Title - 15px + Full White + No Dot da
+// ✅ LIKE FINAL GUARD ah Full Delete Panniten da - Like ah V42 Mattum Thaan Paakkum da
 // ✅ Top Banner Remove da - @ Remove da - Fake Reels Remove da - Fake Photo Remove da
 // ✅ Supabase ah Core Thodathu da - supabase.js Thaan Boss da
 
@@ -15,7 +17,10 @@ window.pixoroGetSupa = pixoroGetSupa;
   *{ -webkit-tap-highlight-color:transparent!important; tap-highlight-color:transparent!important; }
   button{ touch-action:manipulation!important; }
   body{ background:#000!important; }
-  .pixoro-logo, .top b, .reelsTop b, .topTitle{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:26px!important; font-weight:900!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
+  .pixoro-logo, .top b, .topTitle{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:26px!important; font-weight:900!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
+  /* ✅ V1086 - REELS Title - 15px + Full White + No Dot da */
+  .reelsTop b, .reelsTitleLeft{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:15px!important; font-weight:900!important; letter-spacing:2px!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
+  .reelsTitleLeft span{ display:none!important; }
   .reel-username{font-size:15px!important;font-weight:700!important;cursor:pointer!important}
   .msgBtn, .messageBtn{ background:transparent!important;color:#fff!important;border:1.2px solid #fff!important; }
   .reel-main{ background:#000!important; }
@@ -33,10 +38,13 @@ window.pixoroGetSupa = pixoroGetSupa;
   .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ border-color:#666!important;color:#aaa!important }
   #pixoroTopNote{ display:none!important; }
   #trendBar, .trendBar{ display:none!important; }
-  .pfpRing{ width:40px;height:40px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); flex-shrink:0; }
-  .pfpInner{ width:100%;height:100%;border-radius:50%;overflow:hidden;background:#000;display:grid;place-items:center; }
-  .pfpInner img{ width:100%;height:100%;object-fit:cover; }
+  /* ✅ V1086 - PERMANENT PIXORO CIRCLE - Ella Page kum Same da - 40px + 2.2px + Gap 6px da */
+  .pfpRing,.pixoro-ring,.reel-pfp-wrap,.audioDiscInBar,.post-pfp-wrap,.profile-pfp-wrap,.story-ring{ width:40px!important;height:40px!important;min-width:40px!important;position:relative!important;overflow:visible!important;border:none!important;background:transparent!important;flex-shrink:0; }
+  .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before,.story-ring::before{ content:''!important;position:absolute!important;inset:0!important;border-radius:50%!important;padding:2.2px!important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important; }
+  .pfpInner,.pixoro-ring .pfp-gap,.reel-pfp-wrap .pfp-gap,.audioDiscInBar .pfp-gap,.post-pfp-wrap .pfp-gap,.profile-pfp-wrap .pfp-gap,.story-ring .pfp-gap{ position:absolute!important;inset:6px!important;width:auto!important;height:auto!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;display:block!important; }
+  .pfpInner img,.pixoro-ring .pfp-gap img,.reel-pfp-wrap .pfp-gap img,.audioDiscInBar .pfp-gap img{ width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;border:none!important; }
   .pfpInner img[src=""], .pfpInner img:not([src]){ display:none!important; }
+  .profile-pfp-wrap.big{ width:90px!important;height:90px!important;min-width:90px!important; }
   .vBar{position:absolute!important;right:10px!important;bottom:110px!important;z-index:50!important;pointer-events:auto!important}
   .vBtn{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;transform:none!important}
   .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
@@ -219,7 +227,7 @@ async function pixoroOpenFollowList(type){
     let uname = String(pr?.username || f.following_name || f.follower_name || 'user').replace('@','');
     let pfp = pr?.avatar_url || '';
     let letter = uname.charAt(0).toUpperCase();
-    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #222">${pfp ? `<img src="${pfp}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">` : `<div style="width:36px;height:36px;border-radius:50%;background:#FF4D8D;display:grid;place-items:center;color:#fff;font-weight:800">${letter}</div>`}<b style="flex:1;color:#fff;cursor:pointer" onclick="location.href='./profile.html?u=${pid}'">${uname}</b><button onclick="location.href='./profile.html?u=${pid}'" style="background:transparent;color:#fff;border:1.2px solid #fff;padding:6px 14px;border-radius:20px;font-weight:700">View</button></div>`;
+    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #222">${pfp ? `<div class="pixoro-ring"><div class="pfp-gap"><img src="${pfp}"></div></div>` : `<div style="width:40px;height:40px;border-radius:50%;background:#FF4D8D;display:grid;place-items:center;color:#fff;font-weight:800">${letter}</div>`}<b style="flex:1;color:#fff;cursor:pointer" onclick="location.href='./profile.html?u=${pid}'">${uname}</b><button onclick="location.href='./profile.html?u=${pid}'" style="background:transparent;color:#fff;border:1.2px solid #fff;padding:6px 14px;border-radius:20px;font-weight:700">View</button></div>`;
   }).join('') || `<div style="color:#888;text-align:center;padding:20px">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove();
   let m = document.createElement('div'); m.id = 'followModal';
@@ -380,7 +388,6 @@ window.pixoroIsFollowing = pixoroIsFollowing;
 window.pixoroResolveId = async (t)=>{ let r = await pixoroResolveName(t); return r.id; };
 document.addEventListener('DOMContentLoaded', ()=>{ pixoroFixMe(); pixoroLoadFollowing(); });
 if(document.readyState !== 'loading'){ pixoroFixMe(); pixoroLoadFollowing(); }
-console.log('PIXORO CORE v1031 - CORRECTED DA');
 const PHOTO_CONFIG = { maxSize: 5*1024*1024, allowed: ['image/jpeg','image/png','image/webp'], maxCount: 5 };
 async function pixoroCleanPhoto(file){
   if(!PHOTO_CONFIG.allowed.includes(file.type)) throw new Error('JPG / PNG / WEBP mattum da');
@@ -463,8 +470,8 @@ window.pixoroCheckBell = pixoroCheckBell;
 setInterval(pixoroCheckBell, 15000);
 setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-// ✅ V1032 - LIKE FINAL GUARD ah Full Delete Panniten da - Ithu Thaan Home Block ku Karanam da
+// ✅ V1086 - LIKE FINAL GUARD ah Full Delete Panniten da - Ithu Thaan Home Block ku Karanam da
 // ✅ Like ah V42 Mattum Thaan Paakkum da - Core la Like Venaam da
 // ✅ window.likeReel ah Core Overwrite Panna Koodathu da - Bridge Thaan Boss da
 // ✅ setInterval(corePaintSaved, 1000) ah Delete Panniten da - V42 oda Sandai Illa da
-console.log('PIXORO CORE v1032 LOADED - NO LIKE GUARD ❤️');
+console.log('PIXORO CORE v1086 LOADED - PERMANENT PIXORO STYLE ❤️');
