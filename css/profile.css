@@ -1,10 +1,8 @@
-/* ===== PIXORO PROFILE.CSS - v1106 - FULL CORRECT DA ===== */
+/* ===== PIXORO PROFILE.CSS - v1107 - FULL CORRECT DA ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-
-/* ✅ V1106 - Top Chinna da */
 .topName{font-size:17px!important;font-weight:700!important;color:#fff;letter-spacing:.2px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:230px!important;text-align:left!important}
 .topRight{position:static!important;transform:none!important;display:flex;gap:12px;align-items:center}
 .topIcon{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
@@ -13,8 +11,6 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 #displayName{font-size:13px!important;font-weight:700!important;color:#fff!important;line-height:1.3}
 #bioText{font-size:13px!important;margin-top:4px!important}
 #linkText{font-size:12px!important;color:#fff!important;margin-top:6px!important}
-
-/* ✅ V1106 - PFP 77px LOCK da */
 .pfpBig{width:77px!important;height:77px!important;min-width:77px!important;max-width:77px!important;min-height:77px!important;border-radius:50%!important;position:relative!important;display:block!important;flex-shrink:0!important;overflow:visible!important;background:transparent!important;padding:0!important;cursor:pointer;border:none!important;box-shadow:none!important;margin-top:10px!important}
 .pfpBig::before{content:''!important;position:absolute!important;inset:0!important;border-radius:50%!important;padding:3px!important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important}
 .pfpBigInner{position:absolute!important;inset:5px!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;width:auto!important;height:auto!important;padding:0!important;display:block!important}
@@ -24,8 +20,6 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 #pfpImg{position:absolute!important;top:0!important;left:0!important;z-index:2!important;display:none}
 #pfpImg[src^="http"]{display:block!important}
 #pfpImg[src^="data:"]{display:block!important}
-
-/* ✅ V1106 - Stats Chinna da */
 .stats{display:flex;gap:22px;text-align:center}
 .stats b{display:block;font-size:15px!important}
 .stats span{font-size:11px!important;color:#aaa}
@@ -35,8 +29,6 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 .gridItem{position:relative;background:#000;overflow:hidden;cursor:pointer}
 .gridReelIcon{position:absolute;right:4px!important;top:4px!important;z-index:5;width:18px!important;height:18px!important;border:1px solid #fff!important;border-radius:50%!important;background:rgba(0,0,0,.45)!important;display:grid!important;place-items:center!important}
 .gridReelIcon svg{width:8px!important;height:8px!important;fill:#fff!important;stroke:#fff!important;stroke-width:2!important;display:block!important}
-
-/* ✅ V1106 - Button Chinna da */
 .btn{border:1.2px solid #fff!important;background:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:12px!important;box-shadow:none!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .btnPrimary{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:12px!important}
 .btnPrimary.following,.btn.following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
@@ -63,8 +55,6 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 .h-text{font-size:10px;margin-top:6px}
 #blockedBanner{display:none;text-align:center;padding:20px;color:#888}
 #blockedBanner button{margin-top:10px;background:transparent;border:1.2px solid #fff;color:#fff;padding:10px 20px;border-radius:20px}
-
-/* ✅ V1106 - Sheets - Thani File la Illa da - Inga Irukku da */
 .editSheet,.setSheet{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:800;display:none;align-items:flex-end;justify-content:center;padding-bottom:60px}
 .sheetBox{background:#0a0a0a;width:100%;max-width:100%!important;border-radius:22px 22px 0 0;border:1px solid #333;max-height:calc(90vh - 60px);overflow-y:auto;padding:18px;padding-bottom:30px}
 .sheetTitle{text-align:center;font-weight:900;padding-bottom:12px}
@@ -104,8 +94,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .pixoroMenu div.delete{color:#ff3040;border-color:#ff3040}
 .pixoroMenu div.blockBtn{color:#fff;border-color:#fff}
 .hlCover{width:62px!important;height:62px!important;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer}
-
-/* ✅ V1106 - Follow Modal - Full CSS da */
 .followModal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999!important;display:none;align-items:flex-end;justify-content:center}
 .followModal.show{display:flex!important}
 .followModalBox{background:#000;width:100%;max-width:100%;height:100%;overflow-y:auto;padding:0}
@@ -127,8 +115,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .followRow b{flex:1;cursor:pointer}
 .followRow b small{display:block;color:#888;font-weight:400}
 .followMsgBtn,.followBackBtn{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}
-
-/* ✅ V1106 - Highlight Edit + Edit PFP */
 #hlEditSheet{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;display:none;align-items:flex-end;justify-content:center}
 .hlEditBox{background:#111;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding:18px;border:1px solid #333}
 .hlEditTitle{text-align:center;font-weight:900}
@@ -144,3 +130,28 @@ input[type=range]{width:100%;accent-color:#fff}
 .changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer}
 .saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
+
+/* ===== ✅ V1107 NEW - SETTINGS FULL SCREEN + TOGGLE + STYLISH NAME da ===== */
+.setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:#000!important}
+.setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:18px 18px 30px!important;background:#000!important}
+.setTopBar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 18px}
+.setTopBar span{cursor:pointer;display:flex}
+.setTopBar span svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+/* ✅ NAME STYLE - Normal Illa da - Perusa + Gradient da */
+.setTitleStyle{font-size:22px!important;font-weight:900!important;letter-spacing:-.5px!important;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
+.setProfileCard{display:flex;gap:12px;align-items:center;padding:14px;background:#111;border:1px solid #222;border-radius:16px;margin-bottom:14px}
+.setPfpMini{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff}
+.setPfpMini img{width:100%;height:100%;object-fit:cover;display:none}
+.setPfpMini img[src^="http"],.setPfpMini img[src^="data:"]{display:block}
+.setNameStyle{font-size:20px!important;font-weight:900!important;letter-spacing:-.3px!important;display:block!important;background:linear-gradient(111deg,#fff,#FF8A00,#FF2DCC)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important}
+.setBioStyle{font-size:12px;color:#888;display:block;margin-top:2px}
+/* ✅ ROW + TOGGLE SWITCH da */
+.setRow{display:flex;justify-content:space-between;align-items:center;padding:16px 6px;border-bottom:1px solid #1a1a1a;gap:12px}
+.setRow b{font-size:15px;display:block}
+.setRow small{font-size:12px;color:#888;display:block;margin-top:2px}
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0;cursor:pointer}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#333;border-radius:99px;transition:.2s}
+.slider:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
