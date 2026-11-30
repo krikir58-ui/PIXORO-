@@ -1,4 +1,4 @@
-/* ===== PIXORO PROFILE.CSS - v1119 - FULL CORRECT + OUTLINE SVG + COLOUR NAME + ALLOW PILL + ON/OFF SWITCH + SERVER READY da ===== */
+/* ===== PIXORO PROFILE.CSS - v1121 - FULL CORRECT + OUTLINE SVG + COLOUR NAME + THEME FULL APP + SETTING TOP REAL PHOTO + WELCOME + ON/OFF ULLA MATTUM da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -197,3 +197,37 @@ input[type=range]{width:100%;accent-color:#fff}
 .setRowLeft b{font-size:14.5px!important;font-weight:600!important;color:#fff!important;font-family:'Segoe UI',system-ui,sans-serif!important}
 .setRowLeft small{display:block!important;font-size:11px!important;color:#888!important;font-weight:400!important}
 .setHead{font-size:11px!important;color:#888!important;padding:16px 4px 6px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+
+/* ===== ✅ v1121 CORRECT ADD - THEME FULL APP + SETTING TOP REAL PHOTO + WELCOME + FULL PAGE da ===== */
+:root{--pixBg:#000;--pixText:#fff;--pixMuted:#aaa;--pixCard:#111;--pixInput:#1a1a1a;--pixLine:#1a1a1a}
+body[data-theme="white"]{--pixBg:#fff;--pixText:#000;--pixMuted:#555;--pixCard:#f2f2f2;--pixInput:#eee;--pixLine:#ddd;background:#fff!important;color:#000!important}
+body[data-theme="pink"]{--pixBg:#FF2DCC;--pixText:#fff;--pixMuted:#ffd6f2;--pixCard:#E81AB8;--pixInput:#D115A6;--pixLine:#FF6FE0;background:#FF2DCC!important;color:#fff!important}
+body[data-theme="blue"]{--pixBg:#1E6BFF;--pixText:#fff;--pixMuted:#D6E4FF;--pixCard:#1756CC;--pixInput:#144DB5;--pixLine:#4A8AFF;background:#1E6BFF!important;color:#fff!important}
+body[data-theme="green"]{--pixBg:#00A86B;--pixText:#fff;--pixMuted:#D6FFE9;--pixCard:#008F5C;--pixInput:#007A4E;--pixLine:#2BD89A;background:#00A86B!important;color:#fff!important}
+body[data-theme="purple"]{--pixBg:#7A00FF;--pixText:#fff;--pixMuted:#E6CCFF;--pixCard:#6600D6;--pixInput:#5A00BE;--pixLine:#A05CFF;background:#7A00FF!important;color:#fff!important}
+body[data-theme="orange"]{--pixBg:#FF8A00;--pixText:#fff;--pixMuted:#FFE6CC;--pixCard:#E67E00;--pixInput:#CC7000;--pixLine:#FFB35C;background:#FF8A00!important;color:#fff!important}
+body[data-theme="red"]{--pixBg:#FF3040;--pixText:#fff;--pixMuted:#FFD6D9;--pixCard:#E01E2E;--pixInput:#C81A28;--pixLine:#FF6B76;background:#FF3040!important;color:#fff!important}
+body[data-theme="yellow"]{--pixBg:#FFC107;--pixText:#000;--pixMuted:#5a4a00;--pixCard:#F5B800;--pixInput:#E6AC00;--pixLine:#FFD95C;background:#FFC107!important;color:#000!important}
+body[data-theme="cyan"]{--pixBg:#00E5FF;--pixText:#000;--pixMuted:#003a42;--pixCard:#00CDE6;--pixInput:#00B8CE;--pixLine:#6FF3FF;background:#00E5FF!important;color:#000!important}
+body[data-theme="white"] .top,body[data-theme="white"] .bottom-nav{background:#fff!important;border-color:#ddd!important}
+body[data-theme="white"] .topName,body[data-theme="white"] #displayName,body[data-theme="white"] .setRowLeft b,body[data-theme="white"] .setRow b{color:#000!important}
+body[data-theme="yellow"] .top,body[data-theme="yellow"] .bottom-nav,body[data-theme="cyan"] .top,body[data-theme="cyan"] .bottom-nav{background:inherit!important}
+body[data-theme="white"] .setNameGrad,body[data-theme="yellow"] .setNameGrad,body[data-theme="cyan"] .setNameGrad{background:#000!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body[data-theme="white"] .setRowLeft svg,body[data-theme="yellow"] .setRowLeft svg,body[data-theme="cyan"] .setRowLeft svg{stroke:#000!important}
+body[data-theme="white"] .setRowLeft small,body[data-theme="yellow"] .setRowLeft small,body[data-theme="cyan"] .setRowLeft small{color:#555!important}
+body[data-theme="white"] #setDisplayName{color:#000!important}
+/* ✅ Full Page - Bottom Sheet Illa da - Ella Setting Option Full Page da */
+.setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:var(--pixBg,#000)!important}
+.setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:var(--pixBg,#000)!important;color:var(--pixText,#fff)!important}
+/* ✅ Theme Row - Thani Thani Colour da */
+.themeRow{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 6px!important;border-bottom:1px solid var(--pixLine,#1a1a1a)!important;cursor:pointer!important}
+.themeRow span{width:32px!important;height:32px!important;border-radius:50%!important;flex-shrink:0!important;display:block!important}
+.themeRow div{flex:1!important}
+.themeRow b{font-size:15px!important;color:var(--pixText,#fff)!important;display:block!important}
+.themeRow small{font-size:12px!important;color:var(--pixMuted,#888)!important}
+.themeTick{opacity:0!important;color:var(--pixText,#fff)!important;font-size:18px!important}
+.themeRow.active .themeTick{opacity:1!important}
+/* ✅ Setting Top - Real Photo + Welcome da */
+#setPfpImg{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:none!important}
+#setPfpImg[src^="http"],#setPfpImg[src^="data:"]{display:block!important}
+#setPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-weight:900!important}
