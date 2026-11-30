@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1114">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1114">
-<link rel="stylesheet" href="css/profile.css?v=1114">
-<link rel="stylesheet" href="css/profile-edit.css?v=1114">
-<link rel="stylesheet" href="css/settings.css?v=1114">
+<link rel="stylesheet" href="style.css?v=1115">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1115">
+<link rel="stylesheet" href="css/profile.css?v=1115">
+<link rel="stylesheet" href="css/profile-edit.css?v=1115">
+<link rel="stylesheet" href="css/settings.css?v=1115">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -86,7 +86,28 @@
 <div onclick="document.getElementById('hlEditSheet').style.display='none'" class="hlCancel">Cancel</div>
 </div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
-<div id="settingsHolder"></div>
+
+<!-- ✅ v1115 EMBED - settings.html Thaniya Venaam da - Inga Ye Irukku da -->
+<div id="settingsHolder">
+<div id="setSheet" class="editSheet" style="display:none"><div class="sheetBox">
+<div style="display:flex;justify-content:space-between;align-items:center"><b class="editTitle">Settings</b><span onclick="document.getElementById('setSheet').style.display='none'" style="font-size:22px;cursor:pointer">✕</span></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #222"><div id="setPfpMini" style="width:48px;height:48px;border-radius:50%;background:#222;display:grid;place-items:center;font-weight:900;overflow:hidden">P</div><div style="flex:1"><div id="setNameStyle" style="font-weight:800">Pixoro User</div><div id="setBioStyle" style="font-size:12px;color:#888">Un Profile - Un Control da</div></div></div>
+<input oninput="filterSettings(this.value)" placeholder="Search Settings" style="width:100%;padding:10px;border-radius:10px;border:1px solid #222;background:#111;color:#fff;margin:10px 0">
+<div class="sItem" onclick="openSubSheet('privacySheet')" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><span>🔒 Privacy</span><span id="privacyVal">Public ›</span></div>
+<div class="sItem" onclick="openSubSheet('themeSheet')" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><span>🌙 Theme</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('msgSheet')" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><span>💬 Message - Allow / Not Allow</span><span>›</span></div>
+<div class="sItem" onclick="openSubSheet('commentSheet')" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222;cursor:pointer"><span>💬 Comments</span><span>›</span></div>
+<div style="padding:12px 0"><div style="font-size:12px;color:#888;margin-bottom:8px">PROFILE LOCK</div><div data-onoff="profileLock" style="display:flex;gap:8px"><button class="onOffBtn" onclick="setOnOff(this,'profileLock',true)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">ON</button><button class="onOffBtn" onclick="setOnOff(this,'profileLock',false)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">OFF</button></div><div id="privacyStatusText" style="font-size:12px;color:#888;margin-top:8px">Ippo : Public da</div></div>
+<div style="padding:12px 0"><div style="font-size:12px;color:#888;margin-bottom:8px">MESSAGE - OTHERS</div><div data-allow="msg_others" style="display:flex;gap:8px"><button class="allowBtn" onclick="setAllow(this,'msg_others',true)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Allow</button><button class="allowBtn" onclick="setAllow(this,'msg_others',false)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Not Allow</button></div></div>
+<button onclick="doPixoroLogout()" style="width:100%;padding:12px;border-radius:12px;background:#ff3040;color:#fff;border:0;font-weight:800;margin-top:12px">Log Out</button>
+<div onclick="document.getElementById('setSheet').style.display='none'" class="sheetCancelText">Cancel</div>
+</div></div>
+<div id="privacySheet" class="editSheet" style="display:none"><div class="sheetBox"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Privacy</b></div><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">Private Account <input type="checkbox" id="privateToggle" data-skey="profileLock" onchange="togglePrivateSwitch(this)"></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+<div id="themeSheet" class="editSheet" style="display:none"><div class="sheetBox"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Theme</b></div><div style="display:flex;gap:8px;margin-top:14px"><button onclick="setTheme('dark')" style="flex:1;padding:12px;border-radius:12px;background:#000;color:#fff;border:1px solid #444">Dark</button><button onclick="setTheme('white')" style="flex:1;padding:12px;border-radius:12px;background:#fff;color:#000">White</button></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+<div id="msgSheet" class="editSheet" style="display:none"><div class="sheetBox"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Message</b></div><div style="margin-top:14px">Message - Others</div><div data-allow="msg_others" style="display:flex;gap:8px;margin-top:8px"><button class="allowBtn" onclick="setAllow(this,'msg_others',true)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Allow</button><button class="allowBtn" onclick="setAllow(this,'msg_others',false)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Not Allow</button></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+<div id="commentSheet" class="editSheet" style="display:none"><div class="sheetBox"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Comments</b></div><div style="margin-top:14px">Comment - Followers Only</div><div data-allow="comment_followers" style="display:flex;gap:8px;margin-top:8px"><button class="allowBtn" onclick="setAllow(this,'comment_followers',true)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Allow</button><button class="allowBtn" onclick="setAllow(this,'comment_followers',false)" style="flex:1;padding:10px;border-radius:20px;border:1px solid #444;background:#111;color:#fff">Not Allow</button></div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+</div>
+
 <div id="editSheet" class="editSheet"><div class="sheetBox">
 <b class="editTitle">Edit Profile</b>
 <div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="document.getElementById('pfpInput').click()" class="changePhotoBtn">Change Photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
@@ -112,19 +133,32 @@
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1114"></script>
+<script src="js/supabase.js?v=1115"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1114"></script>
-<script src="js/avatar.js?v=1114"></script>
-<script src="js/profile-sync.js?v=1114"></script>
+<script src="js/pixoro-core.js?v=1115"></script>
+<script src="js/avatar.js?v=1115"></script>
+<script src="js/profile-sync.js?v=1115"></script>
 <script src="js/profile.js?v=1107"></script>
-<script src="js/profile-settings.js?v=1114"></script>
-<script src="js/profile-edit.js?v=1114"></script>
+<script src="js/profile-settings.js?v=1115"></script>
+<script src="js/profile-edit.js?v=1115"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
-<!-- ✅ v1114 - profile.html la Fetch Illa da - openSettings Overwrite Illa da -->
-<!-- ✅ Fetch - profile.js la Mattum Dhaan Irukku da - Mela Petten na Mattum Fetch Pannum da -->
-<!-- ✅ Page Load la Alert Varaadhu da - Silent da -->
+<!-- ✅ v1115 EMBED FIX - Fetch ah Niruthitom da - profile.js oda openSettings ah Overwrite Pannitom da -->
+<script>
+window.openSettings = function(){
+  try{
+    var s = document.getElementById('setSheet');
+    if(s){
+      s.style.display = 'flex';
+      if(typeof window.updatePrivacyUI==='function') window.updatePrivacyUI();
+      if(typeof window.loadAllSwitches==='function') window.loadAllSwitches();
+      if(typeof window.paintAllowBoxes==='function') window.paintAllowBoxes();
+      return;
+    }
+  }catch(e){}
+  try{ showToast('Setting file illa da'); }catch(e){}
+};
+</script>
 </body>
 </html>
