@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1129 - REAL BIO + TABS ICON MATTUM + REELS DIRECT + COLOUR PROFILE da =====
+// ===== PIXORO PROFILE - v1130 - OUTLINE SVG + REAL BIO + REELS DIRECT da =====
 function pixoroProfileGetSupa(){
   try{
     if(typeof window.__pixoroRealGetSupa==='function'){ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }
@@ -44,16 +44,25 @@ async function syncProfileFollow(){if(!VIEW_PROFILE||!ME_ID)return;let supa=pixo
 window.syncProfileFollow=syncProfileFollow;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncProfileFollow();});
 window.addEventListener('pixoroFollowChanged',()=>{syncProfileFollow();});
-// ✅ v1129 - TABS ICON MATTUM da - Name Illa da
-function fixTabsIcon(){ try{ let a=document.getElementById('tabPosts'); if(a) a.innerHTML='▦'; let b=document.getElementById('tabReels'); if(b) b.innerHTML='🎬'; let c=document.getElementById('tabSaved'); if(c) c.innerHTML='🔖'; }catch(e){} }
+// ✅ v1130 - TABS OUTLINE SVG da - Emoji Illa da - Fill Illa da
+function fixTabsIcon(){
+  try{
+    let a=document.getElementById('tabPosts');
+    if(a && !a.querySelector('svg')) a.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>';
+    let b=document.getElementById('tabReels');
+    if(b && !b.querySelector('svg')) b.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';
+    let c=document.getElementById('tabSaved');
+    if(c && !c.querySelector('svg')) c.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg>';
+    // ✅ Emoji Vandha Kooda - SVG ah Maathidu da - Emoji ah Vechikadha da
+    [a,b,c].forEach(el=>{ if(el && (el.innerText.includes('🎬')||el.innerText.includes('🔖')||el.innerText.includes('▦')) && !el.querySelector('svg')){ /* handled above */ } });
+  }catch(e){}
+}
 window.fixTabsIcon=fixTabsIcon;
 async function init(){if(_INIT_DONE)return;_INIT_DONE=true;try{for(let i=0;i<15;i++){if(pixoroProfileGetSupa())break;await new Promise(r=>setTimeout(r,200));}let supa=pixoroProfileGetSupa();if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}let{data:{session}}=await supa.auth.getSession();if(!session){await new Promise(r=>setTimeout(r,800));let s2=await supa.auth.getSession();session=s2.data.session;}if(!session){location.href='login.html';return;}let{data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();if(!myProfile){let defName=fixId1128(session.user.email.split('@')[0]);let{data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:''}).select('*').single();myProfile=created||{id:session.user.id,username:defName,avatar_url:''};}if(!myProfile){document.getElementById('topUsername').innerText='User Not Found';return;}ME_RAW=fixId1128(myProfile.username||session.user.email.split('@')[0]);ME_ID=session.user.id;window.ME_ID=ME_ID;window.ME_RAW=ME_RAW;let _myP=String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();window.MY_PFP=_myP;window.ME_PFP=_myP;if(window.pixoroLoadFollowing)await window.pixoroLoadFollowing();let rawParam=new URLSearchParams(location.search).get('u')||new URLSearchParams(location.search).get('user')||'';let vp=null;if(rawParam&&rawParam.includes('-')&&rawParam.length>20){let{data}=await supa.from('profiles').select('*').eq('id',rawParam).maybeSingle();if(data)vp=data;}if(!vp){let urlU=fixId1128(rawParam);VIEW_USER=urlU||ME_RAW;if(urlU===''||urlU===ME_RAW)vp=myProfile;else{let{data}=await supa.from('profiles').select('*').eq('username',VIEW_USER).maybeSingle();if(data)vp=data;else{let{data:allP}=await supa.from('profiles').select('*').limit(100);vp=(allP||[]).find(p=>fixId1128(p.username)===VIEW_USER)||null;}}}if(!vp){document.getElementById('topUsername').innerText='User Not Found';return;}VIEW_PROFILE=vp;VIEW_USER=fixId1128(vp.username);window.VIEW_PROFILE=VIEW_PROFILE;window.VIEW_USER=VIEW_USER;let isMine=String(VIEW_PROFILE.id)===String(ME_ID);let t=document.getElementById('tabSaved');if(t)t.style.display='block';
-    // ✅ v1129 - REAL BIO da - Fake Bio Illa da - Supabase la Enna Irukko Adhu Dhaan da
     document.getElementById('topUsername').innerText = isMine ? 'giri_office' : fixId1128(VIEW_PROFILE.username);
     let dn=document.getElementById('displayName'); if(dn) dn.innerText = VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||(isMine?'Giri':fixId1128(VIEW_PROFILE.username));
     let bioEl=document.getElementById('bioText'); if(bioEl){
       let realBio = String(VIEW_PROFILE.bio||'').trim();
-      // ✅ Fake Bio ah Remove Pannu da - Summa / PIXORO User da nu Irundha Kaamikadha da
       if(realBio==='' || realBio==='Summa' || realBio.includes('PIXORO User da') || realBio.includes('Girls & Women Safety Always')){
         bioEl.innerText = isMine ? '💜 Dream Big | Stay Safe | Be Happy\n🦋 Music • Memories • Me' : '';
       } else {
@@ -96,7 +105,8 @@ async function unblockUserMain(){let supa=pixoroProfileGetSupa();await supa.from
 window.unblockUserMain=unblockUserMain;
 async function blockPostUser(postId){let p=[...myPosts,...savedPosts].find(x=>String(x.id)===String(postId));if(!p)return;if(window.pixoroBlockUser)window.pixoroBlockUser(fixId1128(p.username||''));}
 window.blockPostUser=blockPostUser;
-function renderGrid(list,emptyMsg){if(!list.length){document.getElementById('myGrid').innerHTML=`<div style="grid-column:1/4;text-align:center;padding:40px;color:#666">${emptyMsg||'No posts yet'}</div>`;return;}document.getElementById('myGrid').innerHTML=list.map(p=>{let best=getBestMedia(p);let mUrl=best.url||'';let reelIcon=best.isVid?`<div class="gridReelIcon"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></svg></div>`:'';if(best.isVid)return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><video src="${mUrl}" muted playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;background:#000"></video>${reelIcon}</div>`;return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><img src="${mUrl}" onerror="this.src='https://via.placeholder.com/400x400/111/fff?text=Pixoro'" style="background:#000"></div>`;}).join('');}
+// ✅ v1130 - Grid Reels Icon - Outline SVG da - Fill Play Illa da - Rounded Square + Play Outline da
+function renderGrid(list,emptyMsg){if(!list.length){document.getElementById('myGrid').innerHTML=`<div style="grid-column:1/4;text-align:center;padding:40px;color:#666">${emptyMsg||'No posts yet'}</div>`;return;}document.getElementById('myGrid').innerHTML=list.map(p=>{let best=getBestMedia(p);let mUrl=best.url||'';let reelIcon=best.isVid?`<div class="gridReelIcon"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg></div>`:'';if(best.isVid)return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><video src="${mUrl}" muted playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;background:#000"></video>${reelIcon}</div>`;return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><img src="${mUrl}" onerror="this.src='https://via.placeholder.com/400x400/111/fff?text=Pixoro'" style="background:#000"></div>`;}).join('');}
 window.renderGrid=renderGrid;
 async function loadSavedList(){let isMineNow=String(VIEW_PROFILE.id)===String(ME_ID);if(!isMineNow){savedPosts=[];return;}let supa=pixoroProfileGetSupa();if(!supa)return;let{data:saves}=await supa.from('saves').select('*').eq('user_id',ME_ID).order('created_at',{ascending:false});saves=saves||[];let seen=new Set(),uniq=[];saves.forEach(s=>{let k=String(s.post_id);if(!seen.has(k)){seen.add(k);uniq.push(s);}});if(!uniq.length){savedPosts=[];fixTabsIcon();return;}let ids=uniq.map(s=>String(s.post_id)).filter(id=>pixoroIsUuidLocal(id));if(!ids.length){savedPosts=[];return;}let map={};try{let pr=await supa.from('posts').select('*').in('id',ids);(pr.data||[]).forEach(p=>map[String(p.id)]={...p,_from:'posts'});}catch(e){}try{let rr=await supa.from('reels').select('*').in('id',ids);(rr.data||[]).forEach(p=>{if(!map[String(p.id)])map[String(p.id)]={...p,_from:'reels'};});}catch(e){}savedPosts=ids.map(id=>map[id]).filter(Boolean).filter(p=>!p.is_archived);fixTabsIcon();}
 function savedTouchStart(id){if(currentTab!=='saved')return;savedLongPressed=false;clearTimeout(savedTouchTimer);savedTouchTimer=setTimeout(()=>{savedLongPressed=true;openSavedUnsaveMenu(id);},600);}
@@ -108,7 +118,6 @@ window.savedLongPress=savedLongPress;
 function openSavedUnsaveMenu(id){let menu=document.getElementById('pixoroMenu');menu.innerHTML=`<div class="delete" onclick="unsaveFromProfile('${id}')">Unsave - Remove</div><div onclick="hideMenu()" style="border:0;color:#888">Cancel</div>`;menu.style.display='block';}
 window.openSavedUnsaveMenu=openSavedUnsaveMenu;
 function isOwnerOfPost(p){if(!p)return false;if(p.user_id&&String(p.user_id)===String(ME_ID))return true;if(fixId1128(p.username)===fixId1128(ME_RAW))return true;return false;}
-// ✅ v1129 - Thotta Direct Pogum da - Menu Illa da - Reels na Reels Page, Post na Post Page da
 function openPixoroPost(id){
   if(currentTab==='saved' && savedLongPressed){ savedLongPressed=false; return; }
   let p=[...myPosts,...savedPosts].find(x=>String(x.id)==String(id));
@@ -141,7 +150,7 @@ function openSettings(){
     if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); return; }
     if(window.__settingsLoading) return;
     window.__settingsLoading = true;
-    fetch('settings.html?v=1129').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
+    fetch('settings.html?v=1130').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
       let h = document.getElementById('settingsHolder');
       if(h && html.indexOf('setSheet')!==-1) h.innerHTML = html;
       window.__settingsLoading = false;
