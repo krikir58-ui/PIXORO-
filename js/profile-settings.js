@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE-SETTINGS - v1121 - FINAL + NO ALERT + THEME FULL APP + SETTING TOP REAL PHOTO + FULL PAGE da =====
+// ===== PIXORO PROFILE-SETTINGS - v1122 - FINAL + NO ALERT + @ REMOVE + REELS CLAPPER + THEME FULL APP + SETTING TOP REAL PHOTO + FULL PAGE da =====
 // ===== openSettings / Logout - profile.js + profile.html la Irukku da - Inga Illa da =====
 // ✅ ALERT / TOAST ELLAAM REMOVE da - Setting la Edhuvum Kuthadhu da
 function _noAlert(){}
@@ -121,7 +121,6 @@ async function saveSafetyReal(key, isOn){
       await supa.from('profiles').update({ ['safety_'+key]: isOn }).eq('id', window.ME_ID);
     }
   }catch(e){}
-  // ✅ ALERT REMOVE da - Ippo Toast Varadhu da
 }
 window.saveSafetyReal = saveSafetyReal;
 window.saveSafety = saveSafetyReal;
@@ -173,7 +172,6 @@ async function togglePrivateSwitch(el){
   let now = el.checked ? '1' : '0';
   try{ localStorage.setItem(getMySettingKey('profileLock'), now); localStorage.setItem(getMySettingKey('private'), now); }catch(e){}
   updatePrivacyUI(); paintAllowBoxes();
-  // ✅ ALERT REMOVE da
   try{ let supa = getSupaSafe(); if(supa && window.ME_ID) await supa.from('profiles').update({ is_private: now==='1', safety_profileLock: now==='1' }).eq('id', window.ME_ID); }catch(e){}
 }
 window.togglePrivateSwitch = togglePrivateSwitch;
@@ -191,7 +189,6 @@ window.toggleMiniSwitch = toggleMiniSwitch;
 function toggleMini(btn){ if(!btn) return; let isOn=btn.innerText.trim()==='ON'; btn.innerText=isOn?'OFF':'ON'; }
 window.toggleMini = toggleMini;
 
-// ✅ v1121 - THEME FULL APP - ALERT ILLA da
 function applyPixoroTheme(name){
   try{
     name = name || 'dark';
@@ -199,7 +196,6 @@ function applyPixoroTheme(name){
     try{ localStorage.setItem(getMySettingKey('pixoro_theme'), name); localStorage.setItem(getMySettingKey('theme_dark'), name==='dark'?'1':'0'); }catch(e){}
     document.querySelectorAll('.themeRow').forEach(r=>{ r.classList.toggle('active', r.getAttribute('data-theme')===name); });
     let tv=document.getElementById('themeVal'); if(tv) tv.innerText = name.charAt(0).toUpperCase()+name.slice(1)+' • Full App';
-    // ✅ ALERT REMOVE da - Theme Maathina Toast Varadhu da
   }catch(e){}
 }
 window.applyPixoroTheme = applyPixoroTheme;
@@ -213,25 +209,40 @@ window.toggleThemeSwitch = toggleThemeSwitch;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ v1121 - SETTING MELA REAL PHOTO + ID NAME SYNC da
+// ✅ v1122 - SETTING MELA REAL PHOTO + ID NAME SYNC - @ REMOVE da
 function syncSettingTop(){
   try{
     let photo = window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || "";
     let pfpEl = document.getElementById("pfpImg");
     if(!photo && pfpEl && pfpEl.src) photo = pfpEl.src;
     let user = window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "giri_office";
+    user = String(user).replace('@','').trim();
     let disp = document.getElementById("displayName")?.innerText?.trim() || user;
     let bio = document.getElementById("bioText")?.innerText?.trim() || "Summa";
     let img = document.getElementById("setPfpImg"), letter = document.getElementById("setPfpLetter");
     if(img && photo){ img.src = photo; img.style.display="block"; if(letter) letter.style.display="none"; }
     else if(letter){ letter.innerText = (user||"P").charAt(0).toUpperCase(); letter.style.display="grid"; }
-    let nameEl = document.getElementById("setNameStyle"); if(nameEl) nameEl.innerText = "@"+user.replace("@","");
+    let nameEl = document.getElementById("setNameStyle"); if(nameEl) nameEl.innerText = user;
     let dispEl = document.getElementById("setDisplayName"); if(dispEl) dispEl.innerText = disp;
     let bioEl = document.getElementById("setBioStyle"); if(bioEl) bioEl.innerText = bio;
-    let topName = document.getElementById("topUsername"); if(topName && user) topName.innerText = "@"+user.replace("@","");
+    let topName = document.getElementById("topUsername"); if(topName && user) topName.innerText = user;
   }catch(e){}
 }
 window.syncSettingTop = syncSettingTop;
+
+// ✅ v1122 - @ REMOVE + REELS 🎬 CLAPPER - Auto Fix da - profile.js la Irundhu Vara Play Button ah Maathu da
+function fixPixoroAtAndReels(){
+  try{
+    let t=document.getElementById('topUsername'); if(t && t.innerText && t.innerText.includes('@')) t.innerText=t.innerText.replace('@','').trim();
+    let n=document.getElementById('setNameStyle'); if(n && n.innerText && n.innerText.includes('@')) n.innerText=n.innerText.replace('@','').trim();
+    document.querySelectorAll('.gridReelIcon').forEach(function(el){
+      if(el.getAttribute('data-fixed')) return; el.setAttribute('data-fixed','1');
+      el.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 6M20 6L21 4L4 8L3 10L20 6z"/><path d="M3 10V20H21V6"/><path d="M7 14l4 2-4 2V14z"/></svg>';
+    });
+  }catch(e){}
+}
+window.fixPixoroAtAndReels = fixPixoroAtAndReels;
+setInterval(fixPixoroAtAndReels, 800);
 
 async function canMessageUserReal(targetId){
   try{
@@ -299,4 +310,4 @@ function filterTextReal(text){
 }
 window.filterTextReal = filterTextReal;
 
-document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(syncSettingTop, 500); }catch(e){} });
+document.addEventListener('DOMContentLoaded', function(){ try{ let t = localStorage.getItem(getMySettingKey('pixoro_theme')); if(t) applyPixoroTheme(t); else if(localStorage.getItem(getMySettingKey('theme_dark'))==='0'){ applyPixoroTheme('white'); } updatePrivacyUI(); loadAllSwitches(); setTimeout(paintAllowBoxes, 300); setTimeout(syncSettingTop, 500); setTimeout(fixPixoroAtAndReels, 500); }catch(e){} });
