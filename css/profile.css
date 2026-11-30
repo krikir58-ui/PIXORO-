@@ -1,9 +1,9 @@
-/* ===== PIXORO PROFILE.CSS - v1121 - FULL CORRECT + OUTLINE SVG + COLOUR NAME + THEME FULL APP + SETTING TOP REAL PHOTO + WELCOME + ON/OFF ULLA MATTUM da ===== */
+/* ===== PIXORO PROFILE.CSS - v1122 - FULL CORRECT + STATS PERUSA + RIGHT GAP ILLA + REELS CLAPPER + @ REMOVE + THEME FULL APP da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-.topName{font-size:17px!important;font-weight:700!important;color:#fff;letter-spacing:.2px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:230px!important;text-align:left!important}
+.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:280px!important;text-align:left!important}
 .topRight{position:static!important;transform:none!important;display:flex;gap:12px;align-items:center}
 .topIcon{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
 .topIcon svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
@@ -20,15 +20,15 @@ body{background:#000;color:#fff;max-width:100%!important;width:100%!important;ma
 #pfpImg{position:absolute!important;top:0!important;left:0!important;z-index:2!important;display:none}
 #pfpImg[src^="http"]{display:block!important}
 #pfpImg[src^="data:"]{display:block!important}
-.stats{display:flex;gap:22px;text-align:center}
-.stats b{display:block;font-size:15px!important}
-.stats span{font-size:11px!important;color:#aaa}
-.stats div{cursor:pointer!important}
+.stats{display:flex!important;gap:0!important;flex:1!important;justify-content:space-between!important;padding-right:0!important;margin-right:0!important;width:100%!important;text-align:center}
+.stats b{display:block;font-size:19px!important;font-weight:900!important;line-height:1.1!important}
+.stats span{font-size:12.5px!important;color:#aaa;font-weight:600!important;display:block!important;margin-top:2px!important}
+.stats div{cursor:pointer!important;flex:1!important;text-align:center!important;padding:0 2px!important}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:10px}
 .grid img,.grid video{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
 .gridItem{position:relative;background:#000;overflow:hidden;cursor:pointer}
-.gridReelIcon{position:absolute;right:4px!important;top:4px!important;z-index:5;width:18px!important;height:18px!important;border:1px solid #fff!important;border-radius:50%!important;background:rgba(0,0,0,.45)!important;display:grid!important;place-items:center!important}
-.gridReelIcon svg{width:8px!important;height:8px!important;fill:#fff!important;stroke:#fff!important;stroke-width:2!important;display:block!important}
+.gridReelIcon{position:absolute;right:6px!important;top:6px!important;z-index:5;width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;display:grid!important;place-items:center!important;box-shadow:none!important}
+.gridReelIcon svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))!important}
 .btn{border:1.2px solid #fff!important;background:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:12px!important;box-shadow:none!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .btnPrimary{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:12px!important}
 .btnPrimary.following,.btn.following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
@@ -216,10 +216,8 @@ body[data-theme="white"] .setNameGrad,body[data-theme="yellow"] .setNameGrad,bod
 body[data-theme="white"] .setRowLeft svg,body[data-theme="yellow"] .setRowLeft svg,body[data-theme="cyan"] .setRowLeft svg{stroke:#000!important}
 body[data-theme="white"] .setRowLeft small,body[data-theme="yellow"] .setRowLeft small,body[data-theme="cyan"] .setRowLeft small{color:#555!important}
 body[data-theme="white"] #setDisplayName{color:#000!important}
-/* ✅ Full Page - Bottom Sheet Illa da - Ella Setting Option Full Page da */
 .setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:var(--pixBg,#000)!important}
 .setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:var(--pixBg,#000)!important;color:var(--pixText,#fff)!important}
-/* ✅ Theme Row - Thani Thani Colour da */
 .themeRow{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 6px!important;border-bottom:1px solid var(--pixLine,#1a1a1a)!important;cursor:pointer!important}
 .themeRow span{width:32px!important;height:32px!important;border-radius:50%!important;flex-shrink:0!important;display:block!important}
 .themeRow div{flex:1!important}
@@ -227,7 +225,18 @@ body[data-theme="white"] #setDisplayName{color:#000!important}
 .themeRow small{font-size:12px!important;color:var(--pixMuted,#888)!important}
 .themeTick{opacity:0!important;color:var(--pixText,#fff)!important;font-size:18px!important}
 .themeRow.active .themeTick{opacity:1!important}
-/* ✅ Setting Top - Real Photo + Welcome da */
 #setPfpImg{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:none!important}
 #setPfpImg[src^="http"],#setPfpImg[src^="data:"]{display:block!important}
 #setPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-weight:900!important}
+
+/* ===== ✅ v1122 CORRECT ADD - STATS PERUSA + RIGHT GAP ILLA + REELS 🎬 CLAPPER + @ REMOVE da ===== */
+.topName{font-size:21px!important;font-weight:900!important;max-width:280px!important;letter-spacing:-.3px!important}
+.stats{display:flex!important;gap:0!important;flex:1!important;justify-content:space-between!important;padding-right:0!important;margin-right:0!important;width:100%!important}
+.stats div{flex:1!important;text-align:center!important;padding:0 2px!important}
+.stats b{font-size:19px!important;font-weight:900!important;line-height:1.1!important}
+.stats span{font-size:12.5px!important;font-weight:600!important;margin-top:2px!important}
+.gridReelIcon{width:26px!important;height:26px!important;border:0!important;border-radius:0!important;background:transparent!important;top:6px!important;right:6px!important;box-shadow:none!important}
+.gridReelIcon svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))!important}
+/* ✅ Bottom Nav Reels Kooda Clapper Outline da - Play Illa da */
+.bottom-nav a[href="./reels.html"] svg{fill:none!important;stroke:#8e8e8e!important}
+.bottom-nav a[href="./reels.html"].active svg{stroke:#fff!important}
