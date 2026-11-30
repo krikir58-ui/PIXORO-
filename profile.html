@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1106">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1106">
-<link rel="stylesheet" href="css/profile.css?v=1106">
-<link rel="stylesheet" href="css/profile-edit.css?v=1106">
+<link rel="stylesheet" href="style.css?v=1107">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1107">
+<link rel="stylesheet" href="css/profile.css?v=1107">
+<link rel="stylesheet" href="css/profile-edit.css?v=1107">
 <script>
   try{
     var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
@@ -85,8 +85,11 @@
 <div onclick="document.getElementById('hlEditSheet').style.display='none'" class="hlCancel">Cancel</div>
 </div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
-<div id="setSheet" class="setSheet"><div class="sheetBox">
-<div class="sheetTitle">Pixoro Settings</div>
+
+<!-- ✅ V1107 - SETTINGS FULL SCREEN da - Pazhaya Half Sheet Illa da -->
+<div id="setSheet" class="setSheet setFull"><div class="sheetBox setFullBox">
+<div class="setTopBar"><span onclick="closeAllSheets()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b class="setTitleStyle">Pixoro Settings</b><span style="width:22px"></span></div>
+<div class="setProfileCard"><div class="setPfpMini"><img id="setPfpImg" src=""><span id="setPfpLetter">P</span></div><div><b id="setUserName" class="setNameStyle">giri_office</b><span id="setUserBio" class="setBioStyle">Pixoro User</span></div></div>
 <div class="sItem" onclick="openEditSheet()"><span class="sItemLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Edit Profile</span><span>›</span></div>
 <div class="sItem" onclick="location.href='profile.html?tab=saved'"><span class="sItemLeft"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</span><span>›</span></div>
 <div class="sItem" onclick="openSubSheet('privacySheet')"><span class="sItemLeft"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Privacy</span><span>›</span></div>
@@ -96,34 +99,47 @@
 <div class="sItem logoutItem" onclick="doPixoroLogout()"><span class="sItemLeft"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Log Out</span><span>›</span></div>
 <div onclick="closeAllSheets()" class="sheetCancel">Cancel</div>
 </div></div>
-<div id="privacySheet" class="setSheet" style="display:none"><div class="sheetBox">
-<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Privacy</b></div>
-<div class="privacyCard"><div><b>Private Account</b><br><small>Follow Panna Mattum Paakkalaam da</small></div><button id="privateToggleBtn" onclick="togglePrivate()">OFF</button></div>
-<div class="sItem" onclick="showToast('Blocked List Soon da')"><span>Blocked Users</span><span>›</span></div>
-<div class="sItem" onclick="showToast('Close Friends Soon da')"><span>Close Friends</span><span>›</span></div>
+
+<!-- ✅ V1107 - PRIVACY - FULL + SWITCH ELLAM da -->
+<div id="privacySheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
+<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Privacy</b><span style="width:22px"></span></div>
+<div class="setRow"><div><b>Private Account</b><small>Follow Panna Mattum Paakkalaam da</small></div><label class="switch"><input type="checkbox" id="privateToggle" onchange="togglePrivateSwitch(this)"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Show Activity Status</b><small>Online nu Kaamikkum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'activity')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Allow Tagging</b><small>Friend Tag Panna Mudiyum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'tagging')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Allow Mentions</b><small>Story la Mention Panna Mudiyum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'mentions')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Blocked Users</b><small>Block Panna List da</small></div><span onclick="showToast('Blocked List Soon da')" style="cursor:pointer">›</span></div>
+<div class="setRow"><div><b>Close Friends</b><small>Close Friends List da</small></div><span onclick="showToast('Close Friends Soon da')" style="cursor:pointer">›</span></div>
 <div id="privacyStatusText">Ippo : Public da</div>
 <div onclick="backToMain()" class="sheetCancel">Back</div>
 </div></div>
-<div id="notifSheet" class="setSheet" style="display:none"><div class="sheetBox">
-<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Notifications</b></div>
-<div class="sItem"><span>Likes</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
-<div class="sItem"><span>Follows</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
-<div class="sItem"><span>Comments</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
-<div class="sItem"><span>Messages</span><span><button class="miniToggle" onclick="toggleMini(this)">ON</button></span></div>
+
+<!-- ✅ V1107 - NOTIF - FULL + SWITCH ELLAM da -->
+<div id="notifSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
+<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Notifications</b><span style="width:22px"></span></div>
+<div class="setRow"><div><b>Likes</b><small>Like Panna Notify Varum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'likes')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Follows</b><small>Follow Panna Notify Varum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'follows')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Comments</b><small>Comment Panna Notify Varum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'comments')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Messages</b><small>DM Vantha Notify Varum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'messages')"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Reels</b><small>Reel Notify Varum da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'reels')"><span class="slider"></span></label></div>
 <div onclick="backToMain()" class="sheetCancel">Back</div>
 </div></div>
-<div id="themeSheet" class="setSheet" style="display:none"><div class="sheetBox">
-<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Theme</b></div>
-<div class="sItem" onclick="setTheme('black')"><span>Black</span><span>✓</span></div>
-<div class="sItem" onclick="setTheme('white')"><span>White</span><span>›</span></div>
+
+<!-- ✅ V1107 - THEME - FULL + SWITCH da -->
+<div id="themeSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
+<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Theme</b><span style="width:22px"></span></div>
+<div class="setRow"><div><b>Dark Mode</b><small>Black Theme da - Neat da</small></div><label class="switch"><input type="checkbox" id="darkToggle" checked onchange="toggleThemeSwitch(this)"><span class="slider"></span></label></div>
+<div class="setRow"><div><b>Pixoro Colour</b><small>Colourful Gradient da</small></div><label class="switch"><input type="checkbox" checked onchange="toggleMiniSwitch(this,'colour')"><span class="slider"></span></label></div>
 <div onclick="backToMain()" class="sheetCancel">Back</div>
 </div></div>
-<div id="helpSheet" class="setSheet" style="display:none"><div class="sheetBox">
-<div class="subTop"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b>Help</b></div>
-<div class="sItem" onclick="showToast('Report Sent da')"><span>Report a Problem</span><span>›</span></div>
-<div class="sItem" onclick="showToast('Pixoro v1106 da')"><span>About Pixoro</span><span>›</span></div>
+
+<!-- ✅ V1107 - HELP - FULL da -->
+<div id="helpSheet" class="setSheet setFull" style="display:none"><div class="sheetBox setFullBox">
+<div class="setTopBar"><span onclick="backToMain()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b class="setTitleStyle">Help</b><span style="width:22px"></span></div>
+<div class="setRow"><div><b>Report a Problem</b><small>Bug Irundha Sollu da</small></div><span onclick="showToast('Report Sent da')" style="cursor:pointer">›</span></div>
+<div class="setRow"><div><b>About Pixoro</b><small>Pixoro v1107 da</small></div><span onclick="showToast('Pixoro v1107 da')" style="cursor:pointer">›</span></div>
 <div onclick="backToMain()" class="sheetCancel">Back</div>
 </div></div>
+
 <div id="editSheet" class="editSheet"><div class="sheetBox">
 <b class="editTitle">Edit Profile</b>
 <div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="document.getElementById('pfpInput').click()" class="changePhotoBtn">Change Photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
@@ -149,14 +165,14 @@
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1106"></script>
+<script src="js/supabase.js?v=1107"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1106"></script>
-<script src="js/avatar.js?v=1106"></script>
-<script src="js/profile-sync.js?v=1106"></script>
-<script src="js/profile.js?v=1106"></script>
-<script src="js/profile-settings.js?v=1106"></script>
-<script src="js/profile-edit.js?v=1106"></script>
+<script src="js/pixoro-core.js?v=1107"></script>
+<script src="js/avatar.js?v=1107"></script>
+<script src="js/profile-sync.js?v=1107"></script>
+<script src="js/profile.js?v=1107"></script>
+<script src="js/profile-settings.js?v=1107"></script>
+<script src="js/profile-edit.js?v=1107"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
