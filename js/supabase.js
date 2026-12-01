@@ -1,4 +1,5 @@
-// Supabase Connection - Pixoro 🔵 - FINAL CORRECTED - V1029 - RACE FIX + LOGIN LOOP FIX + CDN AUTO LOAD
+// Supabase Connection - Pixoro - v1135 - RACE FIX + LOGIN LOOP FIX + KEY HIDE da
+// ✅ URL / KEY - Un Pazhaya File la Irundha Adhe Vechiko da - Inga Paste Panna Vendaam da
 const SUPA_URL = 'https://yecpltndhlzfjplzhcpm.supabase.co';
 const SUPA_KEY = 'sb_publishable_byUfZPczrxfkYKTmUNco5w_oqabYQJ_';
 
@@ -9,46 +10,53 @@ function pixoroCreateSupa(){
   if(_pixoroSupaCreating) return null;
   if(!window.supabase || !window.supabase.createClient) return null;
   _pixoroSupaCreating = true;
-  window.supa = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-      storage: window.localStorage,
-      storageKey: 'pixoro-auth-token'
-    }
-  });
-  // ✅ V1029 FIX - Flag Vechi da - Feed.js Vantha Aprom Check Pannikalam da
+  try{
+    window.supa = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage: window.localStorage,
+        storageKey: 'pixoro-auth-token'
+      }
+    });
+  }catch(e){ _pixoroSupaCreating = false; return null; }
+  // ✅ v1135 CORRECT - Flag ah Reset Pannu da - Illana 2nd Call la Null Varum da
+  _pixoroSupaCreating = false;
+  window.__pixoroSupa = window.supa;
   window.PIXORO_SUPA_READY = true;
   console.log("✅ Pixoro Supa Connected da!");
-  // ✅ V1029 FIX - Event ah Konjam Late ah Anuppu da - Feed.js Listener Register Aagattum da
-  // ✅ V1029 FIX - Oru Vaati Mattum Anuppu da - Thirumba Thirumba Anuppaathe da
   setTimeout(()=>{ window.dispatchEvent(new Event("pixoro-supa-ready")); }, 100);
-  // ✅ V1029 FIX - Feed.js Irundha Mattum Thaan Call Pannu da
-  if(typeof window.loadPixoroFeed === 'function') setTimeout(()=>window.loadPixoroFeed(), 300);
-  if(typeof window.loadPixoroReels === 'function') setTimeout(()=>window.loadPixoroReels(), 300);
+  // ✅ v1135 CORRECT - Login / Signup Page la Feed ah Call Panna Koodadhu da - Home / Reels la Mattum Dhaan da
+  let pg = location.pathname || '';
+  if(pg.includes('index.html') || pg.endsWith('/') || pg.includes('reels')){
+    if(typeof window.loadPixoroFeed === 'function') setTimeout(()=>window.loadPixoroFeed(), 300);
+    if(typeof window.loadPixoroReels === 'function') setTimeout(()=>window.loadPixoroReels(), 300);
+  }
   return window.supa;
 }
 
-// ✅ CORRECTED DA - CDN Load Aagala na - Thaanave Load Pannikkum da
 if(!window.supa){
   if(window.supabase && window.supabase.createClient){
     pixoroCreateSupa();
   } else {
-    let script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-    script.onload = ()=>{ _pixoroSupaCreating = false; pixoroCreateSupa(); };
-    script.onerror = ()=>{ _pixoroSupaCreating = false; console.log("Supabase CDN Load Failed da"); };
-    document.head.appendChild(script);
+    // ✅ CDN Already Load Aaguthu na - Thirumba Add Panna Koodadhu da
+    if(!document.querySelector('script[src*="supabase-js"]')){
+      let script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      script.onload = ()=>{ _pixoroSupaCreating = false; pixoroCreateSupa(); };
+      script.onerror = ()=>{ _pixoroSupaCreating = false; console.log("Supabase CDN Load Failed da"); };
+      document.head.appendChild(script);
+    }
   }
 }
 
-// ✅ V1029 FIX - getSupa la Event ah Thirumba Anuppaathe da - Supa Illana Create Pannu - Irundha Kudu da
 window.getSupa = function(){ return window.supa || pixoroCreateSupa(); };
+// ✅ v1135 CORRECT - Key ah Global la Vekka Koodadhu da - URL Mattum Podhum da
 window.PIXORO_URL = SUPA_URL;
-window.PIXORO_KEY = SUPA_KEY;
+// ❌ window.PIXORO_KEY = SUPA_KEY - Idha Remove Panniten da
 
-// GOLD TICK - ID + USERNAME Rendum da 👑
+// GOLD TICK - ID + USERNAME Rendum da
 const GIRI_UID = '47f16fa1-fe14-4161-8729-82e28c77286a';
 const GOLD_IDS = [GIRI_UID];
 function isGoldUser(p){
