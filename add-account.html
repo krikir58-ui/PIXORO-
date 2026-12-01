@@ -42,7 +42,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <div class="top"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><b>PIXORO <span>★</span></b></div>
 <div class="dots"><div id="dot1" class="dot on">1</div><div class="line"></div><div id="dot2" class="dot off">2</div><div class="line"></div><div id="dot3" class="dot off">3</div></div>
 
-<!-- ✅ STEP 1 - NEW ID NAME da -->
 <div id="step1">
 <div class="h1">Create <span>New ID</span></div>
 <div class="sub">Step 1 of 3 • Pazhaya ID Safe ah Irukkum</div>
@@ -54,7 +53,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <button class="btn2" onclick="location.href='settings.html'">Cancel</button>
 </div>
 
-<!-- ✅ STEP 2 - NEW PASSWORD + CONFIRM PASSWORD da -->
 <div id="step2" style="display:none">
 <div class="h1">Create <span>Password</span></div>
 <div class="sub">Step 2 of 3 • <b id="showUser2" style="color:#FFD700"></b> ku Pudhu Password</div>
@@ -68,7 +66,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <button class="btn2" onclick="showStep(1)">← Back</button>
 </div>
 
-<!-- ✅ STEP 3 - CIRCLE PHOTO - SKIP / ADD PHOTO - DONE da -->
 <div id="step3" style="display:none;text-align:center">
 <div class="h1">Add <span>Photo</span></div>
 <div class="sub">Step 3 of 3 • <b id="showUser3" style="color:#FFD700"></b> • <span id="showName3" style="color:#888"></span></div>
@@ -83,7 +80,7 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1155"></script>
+<script src="js/supabase.js?v=1156"></script>
 <script>
 let D={name:'',user:'',pass:'',pfp:'',key:''};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
@@ -98,8 +95,14 @@ function showStep(n){
 }
 function setMsg(id,txt,type){let e=document.getElementById(id);e.innerText=txt;e.className='msg show '+type}
 function setField(id,state,tick){let f=document.getElementById(id);f.className='field '+state;if(tick)document.getElementById(tick).innerText=state==='ok'?'✓':state==='bad'?'!':''}
-function getSupa(){try{if(typeof window.getSupa==='function')return window.getSupa();return window.supabase||null}catch(e){return null}}
-// --- STEP 1 da ---
+// ✅ FIXED - getSupa() Illa da - getSupaSafe() Dhaan da - Overwrite Aagadhu da
+function getSupaSafe(){
+  try{
+    if(window.supa) return window.supa;
+    if(window.__pixoroSupa) return window.__pixoroSupa;
+    return null;
+  }catch(e){ return null; }
+}
 function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok','tickName');setMsg('msgName','✓ Good','ok')}else if(!v){setField('fName','','tickName');setMsg('msgName','','')}else{setField('fName','bad','tickName');setMsg('msgName','⚠ Min 2 letters','err')}checkStep1()}
 function checkStep1(){let ok=['fName','fUser'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 let debounce=null;
@@ -110,8 +113,8 @@ function checkUser(el){
   if(v.length<3){setField('fUser','bad','tickUser');setMsg('msgUser','⚠ Min 3 letters','warn');checkStep1();return}
   setField('fUser','','tickUser');setMsg('msgUser','Checking...','warn');
   clearTimeout(debounce);debounce=setTimeout(async()=>{
-    let supa=getSupa();let taken=false;
-    if(supa){let r=await supa.from('profiles').select('id').eq('username',v).maybeSingle();if(r.data) taken=true;}
+    let supa=getSupaSafe();let taken=false;
+    if(supa){try{let r=await supa.from('profiles').select('id').eq('username',v).maybeSingle();if(r.data) taken=true;}catch(e){}}
     if(!taken){let l=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');if(l.find(a=>a.username===v)) taken=true;}
     if(taken){
       setField('fUser','bad','tickUser');setMsg('msgUser','⚠ ID already irukku','err');
@@ -128,7 +131,6 @@ function goStep2(){
   document.getElementById('showUser2').innerText='@'+D.user;
   showStep(2);
 }
-// --- STEP 2 da ---
 function checkPass(){let p=document.getElementById('newPass').value;let bar=document.getElementById('strBar');let m=document.getElementById('msgPass');if(!p){setField('fPass','','tickPass');bar.style.width='0%';m.innerText=''}else if(p.length<6){setField('fPass','bad','tickPass');bar.style.width='30%';bar.style.background='#FF5252';m.innerText='⚠ Min 6';m.style.color='#FF5252'}else if(p.length<10){setField('fPass','ok','tickPass');bar.style.width='70%';bar.style.background='#FFB300';m.innerText='👍 Good';m.style.color='#FFB300'}else{setField('fPass','ok','tickPass');bar.style.width='100%';bar.style.background='#00E676';m.innerText='✓ Strong';m.style.color='#00E676'}checkConfirm()}
 function checkConfirm(){let p=document.getElementById('newPass').value;let c=document.getElementById('confirmPass').value;if(!c){setField('fConfirm','','tickConfirm');setMsg('msgConfirm','','')}else if(p!==c){setField('fConfirm','bad','tickConfirm');setMsg('msgConfirm','⚠ Password Match Aagala','err')}else{setField('fConfirm','ok','tickConfirm');setMsg('msgConfirm','✓ Match Aayiduchu','ok')}let ok=document.getElementById('fPass').classList.contains('ok')&&document.getElementById('fConfirm').classList.contains('ok');document.getElementById('btn2').disabled=!ok}
 function goStep3(){
@@ -137,28 +139,31 @@ function goStep3(){
   document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
   showStep(3);
 }
-// --- STEP 3 da ---
 function previewPfp(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f)}
 async function createNewId(){
   let btn=document.getElementById('btnDone'); btn.disabled=true; btn.innerText='Creating...';
-  let supa=getSupa(); if(!supa){toast('Net check pannu');btn.disabled=false;btn.innerText='Done →';return}
-  // ✅ Main Login Session - Pazhaya ID Owner yaaru nu Theriyanum da
-  let {data:{user:owner}}=await supa.auth.getUser();
+  let supa=getSupaSafe();
+  if(!supa){ await new Promise(r=>setTimeout(r,800)); supa=getSupaSafe(); }
+  if(!supa){
+    let uid='prof_'+Date.now().toString(36);
+    let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
+    if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
+    localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
+    localStorage.setItem('pixoro_username',D.user); localStorage.setItem('pixoro_my_id',uid); if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
+    toast('✓ New ID Created - Local la Save Aayiduchu');
+    setTimeout(()=>location.href='profile.html',700);
+    return;
+  }
+  let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
   let ownerId=owner?owner.id:null;
-  // ✅ Max 5 Check da
-  if(ownerId){ let cnt=await supa.from('profiles').select('id',{count:'exact',head:true}).eq('owner_id',ownerId); if(cnt.count!==null&&cnt.count>=5){ toast('Max 5 Accounts dhaan da'); btn.disabled=false;btn.innerText='Done →'; return; } }
-  // ✅ Username Duplicate Check da
-  let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle();
-  if(dup.data){ setField('fUser','bad','tickUser'); toast('ID already irukku'); showStep(1); btn.disabled=false;btn.innerText='Done →'; return; }
-  // ✅ Pudhu ID ku Thaniya Auth - Password Supabase la mattum dhaan da - Local la Illa da
+  if(ownerId){ try{ let cnt=await supa.from('profiles').select('id',{count:'exact',head:true}).eq('owner_id',ownerId); if(cnt.count!==null&&cnt.count>=5){ toast('Max 5 Accounts dhaan da'); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){} }
+  try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku'); showStep(1); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){}
   let fakeEmail='pixoro_'+D.user+'@pixoro.app';
   let {data,error}=await supa.auth.signUp({email:fakeEmail,password:D.pass});
   if(error && !String(error.message).includes('already')){ toast(error.message); btn.disabled=false;btn.innerText='Done →'; return; }
   let uid=data&&data.user?data.user.id:('prof_'+Date.now().toString(36));
-  // ✅ Profile Create - owner_id = Pazhaya Main Owner da - Pazhaya ID Safe da
   let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:ownerId||uid,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
   if(e2){ toast(e2.message); btn.disabled=false;btn.innerText='Done →'; return; }
-  // ✅ Local List - Password Illa da - ID mattum dhaan da
   let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
   if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
   localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
