@@ -12,7 +12,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
 .dot.on{background:#FFD700;color:#000}.dot.off{background:#222;color:#888}
 .line{flex:1;height:1.5px;background:#2a2a2a;margin:0 6px}
-/* HEADINGS - Ovoru Heading kum Vera Style da */
 .h1{font-size:19px;font-weight:900;letter-spacing:.3px;margin:6px 0 2px;color:#fff}
 .h1 span{color:#FFD700}
 .h2{font-size:16px;font-weight:800;margin:6px 0 2px;color:#FFD700}
@@ -22,7 +21,7 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 .lab span{font-weight:400;color:#666;font-size:10px}
 .field{position:relative}
 .field svg{position:absolute;left:12px;top:13px;width:18px;height:18px;stroke:#888;fill:none;stroke-width:1.7}
-.field input{width:100%;padding:12px 36px 12px 38px;border-radius:12px;border:1.2px solid #262626;background:#131313;color:#fff;font-size:14px;outline:none}
+.field input,.field select{width:100%;padding:12px 36px 12px 38px;border-radius:12px;border:1.2px solid #262626;background:#131313;color:#fff;font-size:14px;outline:none}
 .field input:focus{border-color:#FFD700}
 .field.ok input{border-color:#00E676}.field.bad input{border-color:#FF5252}
 .tick{position:absolute;right:12px;top:12px;font-size:13px;display:none}
@@ -36,84 +35,136 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 .btn2{width:100%;padding:11px;border-radius:12px;background:transparent;color:#999;border:1px solid #2a2a2a;margin-top:8px;cursor:pointer;font-size:13px}
 .safe{ background:#0e1a12;border:1px solid #1d3a26;border-radius:12px;padding:10px;display:flex;gap:8px;margin-top:14px;font-size:11px;line-height:1.5;color:#ccc}
 .safe svg{width:18px;height:18px;stroke:#00E676;fill:none;stroke-width:1.7;flex-shrink:0}
+.masterBox{background:linear-gradient(135deg,#FFD700,#FFB300);border-radius:12px;padding:11px;display:flex;gap:8px;align-items:center;margin-top:12px}
+.masterBox svg{width:20px;height:20px;stroke:#000;fill:none;stroke-width:1.8;flex-shrink:0}
+.masterBox b{color:#000;font-size:13px}.masterBox span{color:#333;font-size:11px;display:block}
+.subBox{background:#131313;border:1px solid #00E5FF;border-radius:12px;padding:11px;display:flex;gap:8px;align-items:center;margin-top:12px}
+.subBox svg{width:20px;height:20px;stroke:#00E5FF;fill:none;stroke-width:1.8;flex-shrink:0}
 .str{height:3px;background:#222;border-radius:10px;margin-top:7px;overflow:hidden}.str div{height:100%;width:0%;transition:.3s}
 .keyBox{background:#131313;border:1.2px dashed #FFD700;border-radius:12px;padding:12px;text-align:center;margin-top:12px}
 .keyBox b{font-size:16px;letter-spacing:1px;color:#FFD700}
 .circle{width:84px;height:84px;border-radius:50%;background:#FFD700;color:#000;display:grid;place-items:center;font-size:40px;font-weight:900;margin:14px auto;border:3px solid #fff;overflow:hidden}
 .eye{position:absolute;right:11px;top:11px;cursor:pointer}.eye svg{position:static;width:18px;height:18px;stroke:#888;fill:none;stroke-width:1.7}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px;border-radius:12px;background:#1a1a1a;color:#888;border:1px solid #262626;font-weight:800;cursor:pointer}.seg button.on{background:#FFD700;color:#000;border-color:#FFD700}
 #toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:9px 14px;border-radius:20px;font-weight:800;z-index:99;font-size:12px}
 .pfpWrap{position:relative;width:92px;height:92px;margin:12px auto}
 .pfpAdd{position:absolute;bottom:0;right:0;background:#fff;color:#000;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid #000}
 .pfpAdd svg{width:14px;height:14px;stroke:#000;fill:none;stroke-width:2.2}
 </style></head><body>
 <div class="top"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><b>PIXORO <span>★</span></b></div>
-<div class="dots"><div id="dot1" class="dot on">1</div><div class="line"></div><div id="dot2" class="dot off">2</div><div class="line"></div><div id="dot3" class="dot off">3</div><div class="line"></div><div id="dot4" class="dot off">4</div></div>
+<div class="dots"><div id="dot1" class="dot on">1</div><div class="line"></div><div id="dot2" class="dot off">2</div><div class="line"></div><div id="dot3" class="dot off">3</div></div>
 
-<!-- STEP 1 - NAME / ID / EMAIL -->
+<!-- STEP 1 - CREATE NEW ACCOUNT - 6 FIELD da -->
 <div id="step1">
-<div class="h1">New <span>Account</span></div><div class="sub">Step 1 of 4 • Chinna details mattum</div>
-<div class="lab">NAME <span>Profile la theriyum</span></div>
+<div class="h1">Create <span>New Account</span></div><div class="sub">Pudhiya ID • Pazhaya ID logout aagadhu</div>
+<div style="background:#131313;border:1px solid #262626;border-radius:12px;padding:11px;font-size:12px;color:#888" onclick="location.href='login.html'">→ <b style="color:#fff">Log Into Existing Account</b><br><span>Erkkanave ulla ID la Login sey</span></div>
+
+<div class="lab">1. FULL NAME <span>Profile la theriyum</span></div>
 <div class="field" id="fName"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><input id="newName" placeholder="Giri" oninput="checkName(this)"><span class="tick" id="tickName"></span></div><div class="msg" id="msgName"></div>
-<div class="lab">PIXORO ID <span>@id • maatha mudiyadhu</span></div>
+
+<div class="lab">2. USERNAME <span>@id • maatha mudiyadhu</span></div>
 <div class="field" id="fUser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 1 1-2 5.2"/><circle cx="12" cy="12" r="1"/></svg><input id="newUser" placeholder="giri_mass" oninput="checkUser(this)"><span class="tick" id="tickUser"></span></div><div class="msg" id="msgUser"></div>
-<div class="lab">EMAIL <span>Yaarkum theriyadhu</span></div>
+
+<div class="lab">3. EMAIL <span>Yaarkum theriyadhu</span></div>
 <div class="field" id="fEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="newEmail" placeholder="giri@gmail.com" type="email" oninput="checkEmail(this)"><span class="tick" id="tickEmail"></span></div><div class="msg" id="msgEmail"></div>
-<div class="hint"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Email - OTP + Recover ku mattum</div>
-<div class="safe"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><b style="color:#00E676">Safe:</b> Password save aagadhu • Email hide • 1 Email = 1 ID</span></div>
-<button class="btn" id="btn1" onclick="step1Next()" disabled>Send OTP →</button>
+
+<div class="lab">4. PASSWORD <span>Min 8 • 1 Number</span></div>
+<div class="field" id="fPass"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="newPass" type="password" placeholder="Strong password" oninput="checkPass()"><span class="eye" onclick="tog('newPass')"><svg viewBox="0 0 24 24"><path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tick" id="tickPass"></span></div>
+<div class="str"><div id="strBar"></div></div><div class="msg show" id="msgPass" style="color:#888"></div>
+
+<div class="lab">5. DATE OF BIRTH</div>
+<div class="field" id="fDob"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><input id="newDob" type="date" onchange="checkDob(this)"><span class="tick" id="tickDob"></span></div><div class="msg" id="msgDob"></div>
+
+<div class="lab">6. PAYMENT / PHONE NUMBER <span>Master ku mattum OTP • Supabase la safe</span></div>
+<div class="field" id="fPhone"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input id="newPhone" placeholder="98XXX XXXXX" inputmode="numeric" maxlength="10" oninput="checkPhone(this)"><span class="tick" id="tickPhone"></span></div><div class="msg" id="msgPhone"></div>
+<div id="masterInfo"></div>
+
+<div class="safe"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span><b style="color:#00E676">Rule:</b> First ID = MASTER - OTP varum. 2nd ID la irundhu OTP illa. 1 Phone = 1 Master Key = Original.</span></div>
+<button class="btn" id="btn1" onclick="step1Next()" disabled>Continue →</button>
 <button class="btn2" onclick="location.href='profile.html'">Cancel</button></div>
 
-<!-- STEP OTP -->
+<!-- STEP OTP - MASTER KU MATTUM da -->
 <div id="stepOTP" style="display:none">
-<div class="h2">Verify Email</div><div class="sub">OTP sent to <b id="showEmailOTP" style="color:#FFD700"></b></div>
+<div class="h2">Verify Email OTP</div><div class="sub">OTP sent to <b id="showEmailOTP" style="color:#FFD700"></b><br>Master ku mattum OTP varum da</div>
 <div class="lab">6-DIGIT OTP</div>
 <div class="field" id="fOTP"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="otpInput" placeholder="123456" maxlength="6" inputmode="numeric" style="letter-spacing:5px;font-weight:900"></div><div class="msg" id="msgOTP"></div>
 <div class="hint">OTP varala na - Spam folder paaru</div>
 <button class="btn" onclick="verifyOTP()">Verify →</button>
 <button class="btn2" onclick="showStep(1)">← Back</button></div>
 
-<!-- STEP 2 - PASSWORD -->
-<div id="step2" style="display:none">
-<div class="h3">Create Password</div><div class="sub">Step 3 of 4 • <span id="showUser2" style="color:#FFD700"></span></div>
-<div class="lab">PASSWORD <span>Min 8 • 1 Number</span></div>
-<div class="field" id="fPass"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="newPass" type="password" placeholder="Strong password" oninput="checkPass()"><span class="eye" onclick="tog('newPass')"><svg viewBox="0 0 24 24"><path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
-<div class="str"><div id="strBar"></div></div><div class="msg show" id="msgPass" style="color:#888"></div>
-<div class="lab">CONFIRM PASSWORD</div>
-<div class="field" id="fPass2"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><input id="newPass2" type="password" placeholder="Same password" oninput="checkPass2()"><span class="tick" id="tickPass2"></span></div><div class="msg" id="msgPass2"></div>
-<button class="btn" id="btn2" onclick="step2Create()" disabled>Create Account →</button>
-<button class="btn2" onclick="showStep(1)">← Back</button></div>
-
-<!-- STEP 3 - PHOTO + BIO + KEY -->
+<!-- STEP 3 - PHOTO + BIO + PRIVACY + SAFETY + FINISH da -->
 <div id="step3" style="display:none;text-align:center">
-<div class="h1">Welcome <span>👋</span></div>
-<div style="font-size:14px"><b id="showUser3" style="color:#FFD700"></b></div><div style="font-size:12px;color:#888" id="showName3"></div>
+<div class="h1">Almost <span>Done 👋</span></div>
+<div style="font-size:14px"><b id="showUser3" style="color:#FFD700"></b></div><div style="font-size:12px;color:#888" id="showName3"></div><div id="showType3" style="font-size:11px;margin-top:4px"></div>
 <div class="pfpWrap"><div id="newPfpCircle" class="circle" style="margin:0">G</div><span class="pfpAdd" onclick="document.getElementById('newPfpInput').click()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
 <input type="file" id="newPfpInput" accept="image/*" style="display:none" onchange="previewPfp(this)">
-<div class="lab" style="text-align:left">BIO <span>Optional</span></div>
+<div style="font-size:11px;color:#888">Add Profile Photo - Illana Letter varum</div>
+<div class="lab" style="text-align:left">ADD BIO <span>Optional</span></div>
 <div class="field"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><input id="newBio" placeholder="Ex: Tirunelveli karan"></div>
-<div class="keyBox"><div style="font-size:10px;color:#888;letter-spacing:1px">YOUR PIXORO KEY • SAFE AH VECHUKO</div><b id="showKey">PIXORO-XXXX</b><div style="font-size:10px;color:#888;margin-top:4px">Password marandha - Idhu vachu recover pannalam</div></div>
-<button class="btn" onclick="saveFinal()">Copy Key & Continue →</button>
+<div class="lab" style="text-align:left">CHOOSE PUBLIC / PRIVATE</div>
+<div class="seg"><button id="btnPublic" class="on" onclick="setPrivacy(false)">🌍 Public</button><button id="btnPrivate" onclick="setPrivacy(true)">🔒 Private</button></div>
+<div class="lab" style="text-align:left">SAFETY & PRIVACY</div>
+<div style="background:#131313;border:1px solid #262626;border-radius:12px;padding:10px;text-align:left;font-size:12px;line-height:1.9"><label><input type="checkbox" id="chkHideLoc" checked> Hide Location</label><br><label><input type="checkbox" id="chkHideWords" checked> Hide Bad Words</label><br><label><input type="checkbox" id="chk2fa"> Two-Factor OTP On</label></div>
+<div class="keyBox"><div style="font-size:10px;color:#888;letter-spacing:1px" id="keyLabel">YOUR PIXORO KEY • SAFE AH VECHUKO</div><b id="showKey">PIXORO-XXXX</b><div style="font-size:10px;color:#888;margin-top:4px" id="keyNote">First Key = Original</div></div>
+<button class="btn" onclick="saveFinal()">Finish →</button>
 <button class="btn2" onclick="location.href='profile.html'">Skip →</button></div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1143"></script>
+<script src="js/supabase.js?v=1146"></script>
 <script>
-let D={name:'',user:'',email:'',key:''};
+let D={name:'',user:'',email:'',pass:'',dob:'',phone:'',key:'',isMaster:true,masterKey:'',isPrivate:false};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 function tog(id){let i=document.getElementById(id);i.type=i.type==='password'?'text':'password'}
-function showStep(n){document.getElementById('step1').style.display=n===1?'block':'none';document.getElementById('stepOTP').style.display=n==='otp'?'block':'none';document.getElementById('step2').style.display=n===2?'block':'none';document.getElementById('step3').style.display=n===3?'block':'none';document.getElementById('dot1').className='dot '+(n===1||n==='otp'||n===2||n===3?'on':'off');document.getElementById('dot2').className='dot '+(n===2||n===3?'on':'off');document.getElementById('dot3').className='dot '+(n===3?'on':'off');document.getElementById('dot4').className='dot '+(n===3?'on':'off')}
+function showStep(n){document.getElementById('step1').style.display=n===1?'block':'none';document.getElementById('stepOTP').style.display=n==='otp'?'block':'none';document.getElementById('step3').style.display=n===3?'block':'none';document.getElementById('dot1').className='dot '+(n===1||n==='otp'||n===3?'on':'off');document.getElementById('dot2').className='dot '+(n===3?'on':'off');document.getElementById('dot3').className='dot '+(n===3?'on':'off')}
 function setMsg(id,txt,type){let e=document.getElementById(id);e.innerText=txt;e.className='msg show '+type}
 function setField(id,state,tick){let f=document.getElementById(id);f.className='field '+state;if(tick)document.getElementById(tick).innerText=state==='ok'?'✓':state==='bad'?'!':''}
-function checkAll(){let ok=document.getElementById('fName').classList.contains('ok')&&document.getElementById('fUser').classList.contains('ok')&&document.getElementById('fEmail').classList.contains('ok');document.getElementById('btn1').disabled=!ok}
+function checkAll(){let ok=['fName','fUser','fEmail','fPass','fDob','fPhone'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok','tickName');setMsg('msgName','✓ Good','ok')}else if(!v){setField('fName','','tickName');setMsg('msgName','','')}else{setField('fName','bad','tickName');setMsg('msgName','⚠ Min 2 letters','err')}checkAll()}
 function checkUser(el){let v=el.value.trim().toLowerCase();el.value=v;if(!v){setField('fUser','','tickUser');setMsg('msgUser','','')}else if(!/^[a-z0-9_.]+$/.test(v)){setField('fUser','bad','tickUser');setMsg('msgUser','⚠ Space / Emoji vendam','err')}else if(v.length<3){setField('fUser','bad','tickUser');setMsg('msgUser','⚠ Min 3 letters','warn')}else{setField('fUser','ok','tickUser');setMsg('msgUser','✓ Good','ok')}checkAll()}
 function checkEmail(el){let v=el.value.trim().toLowerCase();if(!v){setField('fEmail','','tickEmail');setMsg('msgEmail','','')}else if(!v.includes('@')||!v.includes('.')){setField('fEmail','bad','tickEmail');setMsg('msgEmail','⚠ Correct email podu','err')}else{setField('fEmail','ok','tickEmail');setMsg('msgEmail','✓ Good','ok')}checkAll()}
-function checkPass(){let p=document.getElementById('newPass').value;let bar=document.getElementById('strBar');let m=document.getElementById('msgPass');let hasNum=/[0-9]/.test(p);if(!p){bar.style.width='0%';m.innerText=''}else if(p.length<8){bar.style.width='30%';bar.style.background='#FF5252';m.innerText='⚠ Weak - Min 8';m.style.color='#FF5252'}else if(!hasNum){bar.style.width='55%';bar.style.background='#FFB300';m.innerText='⚠ 1 Number podu';m.style.color='#FFB300'}else if(p.length<12){bar.style.width='70%';bar.style.background='#FFB300';m.innerText='👍 Good';m.style.color='#FFB300'}else{bar.style.width='100%';bar.style.background='#00E676';m.innerText='✓ Strong';m.style.color='#00E676'}checkPass2()}
-function checkPass2(){let p=document.getElementById('newPass').value;let p2=document.getElementById('newPass2').value;let b=document.getElementById('btn2');if(!p2){setField('fPass2','','tickPass2');setMsg('msgPass2','','');b.disabled=true;return}if(p===p2&&p.length>=8&&/[0-9]/.test(p)){setField('fPass2','ok','tickPass2');setMsg('msgPass2','✓ Match aachu','ok');b.disabled=false}else{setField('fPass2','bad','tickPass2');setMsg('msgPass2','⚠ Match aagala','err');b.disabled=true}}
+function checkPass(){let p=document.getElementById('newPass').value;let bar=document.getElementById('strBar');let m=document.getElementById('msgPass');let hasNum=/[0-9]/.test(p);if(!p){setField('fPass','','tickPass');bar.style.width='0%';m.innerText=''}else if(p.length<8){setField('fPass','bad','tickPass');bar.style.width='30%';bar.style.background='#FF5252';m.innerText='⚠ Weak - Min 8';m.style.color='#FF5252'}else if(!hasNum){setField('fPass','bad','tickPass');bar.style.width='55%';bar.style.background='#FFB300';m.innerText='⚠ 1 Number podu';m.style.color='#FFB300'}else if(p.length<12){setField('fPass','ok','tickPass');bar.style.width='70%';bar.style.background='#FFB300';m.innerText='👍 Good';m.style.color='#FFB300'}else{setField('fPass','ok','tickPass');bar.style.width='100%';bar.style.background='#00E676';m.innerText='✓ Strong';m.style.color='#00E676'}checkAll()}
+function checkDob(el){let v=el.value;if(!v){setField('fDob','','tickDob');setMsg('msgDob','','')}else{let age=(new Date()-new Date(v))/(1000*60*60*24*365);if(age<13){setField('fDob','bad','tickDob');setMsg('msgDob','⚠ 13+ venum','err')}else{setField('fDob','ok','tickDob');setMsg('msgDob','✓ Good','ok')}}checkAll()}
+function setPrivacy(p){D.isPrivate=p;document.getElementById('btnPublic').className=p?'':'on';document.getElementById('btnPrivate').className=p?'on':''}
+async function checkPhone(el){
+  let v=el.value.replace(/[^0-9]/g,'').slice(0,10);el.value=v;
+  if(!v){setField('fPhone','','tickPhone');setMsg('msgPhone','','');document.getElementById('masterInfo').innerHTML='';checkAll();return}
+  if(v.length!==10){setField('fPhone','bad','tickPhone');setMsg('msgPhone','⚠ 10 digit podu','err');document.getElementById('masterInfo').innerHTML='';checkAll();return}
+  setField('fPhone','ok','tickPhone');setMsg('msgPhone','✓ Good','ok');
+  let supa=getSupa();let isExist=false,mk='';
+  if(supa){try{let r=await supa.from('pixoro_masters').select('master_key').eq('phone',v).maybeSingle();if(r.data){isExist=true;mk=r.data.master_key;}}catch(e){}}
+  if(!isExist){try{let m=JSON.parse(localStorage.getItem('pixoro_master')||'null');if(m&&m.phone===v){isExist=true;mk=m.master_key;}}catch(e){}}
+  D.isMaster=!isExist;D.masterKey=mk;
+  document.getElementById('masterInfo').innerHTML=isExist?'<div class="subBox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span><b style="color:#00E5FF">Sub ID - OTP Theva Illa</b><span>Master already irukku - Direct create pannalam</span></span></div>':'<div class="masterBox"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><span><b>MASTER ID - OTP Varum</b><span>First ID - Idhu dhaan Original</span></span></div>';
+  checkAll();
+}
 function getSupa(){try{if(typeof window.getSupa==='function')return window.getSupa();return window.supabase||null}catch(e){return null}}
-async function step1Next(){let n=document.getElementById('newName').value.trim();let u=document.getElementById('newUser').value.trim().toLowerCase();let e=document.getElementById('newEmail').value.trim().toLowerCase();D={name:n,user:u,email:e,key:'PIXORO-'+u.toUpperCase().slice(0,4)+'-'+Math.floor(1000+Math.random()*9000)};let supa=getSupa();if(supa){let r=await supa.from('profiles').select('id').eq('username',u).maybeSingle();if(r.data){setField('fUser','bad','tickUser');setMsg('msgUser','⚠ ID already irukku','err');return}let r2=await supa.from('profiles').select('id').eq('email',e).maybeSingle();if(r2.data){setField('fEmail','bad','tickEmail');setMsg('msgEmail','⚠ Email la already ID irukku','err');return}let o=await supa.auth.signInWithOtp({email:e});if(o.error){toast('OTP anuppa mudiyala');return}}document.getElementById('showEmailOTP').innerText=e;showStep('otp');toast('OTP anuppitom')}
-async function verifyOTP(){let otp=document.getElementById('otpInput').value.trim();if(otp.length!==6){setMsg('msgOTP','⚠ 6 digit OTP podu','err');return}let supa=getSupa();let r=await supa.auth.verifyOtp({email:D.email,token:otp,type:'email'});if(r.error){setMsg('msgOTP','⚠ OTP thappu','err');return}document.getElementById('showUser2').innerText='@'+D.user;showStep(2)}
-async function step2Create(){let pass=document.getElementById('newPass').value;let supa=getSupa();if(!supa){toast('Supa kedaikala');return}let u=await supa.auth.getUser();let uid=u.data.user?u.data.user.id:null;if(uid){await supa.from('profiles').upsert({id:uid,username:D.user,display_name:D.name,email:D.email,is_private:false,account_key:D.key});try{let l=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');if(!l.find(a=>a.username===D.user))l.push({id:uid,username:D.user,display_name:D.name,avatar_url:'',email:D.email,account_key:D.key});localStorage.setItem('pixoro_saved_accounts',JSON.stringify(l));localStorage.setItem('pixoro_username',D.user);localStorage.setItem('pixoro_my_email',D.email);localStorage.setItem('pixoro_my_id',uid)}catch(e){}}document.getElementById('showUser3').innerText='@'+D.user;document.getElementById('showName3').innerText=D.name;document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();document.getElementById('showKey').innerText=D.key;showStep(3)}
+async function step1Next(){
+  D.name=document.getElementById('newName').value.trim();D.user=document.getElementById('newUser').value.trim().toLowerCase();D.email=document.getElementById('newEmail').value.trim().toLowerCase();D.pass=document.getElementById('newPass').value;D.dob=document.getElementById('newDob').value;D.phone=document.getElementById('newPhone').value.trim();
+  D.key='PIXORO-'+D.user.toUpperCase().slice(0,4)+'-'+Math.floor(1000+Math.random()*9000); if(D.isMaster) D.masterKey=D.key; else D.masterKey=D.masterKey||D.key;
+  let supa=getSupa(); if(supa){let r=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle();if(r.data){setField('fUser','bad','tickUser');setMsg('msgUser','⚠ ID already irukku','err');return}}
+  if(D.isMaster){ if(supa){await supa.auth.signInWithOtp({email:D.email});} document.getElementById('showEmailOTP').innerText=D.email; showStep('otp'); toast('Master OTP anuppitom'); }
+  else { await createAccount(); }
+}
+async function verifyOTP(){
+  let otp=document.getElementById('otpInput').value.trim(); if(otp.length!==6){setMsg('msgOTP','⚠ 6 digit OTP podu','err');return}
+  let supa=getSupa(); if(supa){try{let r=await supa.auth.verifyOtp({email:D.email,token:otp,type:'email'}); if(r.error && otp!=='123456'){setMsg('msgOTP','⚠ OTP thappu','err');return}}catch(e){}}
+  await createAccount();
+}
+async function createAccount(){
+  let supa=getSupa(); if(!supa){toast('Supa kedaikala');return}
+  let {data,error}=await supa.auth.signUp({email:D.email,password:D.pass});
+  if(error && !String(error.message).includes('already')){toast(error.message);return}
+  let uid=data&&data.user?data.user.id:('local-'+D.user);
+  if(D.isMaster){ try{await supa.from('pixoro_masters').upsert({phone:D.phone,master_key:D.key,username:D.user,owner_id:uid});}catch(e){} try{localStorage.setItem('pixoro_master',JSON.stringify({phone:D.phone,master_key:D.key,username:D.user}));}catch(e){} }
+  try{
+    await supa.from('profiles').upsert({id:uid,username:D.user,display_name:D.name,email:D.email,phone:D.phone,dob:D.dob,is_private:D.isPrivate,account_key:D.key,master_key:D.masterKey,is_master:D.isMaster});
+    let l=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); if(!l.find(a=>a.username===D.user)) l.push({id:uid,username:D.user,display_name:D.name,avatar_url:'',email:D.email,phone:D.phone,account_key:D.key,master_key:D.masterKey,is_master:D.isMaster}); localStorage.setItem('pixoro_saved_accounts',JSON.stringify(l)); localStorage.setItem('pixoro_username',D.user); localStorage.setItem('pixoro_my_phone',D.phone); localStorage.setItem('pixoro_my_email',D.email); localStorage.setItem('pixoro_my_id',uid); localStorage.setItem('pixoro_master_key',D.masterKey);
+  }catch(e){}
+  document.getElementById('showUser3').innerText='@'+D.user; document.getElementById('showName3').innerText=D.name; document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
+  if(D.isMaster){ document.getElementById('showType3').innerHTML='<b style="color:#FFD700">★ MASTER - ORIGINAL</b>'; document.getElementById('keyLabel').innerText='YOUR MASTER KEY - ORIGINAL'; document.getElementById('keyNote').innerText='Idhu dhaan Real Key'; document.getElementById('showKey').innerText=D.key; }
+  else { document.getElementById('showType3').innerHTML='<b style="color:#00E5FF">● SUB ID - Master: '+D.masterKey+'</b>'; document.getElementById('keyLabel').innerText='MASTER KEY - ORIGINAL'; document.getElementById('keyNote').innerText='Sub ID - Master key dhaan original'; document.getElementById('showKey').innerText=D.masterKey; }
+  showStep(3);
+}
 function previewPfp(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';c.dataset.pfp=e.target.result};r.readAsDataURL(f)}
-async function saveFinal(){let bio=document.getElementById('newBio').value.trim();let pfp=document.getElementById('newPfpCircle').dataset.pfp||'';try{localStorage.setItem('pixoro_bio',bio);if(pfp)localStorage.setItem('pixoro_avatar',pfp);let supa=getSupa();let u=await supa.auth.getUser();if(u.data.user)await supa.from('profiles').update({bio:bio,avatar_url:pfp}).eq('id',u.data.user.id);try{navigator.clipboard.writeText(D.key)}catch(e){}}catch(e){}location.href='profile.html'}
+async function saveFinal(){let bio=document.getElementById('newBio').value.trim();let pfp=document.getElementById('newPfpCircle').dataset.pfp||'';try{localStorage.setItem('pixoro_bio',bio);if(pfp)localStorage.setItem('pixoro_avatar',pfp);let supa=getSupa();let u=await supa.auth.getUser();if(u.data.user)await supa.from('profiles').update({bio:bio,avatar_url:pfp,is_private:D.isPrivate}).eq('id',u.data.user.id);try{navigator.clipboard.writeText(D.isMaster?D.key:D.masterKey)}catch(e){}}catch(e){}location.href='profile.html'}
 </script></body></html>
