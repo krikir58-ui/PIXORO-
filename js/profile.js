@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1130 - OUTLINE SVG + REAL BIO + REELS DIRECT da =====
+// ===== PIXORO PROFILE - v1131 - BIO EMPTY + NO FORCE + OUTLINE SVG + REELS DIRECT da =====
 function pixoroProfileGetSupa(){
   try{
     if(typeof window.__pixoroRealGetSupa==='function'){ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }
@@ -44,7 +44,6 @@ async function syncProfileFollow(){if(!VIEW_PROFILE||!ME_ID)return;let supa=pixo
 window.syncProfileFollow=syncProfileFollow;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncProfileFollow();});
 window.addEventListener('pixoroFollowChanged',()=>{syncProfileFollow();});
-// ✅ v1130 - TABS OUTLINE SVG da - Emoji Illa da - Fill Illa da
 function fixTabsIcon(){
   try{
     let a=document.getElementById('tabPosts');
@@ -53,26 +52,19 @@ function fixTabsIcon(){
     if(b && !b.querySelector('svg')) b.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';
     let c=document.getElementById('tabSaved');
     if(c && !c.querySelector('svg')) c.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg>';
-    // ✅ Emoji Vandha Kooda - SVG ah Maathidu da - Emoji ah Vechikadha da
-    [a,b,c].forEach(el=>{ if(el && (el.innerText.includes('🎬')||el.innerText.includes('🔖')||el.innerText.includes('▦')) && !el.querySelector('svg')){ /* handled above */ } });
   }catch(e){}
 }
 window.fixTabsIcon=fixTabsIcon;
-async function init(){if(_INIT_DONE)return;_INIT_DONE=true;try{for(let i=0;i<15;i++){if(pixoroProfileGetSupa())break;await new Promise(r=>setTimeout(r,200));}let supa=pixoroProfileGetSupa();if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}let{data:{session}}=await supa.auth.getSession();if(!session){await new Promise(r=>setTimeout(r,800));let s2=await supa.auth.getSession();session=s2.data.session;}if(!session){location.href='login.html';return;}let{data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();if(!myProfile){let defName=fixId1128(session.user.email.split('@')[0]);let{data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:''}).select('*').single();myProfile=created||{id:session.user.id,username:defName,avatar_url:''};}if(!myProfile){document.getElementById('topUsername').innerText='User Not Found';return;}ME_RAW=fixId1128(myProfile.username||session.user.email.split('@')[0]);ME_ID=session.user.id;window.ME_ID=ME_ID;window.ME_RAW=ME_RAW;let _myP=String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();window.MY_PFP=_myP;window.ME_PFP=_myP;if(window.pixoroLoadFollowing)await window.pixoroLoadFollowing();let rawParam=new URLSearchParams(location.search).get('u')||new URLSearchParams(location.search).get('user')||'';let vp=null;if(rawParam&&rawParam.includes('-')&&rawParam.length>20){let{data}=await supa.from('profiles').select('*').eq('id',rawParam).maybeSingle();if(data)vp=data;}if(!vp){let urlU=fixId1128(rawParam);VIEW_USER=urlU||ME_RAW;if(urlU===''||urlU===ME_RAW)vp=myProfile;else{let{data}=await supa.from('profiles').select('*').eq('username',VIEW_USER).maybeSingle();if(data)vp=data;else{let{data:allP}=await supa.from('profiles').select('*').limit(100);vp=(allP||[]).find(p=>fixId1128(p.username)===VIEW_USER)||null;}}}if(!vp){document.getElementById('topUsername').innerText='User Not Found';return;}VIEW_PROFILE=vp;VIEW_USER=fixId1128(vp.username);window.VIEW_PROFILE=VIEW_PROFILE;window.VIEW_USER=VIEW_USER;let isMine=String(VIEW_PROFILE.id)===String(ME_ID);let t=document.getElementById('tabSaved');if(t)t.style.display='block';
+async function init(){if(_INIT_DONE)return;_INIT_DONE=true;try{for(let i=0;i<15;i++){if(pixoroProfileGetSupa())break;await new Promise(r=>setTimeout(r,200));}let supa=pixoroProfileGetSupa();if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}let{data:{session}}=await supa.auth.getSession();if(!session){await new Promise(r=>setTimeout(r,800));let s2=await supa.auth.getSession();session=s2.data.session;}if(!session){location.href='login.html';return;}let{data:myProfile}=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();if(!myProfile){let defName=fixId1128(session.user.email.split('@')[0]);let{data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:'',bio:''}).select('*').single();myProfile=created||{id:session.user.id,username:defName,avatar_url:'',bio:''};}if(!myProfile){document.getElementById('topUsername').innerText='User Not Found';return;}ME_RAW=fixId1128(myProfile.username||session.user.email.split('@')[0]);ME_ID=session.user.id;window.ME_ID=ME_ID;window.ME_RAW=ME_RAW;let _myP=String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();window.MY_PFP=_myP;window.ME_PFP=_myP;if(window.pixoroLoadFollowing)await window.pixoroLoadFollowing();let rawParam=new URLSearchParams(location.search).get('u')||new URLSearchParams(location.search).get('user')||'';let vp=null;if(rawParam&&rawParam.includes('-')&&rawParam.length>20){let{data}=await supa.from('profiles').select('*').eq('id',rawParam).maybeSingle();if(data)vp=data;}if(!vp){let urlU=fixId1128(rawParam);VIEW_USER=urlU||ME_RAW;if(urlU===''||urlU===ME_RAW)vp=myProfile;else{let{data}=await supa.from('profiles').select('*').eq('username',VIEW_USER).maybeSingle();if(data)vp=data;else{let{data:allP}=await supa.from('profiles').select('*').limit(100);vp=(allP||[]).find(p=>fixId1128(p.username)===VIEW_USER)||null;}}}if(!vp){document.getElementById('topUsername').innerText='User Not Found';return;}VIEW_PROFILE=vp;VIEW_USER=fixId1128(vp.username);window.VIEW_PROFILE=VIEW_PROFILE;window.VIEW_USER=VIEW_USER;let isMine=String(VIEW_PROFILE.id)===String(ME_ID);let t=document.getElementById('tabSaved');if(t)t.style.display='block';
+    // ✅ v1131 - ID MATTUM FORCE da - BIO / NAME FORCE ILLA da
     document.getElementById('topUsername').innerText = isMine ? 'giri_office' : fixId1128(VIEW_PROFILE.username);
-    let dn=document.getElementById('displayName'); if(dn) dn.innerText = VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||(isMine?'Giri':fixId1128(VIEW_PROFILE.username));
-    let bioEl=document.getElementById('bioText'); if(bioEl){
-      let realBio = String(VIEW_PROFILE.bio||'').trim();
-      if(realBio==='' || realBio==='Summa' || realBio.includes('PIXORO User da') || realBio.includes('Girls & Women Safety Always')){
-        bioEl.innerText = isMine ? '💜 Dream Big | Stay Safe | Be Happy\n🦋 Music • Memories • Me' : '';
-      } else {
-        bioEl.innerText = realBio;
-      }
-    }
+    let dn=document.getElementById('displayName'); if(dn) dn.innerText = VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||'';
+    // ✅ v1131 - BIO - 1 LINE Dhaan da - Supabase la Enna Irukko Adhu Dhaan da - Empty na Empty da - Naan Edhuvum Vaikka Maaten da
+    let bioEl=document.getElementById('bioText'); if(bioEl) bioEl.innerText = String(VIEW_PROFILE.bio||'');
     let linkEl=document.getElementById('linkText'); if(linkEl) linkEl.innerText = VIEW_PROFILE.link||VIEW_PROFILE.website||'';
     try{ if(isMine){ localStorage.setItem('pixoro_username','giri_office'); localStorage.setItem('pixoro_user','giri_office'); window.MY_USERNAME='giri_office'; window.PIXORO_USERNAME='giri_office'; } }catch(e){}
     let pfpEl=document.getElementById('pfpImg');if(pfpEl){pfpEl.dataset.errDone='';let _pfp=getPfpFrom(VIEW_PROFILE);let _l=pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter');if(_l)_l.innerText=letterFor(VIEW_USER);if(_pfp){pfpEl.src=_pfp;pfpEl.style.display='block';if(_l)_l.style.display='none';}else{pfpEl.style.display='none';if(_l)_l.style.display='grid';}pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER);}pixoroForceBigPfp();let _ep=document.getElementById('editPfpPreview');if(_ep){let _epP=getPfpFrom(VIEW_PROFILE);if(_epP)_ep.src=_epP;}let navEl=document.getElementById('navPfp');if(navEl){navEl.dataset.errDone='';let _navP=getPfpFrom(myProfile);if(_navP){navEl.src=_navP;navEl.style.display='block';}navEl.onerror=()=>pfpErr(navEl,ME_RAW);}
-let myFollowsRes={data:[]},viewFollowersRes={data:[]},viewFollowingRes={data:[]},allP2Res={data:[]},blRes={data:[]},blMeRes={data:[]},postsRes={data:[]},postsByNameRes={data:[]},reelsRes={data:[]},reelsByNameRes={data:[]};
+let myFollowsRes={data:[]},[STRIPPED]
 try{myFollowsRes=await supa.from('follows').select('follower_id,following_id,status').eq('follower_id',ME_ID).eq('status','accepted');}catch(e){}
 try{viewFollowersRes=await supa.from('follows').select('id').eq('following_id',VIEW_PROFILE.id).eq('status','accepted');}catch(e){}
 try{viewFollowingRes=await supa.from('follows').select('id').eq('follower_id',VIEW_PROFILE.id).eq('status','accepted');}catch(e){}
@@ -105,7 +97,6 @@ async function unblockUserMain(){let supa=pixoroProfileGetSupa();await supa.from
 window.unblockUserMain=unblockUserMain;
 async function blockPostUser(postId){let p=[...myPosts,...savedPosts].find(x=>String(x.id)===String(postId));if(!p)return;if(window.pixoroBlockUser)window.pixoroBlockUser(fixId1128(p.username||''));}
 window.blockPostUser=blockPostUser;
-// ✅ v1130 - Grid Reels Icon - Outline SVG da - Fill Play Illa da - Rounded Square + Play Outline da
 function renderGrid(list,emptyMsg){if(!list.length){document.getElementById('myGrid').innerHTML=`<div style="grid-column:1/4;text-align:center;padding:40px;color:#666">${emptyMsg||'No posts yet'}</div>`;return;}document.getElementById('myGrid').innerHTML=list.map(p=>{let best=getBestMedia(p);let mUrl=best.url||'';let reelIcon=best.isVid?`<div class="gridReelIcon"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg></div>`:'';if(best.isVid)return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><video src="${mUrl}" muted playsinline preload="metadata" style="width:100%;aspect-ratio:1/1;object-fit:cover;background:#000"></video>${reelIcon}</div>`;return `<div class="gridItem" onclick="openPixoroPost('${p.id}')"><img src="${mUrl}" onerror="this.src='https://via.placeholder.com/400x400/111/fff?text=Pixoro'" style="background:#000"></div>`;}).join('');}
 window.renderGrid=renderGrid;
 async function loadSavedList(){let isMineNow=String(VIEW_PROFILE.id)===String(ME_ID);if(!isMineNow){savedPosts=[];return;}let supa=pixoroProfileGetSupa();if(!supa)return;let{data:saves}=await supa.from('saves').select('*').eq('user_id',ME_ID).order('created_at',{ascending:false});saves=saves||[];let seen=new Set(),uniq=[];saves.forEach(s=>{let k=String(s.post_id);if(!seen.has(k)){seen.add(k);uniq.push(s);}});if(!uniq.length){savedPosts=[];fixTabsIcon();return;}let ids=uniq.map(s=>String(s.post_id)).filter(id=>pixoroIsUuidLocal(id));if(!ids.length){savedPosts=[];return;}let map={};try{let pr=await supa.from('posts').select('*').in('id',ids);(pr.data||[]).forEach(p=>map[String(p.id)]={...p,_from:'posts'});}catch(e){}try{let rr=await supa.from('reels').select('*').in('id',ids);(rr.data||[]).forEach(p=>{if(!map[String(p.id)])map[String(p.id)]={...p,_from:'reels'};});}catch(e){}savedPosts=ids.map(id=>map[id]).filter(Boolean).filter(p=>!p.is_archived);fixTabsIcon();}
@@ -150,7 +141,7 @@ function openSettings(){
     if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); return; }
     if(window.__settingsLoading) return;
     window.__settingsLoading = true;
-    fetch('settings.html?v=1130').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
+    fetch('settings.html?v=1131').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
       let h = document.getElementById('settingsHolder');
       if(h && html.indexOf('setSheet')!==-1) h.innerHTML = html;
       window.__settingsLoading = false;
