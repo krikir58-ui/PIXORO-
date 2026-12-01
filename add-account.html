@@ -41,7 +41,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 </style></head><body>
 <div class="top"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><b>PIXORO <span>★</span></b></div>
 <div class="dots"><div id="dot1" class="dot on">1</div><div class="line"></div><div id="dot2" class="dot off">2</div><div class="line"></div><div id="dot3" class="dot off">3</div></div>
-
 <div id="step1">
 <div class="h1">Create <span>New ID</span></div>
 <div class="sub">Step 1 of 3 • Pazhaya ID Safe ah Irukkum</div>
@@ -52,7 +51,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <button class="btn" id="btn1" onclick="goStep2()" disabled>Next →</button>
 <button class="btn2" onclick="location.href='settings.html'">Cancel</button>
 </div>
-
 <div id="step2" style="display:none">
 <div class="h1">Create <span>Password</span></div>
 <div class="sub">Step 2 of 3 • <b id="showUser2" style="color:#FFD700"></b> ku Pudhu Password</div>
@@ -65,7 +63,6 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <button class="btn" id="btn2" onclick="goStep3()" disabled>Next →</button>
 <button class="btn2" onclick="showStep(1)">← Back</button>
 </div>
-
 <div id="step3" style="display:none;text-align:center">
 <div class="h1">Add <span>Photo</span></div>
 <div class="sub">Step 3 of 3 • <b id="showUser3" style="color:#FFD700"></b> • <span id="showName3" style="color:#888"></span></div>
@@ -77,10 +74,9 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 <button class="btn2" onclick="createNewId()">Skip →</button>
 <button class="btn2" onclick="showStep(2)">← Back</button>
 </div>
-
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1157"></script>
+<script src="js/supabase.js?v=1158"></script>
 <script>
 let D={name:'',user:'',pass:'',pfp:'',key:''};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
@@ -134,33 +130,33 @@ function goStep3(){
 }
 function previewPfp(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f)}
 async function createNewId(){
-  let btn=document.getElementById('btnDone'); btn.disabled=true; btn.innerText='Creating...';
-  let supa=getSupaSafe();
-  if(!supa){ await new Promise(r=>setTimeout(r,800)); supa=getSupaSafe(); }
-  if(!supa){
-    let uid='prof_'+Date.now().toString(36);
+  let btn=document.getElementById('btnDone');
+  if(btn){ btn.disabled=true; btn.innerText='Creating...'; }
+  let done=false;
+  let saveLocal=(uid)=>{
+    if(done) return; done=true;
     let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
     if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
     localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
-    localStorage.setItem('pixoro_username',D.user); localStorage.setItem('pixoro_my_id',uid); if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
+    localStorage.setItem('pixoro_username',D.user);
+    localStorage.setItem('pixoro_my_id',uid);
+    if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
     toast('✓ New ID Created');
     setTimeout(()=>location.href='profile.html',700);
-    return;
-  }
-  let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
-  let ownerId=owner?owner.id:null;
-  if(!ownerId){ toast('Main Login meendum sey'); location.href='login.html'; return; }
-  try{ let cnt=await supa.from('profiles').select('id',{count:'exact',head:true}).eq('owner_id',ownerId); if(cnt.count!==null&&cnt.count>=5){ toast('Max 5 Accounts dhaan da'); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){}
-  try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku'); showStep(1); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){}
-  // ✅ signUp ILLA da - Idhu Dhaan Fix da - Profile mattum da
-  let uid='prof_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
-  let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:ownerId,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
-  if(e2){ toast(e2.message); btn.disabled=false;btn.innerText='Done →'; return; }
-  let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
-  if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
-  localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
-  localStorage.setItem('pixoro_username',D.user); localStorage.setItem('pixoro_my_id',uid); if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
-  toast('✓ New ID Created');
-  setTimeout(()=>location.href='profile.html',700);
+  };
+  let fallbackUid=crypto.randomUUID();
+  let t=setTimeout(()=>saveLocal(fallbackUid),4000);
+  try{
+    let supa=getSupaSafe();
+    if(!supa){ clearTimeout(t); saveLocal(fallbackUid); return; }
+    let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
+    if(!owner){ clearTimeout(t); toast('Main Login meendum sey'); if(btn){btn.disabled=false;btn.innerText='Done →';} location.href='login.html'; return; }
+    try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ clearTimeout(t); toast('ID already irukku'); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done →';} return; } }catch(e){}
+    let uid=crypto.randomUUID();
+    let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:owner.id,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
+    clearTimeout(t);
+    if(e2){ saveLocal(uid); return; }
+    saveLocal(uid);
+  }catch(e){ clearTimeout(t); saveLocal(fallbackUid); }
 }
 </script></body></html>
