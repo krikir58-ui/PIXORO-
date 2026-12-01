@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1136">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1136">
-<link rel="stylesheet" href="css/profile-edit.css?v=1136">
-<link rel="stylesheet" href="css/settings.css?v=1136">
-<link rel="stylesheet" href="css/profile.css?v=1136">
+<link rel="stylesheet" href="style.css?v=1140">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1140">
+<link rel="stylesheet" href="css/profile-edit.css?v=1140">
+<link rel="stylesheet" href="css/settings.css?v=1140">
+<link rel="stylesheet" href="css/profile.css?v=1140">
 <script>
   try{
     var _old = localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "";
@@ -116,9 +116,8 @@
 <div class="setRow" onclick="openSubSheet('s5')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Chat & Messages</b><small>Read • Online</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="openSubSheet('s6')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><div><b>Advanced Settings</b><small>Hidden Words • Block</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="openSubSheet('sBlocked')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg><div><b>Blocked Accounts</b><small>Block list • Unblock</small></div></div><span style="color:#666">›</span></div>
-<!-- ✅ v1136 - ADD / SWITCH ACCOUNT da - Main Settings la da -->
 <div class="setRow" onclick="openSubSheet('sAccounts')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M16 11h6M19 8v6"/></svg><div><b>Add / Switch Account</b><small id="pixoroAccountCount">Accounts • Switch</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1136 • Settings</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1140 • Settings</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" style="stroke:#ff3040"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#ff3040">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:12px;border-radius:12px;background:transparent;color:#fff;border:1.2px solid #fff;margin:10px 0">Back</button>
 </div></div>
@@ -134,7 +133,6 @@
 </div>
 <div class="inRow" onclick="pixoroChangePassword()"><div><b>Change Password</b><small>Password ah maathu - Yaarukum theriyadhu da</small></div><span>›</span></div>
 <div class="inRow" onclick="pixoroCreateNewAccount()"><div><b>Create New Account</b><small>Pudhu Pixoro ID Create Pannu</small></div><span>›</span></div>
-<!-- ✅ v1136 - s1 la Kooda Add Account Irukanum da - Seekiram Switch Panna da -->
 <div class="inRow" onclick="openSubSheet('sAccounts')"><div><b>Add / Switch Account</b><small>Accounts • Switch</small></div><span>›</span></div>
 <div class="inRow"><div><b>Two-Factor Authentication</b><small>OTP vandha dhaan login</small><span class="pixHint" style="display:block;font-size:11px;color:#888;margin-top:3px">ON - OTP varum • OFF - Password mattum</span></div><label class="pixSwitch"><input type="checkbox" data-skey="twofa" onchange="toggleMiniSwitch(this,'twofa')"><span class="pixSlider"></span></label></div>
 <div class="inRow"><div><b>Login Activity</b><small>Enga login aachu</small></div><span>›</span></div>
@@ -207,7 +205,6 @@
 <div class="inRow"><div><b>Time Management</b><small>Daily limit • 30 / 60 / 120 min</small><span class="pixHint" style="display:block;font-size:11px;color:#888;margin-top:3px">ON - Limit ON • OFF - Limit Illa</span></div><label class="pixSwitch"><input type="checkbox" data-skey="limit" onchange="toggleMiniSwitch(this,'limit')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Blocked Accounts</b></div><div style="margin-top:14px;font-size:13px;color:var(--pixMuted,#888)">Blocked list da - Profile la Block panna list varum da - Unblock panna mudiyum da</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
-<!-- ✅ v1136 - ADD / SWITCH ACCOUNT SHEET da -->
 <div id="sAccounts" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)">
 <div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Add / Switch Account</b></div>
 <div style="font-size:12px;color:#888;margin:10px 0">Login Panna Accounts Inga Irukum da - Click Panna Switch Aagum da - Password ah Yaarukum Kaamikadha da</div>
@@ -216,7 +213,7 @@
 <button onclick="pixoroRefreshAccounts()" style="width:100%;padding:12px;border-radius:12px;background:transparent;color:#fff;border:1.2px solid #fff;margin-top:8px;cursor:pointer">Refresh List</button>
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button>
 </div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:14px">Pixoro - v1136<br>Settings - Neat<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:var(--pixBg,#000)"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:22px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:14px">Pixoro - v1140<br>Settings - Neat<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:14px;width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox">
 <b class="editTitle">Edit Profile</b>
@@ -243,14 +240,14 @@
 <div id="debugBox" style="display:none"></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1136"></script>
+<script src="js/supabase.js?v=1140"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1136"></script>
-<script src="js/avatar.js?v=1136"></script>
-<script src="js/profile-sync.js?v=1136"></script>
-<script src="js/profile.js?v=1136"></script>
-<script src="js/profile-settings.js?v=1136"></script>
-<script src="js/profile-edit.js?v=1136"></script>
+<script src="js/pixoro-core.js?v=1140"></script>
+<script src="js/avatar.js?v=1140"></script>
+<script src="js/profile-sync.js?v=1140"></script>
+<script src="js/profile.js?v=1140"></script>
+<script src="js/profile-settings.js?v=1140"></script>
+<script src="js/profile-edit.js?v=1140"></script>
 <script>
 (function(){ try{ var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || ""; if(!p) return; var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }catch(e){} })();
 </script>
@@ -260,6 +257,15 @@ window.openSettings = function(){
     var s = document.getElementById('setSheet');
     if(s){ s.style.display='flex'; if(typeof window.syncSettingTop==='function') window.syncSettingTop(); if(typeof window.updatePrivacyUI==='function') window.updatePrivacyUI(); if(typeof window.loadAllSwitches==='function') window.loadAllSwitches(); if(typeof window.paintAllowBoxes==='function') window.paintAllowBoxes(); if(typeof window.paintSegBoxes==='function') window.paintSegBoxes(); if(typeof window.updateSettingHints==='function') window.updateSettingHints(); if(typeof window.autoFixSettingUI==='function') window.autoFixSettingUI(); if(typeof window.pixoroSaveCurrentAccount==='function') window.pixoroSaveCurrentAccount(); return; }
   }catch(e){}
+};
+// ✅ v1140 - Add Account ku Guarantee Fix da - profile-settings.js la Illana Kooda Velai Seiyum da
+window.pixoroAddAccount = function(){
+  try{ if(typeof window.pixoroSaveCurrentAccount==='function') window.pixoroSaveCurrentAccount(); }catch(e){}
+  location.href = 'add-account.html';
+};
+window.pixoroCreateNewAccount = function(){
+  try{ if(typeof window.pixoroSaveCurrentAccount==='function') window.pixoroSaveCurrentAccount(); }catch(e){}
+  location.href = 'add-account.html';
 };
 </script>
 <script>
