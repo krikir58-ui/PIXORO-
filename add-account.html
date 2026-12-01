@@ -80,7 +80,7 @@ body{background:#0a0a0a;color:#fff;font-family:'Segoe UI',system-ui;padding:16px
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1156"></script>
+<script src="js/supabase.js?v=1157"></script>
 <script>
 let D={name:'',user:'',pass:'',pfp:'',key:''};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
@@ -95,14 +95,7 @@ function showStep(n){
 }
 function setMsg(id,txt,type){let e=document.getElementById(id);e.innerText=txt;e.className='msg show '+type}
 function setField(id,state,tick){let f=document.getElementById(id);f.className='field '+state;if(tick)document.getElementById(tick).innerText=state==='ok'?'✓':state==='bad'?'!':''}
-// ✅ FIXED - getSupa() Illa da - getSupaSafe() Dhaan da - Overwrite Aagadhu da
-function getSupaSafe(){
-  try{
-    if(window.supa) return window.supa;
-    if(window.__pixoroSupa) return window.__pixoroSupa;
-    return null;
-  }catch(e){ return null; }
-}
+function getSupaSafe(){ try{ if(window.supa) return window.supa; if(window.__pixoroSupa) return window.__pixoroSupa; return null; }catch(e){ return null; } }
 function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok','tickName');setMsg('msgName','✓ Good','ok')}else if(!v){setField('fName','','tickName');setMsg('msgName','','')}else{setField('fName','bad','tickName');setMsg('msgName','⚠ Min 2 letters','err')}checkStep1()}
 function checkStep1(){let ok=['fName','fUser'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 let debounce=null;
@@ -150,19 +143,18 @@ async function createNewId(){
     if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
     localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
     localStorage.setItem('pixoro_username',D.user); localStorage.setItem('pixoro_my_id',uid); if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
-    toast('✓ New ID Created - Local la Save Aayiduchu');
+    toast('✓ New ID Created');
     setTimeout(()=>location.href='profile.html',700);
     return;
   }
   let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
   let ownerId=owner?owner.id:null;
-  if(ownerId){ try{ let cnt=await supa.from('profiles').select('id',{count:'exact',head:true}).eq('owner_id',ownerId); if(cnt.count!==null&&cnt.count>=5){ toast('Max 5 Accounts dhaan da'); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){} }
+  if(!ownerId){ toast('Main Login meendum sey'); location.href='login.html'; return; }
+  try{ let cnt=await supa.from('profiles').select('id',{count:'exact',head:true}).eq('owner_id',ownerId); if(cnt.count!==null&&cnt.count>=5){ toast('Max 5 Accounts dhaan da'); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){}
   try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku'); showStep(1); btn.disabled=false;btn.innerText='Done →'; return; } }catch(e){}
-  let fakeEmail='pixoro_'+D.user+'@pixoro.app';
-  let {data,error}=await supa.auth.signUp({email:fakeEmail,password:D.pass});
-  if(error && !String(error.message).includes('already')){ toast(error.message); btn.disabled=false;btn.innerText='Done →'; return; }
-  let uid=data&&data.user?data.user.id:('prof_'+Date.now().toString(36));
-  let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:ownerId||uid,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
+  // ✅ signUp ILLA da - Idhu Dhaan Fix da - Profile mattum da
+  let uid='prof_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
+  let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:ownerId,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
   if(e2){ toast(e2.message); btn.disabled=false;btn.innerText='Done →'; return; }
   let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
   if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
