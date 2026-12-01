@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE-EDIT - v1106 - THANI FILE da - SERVER SYNC da =====
+// ===== PIXORO PROFILE-EDIT - v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da =====
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
 let cropX=0, cropY=0, cropScale=1, cropDragging=false;
 let cropStartX=0, cropStartY=0, cropOrigX=0, cropOrigY=0;
@@ -6,6 +6,7 @@ let cropImgEl=null;
 
 function openEditSheet(){
   if(!window.VIEW_PROFILE || String(window.VIEW_PROFILE.id)!==String(window.ME_ID)) return;
+  // ✅ v1131 - EDIT - Real Bio Dhaan da - Empty na Empty da - Naan Edhuvum Vaikka Maaten da
   document.getElementById('editName').value = window.VIEW_PROFILE.name || window.VIEW_PROFILE.full_name || window.VIEW_PROFILE.display_name || '';
   document.getElementById('editUsername').value = window.VIEW_USER || '';
   document.getElementById('editBio').value = window.VIEW_PROFILE.bio || '';
@@ -21,6 +22,7 @@ async function saveEdit(){
   if(!user) return alert('Login pannala da');
   let n = document.getElementById('editName').value.trim();
   let u = (typeof cleanUser==='function') ? cleanUser(document.getElementById('editUsername').value.trim()) : document.getElementById('editUsername').value.trim();
+  // ✅ v1131 - BIO - Nee Type Panna Dhaan da - .trim() Pannaadha da - Empty na Empty ah Save Aagum da - Force Illa da
   let b = document.getElementById('editBio').value;
   let l = document.getElementById('editLink').value.trim();
   if(!u) return showToast('Username podu da');
@@ -32,17 +34,22 @@ async function saveEdit(){
     let {data} = supa.storage.from('avatars').getPublicUrl(fileName);
     photoUrl = data.publicUrl;
   }
-  let base={username:u, bio:b}; if(photoUrl) base.avatar_url=photoUrl;
+  // ✅ v1131 - 1 Update la Ellaam da - 2 Update na - Bio Miss Aagum da - Adhan Video la Vera Bio Vandhuchu da
+  let base={username:u, bio:b, name:n, full_name:n, display_name:n, link:l, website:l};
+  if(photoUrl){ base.avatar_url=photoUrl; base.profile_pic=photoUrl; base.photo_url=photoUrl; }
   let {error:e1} = await supa.from('profiles').update(base).eq('id', user.id);
   if(e1) return showToast('Save Aagala da: '+e1.message);
-  let extra={name:n, full_name:n, display_name:n, link:l, website:l};
-  if(photoUrl){ extra.profile_pic=photoUrl; extra.photo_url=photoUrl; }
-  await supa.from('profiles').update(extra).eq('id', user.id);
   if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; }
   if(u!==window.ME_RAW){
     supa.from('posts').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
     supa.from('stories').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
   }
+  // ✅ v1131 - Save Panna Odane - Local la Update Pannu da - Aprom Dhaan Redirect da
+  if(window.VIEW_PROFILE){ window.VIEW_PROFILE.bio=b; window.VIEW_PROFILE.name=n; window.VIEW_PROFILE.full_name=n; window.VIEW_PROFILE.display_name=n; window.VIEW_PROFILE.username=u; window.VIEW_PROFILE.link=l; window.VIEW_PROFILE.website=l; }
+  let _bioEl=document.getElementById('bioText'); if(_bioEl) _bioEl.innerText=b;
+  let _dnEl=document.getElementById('displayName'); if(_dnEl) _dnEl.innerText=n;
+  let _linkEl=document.getElementById('linkText'); if(_linkEl) _linkEl.innerText=l;
+  try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null;
   document.getElementById('editSheet').style.display='none';
