@@ -1,6 +1,7 @@
-// ===== PIXORO PROFILE-SETTINGS - v1127 - FINAL + ID giri_office + AUTO NUMBER REMOVE + MELLA NEAT + ELLA OPTION WORK da =====
-function _noAlert(){}
-window.showToast = _noAlert;
+// ===== PIXORO PROFILE-SETTINGS - v1135 - FINAL + ID giri_office + PASSWORD PRIVACY + PERMANENT KEY + HINT GREY + BIO REAL da =====
+// ✅ v1135 CORRECT - Toast ah Off Panna Koodadhu da - Copy / Save nu Theriyanum da
+function pixoroToast(m){ let t=document.getElementById('toast'); if(!t) return; t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2000); }
+window.showToast = pixoroToast;
 
 function getMySettingKey(key){
   try{
@@ -10,7 +11,6 @@ function getMySettingKey(key){
 }
 window.getMySettingKey = getMySettingKey;
 
-// ✅ v1127 - CORRECT ID - kirik_giri Vandha giri_office ah Maathu da - Engayum Thappu Varadhu da
 function fixId(u){
   u = String(u||'').replace('@','').trim();
   if(u==='kirik_giri' || u==='kirikgiri' || u==='') return 'giri_office';
@@ -27,6 +27,67 @@ function getSupaSafe(){
     return null;
   }catch(e){ return null; }
 }
+
+// ===== ✅ v1135 - PERMANENT ACCOUNT KEY da - ID la irundhu Varum da - Maaraadhu da =====
+function pixoroMakeKeyFromId(id){
+  let s = String(id||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase();
+  if(!s) s = 'GIRIOFFICE';
+  while(s.length < 8) s = s + s;
+  return 'PIXORO-' + s.slice(0,4) + '-' + s.slice(4,8);
+}
+function pixoroGetAccountKey(){
+  let k = null;
+  try{ k = localStorage.getItem('pixoro_account_key'); }catch(e){}
+  if(k) return k;
+  let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || window.ME_RAW || 'giri_office';
+  k = pixoroMakeKeyFromId(uid);
+  try{ localStorage.setItem('pixoro_account_key', k); }catch(e){}
+  return k;
+}
+function pixoroShowAccountKey(){
+  let k = pixoroGetAccountKey();
+  let el = document.getElementById('pixoroAccountKey');
+  if(el) el.innerText = k;
+}
+function pixoroCopyAccountKey(){
+  let k = pixoroGetAccountKey();
+  try{ navigator.clipboard.writeText(k); pixoroToast('Key Copy Aayiduchu da'); }
+  catch(e){ prompt('Copy Pannu da:', k); }
+}
+function pixoroCreateNewAccount(){
+  if(!confirm('Pudhu Account Create Pannava da? Pazhaya Account Logout Aayidum da')) return;
+  try{ localStorage.removeItem('pixoro_account_key'); }catch(e){}
+  location.href = 'signup.html';
+}
+window.pixoroGetAccountKey = pixoroGetAccountKey;
+window.pixoroShowAccountKey = pixoroShowAccountKey;
+window.pixoroCopyAccountKey = pixoroCopyAccountKey;
+window.pixoroCreateNewAccount = pixoroCreateNewAccount;
+
+// ===== ✅ v1135 - PASSWORD PRIVACY da - Password ah Yaarum Paakka Mudiyadhu da =====
+function pixoroTogglePass(id, el){
+  let inp = document.getElementById(id);
+  if(!inp) return;
+  if(inp.type === 'password'){ inp.type = 'text'; if(el) el.innerText = '🙈'; }
+  else{ inp.type = 'password'; if(el) el.innerText = '👁️'; }
+}
+window.pixoroTogglePass = pixoroTogglePass;
+async function pixoroChangePassword(){
+  // ✅ Password ah Kaamikka Maatom da - Old + New Mattum Kekkurom da - Supabase Dhaan Hash Pannum da
+  let oldP = prompt('Pazhaya Password:');
+  if(!oldP) return;
+  let newP = prompt('Pudhu Password - Min 8 Letter:');
+  if(!newP || newP.length < 8){ pixoroToast('Password Min 8 Letter Venum da'); return; }
+  let supa = getSupaSafe();
+  if(!supa){ pixoroToast('Supa Kedaikala da'); return; }
+  try{
+    let { error } = await supa.auth.updateUser({ password: newP });
+    if(error){ pixoroToast('Password Maatha Mudiyala da'); return; }
+    pixoroToast('Password Maathiyachu da - Vera Yaarukum Theriyadhu da');
+  }catch(e){ pixoroToast('Password Maatha Mudiyala da'); }
+}
+window.pixoroChangePassword = pixoroChangePassword;
+
 function isSafetyOn(key, def){
   try{
     let v = localStorage.getItem(getMySettingKey(key));
@@ -138,7 +199,6 @@ function paintSegBoxes(){
     document.querySelectorAll('.segBtn').forEach(b=>{
       let m = b.getAttribute('onclick') || '';
       if(!m.includes('setSeg')) return;
-      // ✅ v1127 - Regex Fix da - setSeg(this,'msg_others','all') la 2nd Value ah Edu da
       let parts = [...m.matchAll(/'([^']+)'/g)].map(x=>x[1]);
       if(parts.length < 2) return;
       let key = parts[0], val = parts[1];
@@ -194,21 +254,19 @@ function updateSettingHints(){
       let small = row.querySelector('small');
       if(!small) return;
       let hint = row.querySelector('.pixHint');
-      if(!hint){ hint = document.createElement('span'); hint.className='pixHint'; hint.style.cssText='display:block;font-size:11px;color:#a855f7;margin-top:3px;line-height:1.3'; small.parentElement.appendChild(hint); }
+      // ✅ v1135 CORRECT - Hint Colour #888 Grey da - #a855f7 Purple Illa da
+      if(!hint){ hint = document.createElement('span'); hint.className='pixHint'; hint.style.cssText='display:block;font-size:11px;color:#888;margin-top:3px;line-height:1.3'; small.parentElement.appendChild(hint); }
+      else{ hint.style.color = '#888'; }
       hint.innerText = getSettingMeaning(k, !!inp.checked);
     });
   }catch(e){}
 }
 window.updateSettingHints = updateSettingHints;
-
-// ✅ v1127 - AUTO FIX - Number Remove + Mella Extra Line Hide + ID Correct da - HTML ah Thoda Vendaam da
 function autoFixSettingUI(){
   try{
-    // ✅ 1. ID - kirik_giri -> giri_office da
     let n = document.getElementById('setNameStyle'); if(n && n.innerText.trim()==='kirik_giri') n.innerText='giri_office';
     let t = document.getElementById('topUsername'); if(t && t.innerText.trim()==='kirik_giri') t.innerText='giri_office';
     try{ if((localStorage.getItem('pixoro_username')||'')==='kirik_giri'){ localStorage.setItem('pixoro_username','giri_office'); localStorage.setItem('pixoro_user','giri_office'); } }catch(e){}
-    // ✅ 2. NUMBER REMOVE - "1. Account" -> "Account" da - "8 Options •" -> "" da
     document.querySelectorAll('#settingsHolder .setRow b, #settingsHolder .inRow b, #setSheet .setRow b, #setSheet .inRow b').forEach(el=>{
       let txt = el.innerText || '';
       let clean = txt.replace(/^\d+\.\s*/,'').replace(/^\s*\d+\s*[-–]\s*/,'');
@@ -219,7 +277,6 @@ function autoFixSettingUI(){
       let clean = txt.replace(/\d+\s*Options\s*•\s*/gi,'').replace(/^\d+\.\s*/,'');
       if(clean!==txt) el.innerText = clean;
     });
-    // ✅ 3. MELLA EXTRA LINE HIDE - Summa / Tamil nadu x2 / PIXORO User da - Welcome + ID + Giri Mattum da
     let card = document.getElementById('setSheet');
     if(card){
       card.querySelectorAll('div').forEach(el=>{
@@ -229,16 +286,13 @@ function autoFixSettingUI(){
         }
       });
     }
-    // ✅ 4. Heading - "1. Account & Security - 8" -> "Account & Security" da
     document.querySelectorAll('#s1 b, #s2 b, #s3 b, #s4 b, #s5 b, #s6 b').forEach(el=>{
-      // ✅ Heading mattum - InRow b ah Thodadha da - Parent Check Pannu da
       if(el.parentElement && el.parentElement.style.display==='flex'){ el.innerText = el.innerText.replace(/^\d+\.\s*/,'').replace(/\s*-\s*\d+\s*$/,''); }
     });
   }catch(e){}
 }
 window.autoFixSettingUI = autoFixSettingUI;
 setInterval(autoFixSettingUI, 800);
-
 async function saveSafetyReal(key, isOn){
   try{ localStorage.setItem(getMySettingKey(key), isOn ? '1' : '0'); }catch(e){}
   if(key==='limit'){ let lv=document.getElementById('limitVal'); if(lv) lv.innerText = isOn ? 'On ›' : 'Off ›'; }
@@ -325,23 +379,22 @@ window.toggleThemeSwitch = toggleThemeSwitch;
 function setAppLimit(v){ try{ localStorage.setItem(getMySettingKey('appLimitTime'), String(v)); }catch(e){} }
 window.setAppLimit = setAppLimit;
 
-// ✅ v1127 - ID CORRECT - giri_office Dhaan da - kirik_giri Illa da
+// ✅ v1135 CORRECT - Bio / Name - Supabase Real Dhaan da - Empty na Empty da - Dream Big / Giri Force Illa da
 function syncSettingTop(){
   try{
     let photo = window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || "";
     let pfpEl = document.getElementById("pfpImg");
     if(!photo && pfpEl && pfpEl.src) photo = pfpEl.src;
-    // ✅ Home Top ID ah Edu da - Adhu Dhaan Correct da - Illana giri_office da
     let topId = document.getElementById("topUsername")?.innerText?.trim() || "";
     let raw = topId || window.MY_USERNAME || window.PIXORO_USERNAME || localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "giri_office";
     let user = fixId(raw);
-    let disp = fixId(window.MY_DISPLAY_NAME) || localStorage.getItem("pixoro_display_name") || "";
+    let disp = fixId(window.MY_DISPLAY_NAME) || "";
     let domDisp = document.getElementById("displayName")?.innerText?.trim() || "";
     if(!disp && domDisp && domDisp!==user && domDisp!=='kirik_giri') disp = domDisp;
-    if(!disp || disp==='kirik_giri') disp = "Giri";
-    // ✅ Bio - Summa Vendaam da - Dream Big Dhaan da
-    let bio = localStorage.getItem("pixoro_bio") || window.MY_BIO || document.getElementById("bioText")?.innerText?.trim() || "Dream Big";
-    if(bio==='Summa' || bio===user || bio===disp) bio = "Dream Big";
+    if(!disp) disp = user; // ✅ Name Illana Username Dhaan da - Giri nu Force Illa da
+    let bio = document.getElementById("bioText")?.innerText?.trim() || window.MY_BIO || "";
+    // ✅ Bio Empty na Empty Dhaan da - Dream Big Force Illa da
+    if(bio==='Summa' || bio===user) bio = "";
     let img = document.getElementById("setPfpImg"), letter = document.getElementById("setPfpLetter");
     if(img && photo){ img.src = photo; img.style.display="block"; if(letter) letter.style.display="none"; }
     else if(letter){ letter.innerText = "G"; letter.style.display="grid"; }
@@ -349,6 +402,9 @@ function syncSettingTop(){
     let dispEl = document.getElementById("setDisplayName"); if(dispEl) dispEl.innerText = disp;
     let bioEl = document.getElementById("setBioStyle"); if(bioEl) bioEl.innerText = bio;
     let topName = document.getElementById("topUsername"); if(topName && user) topName.innerText = user;
+    // ✅ Account Key ah Mask Panni Kaamikkanum da - Show Click Panna Dhaan Full Key da
+    let keyEl = document.getElementById('pixoroAccountKey');
+    if(keyEl && keyEl.innerText.includes('••••')===false && keyEl.innerText.startsWith('PIXORO-')===false){ keyEl.innerText = 'PIXORO-••••-••••'; }
     try{ localStorage.setItem("pixoro_username", user); localStorage.setItem("pixoro_user", user); window.MY_USERNAME = user; window.PIXORO_USERNAME = user; }catch(e){}
   }catch(e){}
 }
