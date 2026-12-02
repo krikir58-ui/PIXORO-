@@ -1,20 +1,8 @@
 /* =====================================================
-   PIXORO REELS V1086 - THANI JS FILE da - ALEGU STYLE da
-   1. Icons - 27px + 1.9 da - Gap 18px Keppu da
-   2. Share = Triangle da
-   3. Like Pannum Pothu Heart Nalla Thudikkum da - Slow ah - 1.35 / 380ms da
-   4. PFP + AUDIO - Rendumum Same da - 40px Chinna da
-   5. PFP + AUDIO - Colour Line - 2.2px Kadaiya da - ::before Method da
-   6. PFP + AUDIO - Gap 6px da - Photo 28px da - 111deg da
-   7. AUDIO - Suthum da - PFP Maariye da
-   8. Colour - Namma Pixoro Colour da - 111deg da
-   9. Name - 16px da - REMOVE PANNA KUDATHU da - 1 Time Mattum da - @ Illa da
-   10. Caption la Name Illa da - Caption Mattum da
-   11. 1 Heart Mattum da - 52px Chinnatha da
-   12. Double Click - Unlike Eppovum Aagaadhu da
-   13. Comment - Direct Click da - Work Aagum da
-   14. Top Left - REELS - 15px Innum Chinna da - Full White + Orey Colour da - (.) Illa da
-   15. Top Right - + & Sound - Right Ooram la da - Gap Illa da
+   PIXORO REELS V1166 - THANI JS FILE da - ALEGU STYLE da
+   V1166 FIX - Icons PERUSA da - 27px -> 34px da - Like/Comment/Share/Save/Audio Ellam Perusa da
+   V1166 FIX - Scroll SPEED da - Snap Scroll da - Oru Oru Reels Dhaan Scroll Aagum da
+   V1166 FIX - Active ID Dhaan da - Auth ID Illa da
    ===================================================== */
 (function () {
   "use strict";
@@ -24,6 +12,15 @@
   function getClient() { return typeof window.getSupa === "function" ? window.getSupa() : window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : window.supa || window.supabaseClient || null; }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
   function cleanName(v){ return String(v||"").replace(/^@+/,"").trim(); }
+  function getActiveId(){
+    try{
+      var a = localStorage.getItem('pixoro_active_id') || '';
+      if(a) return a;
+      var b = localStorage.getItem('pixoro_my_id') || '';
+      if(b) return b;
+    }catch(e){}
+    return window.ME_ID || '';
+  }
   function safeURL(v) {
     if(!v) return ""; v = String(v).trim(); if(!v) return "";
     if(v.startsWith("http")) return v;
@@ -41,7 +38,11 @@
     const m = String(p.media_url || "").trim(); if (!m) return false;
     try { const u = new URL(m, location.href); return /\.(mp4|mov|webm|m4v|ogv)$/i.test(u.pathname); } catch (e) { return /\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i.test(m); }
   }
-  function getMyPhoto(){ return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || ""; }
+  function getMyPhoto(){
+    var myId = getActiveId();
+    try{ if(myId){ var p = localStorage.getItem("pixoro_avatar_"+myId) || ""; if(p) return p; } }catch(e){}
+    return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+  }
   function pickAvatar(profile, post){
     return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
            post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
@@ -61,13 +62,54 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1086 - Inject - PFP + AUDIO Same da - 2.2px Kadaiya + Gap 6px + 40px + 111deg da - REELS 15px White da
+  // ✅ V1166 - Icons PERUSA + Scroll SNAP da - Oru Oru Reels Dhaan da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
-    st.textContent = `#reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}.vBar{position:absolute !important;right:10px !important;bottom:90px !important;gap:18px !important;z-index:50 !important;pointer-events:auto !important}.vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:41px !important;gap:3px !important}.vBtn svg{width:27px !important;height:27px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}.vBtn span{font-size:12px !important}.vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}.vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}.vBtn.tildeBtn{width:41px !important;height:27px !important}.vBtn.tildeBtn svg{width:27px !important;height:27px !important;stroke-width:1.9 !important}.vBtn.tildeBtn span{display:none !important}.vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}.vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}.vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}.vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}.audioWrap{margin:0 !important;padding:0 !important;order:10 !important}.audioDiscInBar{width:40px !important;height:40px !important;min-width:40px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}.audioDiscInBar::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}.audioDiscInBar .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}.audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}.centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:82px !important}.reel-pfp-wrap{width:40px !important;height:40px !important;min-width:40px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important}.reel-pfp-wrap::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}.reel-pfp-wrap .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}.reel-pfp-wrap .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}.reel-pfp-wrap > div{border:none !important;outline:none !important;box-shadow:none !important}.reel-username{font-size:16px !important;font-weight:700 !important;color:#fff !important;display:block !important;visibility:visible !important;opacity:1 !important}.reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}.reelsTop{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:90 !important;display:flex !important;justify-content:space-between !important;align-items:center !important;padding:0 4px 0 14px !important;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent) !important;pointer-events:none !important}.topRight{display:flex !important;gap:10px !important;align-items:center !important;pointer-events:auto !important;padding-right:0 !important;margin-right:0 !important}.reelsTitleLeft{font-size:15px !important;font-weight:900 !important;letter-spacing:2px !important;line-height:1 !important;text-transform:uppercase !important;font-style:normal !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 1px 6px rgba(0,0,0,.6) !important;filter:none !important;pointer-events:auto !important;display:block !important;visibility:visible !important}.reelsTitleLeft span{display:none !important}#reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out !important}@keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(0.92)}75%{transform:scale(1.12)}100%{transform:scale(1)}}`;
+    st.textContent = `
+    /* ✅ V1166 - Reels Wrap - Snap Scroll da - Oru Oru Reels Dhaan da - Speed da */
+    #reelWrap{ scroll-snap-type:y mandatory!important; overflow-y:auto!important; height:100dvh!important; scroll-behavior:smooth!important; -webkit-overflow-scrolling:touch!important; overscroll-behavior-y:contain!important; }
+    #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; min-height:100dvh!important; }
+    #reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
+    #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
+    /* ✅ V1166 - vBar Gap Perusa da - 18 -> 22px da */
+    .vBar{position:absolute !important;right:10px !important;bottom:100px !important;gap:22px !important;z-index:50 !important;pointer-events:auto !important}
+    /* ✅ V1166 - Icons PERUSA da - 27 -> 34px da - Btn 41 -> 54px da */
+    .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:54px !important;gap:5px !important}
+    .vBtn svg{width:34px !important;height:34px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
+    .vBtn span{font-size:13px !important;font-weight:700 !important}
+    .vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}
+    .vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}
+    .vBtn.tildeBtn{width:54px !important;height:34px !important}
+    .vBtn.tildeBtn svg{width:34px !important;height:34px !important;stroke-width:1.9 !important}
+    .vBtn.tildeBtn span{display:none !important}
+    .vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}
+    .vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}
+    .vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}
+    .vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}
+    .audioWrap{margin:0 !important;padding:0 !important;order:10 !important}
+    /* ✅ V1166 - Audio PERUSA da - 40 -> 48px da */
+    .audioDiscInBar{width:48px !important;height:48px !important;min-width:48px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
+    .audioDiscInBar::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}
+    .audioDiscInBar .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
+    .audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
+    .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:92px !important}
+    /* ✅ V1166 - PFP PERUSA da - 40 -> 48px da - Audio ku Equal da */
+    .reel-pfp-wrap{width:48px !important;height:48px !important;min-width:48px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important}
+    .reel-pfp-wrap::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}
+    .reel-pfp-wrap .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
+    .reel-pfp-wrap .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
+    .reel-pfp-wrap > div{border:none !important;outline:none !important;box-shadow:none !important}
+    .reel-username{font-size:16px !important;font-weight:700 !important;color:#fff !important;display:block !important;visibility:visible !important;opacity:1 !important}
+    .reel-caption{margin-top:5px !important}.reel-caption b{display:none !important}
+    .reelsTop{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:90 !important;display:flex !important;justify-content:space-between !important;align-items:center !important;padding:0 4px 0 14px !important;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent) !important;pointer-events:none !important}
+    .topRight{display:flex !important;gap:10px !important;align-items:center !important;pointer-events:auto !important;padding-right:0 !important;margin-right:0 !important}
+    .reelsTitleLeft{font-size:15px !important;font-weight:900 !important;letter-spacing:2px !important;line-height:1 !important;text-transform:uppercase !important;font-style:normal !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 1px 6px rgba(0,0,0,.6) !important;filter:none !important;pointer-events:auto !important;display:block !important;visibility:visible !important}
+    .reelsTitleLeft span{display:none !important}
+    #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out !important}
+    @keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(0.92)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+    `;
     document.head.appendChild(st);
   }
-  // ✅ V1086 - Title Illana Auto va Podum da - (.) Illa da
   function ensureReelsTitle(){
     let top = document.querySelector(".reelsTop");
     if(top && !top.querySelector(".reelsTitleLeft")){
@@ -131,7 +173,9 @@
     let supa = getClient(); if(!supa) return;
     let q = []; try{ q = JSON.parse(localStorage.getItem("pixoro_sync_queue")||"[]"); }catch(_){}
     if(!q.length) return;
-    let {data:{session}} = await supa.auth.getSession(); let uid = session?.user?.id; if(!uid) return;
+    let uid = getActiveId();
+    if(!uid){ let {data:{session}} = await supa.auth.getSession(); uid = session?.user?.id; }
+    if(!uid) return;
     let remaining = [];
     for(let item of q){
       try{
@@ -243,8 +287,8 @@
     if (!supa) { wrap.innerHTML = '<div style="color:white;text-align:center;padding-top:40vh">Database not ready</div>'; return; }
     loading = true;
     try {
-      let MY_ID = "";
-      try { const s = await supa.auth.getSession(); MY_ID = s.data?.session?.user?.id || ""; } catch (e) {}
+      let MY_ID = getActiveId();
+      if(!MY_ID){ try { const s = await supa.auth.getSession(); MY_ID = s.data?.session?.user?.id || ""; } catch (e) {} }
       window.MY_ID = MY_ID; window.ME_ID = MY_ID;
       const postResult = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
       if (postResult.error) throw postResult.error;
@@ -291,7 +335,7 @@
       if (MY_ID && profileMap[String(MY_ID)]) {
         window.ME_RAW = cleanName(profileMap[String(MY_ID)].username || window.ME_RAW);
         const myPhoto = pickAvatar(profileMap[String(MY_ID)], {});
-        if(myPhoto){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar", window.MY_PFP); }catch(e){} }
+        if(myPhoto){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar_"+MY_ID, window.MY_PFP); localStorage.setItem("pixoro_avatar", window.MY_PFP); }catch(e){} }
       }
       if (MY_ID && profileMap[MY_ID]?.avatar_url) { window.MY_PFP = profileMap[MY_ID].avatar_url; document.querySelectorAll("#navPfp,.navPfp").forEach(img => { img.src = window.MY_PFP; }); }
       if (reelObserver) { reelObserver.disconnect(); reelObserver = null; }
