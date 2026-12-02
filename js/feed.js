@@ -1,10 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1165 - FULL CORRECT CODE DA
-   V1165 FIX - Active ID Dhaan da - Auth ID Illa da - New ID ku Pona Feed um Maarum da
-   V1165 FIX - Story Circle PERUSA da - 88px da - Chinna Illa da - Feed.css ah Override Pannum da
-   V1165 FIX - Photo Irundha Photo Varum da - Illana First Letter Varum da
-   V1165 FIX - avatar_url / photo_url / avatar / pfp Ella Column um Paakkum da
-   V1165 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
+   PIXORO FEED V1169 - FULL CORRECT CODE DA
+   V1169 FIX - Active ID Dhaan da - Auth ID Illa da - New ID ku Pona Feed um Maarum da
+   V1169 FIX - Story Circle PERUSA da - 88px da - Chinna Illa da - Feed.css ah Override Pannum da
+   V1169 FIX - Photo Irundha Photo Varum da - Illana First Letter Varum da
+   V1169 FIX - avatar_url / photo_url / avatar / pfp Ella Column um Paakkum da
+   V1169 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
    LIKE ONLY IN like.js V93 DA - FEED = RENDER MATTUM DA
    ===================================================== */
 
@@ -20,15 +20,30 @@ function getClient() {
     : window.supa || window.supabaseClient || null;
 }
 
-// ✅ v1165 FIX - Active ID Dhaan da - pixoro_active_id ah First Paakku da
+// ✅ v1169 CORRECT ADD - Active ID Dhaan da - Auth ID ah Thodadha da
 function getActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || '';
     if(a) return a;
-    var b = localStorage.getItem('pixoro_my_id') || '';
-    if(b) return b;
+    // ✅ CORRECT ADD - pixoro_my_id ah Delete Panniten da - Adhu Auth ID da - Thappu da
+    var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]');
+    if(owned.length) return String(owned[0]);
+    var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
+    if(saved.length) return String(saved[0].id);
   }catch(e){}
   return window.ME_ID || '';
+}
+
+// ✅ v1169 CORRECT ADD - Sontha ID ya nu Check Pannu da - Owned List la Paaru da
+function isMyOwnProfile(ownerId){
+  try{
+    var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]');
+    if(owned.map(String).includes(String(ownerId))) return true;
+    var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
+    if(saved.some(x=>String(x.id)===String(ownerId))) return true;
+    if(window.MY_OWNED_PROFILES && window.MY_OWNED_PROFILES.some(p=>String(p.id)===String(ownerId))) return true;
+  }catch(e){}
+  return String(ownerId)===String(getActiveId());
 }
 
 function esc(v) {
@@ -89,8 +104,7 @@ function getAvatar(owner, profile, post, myId) {
   return safeURL(pickAvatar(profile, post));
 }
 
-// ✅ v1165 FIX - Story Circle PERUSA da - 88px da - Chinna Illa da
-// ✅ Core la 40px nu Irukku - Adha Override Panna - Idhu Aprom Load Aaganum da - !important da
+// ✅ v1169 FIX - Story Circle PERUSA da - 88px da
 (function(){
   if(document.getElementById('pixoro-story-big')) return;
   var css = `
@@ -100,11 +114,9 @@ function getAvatar(owner, profile, post, myId) {
   .story-ring .pfpInner, .storyCircle .pfpInner, .myStoryCircle .pfpInner, .story-item .pfpInner{ inset:5px!important; }
   .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; }
   .story-item span, .storyName, .story-username{ font-size:12px!important; color:#fff!important; display:block!important; margin-top:6px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
-  /* ✅ Post oda PFP - Chinna Dhaan da - Adha Thodadha da - 40px Dhaan da */
   .post .pfpRing, article .pfpRing{ width:40px!important; height:40px!important; min-width:40px!important; }
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
-  // ✅ Inline Style la 64px nu Irundha - Adhayum Perusa Maathu da
   function makeBig(){
     document.querySelectorAll('.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){
       el.style.setProperty('width','88px','important');
@@ -157,11 +169,17 @@ async function loadPixoroFeed() {
   }
   loading = true;
   try {
-    // ✅ v1165 FIX - Active ID Dhaan da - Auth ah Thodadha da
+    // ✅ v1169 FIX - Active ID Dhaan da - Auth ah Thodadha da
     let myId = getActiveId();
     if(!myId){
       const auth = await supa.auth.getSession();
-      myId = auth.data?.session?.user?.id || "";
+      // ✅ CORRECT ADD - Auth ID ah Active ah Vaikaadha da - Owned la Irundhu Eduthuko da
+      let authId = auth.data?.session?.user?.id || "";
+      if(authId){
+        let ownedRes = await supa.from("profiles").select("*").eq("owner_id", authId).limit(1).single();
+        if(ownedRes.data){ myId = ownedRes.data.id; localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }
+        else myId = authId;
+      }
     }
     if (myId) { window.ME_ID = myId; await pixoroSyncMyAvatar(myId); }
 
@@ -247,20 +265,21 @@ async function loadPixoroFeed() {
       const isVideo = /\.(mp4|mov|webm|m4v)(?:[?#].*)?$/i.test(String(originalMedia)) || ["video", "reel"].includes(String(post.media_type || "").toLowerCase());
       const likes = Number(post.likes_count) || 0;
       const comments = Number(post.comments_count) || 0;
-      const isMine = myId && myId === owner;
+      // ✅ v1169 CORRECT ADD - Sontha ID ku Follow Vara Koodadhu da - Owned List la Paaru da
+      const isMine = isMyOwnProfile(owner);
       const time = post.created_at ? new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
 
       return `
       <article class="post" data-post-id="${esc(id)}" data-id="${esc(id)}" data-owner="${esc(owner)}" style="background:#000;border-bottom:1px solid #222;padding-bottom:12px;margin-bottom:8px">
         <div style="display:flex;align-items:center;gap:10px;padding:12px">
-          <div class="pfpRing" data-profile-owner="${esc(owner)}" style="cursor:pointer">
+          <div class="pfpRing" data-profile-owner="${esc(owner)}" data-profile-username="${esc(username)}" style="cursor:pointer">
             <div class="pfpInner">
               <span class="feedPfpLetter">${letter}</span>
               ${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.remove()">` : ``}
             </div>
           </div>
           <div style="flex:1;min-width:0">
-            <b style="color:#fff;cursor:pointer" data-profile-owner="${esc(owner)}">${esc(username)}</b>
+            <b style="color:#fff;cursor:pointer" data-profile-owner="${esc(owner)}" data-profile-username="${esc(username)}">${esc(username)}</b>
             <div style="color:#888;font-size:11px">${esc(time)}</div>
           </div>
           ${isMine ? "" : `<button class="followBtnPost" data-action="follow" data-follow-user="${esc(username)}">Follow</button>`}
@@ -302,8 +321,13 @@ async function loadPixoroFeed() {
       });
     });
 
+    // ✅ v1169 CORRECT ADD - Profile Click - ?user= Username la Poo da
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
-      el.addEventListener("click", () => { location.href = "./profile.html?u=" + encodeURIComponent(el.dataset.profileOwner); });
+      el.addEventListener("click", () => {
+        const uname = el.dataset.profileUsername || '';
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1169";
+        else location.href = "./profile.html?u=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1169";
+      });
     });
 
     if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
