@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1135 - LOGIN LOOP FIX - LOCAL ID SUPPORT da =====
+// ===== PIXORO PROFILE - v1139 - LOGIN LOOP FIX - LOCAL ID SUPPORT da =====
 function pixoroProfileGetSupa(){
   try{
     if(typeof window.__pixoroRealGetSupa==='function'){ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }
@@ -30,6 +30,116 @@ function letterFor(uname){let l=(cleanUser(uname||'P').charAt(0).toUpperCase()||
 function getPfpFrom(p){if(!p)return '';if(String(p.id)===String(ME_ID)&&window.MY_PFP)return window.MY_PFP;if(p.avatar_url||p.profile_pic||p.photo_url)return p.avatar_url||p.profile_pic||p.photo_url;return '';}
 function pfpErr(el,uname){if(el.dataset.errDone)return;el.dataset.errDone='1';el.onerror=null;el.style.display='none';let letterEl=el.parentElement?.querySelector('.avaLetterHome, .pfpLetter');if(letterEl)letterEl.style.display='grid';}
 window.pfpErr=pfpErr;
+
+// ✅ v1139 - PIXORO SWITCHER - profile.js la Ye Irukku da - profile.html Thoda Venaam da
+function pixoroGetAccounts(){
+  try{
+    var list=JSON.parse(localStorage.getItem('pixoro_accounts')||'[]');
+    var curId=localStorage.getItem('pixoro_my_id')||ME_ID||'';
+    var curUser=fixId1128(localStorage.getItem('pixoro_username')||localStorage.getItem('pixoro_user')||ME_RAW||'giri_office');
+    if(curId && !list.find(x=>String(x.id)===String(curId))){
+      list.unshift({id:curId,username:curUser,avatar:localStorage.getItem('pixoro_avatar')||''});
+      localStorage.setItem('pixoro_accounts',JSON.stringify(list));
+    }
+    var seen={}; list=list.filter(a=>{ if(seen[a.username]) return false; seen[a.username]=1; return true; });
+    localStorage.setItem('pixoro_accounts',JSON.stringify(list));
+    return list;
+  }catch(e){ return []; }
+}
+window.pixoroGetAccounts=pixoroGetAccounts;
+function pixoroEnsureAccountSheets(){
+  if(!document.getElementById('pixoroAccountSheet')){
+    var d=document.createElement('div'); d.id='pixoroAccountSheet';
+    d.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:flex-end;justify-content:center';
+    d.onclick=function(e){ if(e.target===d) pixoroToggleAccountSwitcher(true); };
+    d.innerHTML='<div style="background:#1a1a1a;width:100%;max-width:450px;margin:0 auto;border-radius:20px 20px 0 0;padding:10px 0 20px;max-height:75vh;overflow-y:auto"><div style="width:40px;height:4px;background:#444;border-radius:10px;margin:6px auto 12px"></div><div id="pixoroAccountList"></div><div onclick="pixoroAddPixoro()" style="display:flex;gap:12px;align-items:center;padding:12px 16px;cursor:pointer"><span style="width:40px;height:40px;border-radius:50%;background:#222;display:grid;place-items:center;font-size:22px;color:#fff">+</span><b style="color:#fff;font-size:15px">Add Pixoro</b></div><div style="padding:12px 16px;text-align:center;color:#888;font-size:12px;border-top:1px solid #222;margin-top:6px">Go to Pixoro Account settings</div></div>';
+    document.body.appendChild(d);
+  }
+  if(!document.getElementById('pixoroAddSheet')){
+    var d2=document.createElement('div'); d2.id='pixoroAddSheet';
+    d2.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;align-items:flex-end;justify-content:center';
+    d2.onclick=function(e){ if(e.target===d2) d2.style.display='none'; };
+    d2.innerHTML='<div style="background:#1a1a1a;width:100%;max-width:450px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px"><div style="width:40px;height:4px;background:#444;border-radius:10px;margin:0 auto 14px"></div><div style="text-align:center;font-weight:800;font-size:16px;margin-bottom:14px">Add Pixoro</div><button onclick="pixoroLoginExisting()" style="width:100%;padding:13px;border:0;border-radius:25px;background:#0095F6;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Log in</button><div onclick="pixoroCreateNewAccount()" style="text-align:center;padding:14px;font-weight:700;cursor:pointer;color:#fff">Create new Pixoro</div></div>';
+    document.body.appendChild(d2);
+  }
+}
+function pixoroUpdateTopName(){
+  var t=document.getElementById('topUsername'); if(!t) return;
+  var name=fixId1128(localStorage.getItem('pixoro_username')||ME_RAW||'giri_office');
+  t.style.cursor='pointer';
+  t.innerHTML='<span id="pixoroTopName">'+name+'</span> <svg id="pixoroTopArrow" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;vertical-align:middle;display:inline-block;transition:.2s"><path d="M6 9l6 6 6-6"/></svg>';
+  t.onclick=function(){ pixoroToggleAccountSwitcher(); };
+}
+window.pixoroUpdateTopName=pixoroUpdateTopName;
+function pixoroToggleAccountSwitcher(forceClose){
+  pixoroEnsureAccountSheets();
+  var s=document.getElementById('pixoroAccountSheet'); if(!s) return;
+  var arrow=document.getElementById('pixoroTopArrow');
+  var isOpen=s.style.display==='flex';
+  if(forceClose || isOpen){ s.style.display='none'; if(arrow) arrow.style.transform='rotate(0deg)'; return; }
+  var list=pixoroGetAccounts();
+  var curId=localStorage.getItem('pixoro_my_id')||ME_ID||'';
+  var html=list.map(function(a){
+    var isCur=String(a.id)===String(curId);
+    var letter=(a.username||'P').charAt(0).toUpperCase();
+    var pfp=a.avatar ? '<img src="'+a.avatar+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover">' : '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);display:grid;place-items:center;color:#fff;font-weight:900">'+letter+'</div>';
+    var tick=isCur ? '<span style="color:#0095F6;font-size:20px">✓</span>' : '<span style="color:#888;font-size:12px">• 1 notification</span>';
+    return '<div onclick="pixoroSwitchAccount(\''+a.id+'\')" style="display:flex;gap:12px;align-items:center;padding:10px 16px;cursor:pointer">'+pfp+'<div style="flex:1"><b style="color:#fff;font-size:15px;display:block">'+a.username+'</b></div>'+tick+'</div>';
+  }).join('');
+  document.getElementById('pixoroAccountList').innerHTML=html||'<div style="color:#888;text-align:center;padding:14px">No accounts yet</div>';
+  s.style.display='flex';
+  if(arrow) arrow.style.transform='rotate(180deg)';
+}
+window.pixoroToggleAccountSwitcher=pixoroToggleAccountSwitcher;
+function pixoroSwitchAccount(id){
+  try{
+    var list=pixoroGetAccounts();
+    var a=list.find(x=>String(x.id)===String(id)); if(!a) return;
+    localStorage.setItem('pixoro_my_id',a.id);
+    localStorage.setItem('pixoro_username',a.username);
+    localStorage.setItem('pixoro_user',a.username);
+    if(a.avatar) localStorage.setItem('pixoro_avatar',a.avatar); else localStorage.removeItem('pixoro_avatar');
+  }catch(e){}
+  location.href='profile.html?v=1139';
+}
+window.pixoroSwitchAccount=pixoroSwitchAccount;
+function pixoroAddPixoro(){
+  pixoroEnsureAccountSheets();
+  var sh=document.getElementById('pixoroAccountSheet'); if(sh) sh.style.display='none';
+  var s=document.getElementById('pixoroAddSheet'); if(s) s.style.display='flex';
+}
+window.pixoroAddPixoro=pixoroAddPixoro;
+function pixoroLoginExisting(){
+  var s=document.getElementById('pixoroAddSheet'); if(s) s.style.display='none';
+  var name=prompt('Login Panna Username Enna da?'); if(!name) return;
+  name=fixId1128(name);
+  var list=pixoroGetAccounts();
+  var found=list.find(x=>x.username===name);
+  if(found){ pixoroSwitchAccount(found.id); return; }
+  alert('Indha ID List la Illa da - Create New Pannidu da');
+}
+window.pixoroLoginExisting=pixoroLoginExisting;
+function pixoroCreateNewAccount(){
+  var name=prompt('Pudhu Username Enna da?'); if(!name) return;
+  name=fixId1128(name); if(!name){ alert('Username Kuduthu da'); return; }
+  var list=pixoroGetAccounts();
+  var already=list.find(x=>x.username===name);
+  if(already){ alert('Indha ID Already Irukku da - Adhukku Switch Aaguren da'); pixoroSwitchAccount(already.id); return; }
+  var newId='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+  list.push({id:newId,username:name,avatar:''});
+  localStorage.setItem('pixoro_accounts',JSON.stringify(list));
+  localStorage.setItem('pixoro_my_id',newId);
+  localStorage.setItem('pixoro_username',name);
+  localStorage.setItem('pixoro_user',name);
+  localStorage.removeItem('pixoro_avatar');
+  var s1=document.getElementById('pixoroAddSheet'); if(s1) s1.style.display='none';
+  var s2=document.getElementById('pixoroAccountSheet'); if(s2) s2.style.display='none';
+  alert('Pudhu ID Create Aayiduchu da: '+name+' 🔥 - Ippo Top la Thottu Paaru da - List la Irukkum da');
+  location.href='profile.html?v=1139';
+}
+window.pixoroCreateNewAccount=pixoroCreateNewAccount;
+window.pixoroAddAccount=pixoroAddPixoro;
+
 function pixoroForceBigPfp(){
   let b=document.querySelector('.pfpBig');if(!b)return;
   b.classList.remove('pixoro-ring','big');
@@ -101,58 +211,30 @@ async function init(){
     for(let i=0;i<15;i++){if(pixoroProfileGetSupa())break;await new Promise(r=>setTimeout(r,200));}
     let supa=pixoroProfileGetSupa();
     if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}
-
-    // ✅ v1135 FIX - Local ID Dhaan Boss da - Session Illa na Kooda Login ku Poga Koodadhu da
     let localId=''; let localUser='';
     try{ localId=localStorage.getItem('pixoro_my_id')||''; localUser=localStorage.getItem('pixoro_username')||localStorage.getItem('pixoro_user')||''; }catch(e){}
     localUser=fixId1128(localUser);
-
     let session=null;
     try{ let sRes=await supa.auth.getSession(); session=sRes.data.session; }catch(e){}
     if(!session){ await new Promise(r=>setTimeout(r,800)); try{ let s2=await supa.auth.getSession(); session=s2.data.session; }catch(e){} }
-
-    // ✅ v1135 FIX - Session Illa + Local ID Illa na Mattum Dhaan Login ku Poo da
-    if(!session && !localId){
-      location.href='login.html'; return;
-    }
-    // ✅ v1135 FIX - Local ID Irundha - Adhu Dhaan ME_ID da - Session ID Illa da
+    if(!session && !localId){ location.href='login.html'; return; }
     let effectiveId = localId || (session ? session.user.id : '');
     let effectiveEmail = session ? (session.user.email||'') : (localUser+'@pixoro.local');
-
     let myProfile=null;
     try{
-      if(effectiveId){
-        let r=await supa.from('profiles').select('*').eq('id',effectiveId).maybeSingle();
-        if(r.data) myProfile=r.data;
-      }
-      if(!myProfile && localUser){
-        let r2=await supa.from('profiles').select('*').eq('username',localUser).maybeSingle();
-        if(r2.data) myProfile=r2.data;
-      }
-      if(!myProfile && session){
-        let r3=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
-        if(r3.data) myProfile=r3.data;
-      }
+      if(effectiveId){ let r=await supa.from('profiles').select('*').eq('id',effectiveId).maybeSingle(); if(r.data) myProfile=r.data; }
+      if(!myProfile && localUser){ let r2=await supa.from('profiles').select('*').eq('username',localUser).maybeSingle(); if(r2.data) myProfile=r2.data; }
+      if(!myProfile && session){ let r3=await supa.from('profiles').select('*').eq('id',session.user.id).maybeSingle(); if(r3.data) myProfile=r3.data; }
     }catch(e){}
-
-    // ✅ v1135 FIX - Supabase la Profile Illa na - Local la Irundhu Kaamichidu da - Insert Panna Koodadhu da (Fake Session la Insert Fail Aagum da)
     if(!myProfile){
-      if(localId && localUser){
-        myProfile={id:localId,username:localUser,avatar_url:localStorage.getItem('pixoro_avatar')||'',bio:'',display_name:localUser};
-      } else if(session){
-        let defName=fixId1128(session.user.email.split('@')[0]);
-        try{
-          let {data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:'',bio:''}).select('*').single();
-          myProfile=created||{id:session.user.id,username:defName,avatar_url:'',bio:''};
-        }catch(e){ myProfile={id:session.user.id,username:defName,avatar_url:'',bio:''}; }
-      } else {
-        document.getElementById('topUsername').innerText='User Not Found'; return;
-      }
+      if(localId && localUser){ myProfile={id:localId,username:localUser,avatar_url:localStorage.getItem('pixoro_avatar')||'',bio:'',display_name:localUser}; }
+      else if(session){ let defName=fixId1128(session.user.email.split('@')[0]); try{ let {data:created}=await supa.from('profiles').insert({id:session.user.id,username:defName,avatar_url:'',bio:''}).select('*').single(); myProfile=created||{id:session.user.id,username:defName,avatar_url:'',bio:''}; }catch(e){ myProfile={id:session.user.id,username:defName,avatar_url:'',bio:''}; } }
+      else { document.getElementById('topUsername').innerText='User Not Found'; return; }
     }
-
     ME_RAW=fixId1128(myProfile.username||effectiveEmail.split('@')[0]||localUser);
     ME_ID=myProfile.id||effectiveId;
     window.ME_ID=ME_ID; window.ME_RAW=ME_RAW;
+    try{ pixoroGetAccounts(); pixoroUpdateTopName(); pixoroEnsureAccountSheets(); }catch(e){}
     let _myP=String(myProfile.avatar_url||myProfile.profile_pic||myProfile.photo_url||'').trim();
     if(!_myP){ try{ _myP=localStorage.getItem('pixoro_avatar')||''; }catch(e){} }
     window.MY_PFP=_myP; window.ME_PFP=_myP;
@@ -165,7 +247,7 @@ async function init(){
     VIEW_PROFILE=vp;VIEW_USER=fixId1128(vp.username);window.VIEW_PROFILE=VIEW_PROFILE;window.VIEW_USER=VIEW_USER;
     let isMine=String(VIEW_PROFILE.id)===String(ME_ID);
     let t=document.getElementById('tabSaved');if(t)t.style.display='block';
-    document.getElementById('topUsername').innerText = isMine ? fixId1128(VIEW_PROFILE.username) : fixId1128(VIEW_PROFILE.username);
+    try{ pixoroUpdateTopName(); }catch(e){ document.getElementById('topUsername').innerText=fixId1128(VIEW_PROFILE.username); }
     let dn=document.getElementById('displayName'); if(dn) dn.innerText = VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||fixId1128(VIEW_PROFILE.username);
     let bioEl=document.getElementById('bioText'); if(bioEl) bioEl.innerText = String(VIEW_PROFILE.bio||'');
     let linkEl=document.getElementById('linkText'); if(linkEl) linkEl.innerText = VIEW_PROFILE.link||VIEW_PROFILE.website||'';
@@ -173,7 +255,6 @@ async function init(){
     let pfpEl=document.getElementById('pfpImg');if(pfpEl){pfpEl.dataset.errDone='';let _pfp=getPfpFrom(VIEW_PROFILE);let _l=pfpEl.parentElement?.querySelector('.avaLetterHome, .pfpLetter');if(_l)_l.innerText=letterFor(VIEW_USER);if(_pfp){pfpEl.src=_pfp;pfpEl.style.display='block';if(_l)_l.style.display='none';}else{pfpEl.style.display='none';if(_l)_l.style.display='grid';}pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER);}pixoroForceBigPfp();
     let _ep=document.getElementById('editPfpPreview');if(_ep){let _epP=getPfpFrom(VIEW_PROFILE);if(_epP)_ep.src=_epP;}
     let navEl=document.getElementById('navPfp');if(navEl){navEl.dataset.errDone='';let _navP=getPfpFrom(myProfile);if(_navP){navEl.src=_navP;navEl.style.display='block';}navEl.onerror=()=>pfpErr(navEl,ME_RAW);}
-    // ✅ v1135 FIX - [STRIPPED] Crash ah Fix Panniten da - Ella Variable ah Declare Panniten da
     let myFollowsRes={data:[]},viewFollowersRes={data:[]},viewFollowingRes={data:[]},allP2Res={data:[]},blRes={data:[]},blMeRes={data:[]},postsRes={data:[]},postsByNameRes={data:[]},reelsRes={data:[]},reelsByNameRes={data:[]};
     try{myFollowsRes=await supa.from('follows').select('follower_id,following_id,status').eq('follower_id',ME_ID).eq('status','accepted');}catch(e){}
     try{viewFollowersRes=await supa.from('follows').select('id').eq('following_id',VIEW_PROFILE.id).eq('status','accepted');}catch(e){}
@@ -261,7 +342,7 @@ function openSettings(){
     if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); return; }
     if(window.__settingsLoading) return;
     window.__settingsLoading = true;
-    fetch('settings.html?v=1135').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
+    fetch('settings.html?v=1139').then(function(r){ if(!r.ok) throw new Error('404'); return r.text(); }).then(function(html){
       let h = document.getElementById('settingsHolder');
       if(h && html.indexOf('setSheet')!==-1) h.innerHTML = html;
       window.__settingsLoading = false;
