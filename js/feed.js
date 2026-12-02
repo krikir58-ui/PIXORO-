@@ -1,10 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1049 - FULL CORRECT CODE DA
-   V1049 FIX - Photo Irundha Photo Varum da - Illana First Letter Varum da
-   V1049 FIX - Letter Eppovum Keela Irukkum da - Photo Fail Aana Broken Icon Illa da
-   V1049 FIX - avatar_url / photo_url / avatar / pfp Ella Column um Paakkum da
-   V1049 FIX - Story Circle 88px - Feed.css V1054 Thaan Boss da
-   V1049 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
+   PIXORO FEED V1165 - FULL CORRECT CODE DA
+   V1165 FIX - Active ID Dhaan da - Auth ID Illa da - New ID ku Pona Feed um Maarum da
+   V1165 FIX - Story Circle PERUSA da - 88px da - Chinna Illa da - Feed.css ah Override Pannum da
+   V1165 FIX - Photo Irundha Photo Varum da - Illana First Letter Varum da
+   V1165 FIX - avatar_url / photo_url / avatar / pfp Ella Column um Paakkum da
+   V1165 FIX - Like/Comment/Share Gap 18px da - Like Size 28px Equal da
    LIKE ONLY IN like.js V93 DA - FEED = RENDER MATTUM DA
    ===================================================== */
 
@@ -18,6 +18,17 @@ function getClient() {
   return typeof window.getSupa === "function"
     ? window.getSupa()
     : window.supa || window.supabaseClient || null;
+}
+
+// ✅ v1165 FIX - Active ID Dhaan da - pixoro_active_id ah First Paakku da
+function getActiveId(){
+  try{
+    var a = localStorage.getItem('pixoro_active_id') || '';
+    if(a) return a;
+    var b = localStorage.getItem('pixoro_my_id') || '';
+    if(b) return b;
+  }catch(e){}
+  return window.ME_ID || '';
 }
 
 function esc(v) {
@@ -38,7 +49,6 @@ function safeURL(v) {
   if(!v) return "";
   v = String(v).trim();
   if(!v) return "";
-  // V1049 - Supabase Storage la Short Path ah Irundha Full URL aakku da
   if(v.startsWith("http")) return v;
   if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/")){
     try{
@@ -54,13 +64,19 @@ function safeURL(v) {
 }
 
 function getMyPhoto() {
+  var myId = getActiveId();
+  try{
+    if(myId){
+      var p = localStorage.getItem("pixoro_avatar_"+myId) || "";
+      if(p) return p;
+    }
+  }catch(e){}
   return window.MY_PFP ||
     localStorage.getItem("pixoro_avatar") ||
     localStorage.getItem("pixoro_pfp") ||
     localStorage.getItem("my_avatar") || "";
 }
 
-// V1049 - Ella Avatar Column um Paakku da - Onnu Miss Aana Kooda Photo Varum da
 function pickAvatar(profile, post){
   return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
          post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
@@ -73,7 +89,32 @@ function getAvatar(owner, profile, post, myId) {
   return safeURL(pickAvatar(profile, post));
 }
 
-/* V1049 - CSS Illa da - Ella CSS um Feed.css V1054 la Thaan da - JS la CSS Podadha da */
+// ✅ v1165 FIX - Story Circle PERUSA da - 88px da - Chinna Illa da
+// ✅ Core la 40px nu Irukku - Adha Override Panna - Idhu Aprom Load Aaganum da - !important da
+(function(){
+  if(document.getElementById('pixoro-story-big')) return;
+  var css = `
+  .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:12px!important; overflow-x:auto!important; padding:10px 12px!important; }
+  .story-item, .storyItem, .story{ width:96px!important; min-width:96px!important; flex-shrink:0!important; text-align:center!important; }
+  .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring{ width:88px!important; height:88px!important; min-width:88px!important; }
+  .story-ring .pfpInner, .storyCircle .pfpInner, .myStoryCircle .pfpInner, .story-item .pfpInner{ inset:5px!important; }
+  .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; }
+  .story-item span, .storyName, .story-username{ font-size:12px!important; color:#fff!important; display:block!important; margin-top:6px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
+  /* ✅ Post oda PFP - Chinna Dhaan da - Adha Thodadha da - 40px Dhaan da */
+  .post .pfpRing, article .pfpRing{ width:40px!important; height:40px!important; min-width:40px!important; }
+  `;
+  var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
+  // ✅ Inline Style la 64px nu Irundha - Adhayum Perusa Maathu da
+  function makeBig(){
+    document.querySelectorAll('.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){
+      el.style.setProperty('width','88px','important');
+      el.style.setProperty('height','88px','important');
+      el.style.setProperty('min-width','88px','important');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', makeBig);
+  setInterval(makeBig, 1500);
+})();
 
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient();
@@ -84,7 +125,7 @@ async function pixoroSyncMyAvatar(myId) {
     const photo = pickAvatar(data, {}) || getMyPhoto();
     if (!photo) return;
     window.MY_PFP = photo;
-    try { localStorage.setItem("pixoro_avatar", photo); } catch (e) {}
+    try { localStorage.setItem("pixoro_avatar_"+myId, photo); localStorage.setItem("pixoro_avatar", photo); } catch (e) {}
     document.querySelectorAll(".myPfp,#navPfp,#myStoryImg").forEach(img => {
       if (img.tagName === "IMG") { img.src = photo; img.style.display = "block"; }
     });
@@ -116,9 +157,12 @@ async function loadPixoroFeed() {
   }
   loading = true;
   try {
-    let myId = "";
-    const auth = await supa.auth.getSession();
-    myId = auth.data?.session?.user?.id || "";
+    // ✅ v1165 FIX - Active ID Dhaan da - Auth ah Thodadha da
+    let myId = getActiveId();
+    if(!myId){
+      const auth = await supa.auth.getSession();
+      myId = auth.data?.session?.user?.id || "";
+    }
     if (myId) { window.ME_ID = myId; await pixoroSyncMyAvatar(myId); }
 
     const result = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(100);
@@ -175,7 +219,6 @@ async function loadPixoroFeed() {
     const userIds = [...new Set(clean.map(p => p.user_id).filter(Boolean))];
     const profileMap = {};
     if (userIds.length) {
-      // V1049 - select("*") da - avatar_url Mattum Illa da - Ella Column um Varum da
       const profiles = await supa.from("profiles").select("*").in("id", userIds);
       if (!profiles.error) (profiles.data || []).forEach(profile => { profileMap[String(profile.id)] = profile; });
     }
@@ -185,7 +228,7 @@ async function loadPixoroFeed() {
       const myPhoto = pickAvatar(profileMap[String(myId)], {});
       if (myPhoto) {
         window.MY_PFP = myPhoto;
-        try { localStorage.setItem("pixoro_avatar", window.MY_PFP); } catch (e) {}
+        try { localStorage.setItem("pixoro_avatar_"+myId, window.MY_PFP); localStorage.setItem("pixoro_avatar", window.MY_PFP); } catch (e) {}
       }
     }
 
