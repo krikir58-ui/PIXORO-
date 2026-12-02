@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="style.css?v=1143">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1143">
-<link rel="stylesheet" href="css/profile-edit.css?v=1143">
-<link rel="stylesheet" href="css/settings.css?v=1143">
-<link rel="stylesheet" href="css/profile.css?v=1143">
+<link rel="stylesheet" href="style.css?v=1145">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1145">
+<link rel="stylesheet" href="css/profile-edit.css?v=1145">
+<link rel="stylesheet" href="css/settings.css?v=1145">
+<link rel="stylesheet" href="css/profile.css?v=1145">
 <style>
 .setSec{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#666;margin:14px 0 6px}
 .setRow{display:flex;align-items:center;justify-content:space-between;padding:11px 10px;background:#131313;border:1px solid #262626;border-radius:12px;margin-bottom:6px;cursor:pointer}
@@ -15,42 +15,17 @@
 .inRow b{font-size:13px}.inRow small{font-size:11px;color:#888;display:block}
 </style>
 <script>
+// ✅ v1145 - FAKE SESSION DELETE da - Real Session Mattum Dhaan da
 (function(){
   try{
-    var lid = localStorage.getItem('pixoro_my_id');
     var luser = localStorage.getItem('pixoro_username') || localStorage.getItem('pixoro_user') || '';
-    if(!luser || luser==='kirik_giri' || luser==='kirikgiri' || luser===''){ localStorage.setItem('pixoro_username','giri_office'); localStorage.setItem('pixoro_user','giri_office'); luser='giri_office'; }
-    if(!lid){ lid='00000000-0000-4000-8000-000000000001'; try{localStorage.setItem('pixoro_my_id',lid);}catch(e){} }
-    window.PIXORO_NO_LOGIN_REDIRECT=true;
-    window.__pixoroNoAuthRedirect=true;
-    var _t=setInterval(function(){
-      try{
-        var s=window.supa||window.__pixoroSupa;
-        if(s && s.auth && !s.auth.__pixoroPatched){
-          s.auth.__pixoroPatched=true;
-          var _oS=s.auth.getSession.bind(s.auth);
-          s.auth.getSession=async function(){
-            var r=await _oS();
-            if(r.data && r.data.session) return r;
-            return {data:{session:{user:{id:localStorage.getItem('pixoro_my_id'),email:(localStorage.getItem('pixoro_username')||'giri_office')+'@pixoro.local'}}},error:null};
-          };
-          var _oU=s.auth.getUser.bind(s.auth);
-          s.auth.getUser=async function(){
-            var r2=await _oU();
-            if(r2.data && r2.data.user) return r2;
-            return {data:{user:{id:localStorage.getItem('pixoro_my_id'),email:(localStorage.getItem('pixoro_username')||'giri_office')+'@pixoro.local'}},error:null};
-          };
-          clearInterval(_t);
-        }
-      }catch(e){}
-    },200);
-    setInterval(function(){
-      if(location.pathname.includes('login.html')){
-        if(sessionStorage.getItem('pixoro_want_login')!=='1'){
-          location.href='profile.html?v=1143';
-        }
-      }
-    },800);
+    if(!luser || luser==='kirik_giri' || luser==='kirikgiri' || luser===''){ localStorage.setItem('pixoro_username','giri_office'); localStorage.setItem('pixoro_user','giri_office'); }
+    // ✅ Fake ID Irundha - Odane Delete Pannidu da - Idhu Dhaan 0 Posts ku Kaaranam da
+    var lid = localStorage.getItem('pixoro_my_id');
+    if(lid==='00000000-0000-4000-8000-000000000001' || (lid||'').startsWith('00000000')){
+      localStorage.removeItem('pixoro_my_id');
+    }
+    // ✅ Fake Session Patch Illa da - Real Supabase Session Dhaan Use Aagum da
   }catch(e){}
 })();
 </script>
@@ -108,7 +83,7 @@ try{localStorage.removeItem("pixoro_bio");localStorage.removeItem("pixoro_displa
 <div class="setRow" onclick="openSubSheet('s5')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Chat & Messages</b><small>Seen • Online</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="openSubSheet('s6')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><div><b>Advanced</b><small>Hidden Words • Spam</small></div></div><span style="color:#666">›</span></div>
 <div class="setSec">HELP</div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1143 • Pixoro</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1145 • Pixoro</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" style="stroke:#FF5252"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin:10px 0">Back</button>
 </div></div>
@@ -158,7 +133,7 @@ try{localStorage.removeItem("pixoro_bio");localStorage.removeItem("pixoro_displa
 <div class="inRow"><div><b>Screenshot Privacy</b><small>Screenshot block</small><span class="pixHint" style="display:block;font-size:11px;color:#888;margin-top:3px"></span></div><label class="pixSwitch"><input type="checkbox" data-skey="screenshot" onchange="toggleMiniSwitch(this,'screenshot')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Blocked Accounts</b></div><div style="margin-top:12px;font-size:12px;color:#888">Blocked list - Unblock panna mudiyum</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1143<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1145<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox"><b class="editTitle">Edit Profile</b>
 <div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="document.getElementById('pfpInput').click()" class="changePhotoBtn">Change Photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
@@ -173,9 +148,9 @@ try{localStorage.removeItem("pixoro_bio");localStorage.removeItem("pixoro_displa
 <a href="./profile.html" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1143"></script>
+<script src="js/supabase.js?v=1145"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1143"></script><script src="js/avatar.js?v=1143"></script><script src="js/profile-sync.js?v=1143"></script><script src="js/profile.js?v=1143"></script><script src="js/profile-settings.js?v=1143"></script><script src="js/profile-edit.js?v=1143"></script>
+<script src="js/pixoro-core.js?v=1145"></script><script src="js/avatar.js?v=1145"></script><script src="js/profile-sync.js?v=1145"></script><script src="js/profile.js?v=1145"></script><script src="js/profile-settings.js?v=1145"></script><script src="js/profile-edit.js?v=1145"></script>
 <script>(function(){try{var p=window.MY_PFP||localStorage.getItem("pixoro_avatar")||"";if(!p)return;var nav=document.getElementById("navPfp");if(nav){nav.src=p;nav.style.display="block";}}catch(e){}})();</script>
 <script>
 window.openSettings=function(){try{var s=document.getElementById('setSheet');if(s){s.style.display='flex';if(typeof window.syncSettingTop==='function')window.syncSettingTop();if(typeof window.updatePrivacyUI==='function')window.updatePrivacyUI();if(typeof window.loadAllSwitches==='function')window.loadAllSwitches();if(typeof window.paintAllowBoxes==='function')window.paintAllowBoxes();if(typeof window.paintSegBoxes==='function')window.paintSegBoxes();if(typeof window.updateSettingHints==='function')window.updateSettingHints();if(typeof window.autoFixSettingUI==='function')window.autoFixSettingUI();if(typeof window.pixoroSaveCurrentAccount==='function')window.pixoroSaveCurrentAccount();return;}}catch(e){}};
@@ -183,7 +158,7 @@ window.pixoroAddAccount=function(){try{if(typeof window.pixoroSaveCurrentAccount
 window.pixoroCreateNewAccount=function(){try{if(typeof window.pixoroSaveCurrentAccount==='function')window.pixoroSaveCurrentAccount();}catch(e){}location.href='add-account.html';};
 </script>
 <script>
-/* ✅ v1143 FIX - fixAt Delete da - Adhu Dhaan Arrow ah Azhichuchu da - Ippo Arrow ah Kaapathuren da */
+/* ✅ v1145 - Arrow Keeper Mattum da - Fake Patch Illa da */
 (function(){
   function fixReelIcons(){document.querySelectorAll('.gridReelIcon').forEach(function(el){if(el.querySelector('rect'))return;el.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';});}
   setInterval(fixReelIcons,800);
@@ -196,7 +171,6 @@ window.pixoroCreateNewAccount=function(){try{if(typeof window.pixoroSaveCurrentA
       t.style.cursor='pointer';
       t.onclick=function(){ if(window.pixoroToggleAccountSwitcher) window.pixoroToggleAccountSwitcher(); };
     }
-    var n=document.getElementById('setNameStyle'); if(n && n.innerText.includes('kirik_giri')) n.innerText='giri_office';
   },800);
 })();
 </script>
