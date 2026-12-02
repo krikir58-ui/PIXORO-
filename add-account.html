@@ -5,13 +5,15 @@
 *{box-sizing:border-box}
 body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;margin:0;min-height:100vh}
 .wrap{max-width:380px;margin:0 auto}
-.h1{font-size:17px;font-weight:800;margin:10px 0 2px}
+.h1{font-size:16px;font-weight:800;margin:10px 0 2px}
 .sub{font-size:11px;color:#888;margin-bottom:14px}
 .card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:14px;padding:14px;margin-bottom:12px}
-.lab{font-size:10px;font-weight:700;color:#888;margin:10px 0 5px}
+.lab{font-size:10px;font-weight:700;letter-spacing:.5px;color:#888;margin:10px 0 5px}
 .lab:first-child{margin-top:0}
 .field input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #222;background:#111;color:#fff;font-size:13px;outline:none}
 .field input:focus{border-color:#fff}
+.field.ok input{border-color:#00C853}
+.field.bad input{border-color:#FF3040}
 .msg{font-size:10px;margin:4px 0 0;min-height:12px;color:#888}
 .btn{width:100%;padding:11px;border-radius:10px;background:#fff;color:#000;border:0;font-weight:800;margin-top:14px;font-size:13px;cursor:pointer}
 .btn:disabled{opacity:.35}
@@ -20,11 +22,13 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 .pfpWrap{position:relative;width:72px;height:72px;margin:8px auto}
 .pfpAdd{position:absolute;bottom:0;right:0;background:#fff;color:#000;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid #000;font-size:14px;font-weight:800}
 #toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:8px 12px;border-radius:20px;font-weight:700;z-index:99;font-size:11px}
+.sugg{padding:8px;border-top:1px solid #222;display:flex;justify-content:space-between;cursor:pointer;font-size:12px;color:#fff}
 </style></head><body>
 <div class="wrap">
+<!-- ✅ STEP 1 - Name + Username Mattum da - Password Illa da -->
 <div id="step1">
 <div class="h1">Create New ID</div>
-<div class="sub">Pazhaya ID Safe ah Irukkum</div>
+<div class="sub">Pazhaya ID Safe ah Irukkum • Password Illa • OTP Illa</div>
 <div class="card">
 <div class="lab">FULL NAME</div>
 <div class="field" id="fName"><input id="newName" placeholder="Giri" oninput="checkName(this)"></div><div class="msg" id="msgName"></div>
@@ -32,49 +36,47 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 <div class="field" id="fUser"><input id="newUser" placeholder="giri_second" oninput="checkUser(this)"></div><div class="msg" id="msgUser"></div><div id="suggBox" style="margin-top:6px"></div>
 </div>
 <button class="btn" id="btn1" onclick="goStep2()" disabled>Next</button>
-<button class="btn2" onclick="location.href='profile.html'">Cancel</button>
+<button class="btn2" onclick="location.href='profile.html?v=1160'">Cancel</button>
 </div>
-<div id="step2" style="display:none">
-<div class="h1">Create Password</div>
-<div class="sub"><b id="showUser2"></b> ku Pudhu Password</div>
-<div class="card">
-<div class="lab">NEW PASSWORD</div>
-<div class="field" id="fPass"><input id="newPass" type="password" placeholder="New Password" oninput="checkPass()"></div>
-<div class="msg" id="msgPass"></div>
-<div class="lab">CONFIRM PASSWORD</div>
-<div class="field" id="fConfirm"><input id="confirmPass" type="password" placeholder="Confirm Password" oninput="checkConfirm()"></div><div class="msg" id="msgConfirm"></div>
-</div>
-<button class="btn" id="btn2" onclick="goStep3()" disabled>Next</button>
-<button class="btn2" onclick="showStep(1)">Back</button>
-</div>
-<div id="step3" style="display:none;text-align:center">
+<!-- ✅ STEP 2 - Photo Mattum da - Password Step Illa da -->
+<div id="step2" style="display:none;text-align:center">
 <div class="h1">Add Photo</div>
-<div class="sub"><b id="showUser3"></b> • <span id="showName3" style="color:#888"></span></div>
+<div class="sub"><b id="showUser2"></b> • <span id="showName2" style="color:#888"></span></div>
 <div class="card">
 <div class="pfpWrap"><div id="newPfpCircle" class="circle" style="margin:0">G</div><span class="pfpAdd" onclick="document.getElementById('newPfpInput').click()">+</span></div>
 <input type="file" id="newPfpInput" accept="image/*" style="display:none" onchange="previewPfp(this)">
 <div style="font-size:11px;color:#888">Photo Add Pannalam / Skip Pannalam</div>
 </div>
-<button class="btn" id="btnDone" onclick="createNewId()">Done</button>
+<button class="btn" id="btnDone" onclick="createNewId()">Done - Create ID</button>
 <button class="btn2" onclick="createNewId()">Skip</button>
-<button class="btn2" onclick="showStep(2)">Back</button>
+<button class="btn2" onclick="showStep(1)">Back</button>
 </div>
 </div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1158"></script>
+<script src="js/supabase.js?v=1160"></script>
 <script>
-let D={name:'',user:'',pass:'',pfp:'',key:''};
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
-function showStep(n){
-  document.getElementById('step1').style.display=n===1?'block':'none';
-  document.getElementById('step2').style.display=n===2?'block':'none';
-  document.getElementById('step3').style.display=n===3?'block':'none';
-}
-function setMsg(id,txt){let e=document.getElementById(id);e.innerText=txt;e.className='msg'}
+let D={name:'',user:'',pfp:''};
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+function showStep(n){document.getElementById('step1').style.display=n===1?'block':'none';document.getElementById('step2').style.display=n===2?'block':'none';}
+function setMsg(id,txt){let e=document.getElementById(id);e.innerText=txt;}
 function setField(id,state){let f=document.getElementById(id);f.className='field '+state}
-function getSupaSafe(){ try{ if(window.supa) return window.supa; if(window.__pixoroSupa) return window.__pixoroSupa; return null; }catch(e){ return null; } }
-function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok');setMsg('msgName','Good')}else if(!v){setField('fName','');setMsg('msgName','')}else{setField('fName','bad');setMsg('msgName','Min 2 letters')}checkStep1()}
+// ✅ CORRECT - getSupa Dhaan Main da - window.supa Mattum Paatha - Kedaikkaadhu da
+function getSupaSafe(){
+  try{
+    if(typeof window.getSupa==='function'){let s=window.getSupa(); if(s&&s.auth) return s;}
+    if(window.supa&&window.supa.auth) return window.supa;
+    if(window.__pixoroSupa&&window.__pixoroSupa.auth) return window.__pixoroSupa;
+    return null;
+  }catch(e){ return null; }
+}
+function checkName(el){
+  let v=el.value.trim();
+  if(v.length>=2){setField('fName','ok');setMsg('msgName','Good')}
+  else if(!v){setField('fName','');setMsg('msgName','')}
+  else{setField('fName','bad');setMsg('msgName','Min 2 letters')}
+  checkStep1();
+}
 function checkStep1(){let ok=['fName','fUser'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 let debounce=null;
 function checkUser(el){
@@ -90,7 +92,7 @@ function checkUser(el){
     if(taken){
       setField('fUser','bad');setMsg('msgUser','ID already irukku');
       let s1=v+Math.floor(1000+Math.random()*9000);
-      sugg.innerHTML='<div onclick="pickSugg(\''+s1+'\')" style="padding:7px;border-top:1px solid #222;display:flex;justify-content:space-between;cursor:pointer;font-size:12px"><span>'+s1+'</span><span>✓</span></div>';
+      sugg.innerHTML='<div class="sugg" onclick="pickSugg(\''+s1+'\')"><span>'+s1+'</span><span>✓</span></div>';
     } else { setField('fUser','ok');setMsg('msgUser','Available'); }
     checkStep1();
   },400);
@@ -98,48 +100,53 @@ function checkUser(el){
 function pickSugg(s){document.getElementById('newUser').value=s;checkUser(document.getElementById('newUser'))}
 function goStep2(){
   D.name=document.getElementById('newName').value.trim();D.user=document.getElementById('newUser').value.trim().toLowerCase();
-  D.key='PIXORO-'+D.user.toUpperCase().slice(0,4)+'-'+Math.floor(1000+Math.random()*9000);
-  document.getElementById('showUser2').innerText='@'+D.user;
+  document.getElementById('showUser2').innerText='@'+D.user;document.getElementById('showName2').innerText=D.name;
+  document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
   showStep(2);
 }
-function checkPass(){let p=document.getElementById('newPass').value;let m=document.getElementById('msgPass');if(!p){setField('fPass','');m.innerText=''}else if(p.length<6){setField('fPass','bad');m.innerText='Min 6'}else{setField('fPass','ok');m.innerText='Good'}checkConfirm()}
-function checkConfirm(){let p=document.getElementById('newPass').value;let c=document.getElementById('confirmPass').value;if(!c){setField('fConfirm','');setMsg('msgConfirm','')}else if(p!==c){setField('fConfirm','bad');setMsg('msgConfirm','Password Match Aagala')}else{setField('fConfirm','ok');setMsg('msgConfirm','Match Aayiduchu')}let ok=document.getElementById('fPass').classList.contains('ok')&&document.getElementById('fConfirm').classList.contains('ok');document.getElementById('btn2').disabled=!ok}
-function goStep3(){
-  D.pass=document.getElementById('newPass').value;
-  document.getElementById('showUser3').innerText='@'+D.user;document.getElementById('showName3').innerText=D.name;
-  document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
-  showStep(3);
+function previewPfp(input){
+  let f=input.files[0];if(!f)return;
+  if(f.size>2*1024*1024){ toast('Photo 2MB kulla Podu da'); input.value=''; return; }
+  let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f);
 }
-function previewPfp(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f)}
+// ✅ CORRECT - Fake Local ID Illa da - Server la Create Aana Dhaan - Profile ku Poo da
 async function createNewId(){
   let btn=document.getElementById('btnDone');
   if(btn){ btn.disabled=true; btn.innerText='Creating...'; }
-  let done=false;
-  let saveLocal=(uid)=>{
-    if(done) return; done=true;
-    let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
-    if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
-    localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
-    localStorage.setItem('pixoro_accounts',JSON.stringify(list));
-    localStorage.setItem('pixoro_username',D.user);
-    localStorage.setItem('pixoro_my_id',uid);
-    if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
-    toast('New ID Created');
-    setTimeout(()=>location.href='profile.html',700);
-  };
-  let fallbackUid=crypto.randomUUID();
-  let t=setTimeout(()=>saveLocal(fallbackUid),4000);
   try{
     let supa=getSupaSafe();
-    if(!supa){ clearTimeout(t); saveLocal(fallbackUid); return; }
+    if(!supa){ toast('Server Connect Aagala da - Refresh Pannu da'); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; }
     let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
-    if(!owner){ clearTimeout(t); toast('Main Login meendum sey'); if(btn){btn.disabled=false;btn.innerText='Done';} location.href='login.html'; return; }
-    try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ clearTimeout(t); toast('ID already irukku'); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done';} return; } }catch(e){}
-    let uid=crypto.randomUUID();
-    let {error:e2}=await supa.from('profiles').insert({id:uid,owner_id:owner.id,username:D.user,display_name:D.name,avatar_url:D.pfp,is_private:true,account_key:D.key,created_at:new Date().toISOString()});
-    clearTimeout(t);
-    if(e2){ saveLocal(uid); return; }
-    saveLocal(uid);
-  }catch(e){ clearTimeout(t); saveLocal(fallbackUid); }
+    if(!owner){ toast('Main Login meendum sey da'); setTimeout(()=>location.href='login.html?v=1160',800); return; }
+    // ✅ Real Check da - Server la Username Irukka nu Paaru da
+    try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku da'); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; } }catch(e){}
+    let uid=''; try{ uid=crypto.randomUUID(); }catch(e){ uid=''; }
+    // ✅ CORRECT Columns Mattum da - account_key / is_private / created_at Illa da - Adhu Supabase la Illa da
+    let payload={username:D.user,display_name:D.name,avatar_url:D.pfp||'',owner_id:owner.id,bio:''};
+    if(uid) payload.id=uid;
+    let ins=await supa.from('profiles').insert(payload).select('*').single();
+    if(ins.error){
+      toast('Create Aagala da: '+ins.error.message);
+      if(btn){btn.disabled=false;btn.innerText='Done - Create ID';}
+      return;
+    }
+    let newId=ins.data.id;
+    // ✅ Real Save da - Active ID ah Pudhu ID ah Set Pannu da
+    try{
+      let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
+      if(!list.find(a=>String(a.id)===String(newId))) list.push({id:newId,username:D.user,avatar:D.pfp||''});
+      localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
+      localStorage.setItem('pixoro_accounts',JSON.stringify(list));
+      localStorage.setItem('pixoro_active_id',newId);
+      localStorage.setItem('pixoro_just_switched',D.user);
+      // ✅ Pudhu ID ku Pudhu Settings da - Pazhaya Setting Ottikka Koodadhu da
+      localStorage.setItem('pixoro_settings_'+newId, JSON.stringify({}));
+    }catch(e){}
+    toast('New ID Created 🔥');
+    setTimeout(()=>location.href='profile.html?u='+newId+'&v=1160',700);
+  }catch(e){
+    toast('Fail da - Thirumba Try Pannu da');
+    if(btn){btn.disabled=false;btn.innerText='Done - Create ID';}
+  }
 }
 </script></body></html>
