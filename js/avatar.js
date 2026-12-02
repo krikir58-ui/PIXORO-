@@ -1,4 +1,4 @@
-// ===== PIXORO AVATAR - v1161 - FINAL CORRECT DA - Flicker Illa da - Switch Fix da =====
+// ===== PIXORO AVATAR - v1162 - FINAL CORRECT DA - Flicker Illa da - Switch Fix da =====
 window.PIXORO_AVATAR_MAP = window.PIXORO_AVATAR_MAP || {};
 let _AVATAR_RUNNING = false;
 
@@ -9,7 +9,6 @@ function pixoroSetImgSafe(img, url){
   let pre = new Image();
   pre.onload = ()=>{
     img.src = url; img.style.display = 'block';
-    // ✅ Letter ah Maraidu da - Photo + G Serndhu Theriya Koodadhu da
     try{
       let wrap = img.parentElement;
       if(wrap){
@@ -21,7 +20,6 @@ function pixoroSetImgSafe(img, url){
   pre.onerror = ()=>{};
   pre.src = url;
 }
-// ✅ v1161 - Active ID Dhaan da - Auth ID Illa da
 function pixoroActiveAvatarId(){
   try{
     let a = localStorage.getItem('pixoro_active_id')||'';
@@ -47,11 +45,9 @@ async function pixoroLoadAvatars(){
       let url = String(p.avatar_url || '').trim();
       if(url){
         window.PIXORO_AVATAR_MAP[String(p.id)] = url;
-        // ✅ Local la Kooda Save da - Switch List ku Theva da
         try{ localStorage.setItem('pixoro_avatar_'+p.id, url); }catch(e){}
       }
     });
-    // ✅ Owned Profiles la Irundhu Kooda Edu da - Server Fail Aana Kooda Photo Varum da
     try{
       let owned = window.MY_OWNED_PROFILES || [];
       owned.forEach(function(p){
@@ -66,7 +62,6 @@ async function pixoroLoadAvatars(){
     if(!myId){
       try{ let saved = JSON.parse(localStorage.getItem('pixoro_user') || localStorage.getItem('pixoro_profile') || 'null'); if(saved?.id){ myId = saved.id; } }catch(e){}
     }
-    // ✅ Local Photo - Server la Illana Kooda - Local la Irundha Edu da
     let myPhoto = myId ? (window.PIXORO_AVATAR_MAP[String(myId)] || '') : '';
     if(!myPhoto && myId){
       try{ myPhoto = localStorage.getItem('pixoro_avatar_'+myId)||''; }catch(e){}
@@ -96,7 +91,6 @@ async function pixoroLoadAvatars(){
         let uid = parent?.dataset?.owner || parent?.dataset?.userId || '';
         if(uid && window.PIXORO_AVATAR_MAP[String(uid)]) pixoroSetImgSafe(img, window.PIXORO_AVATAR_MAP[String(uid)]);
       });
-      // ✅ Nav + Profile - Active ID oda Photo Dhaan da
       document.querySelectorAll('#navPfp, .navPfp').forEach(nav=> pixoroSetImgSafe(nav, myPhoto));
       document.querySelectorAll('#profilePfp, #profileImg, .profilePfp, #pfpImg').forEach(el=> pixoroSetImgSafe(el, myPhoto));
       let myStory = document.getElementById('myStoryImg');
@@ -117,9 +111,8 @@ async function pixoroLoadAvatars(){
       let uid = String(img.dataset.avatarUser || '');
       if(window.PIXORO_AVATAR_MAP[uid]) pixoroSetImgSafe(img, window.PIXORO_AVATAR_MAP[uid]);
     });
-    // ✅ Switch List la - Ellam Photo ah Refresh Pannu da
+    // ✅ v1162 FIX - Thappana Line ah Thookiten da - Idhu Dhaan catch Error Kuduthuchu da
     try{ if(typeof window.pixoroRefreshAccounts==='function') window.pixoroRefreshAccounts(); }catch(e){}
-    try{ if(typeof window.pixoroToggleAccountSwitcher==='function'){ /* List Open la Irundha Mattum - Close Panna Venaam da */ }catch(e){}
   }catch(e){ console.log('avatar error', e); }
   _AVATAR_RUNNING = false;
 }
@@ -132,7 +125,6 @@ window.pixoroGetAvatar = function(p){
   try{ if(uid) localAv = localStorage.getItem('pixoro_avatar_'+uid)||''; }catch(e){}
   return String(p.avatar_url || p.avatar || p.profiles?.avatar_url || window.PIXORO_AVATAR_MAP[uid] || localAv || window.MY_PFP || '').trim();
 };
-// ✅ v1161 - Running Flag ah Reset Panniten da - Oru Thadava Block Aagaadhu da
 let _avatarTimer = null;
 function pixoroAvatarOnce(){
   clearTimeout(_avatarTimer);
@@ -142,6 +134,5 @@ window.pixoroAvatarOnce = pixoroAvatarOnce;
 document.addEventListener('DOMContentLoaded', pixoroAvatarOnce);
 window.addEventListener('pixoro-reels-rendered', pixoroAvatarOnce);
 window.addEventListener('pixoro-feed-rendered', pixoroAvatarOnce);
-// ✅ v1161 NEW - Switch Panna Aprom - Avatar ah Reload Pannu da
 window.addEventListener('pixoro-account-switched', function(){ _AVATAR_RUNNING=false; pixoroAvatarOnce(); });
 window.addEventListener('focus', function(){ pixoroAvatarOnce(); });
