@@ -1,15 +1,24 @@
-// ===== PIXORO CORE - v1086 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
-// ✅ V1086 FIX - Circle Ella Page layum Same da - Pixoro Colour 111deg + 2.2px + Gap 6px + 40px da
-// ✅ REELS Title - 15px + Full White + No Dot da
-// ✅ LIKE FINAL GUARD ah Full Delete Panniten da - Like ah V42 Mattum Thaan Paakkum da
-// ✅ Top Banner Remove da - @ Remove da - Fake Reels Remove da - Fake Photo Remove da
-// ✅ Supabase ah Core Thodathu da - supabase.js Thaan Boss da
+// ===== PIXORO CORE - v1163 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
+// ✅ V1163 FIX - Active ID Dhaan Main da - Auth ID Illa da - Ellam Page kum Pudhu ID da
 
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase;
 window.getBase = pixoroGetBase;
 function pixoroGetSupa(){ return (typeof window.getSupa === 'function') ? window.getSupa() : (window.supa || null); }
 window.pixoroGetSupa = pixoroGetSupa;
+
+// ✅ v1163 FIX - Active ID ah First la Edu da - Ellam Page kum Idhu Dhaan da
+function pixoroGetActiveId(){
+  try{
+    var a = localStorage.getItem('pixoro_active_id') || '';
+    if(a) return a;
+    var b = localStorage.getItem('pixoro_my_id') || '';
+    if(b) return b;
+  }catch(e){}
+  return '';
+}
+window.pixoroGetActiveId = pixoroGetActiveId;
+window.pixoroActiveAvatarId = pixoroGetActiveId;
 
 (function(){
   if(document.getElementById('pixoro-speed-css')) return;
@@ -18,7 +27,6 @@ window.pixoroGetSupa = pixoroGetSupa;
   button{ touch-action:manipulation!important; }
   body{ background:#000!important; }
   .pixoro-logo, .top b, .topTitle{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:26px!important; font-weight:900!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
-  /* ✅ V1086 - REELS Title - 15px + Full White + No Dot da */
   .reelsTop b, .reelsTitleLeft{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:15px!important; font-weight:900!important; letter-spacing:2px!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
   .reelsTitleLeft span{ display:none!important; }
   .reel-username{font-size:15px!important;font-weight:700!important;cursor:pointer!important}
@@ -38,7 +46,6 @@ window.pixoroGetSupa = pixoroGetSupa;
   .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ border-color:#666!important;color:#aaa!important }
   #pixoroTopNote{ display:none!important; }
   #trendBar, .trendBar{ display:none!important; }
-  /* ✅ V1086 - PERMANENT PIXORO CIRCLE - Ella Page kum Same da - 40px + 2.2px + Gap 6px da */
   .pfpRing,.pixoro-ring,.reel-pfp-wrap,.audioDiscInBar,.post-pfp-wrap,.profile-pfp-wrap,.story-ring{ width:40px!important;height:40px!important;min-width:40px!important;position:relative!important;overflow:visible!important;border:none!important;background:transparent!important;flex-shrink:0; }
   .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before,.story-ring::before{ content:''!important;position:absolute!important;inset:0!important;border-radius:50%!important;padding:2.2px!important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important; }
   .pfpInner,.pixoro-ring .pfp-gap,.reel-pfp-wrap .pfp-gap,.audioDiscInBar .pfp-gap,.post-pfp-wrap .pfp-gap,.profile-pfp-wrap .pfp-gap,.story-ring .pfp-gap{ position:absolute!important;inset:6px!important;width:auto!important;height:auto!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;display:block!important; }
@@ -70,17 +77,32 @@ window.getPfp = function(p){
   return '';
 };
 window.pixoroRefreshPhotos = async function(){ return; };
-window.ME_ID = window.ME_ID || null;
+// ✅ v1163 FIX - ME_ID = Active ID da - Auth ID ah Vechikadha da
+window.ME_ID = pixoroGetActiveId() || window.ME_ID || null;
 window.ME_RAW = window.ME_RAW || '';
 function pixoroIsUuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||'')); }
 window.pixoroIsUuid = pixoroIsUuid;
 async function pixoroFixMe(){
+  // ✅ v1163 FIX - Active ID Irundha - Auth ah Thodadha da - Idhu Dhaan Mukkiyam da
+  var active = pixoroGetActiveId();
+  if(active && pixoroIsUuid(active)){
+    window.ME_ID = active;
+    try{
+      let s = pixoroGetSupa(); if(s){
+        let {data:pr} = await s.from('profiles').select('username').eq('id', window.ME_ID).maybeSingle();
+        if(pr) window.ME_RAW = pr.username;
+      }
+    }catch(e){}
+    pixoroLoadFollowing();
+    return;
+  }
   if(window.ME_ID && pixoroIsUuid(window.ME_ID)) return;
   try{
     let s = pixoroGetSupa(); if(!s) return;
     let {data:{session}} = await s.auth.getSession();
     if(session?.user?.id){
       window.ME_ID = session.user.id;
+      try{ localStorage.setItem('pixoro_active_id', window.ME_ID); }catch(e){}
       let {data:pr} = await s.from('profiles').select('username').eq('id', window.ME_ID).maybeSingle();
       if(pr) window.ME_RAW = pr.username;
       pixoroLoadFollowing();
@@ -186,10 +208,15 @@ async function getPixoroExplore(myId, myFollows){
 }
 async function pixoroSavePost(fileUrl, isReel, caption){
   let s = pixoroGetSupa(); if(!s) return;
-  let {data:{session}} = await s.auth.getSession();
-  if(!session) return;
+  // ✅ v1163 FIX - Active ID Dhaan da - session.user.id Illa da
+  let myId = pixoroGetActiveId() || window.ME_ID;
+  if(!myId){
+    let {data:{session}} = await s.auth.getSession();
+    if(!session) return;
+    myId = session.user.id;
+  }
   let cap = caption || 'Just Pixoro';
-  let row = { user_id: session.user.id, username: window.ME_RAW, media_url: fileUrl, video_url: isReel ? fileUrl : null, image_url: !isReel ? fileUrl : null, media_type: isReel ? 'reel' : 'post', caption: cap, is_archived:false, visibility:'public' };
+  let row = { user_id: myId, username: window.ME_RAW, media_url: fileUrl, video_url: isReel ? fileUrl : null, image_url: !isReel ? fileUrl : null, media_type: isReel ? 'reel' : 'post', caption: cap, is_archived:false, visibility:'public' };
   let {error} = await s.from('posts').insert(row);
   if(error){ console.log('POST SAVE FAIL', error.message); return; }
   location.href = isReel ? './reels.html' : './index.html';
@@ -294,6 +321,9 @@ function pixoroPaintAllFollowBtns(){
 function pixoroLoadFollowing(){
   let s = pixoroGetSupa(); if(!s) return;
   if(!pixoroIsUuid(window.ME_ID)){
+    // ✅ v1163 - Active ID irundha - Auth ah kekadha da
+    var a = pixoroGetActiveId();
+    if(a){ window.ME_ID = a; pixoroLoadFollowing(); return; }
     s.auth.getSession().then(({data:{session}})=>{ if(session?.user?.id){ window.ME_ID=session.user.id; pixoroLoadFollowing(); } }).catch(()=>{});
     return;
   }
@@ -460,7 +490,8 @@ window.pixoroPreviewText = pixoroPreviewText;
 async function pixoroCheckBell(){
   try{
     let s = pixoroGetSupa(); if(!s) return;
-    if(!window.ME_ID){ let {data:{session}} = await s.auth.getSession(); if(session?.user?.id) window.ME_ID = session.user.id; else return; }
+    // ✅ v1163 - Active ID Dhaan da
+    if(!window.ME_ID){ let a = pixoroGetActiveId(); if(a) window.ME_ID = a; else { let {data:{session}} = await s.auth.getSession(); if(session?.user?.id) window.ME_ID = session.user.id; else return; } }
     let {data} = await s.from('notifications').select('id').eq('to_user_id', window.ME_ID).eq('is_read', false).limit(1);
     let dot = document.getElementById('pixoroBellDot');
     if(dot) dot.style.display = (data && data.length) ? 'block' : 'none';
@@ -470,8 +501,4 @@ window.pixoroCheckBell = pixoroCheckBell;
 setInterval(pixoroCheckBell, 15000);
 setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-// ✅ V1086 - LIKE FINAL GUARD ah Full Delete Panniten da - Ithu Thaan Home Block ku Karanam da
-// ✅ Like ah V42 Mattum Thaan Paakkum da - Core la Like Venaam da
-// ✅ window.likeReel ah Core Overwrite Panna Koodathu da - Bridge Thaan Boss da
-// ✅ setInterval(corePaintSaved, 1000) ah Delete Panniten da - V42 oda Sandai Illa da
-console.log('PIXORO CORE v1086 LOADED - PERMANENT PIXORO STYLE ❤️');
+console.log('PIXORO CORE v1163 LOADED - ACTIVE ID FIX ❤️');
