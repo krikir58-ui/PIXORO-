@@ -1,10 +1,14 @@
-/* ===== PIXORO PROFILE.CSS - v1134 - FINAL CORRECT da ===== */
+/* ===== PIXORO PROFILE.CSS - v1139 - FINAL CORRECT da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:280px!important;text-align:left!important}
+.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:280px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .topName::after{display:none!important;content:none!important}
+/* ✅ v1139 - PIXORO SWITCHER - Top la ID + Keela Kuri da - Idhu Illana Arrow Varaadhu da */
+#pixoroTopName{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:240px!important;display:inline-block!important}
+#pixoroTopArrow{width:14px!important;height:14px!important;min-width:14px!important;flex-shrink:0!important;stroke:#fff!important;fill:none!important;stroke-width:2.5!important;display:inline-block!important;transition:transform .2s!important}
+#pixoroAccountSheet,#pixoroAddSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:9999!important}
 .topRight{display:flex;gap:12px;align-items:center}
 .topIcon{width:26px!important;height:26px!important;border:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
 .topIcon svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
@@ -124,7 +128,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .editPfpCircle{width:77px;height:77px;border-radius:50%;overflow:hidden;margin:0 auto;background:#111}
 .editPfpCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#111}
 .changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer}
-/* ✅ EDIT SAVE - MAATHA KOODADHU */
 .saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer;box-shadow:none!important}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
 .setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:#000!important}
@@ -170,7 +173,6 @@ input[type=range]{width:100%;accent-color:#fff}
 .switch input{opacity:0;width:0;height:0}
 .slider{position:absolute;inset:0;background:#333;border-radius:99px;transition:.2s}
 .slider:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
-/* ✅ BLOCK WHITE BG REMOVE - Switch ON la White Block Illa - Transparent + White Border da */
 .switch input:checked + .slider{background:transparent!important;background-image:none!important;border:1.2px solid #fff!important}
 .switch input:checked + .slider:before{transform:translateX(20px);background:#fff!important}
 .setNameGrad{font-weight:900!important;font-size:20px!important;letter-spacing:.3px!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;font-family:'Segoe UI',system-ui,sans-serif!important}
