@@ -1,13 +1,13 @@
-/* ===== PIXORO PROFILE.CSS - v1139 - FINAL CORRECT da ===== */
+/* ===== PIXORO PROFILE.CSS - v1142 - FINAL CORRECT da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:280px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
+.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:visible!important;text-overflow:ellipsis!important;max-width:300px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .topName::after{display:none!important;content:none!important}
-/* ✅ v1139 - PIXORO SWITCHER - Top la ID + Keela Kuri da - Idhu Illana Arrow Varaadhu da */
+/* ✅ v1142 FIX - JS la Arrow Text ⌄ da - SVG Illa da - Adhan Idhu Dhaan Correct CSS da */
 #pixoroTopName{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:240px!important;display:inline-block!important}
-#pixoroTopArrow{width:14px!important;height:14px!important;min-width:14px!important;flex-shrink:0!important;stroke:#fff!important;fill:none!important;stroke-width:2.5!important;display:inline-block!important;transition:transform .2s!important}
+#pixoroTopArrow{font-size:13px!important;line-height:1!important;color:#fff!important;display:inline-block!important;flex-shrink:0!important;min-width:12px!important;text-align:center!important;transition:transform .2s!important}
 #pixoroAccountSheet,#pixoroAddSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:9999!important}
 .topRight{display:flex;gap:12px;align-items:center}
 .topIcon{width:26px!important;height:26px!important;border:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
