@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixoro Login</title>
-<!-- ✅ v1135 CORRECT - 1. Supabase CDN, 2. js/supabase.js - Idhu Illana window.supa Varadhu da -->
+<!-- ✅ v1154 CORRECT - 1. Supabase CDN, 2. js/supabase.js - Idhu Illana window.supa Varadhu da -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js?v=1135"></script>
+<script src="js/supabase.js?v=1154"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="js/pixoro-core.js?v=1135"></script>
+<script src="js/pixoro-core.js?v=1154"></script>
 <style>
 body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif!important;display:flex;justify-content:center;padding:20px}
 .box{width:360px;text-align:center}.card{border:1px solid #262626;padding:20px;border-radius:12px;margin-bottom:10px;background:#0a0a0a}
@@ -53,7 +53,6 @@ svg{fill:none !important;stroke-linecap:round;stroke-linejoin:round}
 <div class="card hide" id="s2">
 <div class="row"><svg class="ic-lg" viewBox="0 0 24 24" stroke="#FFD700" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><p style="color:#888;margin:0">Create Profile - Oru Thadava Mattum da</p></div>
 <input id="newUser" placeholder="New Username" autocomplete="off">
-<!-- ✅ v1135 - NEW ACCOUNT la Kekkanum da - Name + Password Eye oda da -->
 <input id="newName" placeholder="Full Name" autocomplete="off">
 <div style="position:relative"><input id="newPass" type="password" placeholder="Password - Min 8 Letter" autocomplete="new-password"><span onclick="pixoroTogglePass('newPass',this)" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
 <div style="position:relative"><input id="newPass2" type="password" placeholder="Confirm Password" autocomplete="new-password"><span onclick="pixoroTogglePass('newPass2',this)" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
@@ -68,7 +67,6 @@ svg{fill:none !important;stroke-linecap:round;stroke-linejoin:round}
 <p id="pfpWarn"></p>
 <input type="file" id="pfpFile" accept="image/png,image/jpg,image/jpeg" onchange="previewPfp(this)" style="border:0">
 <p style="font-size:11px;color:#888">JPG / PNG mattum - 2MB kulla</p>
-<!-- ✅ v1135 - Permanent Key Kaamikkum Box da - Save Aana Odane Varum da -->
 <div id="pixoroKeyBox" class="hide" style="background:#111;border:1px solid #FFD700;border-radius:12px;padding:12px;margin:10px 0">
 <div style="font-size:11px;font-weight:800;color:#888">PERMANENT ACCOUNT KEY</div>
 <div id="pixoroAccountKey" style="font-size:16px;font-weight:900;color:#fff;margin:6px 0">PIXORO-••••-••••</div>
@@ -81,7 +79,7 @@ svg{fill:none !important;stroke-linecap:round;stroke-linejoin:round}
 </div>
 <script>
 let supa=null, curEmail='', timerInt, LOGIN_CHECK_DONE=false;
-// ✅ v1135 - Firebase Key ah Inga Podadha da - Firebase Console la irundhu Rotate Pannidu da - Placeholder Mattum da
+// ✅ v1154 - Firebase Key ah Inga Podadha da - Firebase Console la irundhu Rotate Pannidu da - Placeholder Mattum da
 const firebaseConfig = { apiKey: "YOUR_FIREBASE_KEY_HERE", authDomain: "pixoro-75927.firebaseapp.com", projectId: "pixoro-75927", storageBucket: "pixoro-75927.firebasestorage.app", messagingSenderId: "814840120295", appId: "1:814840120295:web:6c02c613df5a17209bf342", measurementId: "G-H3NR8P270D" };
 try{ if(window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig); }catch(e){}
 async function loginToFirebase(){
@@ -102,9 +100,8 @@ function startTimer(){let s=60;document.getElementById('resendBtn').classList.ad
 function showPfpWarn(msg){let w=document.getElementById('pfpWarn'); w.innerText=msg; w.style.display='block'; document.getElementById('pfpFile').value=''}
 function pixoroTogglePass(id, el){ let inp=document.getElementById(id); if(!inp) return; if(inp.type==='password'){ inp.type='text'; if(el) el.innerText='🙈'; } else { inp.type='password'; if(el) el.innerText='👁️'; } }
 function pixoroMakeKeyFromId(id){ let s=String(id||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase(); if(!s) s='GIRIOFFICE'; while(s.length<8) s=s+s; return 'PIXORO-'+s.slice(0,4)+'-'+s.slice(4,8); }
-function pixoroGetAccountKey(){ let k=null; try{ k=localStorage.getItem('pixoro_account_key'); }catch(e){} if(k) return k; let uid=(supa && supa.auth) ? '' : ''; k=pixoroMakeKeyFromId(uid || curEmail || 'giri_office'); try{ localStorage.setItem('pixoro_account_key',k); }catch(e){} return k; }
+function pixoroGetAccountKey(){ let k=null; try{ k=localStorage.getItem('pixoro_account_key'); }catch(e){} if(k) return k; let uid=''; k=pixoroMakeKeyFromId(uid || curEmail || 'giri_office'); try{ localStorage.setItem('pixoro_account_key',k); }catch(e){} return k; }
 function pixoroCopyAccountKey(){ let k=pixoroGetAccountKey(); try{ navigator.clipboard.writeText(k); alert('Key Copy Aayiduchu da'); }catch(e){ prompt('Copy Pannu da:',k); } }
-// ✅ v1135 CORRECT - window.supa Mattum Illa da - window.getSupa / window.supa / window.supabase Ellaam Paakanum da
 async function waitSupa(){
   for(let i=0;i<50;i++){
     if(window.supa) return window.supa;
@@ -114,6 +111,7 @@ async function waitSupa(){
   }
   return window.supa;
 }
+// ✅ v1154 - Check - 1 Mail = Pala ID da - Active ID ah Dhaan Open Pannanum da
 async function checkAlreadyLoggedIn(){
   if(LOGIN_CHECK_DONE) return; LOGIN_CHECK_DONE=true;
   supa = await waitSupa();
@@ -121,8 +119,21 @@ async function checkAlreadyLoggedIn(){
   if(new URLSearchParams(location.search).get('logout')==='1') return;
   let {data:{session}} = await supa.auth.getSession();
   if(!session || !session.user) return;
-  let {data:prof} = await supa.from('profiles').select('username').eq('id',session.user.id).maybeSingle();
-  if(prof && prof.username){ await loginToFirebase(); location.href='index.html'; return; }
+  let authId = session.user.id;
+  // ✅ Owned Ella ID yum Edu da - owner_id + id Rendum Paaru da
+  let owned = [];
+  try{ let r1 = await supa.from('profiles').select('*').eq('owner_id', authId); if(r1.data) owned = owned.concat(r1.data); }catch(e){}
+  try{ let r2 = await supa.from('profiles').select('*').eq('id', authId).maybeSingle(); if(r2.data && !owned.find(p=>String(p.id)===String(r2.data.id))) owned.unshift(r2.data); }catch(e){}
+  if(owned.length){
+    // ✅ Active ID Irundha - Adha Dhaan Open Pannu da - Illana First ID da
+    let activeId = '';
+    try{ activeId = localStorage.getItem('pixoro_active_id') || ''; }catch(e){}
+    let target = owned.find(p=>String(p.id)===String(activeId)) || owned[0];
+    try{ localStorage.setItem('pixoro_active_id', target.id); }catch(e){}
+    await loginToFirebase();
+    location.href = 'index.html?v=1154';
+    return;
+  }
   curEmail = session.user.email || '';
   go('s2');
 }
@@ -147,6 +158,7 @@ async function sendOTP(isResend){
   document.getElementById('otpInfo').innerText='OTP sent to '+curEmail+' - Veliya Pogatha da - Notification la Paaru da';
   go('sOTP'); startTimer(); setTimeout(()=>document.getElementById('o1').focus(),100);
 }
+// ✅ v1154 - Verify - Owned ID Irundha - Create Page ku Poga Koodadhu da - Odane Home ku Poo da
 async function verifyOTP(){
   let code=getOTP()
   if(code.length<6) return showErr('msgOTP','6 Digit OTP Podu da')
@@ -164,15 +176,23 @@ async function verifyOTP(){
     return showErr('msgOTP','Session Save Aagala da - Refresh panni Thirumba Try pannu da');
   }
   let user = session.user;
-  let {data:prof} = await supa.from('profiles').select('username').eq('id',user.id).maybeSingle();
-  if(prof && prof.username){ await loginToFirebase(); location.href='index.html'; return; }
+  let owned = [];
+  try{ let r1 = await supa.from('profiles').select('*').eq('owner_id', user.id); if(r1.data) owned = owned.concat(r1.data); }catch(e){}
+  try{ let r2 = await supa.from('profiles').select('*').eq('id', user.id).maybeSingle(); if(r2.data && !owned.find(p=>String(p.id)===String(r2.data.id))) owned.unshift(r2.data); }catch(e){}
+  if(owned.length){
+    let activeId = '';
+    try{ activeId = localStorage.getItem('pixoro_active_id') || ''; }catch(e){}
+    let target = owned.find(p=>String(p.id)===String(activeId)) || owned[0];
+    try{ localStorage.setItem('pixoro_active_id', target.id); }catch(e){}
+    await loginToFirebase(); location.href='index.html?v=1154'; return;
+  }
   go('s2')
 }
+// ✅ v1154 - Save Profile - Overwrite Panna Koodadhu da - Pudhu UUID + owner_id da
 async function saveProfile(){
   supa = supa || await waitSupa();
   let u=document.getElementById('newUser').value.trim().toLowerCase().replace(/[^a-z0-9_.]/g,'')
   if(u.length<3) return showErr('msg2','Username 3+ Letters Podu da')
-  // ✅ v1135 - NEW ACCOUNT - Name + Password + DOB Kekkanum da - Password ah DB la Save Panna Koodadhu da - Supabase Auth Dhaan Hash Pannum da
   let nm=(document.getElementById('newName')||{}).value||''; nm=nm.trim();
   if(!nm) return showErr('msg2','Full Name Podu da');
   let p1=(document.getElementById('newPass')||{}).value||'';
@@ -185,13 +205,21 @@ async function saveProfile(){
   if(ex) return showErr('msg2','Username Already Irukku da')
   let {data:{user}}=await supa.auth.getUser()
   if(!user) return showErr('msg2','Session Illa da - OTP Thirumba Podu da');
-  // ✅ Password ah Profiles la Save Panna Maatom da - Auth la Mattum Hash Aagum da
   if(p1){ try{ await supa.auth.updateUser({ password: p1 }); }catch(e){} }
   let k=pixoroMakeKeyFromId(user.id);
-  try{ localStorage.setItem('pixoro_account_key',k); localStorage.setItem('pixoro_my_id',user.id); }catch(e){}
-  let {error:profErr} = await supa.from('profiles').upsert({id:user.id, username:u, display_name:nm, dob:dob||null, email:curEmail, avatar_url:'https://ui-avatars.com/api/?name='+u.charAt(0).toUpperCase()+'&background=111&color=fff'})
-  if(profErr) return showErr('msg2','Profile Save Aagala da: '+profErr.message);
-  // ✅ Key ah Kaamikkanum da - Copy Panna Mudiyum da
+  try{ localStorage.setItem('pixoro_account_key',k); }catch(e){}
+  // ✅ Pudhu Profile - id = Pudhu UUID da - owner_id = Auth ID da - Idhu Dhaan 1 Mail = Pala ID da
+  let newId = '';
+  try{ newId = crypto.randomUUID(); }catch(e){ newId = ''; }
+  let payload = { username:u, display_name:nm, dob:dob||null, email:curEmail, avatar_url:'https://ui-avatars.com/api/?name='+u.charAt(0).toUpperCase()+'&background=111&color=fff', owner_id: user.id };
+  if(newId) payload.id = newId;
+  let {data:created, error:profErr} = await supa.from('profiles').insert(payload).select('*').single();
+  if(profErr){
+    // ✅ Pazhaya Supabase la owner_id Column Illana - Idhu Varum da - Column Podu da
+    return showErr('msg2','Profile Save Aagala da: '+profErr.message+' - Supabase la owner_id Column Podu da');
+  }
+  let finalId = created ? created.id : newId;
+  try{ localStorage.setItem('pixoro_my_id', finalId); localStorage.setItem('pixoro_active_id', finalId); }catch(e){}
   let kb=document.getElementById('pixoroKeyBox'); if(kb) kb.classList.remove('hide');
   let ke=document.getElementById('pixoroAccountKey'); if(ke) ke.innerText=k;
   go('s3')
@@ -204,9 +232,14 @@ function previewPfp(inp){
   document.getElementById('pfpPrev').src=URL.createObjectURL(f)
 }
 async function savePhoto(){
-  let f=document.getElementById('pfpFile').files[0]; if(!f) return location.href='index.html'
+  let f=document.getElementById('pfpFile').files[0]; if(!f) return location.href='index.html?v=1154'
   if(!['image/jpeg','image/jpg','image/png'].includes(f.type)) return showPfpWarn('Thappu File da! JPG / PNG mattum da!')
   if(f.size > 2*1024*1024) return showPfpWarn('Photo romba perusu da! 2MB ku kulla podu da!')
-  let {data:{user}}=await supa.auth.getUser(); let {error}=await supa.storage.from('avatars').upload(user.id+'.jpg', f, {upsert:true}); if(error) return showPfpWarn('Upload Fail da - Skip pannu da'); let {data}=supa.storage.from('avatars').getPublicUrl(user.id+'.jpg'); await supa.from('profiles').update({avatar_url:data.publicUrl}).eq('id',user.id); location.href='index.html'
+  // ✅ Active ID oda Photo va Maathu da - Auth ID oda Illa da
+  let activeId = '';
+  try{ activeId = localStorage.getItem('pixoro_active_id') || ''; }catch(e){}
+  let {data:{user}}=await supa.auth.getUser();
+  let targetId = activeId || user.id;
+  let {error}=await supa.storage.from('avatars').upload(targetId+'.jpg', f, {upsert:true}); if(error) return showPfpWarn('Upload Fail da - Skip pannu da'); let {data}=supa.storage.from('avatars').getPublicUrl(targetId+'.jpg'); await supa.from('profiles').update({avatar_url:data.publicUrl}).eq('id',targetId); location.href='index.html?v=1154'
 }
 </script></body></html>
