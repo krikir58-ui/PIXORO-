@@ -1,11 +1,11 @@
-/* ===== PIXORO PROFILE.CSS - v1143 - BLOCK FIX + ARROW FIX da ===== */
+/* ===== PIXORO PROFILE.CSS - v1160 - BLOCK FIX + ARROW FIX + NEAT SETTINGS da ===== */
 html{background:#000}
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
 .topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:visible!important;text-overflow:ellipsis!important;max-width:300px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .topName::after{display:none!important;content:none!important}
-/* ✅ v1143 - Arrow Text ⌄ da - Block Illa da */
+/* ✅ v1160 - Arrow Text ⌄ da - Block Illa da */
 #pixoroTopName{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:240px!important;display:inline-block!important}
 #pixoroTopArrow{font-size:13px!important;line-height:1!important;color:#fff!important;display:inline-block!important;flex-shrink:0!important;min-width:12px!important;text-align:center!important;transition:transform .2s!important}
 #pixoroAccountSheet,#pixoroAddSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:9999!important}
@@ -54,7 +54,7 @@ body{background:#000!important;background-image:none!important;color:#fff;max-wi
 .bottom-nav a.active svg rect,.bottom-nav a.active svg path{fill:none!important;stroke:#fff!important}
 .bottom-nav a img.navPfp{width:26px!important;height:26px!important;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:transparent!important}
 .bottom-nav a.active::after{display:none!important;content:none!important}
-/* ✅ v1143 BLOCK FIX - Tabs Keela Periya White Block Delete da - Chinna Line Mattum da */
+/* ✅ v1160 BLOCK FIX - Tabs Keela Periya White Block Delete da - Chinna Line Mattum da */
 .tabs,.tabBar,.tabRow{display:flex!important;border-bottom:1px solid #1a1a1a!important}
 .tab{padding:9px 0!important;flex:1;text-align:center;font-size:0!important;color:#666;border-bottom:1px solid transparent!important;cursor:pointer;background:transparent!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-bottom:-1px!important}
 .tab svg{width:20px!important;height:20px!important;fill:none!important;stroke:#8e8e8e!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
@@ -78,7 +78,7 @@ body{background:#000!important;background-image:none!important;color:#fff;max-wi
 .privacyCard{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid #222;border-radius:12px;margin-bottom:12px}
 .privacyCard small{color:#888}
 #privateToggleBtn,.miniToggle{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 16px;border-radius:20px;font-weight:800;cursor:pointer}
-#privacyStatusText{text-align:center;color:#aaa;font-size:14px;padding:10px;line-height:1.5}
+#privacyStatusText{text-align:center;color:#aaa;font-size:12px;padding:10px;line-height:1.5}
 .fieldBox{border:1px solid #333;border-radius:14px;padding:10px 14px 12px;margin-top:12px;background:#111}
 .fieldBox span{display:block;font-size:12px;color:#888}
 .fieldBox input,.fieldBox textarea{width:100%;background:transparent;border:0;outline:0;color:#fff;font-size:16px;font-weight:600;padding:4px 0 0;font-family:sans-serif;resize:none}
@@ -131,6 +131,9 @@ input[type=range]{width:100%;accent-color:#fff}
 .changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer}
 .saveBtn{width:100%;background:transparent;color:#fff;padding:12px;border-radius:20px;font-weight:700;margin-top:16px;border:1.2px solid #fff;cursor:pointer;box-shadow:none!important}
 .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;z-index:9999;display:none;white-space:nowrap}
+
+/* ===== ✅ v1160 - SETTINGS - 1 THADAVA MATTUM DEFINE da - NEAT + CHINNA FONT da ===== */
+/* ✅ Box Ulla Box Illa da - 1 Line Row Mattum da - Border Bottom Mattum da */
 .setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:#000!important}
 .setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:#000!important}
 .setTopBar{display:flex;align-items:center;justify-content:space-between;padding:6px 0 18px}
@@ -146,20 +149,37 @@ input[type=range]{width:100%;accent-color:#fff}
 .setSectionTitle{font-size:11px!important;font-weight:800!important;color:#888!important;letter-spacing:1px!important;text-transform:uppercase!important;padding:22px 4px 8px!important}
 .setSearch{padding:0 0 10px}
 .setSearch input{width:100%;background:#1a1a1a;border:0;color:#fff;padding:11px 14px;border-radius:12px;outline:none;font-size:15px;font-family:sans-serif}
-.setRowDesc{font-size:14px!important;color:#aaa!important;line-height:1.6!important;padding:12px 6px!important}
+.setRowDesc{font-size:12px!important;color:#aaa!important;line-height:1.6!important;padding:12px 6px!important}
 .sItem{padding:14px 6px!important;border-bottom:1px solid #1a1a1a!important;display:flex!important;justify-content:space-between!important;align-items:center!important;cursor:pointer!important;gap:10px!important}
 .sItemLeft{display:flex!important;align-items:center!important;gap:12px!important;font-size:15px!important;font-weight:600!important;min-width:0!important}
 .sItemLeft svg{width:24px!important;height:24px!important;flex-shrink:0!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 .sItemLeft small{display:block!important;font-size:12px!important;color:#888!important;font-weight:400!important;margin-top:1px!important}
 .sItem .sArrow{color:#666!important;font-size:18px!important;font-weight:400!important;flex-shrink:0!important}
 .sItem .sVal{color:#888!important;font-size:14px!important;font-weight:400!important;flex-shrink:0!important;white-space:nowrap!important}
+
+/* ✅ v1160 - setRow - 1 Define Mattum da - 12px Neat da */
+.setRow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:11px 8px!important;border-bottom:1px solid #1c1c1c!important;border-top:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important;gap:10px!important;cursor:pointer!important}
+.setRow b{font-size:12px!important;font-weight:700!important;display:block!important;color:#fff!important;line-height:1.2!important}
+.setRow small{font-size:10px!important;color:#777!important;display:block!important;margin-top:2px!important;line-height:1.3!important}
+.setRow select{background:#111!important;color:#fff!important;border:1px solid #333!important;padding:8px!important;border-radius:10px!important;font-family:sans-serif!important}
+.setRow > span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
+.setRowLeft{display:flex!important;align-items:center!important;gap:10px!important;flex:1!important;min-width:0!important}
+.setRowLeft svg{width:18px!important;height:18px!important;stroke:#aaa!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex-shrink:0!important}
+.setRowLeft b{font-size:12px!important;font-weight:700!important;color:#fff!important}
+.setRowLeft small{display:block!important;font-size:10px!important;color:#777!important;font-weight:400!important;margin-top:1px!important}
+.setHead,.setSec{font-size:10px!important;color:#888!important;padding:14px 4px 6px!important;font-weight:800!important;letter-spacing:1.2px!important;text-transform:uppercase!important}
 .c-blue,.c-yellow,.c-green,.c-pink,.c-orange,.c-purple,.c-cyan,.c-white{color:#fff!important}
 .c-blue svg,.c-yellow svg,.c-green svg,.c-pink svg,.c-orange svg,.c-purple svg,.c-cyan svg,.c-white svg{stroke:#fff!important}
 .c-red,.c-red svg{color:#FF3040!important;stroke:#FF3040!important}
-.setRow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:13px 6px!important;border-bottom:1px solid #1a1a1a!important;gap:10px!important;cursor:pointer!important}
-.setRow b{font-size:16px!important;font-weight:600!important;display:block!important;color:#fff!important}
-.setRow small{font-size:13px!important;color:#888!important;display:block!important;margin-top:4px!important;line-height:1.5!important}
-.setRow select{background:#111!important;color:#fff!important;border:1px solid #333!important;padding:8px!important;border-radius:10px!important;font-family:sans-serif!important}
+
+/* ✅ v1160 - inRow - 1 Define Mattum da - 12px Neat da */
+.inRow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:11px 8px!important;border-bottom:1px solid #1c1c1c!important;border-top:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important;gap:12px!important}
+.inRow div{flex:1!important;min-width:0!important}
+.inRow b{font-size:12px!important;font-weight:700!important;color:#fff!important;display:block!important;line-height:1.2!important}
+.inRow small{font-size:10px!important;color:#777!important;display:block!important;margin-top:2px!important;line-height:1.3!important}
+.inRow span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
+.pixHint{font-size:11px!important;color:#888!important;line-height:1.3!important;margin-top:3px!important;display:block!important}
+
 .allowBox{display:flex!important;background:#1a1a1a!important;border-radius:99px!important;padding:3px!important;gap:3px!important;flex-shrink:0!important}
 .allowBtn{padding:9px 14px!important;border-radius:99px!important;font-size:13px!important;font-weight:800!important;border:0!important;cursor:pointer!important;background:transparent!important;color:#888!important;white-space:nowrap!important;min-height:34px!important}
 .allowBtn.active-allow,.allowBtn.active-deny{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
@@ -170,6 +190,8 @@ input[type=range]{width:100%;accent-color:#fff}
 .seg3Box{display:flex!important;background:#1a1a1a!important;border-radius:12px!important;padding:3px!important;gap:3px!important;width:100%!important;margin-top:10px!important}
 .seg3Btn{flex:1!important;padding:10px 4px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;border:0!important;cursor:pointer!important;background:transparent!important;color:#888!important}
 .seg3Btn.active{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
+.segBtn{flex:1!important;padding:8px 6px!important;border-radius:20px!important;border:1px solid #333!important;background:#111!important;color:#888!important;font-size:11px!important;font-weight:800!important;cursor:pointer!important;white-space:nowrap!important}
+.segBtn.active{background:#fff!important;color:#000!important;border-color:#fff!important}
 .switch{position:relative;display:inline-block;width:48px;height:28px;flex-shrink:0;cursor:pointer}
 .switch input{opacity:0;width:0;height:0}
 .slider{position:absolute;inset:0;background:#333;border-radius:99px;transition:.2s}
@@ -178,54 +200,39 @@ input[type=range]{width:100%;accent-color:#fff}
 .switch input:checked + .slider:before{transform:translateX(20px);background:#fff!important}
 .setNameGrad{font-weight:900!important;font-size:20px!important;letter-spacing:.3px!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;font-family:'Segoe UI',system-ui,sans-serif!important}
 .setBioGrad{font-size:12px!important;color:#aaa!important;font-style:italic!important}
-.pixSwitch{position:relative!important;display:inline-block!important;width:42px!important;height:24px!important;flex-shrink:0!important;cursor:pointer!important}
+
+/* ✅ v1160 - Toggle Chinna Neat da - 40x22 da */
+.pixSwitch{position:relative!important;display:inline-block!important;width:40px!important;height:22px!important;flex-shrink:0!important;cursor:pointer!important}
 .pixSwitch input{opacity:0!important;width:0!important;height:0!important}
 .pixSlider{position:absolute!important;inset:0!important;background:#333!important;border-radius:99px!important;transition:.2s!important;border:1px solid #444!important}
-.pixSlider:before{content:''!important;position:absolute!important;width:18px!important;height:18px!important;left:2px!important;top:2px!important;background:#fff!important;border-radius:50%!important;transition:.2s!important}
-.pixSwitch input:checked + .pixSlider{background:transparent!important;background-image:none!important;border:1.2px solid #fff!important}
+.pixSlider:before{content:''!important;position:absolute!important;width:16px!important;height:16px!important;left:2px!important;top:2px!important;background:#fff!important;border-radius:50%!important;transition:.2s!important}
+.pixSwitch input:checked + .pixSlider{background:#0095F6!important;border-color:#0095F6!important}
 .pixSwitch input:checked + .pixSlider:before{transform:translateX(18px)!important;background:#fff!important}
-.setRowLeft{display:flex!important;align-items:center!important;gap:12px!important;flex:1!important;min-width:0!important}
-.setRowLeft svg{width:22px!important;height:22px!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex-shrink:0!important}
-.setRowLeft b{font-size:14.5px!important;font-weight:600!important;color:#fff!important;font-family:'Segoe UI',system-ui,sans-serif!important}
-.setRowLeft small{display:block!important;font-size:11px!important;color:#888!important;font-weight:400!important}
-.setHead{font-size:11px!important;color:#888!important;padding:16px 4px 6px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+
+/* ✅ THEME - White la Ellam Maaranum da */
 :root{--pixBg:#000;--pixText:#fff;--pixMuted:#aaa;--pixCard:#111;--pixInput:#1a1a1a;--pixLine:#1a1a1a}
 body[data-theme]{background:#000!important;background-image:none!important;color:#fff!important}
 body[data-theme="white"]{background:#fff!important;color:#000!important}
 body[data-theme="white"] .top,body[data-theme="white"] .bottom-nav{background:#fff!important;border-color:#ddd!important}
-body[data-theme="white"] .topName,body[data-theme="white"] #displayName,body[data-theme="white"] .setRowLeft b,body[data-theme="white"] .setRow b{color:#000!important}
+body[data-theme="white"] .topName,body[data-theme="white"] #displayName,body[data-theme="white"] .setRowLeft b,body[data-theme="white"] .setRow b,body[data-theme="white"] .inRow b{color:#000!important}
 body[data-theme="white"] .setNameGrad{color:#000!important;-webkit-text-fill-color:#000!important}
 body[data-theme="white"] .setRowLeft svg{stroke:#000!important}
-body[data-theme="white"] .setRowLeft small{color:#555!important}
-.setFull{padding-bottom:0!important;align-items:stretch!important;z-index:900!important;background:var(--pixBg,#000)!important}
-.setFullBox{border-radius:0!important;border:0!important;max-height:100vh!important;height:100vh!important;height:100dvh!important;padding:16px 14px 30px!important;background:var(--pixBg,#000)!important;color:var(--pixText,#fff)!important}
-.themeRow{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 6px!important;border-bottom:1px solid var(--pixLine,#1a1a1a)!important;cursor:pointer!important}
+body[data-theme="white"] .setRowLeft small,body[data-theme="white"] .setRow small,body[data-theme="white"] .inRow small{color:#555!important}
+body[data-theme="white"] .setRow,body[data-theme="white"] .inRow{border-bottom-color:#eee!important}
+body[data-theme="pink"]{background:#1a0010!important}
+body[data-theme="blue"]{background:#000a1a!important}
+.pixoro-reduce-motion *{animation:none!important;transition:none!important}
+.pixoro-dnd .toast{display:none!important}
+
+.themeRow{display:flex!important;align-items:center!important;gap:12px!important;padding:14px 6px!important;border-bottom:1px solid #1c1c1c!important;cursor:pointer!important}
 .themeRow span{width:32px!important;height:32px!important;border-radius:50%!important;flex-shrink:0!important;display:block!important;background:transparent!important;background-image:none!important;border:1px solid #444!important}
 .themeRow div{flex:1!important}
-.themeRow b{font-size:15px!important;color:var(--pixText,#fff)!important;display:block!important}
-.themeRow small{font-size:12px!important;color:var(--pixMuted,#888)!important}
-.themeTick{opacity:0!important;color:var(--pixText,#fff)!important;font-size:18px!important}
+.themeRow b{font-size:15px!important;color:#fff!important;display:block!important}
+.themeRow small{font-size:12px!important;color:#888!important}
+.themeTick{opacity:0!important;color:#fff!important;font-size:18px!important}
 .themeRow.active .themeTick{opacity:1!important}
-#setPfpImg{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:none!important}
+#setPfpImg{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;object-fit:cover!important;display:none!important}
 #setPfpImg[src^="http"],#setPfpImg[src^="data:"]{display:block!important}
 #setPfpLetter{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:24px!important;background:#111!important;color:#fff!important}
 #setPfpMini{width:56px!important;height:56px!important;min-width:56px!important;flex-shrink:0!important}
-#setPfpImg{width:56px!important;height:56px!important;min-width:56px!important}
-.inRow{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:14px 6px!important;border-bottom:1px solid var(--pixLine,#1a1a1a)!important;gap:12px!important}
-.inRow div{flex:1!important;min-width:0!important}
-.inRow b{font-size:14.5px!important;font-weight:600!important;color:var(--pixText,#fff)!important;display:block!important}
-.inRow small{font-size:12px!important;color:var(--pixMuted,#888)!important;display:block!important;margin-top:2px!important}
-.inRow span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
-.segBtn{flex:1!important;padding:10px 6px!important;border-radius:20px!important;border:1px solid var(--pixLine,#333)!important;background:var(--pixCard,#111)!important;color:var(--pixMuted,#888)!important;font-size:12px!important;font-weight:800!important;cursor:pointer!important;white-space:nowrap!important}
-.segBtn.active{background:transparent!important;background-image:none!important;color:#fff!important;border:1.2px solid #fff!important}
-.setRow > span{color:#666!important;font-size:18px!important;flex-shrink:0!important}
 #setNameStyle,.setNameStyle,.setNameGrad{background:none!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:#fff!important;background-clip:border-box!important;color:#fff!important;font-size:21px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
-#settingsHolder .setRow,#setSheet .setRow{padding:11px 6px!important;gap:10px!important;align-items:center!important}
-#settingsHolder .setRowLeft b,#setSheet .setRowLeft b{font-size:15px!important;font-weight:600!important;line-height:1.2!important}
-#settingsHolder .setRowLeft small,#setSheet .setRowLeft small{font-size:12px!important;color:#888!important;margin-top:1px!important;line-height:1.3!important}
-#settingsHolder .setHead,#setSheet .setHead{padding:14px 4px 4px!important;font-size:11px!important}
-#settingsHolder .inRow,#setSheet .inRow{padding:11px 6px!important;gap:10px!important}
-#settingsHolder .inRow b,#setSheet .inRow b{font-size:14px!important;font-weight:600!important;line-height:1.2!important}
-#settingsHolder .inRow small,#setSheet .inRow small{font-size:12px!important;line-height:1.3!important}
-#settingsHolder .pixHint,#setSheet .pixHint{font-size:11px!important;color:#888!important;line-height:1.3!important;margin-top:3px!important;display:block!important}
-#settingsHolder .setFullBox{padding:14px 14px 30px!important}
