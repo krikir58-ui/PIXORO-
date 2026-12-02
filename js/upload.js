@@ -16,7 +16,7 @@
 <video id="vidPrev" controls muted playsinline></video>
 <textarea id="caption" placeholder="Caption eluthu da Giri... #hashtag"></textarea>
 <button onclick="upload()">Share Post</button>
-<button onclick="location.href='index.html'" style="background:#222;margin-top:10px">Cancel</button>
+<button onclick="location.href='index.html?v=1169'" style="background:#222;margin-top:10px">Cancel</button>
 <p id="status" style="text-align:center;margin-top:10px;color:#aaa"></p>
 <div id="bar"><div id="fill"></div></div>
 
@@ -43,19 +43,36 @@ async function upload(){
   document.getElementById('status').innerText = 'Uploading... ⏳';
   document.getElementById('bar').style.display = 'block';
 
-  // ✅ User - Hardcode Giri Illa da - Login Panna User Thaan da
+  // ✅ v1169 CORRECT ADD - Active ID Dhaan da - Auth ID Illa da
   let { data: { session } } = await supa.auth.getSession();
   let user = session?.user;
-  if(!user){ alert('Login Pannitu Upload Pannu da'); location.href='login.html'; return; }
-  let user_id = user.id;
-  let username = user.user_metadata?.username || user.email?.split('@')[0] || 'Pixoro User';
+  if(!user){ alert('Login Pannitu Upload Pannu da'); location.href='login.html?v=1169'; return; }
+
+  // ✅ CORRECT ADD 1 - Active ID ah Eduthuko da
+  let activeId = '';
+  try{ activeId = localStorage.getItem('pixoro_active_id') || ''; }catch(e){}
+  if(!activeId) activeId = user.id;
+
+  // ✅ CORRECT ADD 2 - Active Username ah Profiles Table la Irundhu Eduthuko da - Email la Illa da
+  let activeUsername = '';
+  try{
+    let r = await supa.from('profiles').select('username').eq('id', activeId).maybeSingle();
+    if(r.data && r.data.username) activeUsername = r.data.username;
+  }catch(e){}
+  if(!activeUsername){
+    try{ activeUsername = localStorage.getItem('pixoro_username') || ''; }catch(e){}
+  }
+  if(!activeUsername) activeUsername = user.user_metadata?.username || user.email?.split('@')[0] || 'Pixoro User';
+
+  let user_id = activeId; // ✅ Pudhu ID da
+  let username = activeUsername; // ✅ Pudhu Username da
+  let authId = user.id; // ✅ Auth ID - Safety ku da
 
   // ✅ File Name - Safe Name da - Space / Tamil Letter Irundha - Upload Fail Aagum da
   let safeName = f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
   let name = Date.now() + '_' + safeName;
 
   // ✅ Progress Bar - 0% la Stuck Aagathu da - Real Progress Kaatum da
-  // Supabase JS la Progress Event Illa da - Fake Progress + Real Upload da
   let p = 0;
   let prog = setInterval(()=>{ p = Math.min(90, p + 10); document.getElementById('fill').style.width = p + '%'; }, 300);
 
@@ -66,9 +83,10 @@ async function upload(){
   let { data: pub } = supa.storage.from('posts').getPublicUrl(name);
   let url = pub.publicUrl;
 
-  // ✅ FIX - Reels ku Theva Columns Ellam Insert Pannu da
+  // ✅ v1169 FIX - Reels ku Theva Columns Ellam Insert Pannu da
   let row = {
     user_id: user_id,
+    owner_id: authId,
     username: username,
     caption: caption,
     media_url: url,
@@ -79,10 +97,29 @@ async function upload(){
     likes_count: 0,
     comments_count: 0
   };
-  let { error: dbErr } = await supa.from('posts').insert(row);
+  let { data: inserted, error: dbErr } = await supa.from('posts').insert(row).select('*').single();
   if(dbErr){ document.getElementById('status').innerText = 'DB Error: ' + dbErr.message; return; }
 
+  // ✅ CORRECT ADD 3 - Reel na - Reels Table la Yum Podu da - Profile la Reels Tab la Varum da
+  if(isReel){
+    try{
+      await supa.from('reels').insert({
+        user_id: user_id,
+        owner_id: authId,
+        username: username,
+        caption: caption,
+        media_url: url,
+        video_url: url,
+        image_url: url,
+        media_type: 'video',
+        likes_count: 0,
+        comments_count: 0
+      });
+    }catch(e){ /* Reels Table Illana - Posts la Mattum Podhum da */ }
+  }
+
   document.getElementById('status').innerText = isReel ? 'Reel Posted ✅🎬' : 'Posted ✅🔵';
-  setTimeout(()=> location.href = isReel ? 'reels.html' : 'index.html', 1000);
+  // ✅ CORRECT ADD 4 - Pudhu ID Profile ku Poo da - Feed ku Illa da
+  setTimeout(()=> location.href = 'profile.html?user=' + encodeURIComponent(username) + '&v=1169', 1000);
 }
 </script></body></html>
