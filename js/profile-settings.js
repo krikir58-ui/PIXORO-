@@ -1,10 +1,12 @@
-// ===== PIXORO PROFILE-SETTINGS - v1155 - CLEAN + INSTAGRAM STYLE da =====
+// ===== PIXORO PROFILE-SETTINGS - v1160 - CLEAN + REAL WORK da =====
+// ✅ v1155 + v1160 Merge da - Fake Switch Illa da - Fake Column Illa da
 function pixoroToast(m){ let t=document.getElementById('toast'); if(!t) return; t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2000); }
 window.showToast = pixoroToast;
 
 function getMySettingKey(key){
   try{
-    let uid = window.ME_ID || localStorage.getItem('pixoro_my_id') || 'guest';
+    // ✅ CORRECT - Active ID Dhaan da - pixoro_my_id Pazhaya Key da
+    let uid = window.ME_ID || localStorage.getItem('pixoro_active_id') || 'guest';
     return 'pixoro_' + uid + '_safety_' + key;
   }catch(e){ return 'pixoro_guest_safety_' + key; }
 }
@@ -13,50 +15,73 @@ window.getMySettingKey = getMySettingKey;
 function fixId(u){ u=String(u||'').replace('@','').trim(); if(u==='' ) return 'giri_office'; return u; }
 window.fixId = fixId;
 
+// ✅ CORRECT - getSupa Dhaan Main da
 function getSupaSafe(){
   try{
-    if(typeof window.getSupa==='function') return window.getSupa();
-    if(window.supabase) return window.supabase;
+    if(typeof window.getSupa==='function'){ let s=window.getSupa(); if(s&&s.auth) return s; }
+    if(typeof window.pixoroProfileGetSupa==='function'){ let s2=window.pixoroProfileGetSupa(); if(s2&&s2.auth) return s2; }
+    if(window.supa&&window.supa.auth) return window.supa;
+    if(window.__pixoroSupa) return window.__pixoroSupa;
     return null;
   }catch(e){ return null; }
 }
+window.getSupaSafe = getSupaSafe;
 
-// ===== ✅ ADD PROFILE - Instagram Mari - 2 Option Sheet da =====
-// Settings la Add profile Click Panna - Sheet Varum da - Login / Create new Pixoro da
+// ===== ✅ ADD PROFILE - 2 Option Sheet Illa da - Direct Page da =====
 function pixoroAddAccount(){
-  // settings.html la Sheet Irundha - Adha Open Pannu da
-  let sheet=document.getElementById('addSheet');
-  if(sheet){ sheet.classList.add('show'); return; }
-  // Vera Page la Irundha - settings.html ku Poyi Sheet Open Pannu da
-  location.href='settings.html?add=1';
+  // ✅ CORRECT - create-new-id.html Dhaan da - settings.html?add Loop Aagaadhu da
+  location.href='create-new-id.html?v=1160';
 }
 function pixoroCreateNewAccount(){
-  // Create new Pixoro - Direct ah new-account.html ku Pogu da
-  location.href='new-account.html';
+  // ✅ CORRECT - new-account.html Illa da - create-new-id.html Dhaan da
+  location.href='create-new-id.html?v=1160';
 }
 window.pixoroAddAccount=pixoroAddAccount;
 window.pixoroCreateNewAccount=pixoroCreateNewAccount;
 
-// ===== ✅ FORGOT / CHANGE PASSWORD - Key Mattum Vachu Mudiyadhu da =====
-// Correct Rule: Login aayirukka Owner mattum dhaan maatha mudiyum da
-// Key mattum vachu reset panna mudiyadhu da - Supabase Auth dhaan da
+// ===== ✅ FORGOT / CHANGE PASSWORD - Owner Mattum Dhaan da =====
 async function pixoroChangePassword(){
-  let supa=getSupaSafe(); if(!supa){ pixoroToast('Net check pannu'); return; }
+  let supa=getSupaSafe(); if(!supa){ pixoroToast('Net check pannu da'); return; }
   let {data:{user}}=await supa.auth.getUser();
-  if(!user){ pixoroToast('Login pannitu vaa'); location.href='login.html'; return; }
-  let newPass=prompt('New Password podu - Min 6:');
-  if(!newPass||newPass.length<6){ pixoroToast('Min 6 podu'); return; }
+  if(!user){ pixoroToast('Login pannitu vaa da'); location.href='login.html?v=1160'; return; }
+  let newPass=prompt('New Password podu da - Min 6:');
+  if(!newPass||newPass.length<6){ pixoroToast('Min 6 podu da'); return; }
   let r=await supa.auth.updateUser({password:newPass});
   if(r.error){ pixoroToast(r.error.message); return; }
-  pixoroToast('✓ Password maathiyachu - Password Local la Save aagala');
+  pixoroToast('✓ Password maathiyachu da - Password Local la Save aagala da');
 }
 window.pixoroChangePassword=pixoroChangePassword;
+window.pixoroForgotPassword=pixoroChangePassword;
 
-// ===== SETTINGS HELPERS da - Appadiye da =====
+// ===== SETTINGS HELPERS da =====
 function isSafetyOn(key,def){ try{ let v=localStorage.getItem(getMySettingKey(key)); if(v===null) return def===true; return v==='1'; }catch(e){ return def===true; } }
 window.isSafetyOn=isSafetyOn; window.mySettingIsOn=isSafetyOn;
 function getSegVal(key,def){ try{ let v=localStorage.getItem(getMySettingKey(key+'_seg'))||localStorage.getItem(getMySettingKey(key)); if(v==='1'||v==='0') return def||'all'; return v||def||'all'; }catch(e){ return def||'all'; } }
 window.getSegVal=getSegVal;
+
+// ✅ v1160 - Settings JSONB Dhaan da - safety_xxx Column Illa da
+function pixoroSettingsKey(){ try{ return 'pixoro_settings_'+(localStorage.getItem('pixoro_active_id')||'global'); }catch(e){ return 'pixoro_settings_global'; } }
+function pixoroGetSettings(){ try{ return JSON.parse(localStorage.getItem(pixoroSettingsKey())||'{}'); }catch(e){ return {}; } }
+function pixoroSaveSettingsToServer(obj){
+  try{
+    let supa=getSupaSafe(); if(!supa) return;
+    let active=''; try{ active=localStorage.getItem('pixoro_active_id')||''; }catch(e){}
+    if(!active) return;
+    supa.from('profiles').update({ settings: obj }).eq('id', active).then(function(){});
+  }catch(e){}
+}
+function pixoroApplySettings(s){
+  s=s||pixoroGetSettings();
+  try{ document.body.classList.toggle('pixoro-reduce-motion', !!s.reduce_motion); }catch(e){}
+  try{ document.body.classList.toggle('pixoro-dnd', !!s.dnd); }catch(e){}
+  try{
+    let pt=document.getElementById('privateToggle'); if(pt) pt.checked=!!s.profileLock;
+    let ps=document.getElementById('privacyStatusText'); if(ps) ps.innerText=s.profileLock?'Ippo : Private - Followers mattum':'Ippo : Public - Ellaarum';
+  }catch(e){}
+  try{ document.querySelectorAll('input[data-skey]').forEach(function(inp){ let k=inp.getAttribute('data-skey'); if(k in s) inp.checked=!!s[k]; }); }catch(e){}
+}
+window.pixoroGetSettings=pixoroGetSettings;
+window.pixoroApplySettings=pixoroApplySettings;
 
 const ALL_SET_SHEETS=['setSheet','s1','s2','s3','s4','s5','s6','sBlocked','sHelp','sAccounts'];
 function closeAllSheets(){ try{ ALL_SET_SHEETS.forEach(id=>{ let el=document.getElementById(id); if(el) el.style.display='none'; }); }catch(e){} }
@@ -66,7 +91,7 @@ function openSubSheet(id){
     let m=document.getElementById('setSheet'); if(m) m.style.display='none';
     let el=document.getElementById(id); if(el) el.style.display='flex';
     if(id==='s2') updatePrivacyUI();
-    if(id==='sAccounts'){ pixoroSaveCurrentAccount(); pixoroRenderAccounts(); }
+    if(id==='sAccounts'){ pixoroSaveCurrentAccount(); pixoroRenderAccounts(); if(typeof window.pixoroRefreshAccounts==='function') window.pixoroRefreshAccounts(); }
     loadAllSwitches(); paintAllowBoxes(); paintSegBoxes(); syncSettingTop(); updateSettingHints();
   }catch(e){}
 }
@@ -88,7 +113,8 @@ function filterSettings(q){
 window.filterSettings=filterSettings;
 function updatePrivacyUI(){
   try{
-    let isPrivate=localStorage.getItem(getMySettingKey('profileLock'))==='1';
+    let s=pixoroGetSettings();
+    let isPrivate = s.profileLock === true || localStorage.getItem(getMySettingKey('profileLock'))==='1';
     let sw=document.getElementById('privateToggle'); if(sw) sw.checked=isPrivate;
     document.querySelectorAll('input[data-skey="profileLock"]').forEach(i=>{ i.checked=isPrivate; });
     let txt=document.getElementById('privacyStatusText'); if(txt) txt.innerText=isPrivate?'Ippo : Private - Followers mattum':'Ippo : Public - Ellaarum';
@@ -96,7 +122,17 @@ function updatePrivacyUI(){
   }catch(e){}
 }
 window.updatePrivacyUI=updatePrivacyUI;
-function loadAllSwitches(){ try{ document.querySelectorAll('input[data-skey]').forEach(inp=>{ let k=inp.getAttribute('data-skey'); let v=localStorage.getItem(getMySettingKey(k)); if(v!==null&&(v==='1'||v==='0')) inp.checked=(v==='1'); }); updatePrivacyUI(); paintSegBoxes(); updateSettingHints(); }catch(e){} }
+function loadAllSwitches(){
+  try{
+    let s=pixoroGetSettings();
+    document.querySelectorAll('input[data-skey]').forEach(inp=>{
+      let k=inp.getAttribute('data-skey');
+      if(k in s) inp.checked=!!s[k];
+      else { let v=localStorage.getItem(getMySettingKey(k)); if(v!==null&&(v==='1'||v==='0')) inp.checked=(v==='1'); }
+    });
+    updatePrivacyUI(); paintSegBoxes(); updateSettingHints(); pixoroApplySettings(s);
+  }catch(e){}
+}
 window.loadAllSwitches=loadAllSwitches;
 function setSeg(btn,key,val){
   try{
@@ -105,7 +141,8 @@ function setSeg(btn,key,val){
     btn.classList.add('active');
     try{ localStorage.setItem(getMySettingKey(key+'_seg'),val); }catch(e){}
     try{ localStorage.setItem(getMySettingKey(key),val); }catch(e){}
-    try{ let supa=getSupaSafe(); if(supa&&window.ME_ID){ supa.from('profiles').update({['safety_'+key+'_seg']:val}).eq('id',window.ME_ID); } }catch(e){}
+    let s=pixoroGetSettings(); s[key]=val; try{ localStorage.setItem(pixoroSettingsKey(), JSON.stringify(s)); }catch(e){} pixoroSaveSettingsToServer(s);
+    pixoroToast('Saved da');
   }catch(e){}
 }
 window.setSeg=setSeg;
@@ -122,7 +159,7 @@ window.paintSegBoxes=paintSegBoxes;
 function updateSettingHints(){
   try{
     document.querySelectorAll('input[data-skey]').forEach(inp=>{
-      let k=inp.getAttribute('data-skey'); let row=inp.closest('.inRow')||inp.parentElement; if(!row) return;
+      let row=inp.closest('.inRow')||inp.parentElement; if(!row) return;
       let small=row.querySelector('small'); if(!small) return;
       let hint=row.querySelector('.pixHint');
       if(!hint){ hint=document.createElement('span'); hint.className='pixHint'; hint.style.cssText='display:block;font-size:11px;color:#888;margin-top:3px;line-height:1.3'; small.parentElement.appendChild(hint); }
@@ -131,11 +168,41 @@ function updateSettingHints(){
   }catch(e){}
 }
 window.updateSettingHints=updateSettingHints;
+
+// ✅ v1160 - Toggle Real Work da - HTML la toggleMiniSwitch nu Irukku da - Idhu Illana Work Aagaadhu da
+function toggleMiniSwitch(el,key){
+  if(!el||!key) return;
+  let isOn=!!el.checked;
+  saveSafetyReal(key,isOn);
+  pixoroToast(key+' '+(isOn?'ON':'OFF'));
+}
+window.toggleMiniSwitch=toggleMiniSwitch;
+function applyPixoroTheme(theme){
+  let s=pixoroGetSettings(); s.theme=theme;
+  try{ localStorage.setItem(pixoroSettingsKey(), JSON.stringify(s)); }catch(e){}
+  pixoroSaveSettingsToServer(s);
+  try{ document.body.setAttribute('data-theme',theme); document.documentElement.setAttribute('data-pixoro-theme',theme); }catch(e){}
+  pixoroToast('Theme: '+theme);
+}
+window.applyPixoroTheme=applyPixoroTheme;
+
 async function saveSafetyReal(key,isOn){
   try{ localStorage.setItem(getMySettingKey(key),isOn?'1':'0'); }catch(e){}
   try{ document.querySelectorAll('input[data-skey="'+key+'"]').forEach(i=>{ i.checked=!!isOn; }); }catch(e){}
-  try{ let supa=getSupaSafe(); if(supa&&window.ME_ID){ await supa.from('profiles').update({['safety_'+key]:isOn}).eq('id',window.ME_ID); } }catch(e){}
+  // ✅ settings JSONB la Save da - safety_xxx Column Illa da
+  try{
+    let s=pixoroGetSettings(); s[key]=!!isOn;
+    try{ localStorage.setItem(pixoroSettingsKey(), JSON.stringify(s)); }catch(e){}
+    pixoroSaveSettingsToServer(s);
+  }catch(e){}
+  // ✅ Private ku - is_private Column Dhaan Real da - Adhu Mattum Supabase la Irukku da
+  if(key==='profileLock' || key==='private'){
+    try{
+      let supa=getSupaSafe(); if(supa&&window.ME_ID){ await supa.from('profiles').update({is_private:!!isOn}).eq('id',window.ME_ID); }
+    }catch(e){}
+  }
   setTimeout(updateSettingHints,50);
+  pixoroApplySettings();
 }
 window.saveSafetyReal=saveSafetyReal; window.saveSafety=saveSafetyReal;
 function paintAllowBoxes(){
@@ -150,34 +217,49 @@ window.paintAllowBoxes=paintAllowBoxes;
 function setAllow(btn,key,isOn){ saveSafetyReal(key,isOn); setTimeout(paintAllowBoxes,50); }
 window.setAllow=setAllow;
 async function togglePrivateSwitch(el){
-  if(!el) return; let now=el.checked?'1':'0';
-  try{ localStorage.setItem(getMySettingKey('profileLock'),now); localStorage.setItem(getMySettingKey('private'),now); }catch(e){}
-  updatePrivacyUI(); paintAllowBoxes(); updateSettingHints();
-  try{ let supa=getSupaSafe(); if(supa&&window.ME_ID) await supa.from('profiles').update({is_private:now==='1',safety_profileLock:now==='1'}).eq('id',window.ME_ID); }catch(e){}
+  if(!el) return; let now=el.checked;
+  let s=pixoroGetSettings(); s.profileLock=now;
+  try{ localStorage.setItem(pixoroSettingsKey(), JSON.stringify(s)); }catch(e){}
+  try{ localStorage.setItem(getMySettingKey('profileLock'),now?'1':'0'); localStorage.setItem(getMySettingKey('private'),now?'1':'0'); }catch(e){}
+  updatePrivacyUI(); paintAllowBoxes(); updateSettingHints(); pixoroApplySettings(s);
+  pixoroSaveSettingsToServer(s);
+  try{ let supa=getSupaSafe(); if(supa&&window.ME_ID) await supa.from('profiles').update({is_private:now}).eq('id',window.ME_ID); }catch(e){}
+  pixoroToast(now?'Private Aayiduchu da 🔒':'Public Aayiduchu da');
 }
 window.togglePrivateSwitch=togglePrivateSwitch;
 
-// ===== ✅ ADD / SWITCH - Password Illa da - ID Mattum da =====
+// ===== ✅ ADD / SWITCH - Server Dhaan Main da - Local Username Maathina Poadhaadhu da =====
 function pixoroSavedAccounts(){ try{ return JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); }catch(e){ return []; } }
-function pixoroSaveAccounts(list){ try{ localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list||[])); }catch(e){} }
+function pixoroSaveAccounts(list){ try{ localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list||[])); localStorage.setItem('pixoro_accounts',JSON.stringify(list||[])); }catch(e){} }
+// ✅ Server Owned List Dhaan Main da
+function pixoroGetAccounts(){
+  try{
+    if(window.MY_OWNED_PROFILES && window.MY_OWNED_PROFILES.length){
+      return window.MY_OWNED_PROFILES.map(function(p){ return {id:p.id, username:p.username, display_name:p.display_name||p.username, avatar_url:p.avatar_url||''}; });
+    }
+    if(typeof window.pixoroGetAccounts==='function' && window.pixoroGetAccounts!==pixoroGetAccounts) return window.pixoroGetAccounts();
+  }catch(e){}
+  return pixoroSavedAccounts();
+}
 function pixoroCurrentAccount(){
-  let u=window.MY_USERNAME||localStorage.getItem('pixoro_username')||'giri_office';
-  let id=window.ME_ID||localStorage.getItem('pixoro_my_id')||u;
-  let avatar=window.MY_PFP||localStorage.getItem('pixoro_avatar')||'';
-  // ✅ Password / Key / Phone / Email - Inga Save Panna Koodadhu da
-  return {id:id,username:u,display_name:localStorage.getItem('pixoro_display_name')||u,avatar_url:avatar};
+  let u=window.ME_RAW||localStorage.getItem('pixoro_username')||'giri_office';
+  let id=window.ME_ID||localStorage.getItem('pixoro_active_id')||u;
+  let avatar=window.ME_PFP||window.MY_PFP||'';
+  return {id:id,username:u,display_name:u,avatar_url:avatar};
 }
 async function pixoroSaveCurrentAccount(){
   let cur=pixoroCurrentAccount(); if(!cur.username) return;
-  let list=pixoroSavedAccounts(); let i=list.findIndex(a=>a.id===cur.id||a.username===cur.username);
+  let list=pixoroSavedAccounts(); let i=list.findIndex(a=>String(a.id)===String(cur.id)||a.username===cur.username);
   if(i>=0){ list[i]={...list[i],...cur}; } else list.push(cur);
   pixoroSaveAccounts(list);
 }
 window.pixoroSaveCurrentAccount=pixoroSaveCurrentAccount;
 function pixoroRenderAccounts(){
   let list=pixoroSavedAccounts(); let el=document.getElementById('pixoroAccountsList'); if(!el) return;
-  let curUser=window.MY_USERNAME||localStorage.getItem('pixoro_username')||'';
-  if(!list.length){ el.innerHTML='<div style="padding:12px;border:1px solid #333;border-radius:12px;color:#888;font-size:12px">Innum vera account illa - Add profile click pannu</div>'; return; }
+  // ✅ Settings la - pixoroRefreshAccounts Dhaan Use Pannu da - Idhu Backup da
+  if(typeof window.pixoroRefreshAccounts==='function' && window.MY_OWNED_PROFILES){ try{ window.pixoroRefreshAccounts(); return; }catch(e){} }
+  let curUser=window.ME_RAW||localStorage.getItem('pixoro_username')||'';
+  if(!list.length){ el.innerHTML='<div style="padding:12px;border:1px solid #333;border-radius:12px;color:#888;font-size:12px">Innum vera account illa - Add profile click pannu da</div>'; return; }
   let cur=list.find(a=>a.username===curUser)||list[0];
   let others=list.filter(a=>a.username!==cur.username);
   let card=(a,isCur)=>{
@@ -191,35 +273,42 @@ function pixoroRenderAccounts(){
 }
 window.pixoroRenderAccounts=pixoroRenderAccounts;
 function pixoroSwitchAccountByUser(u){
-  let list=pixoroSavedAccounts(); let idx=list.findIndex(a=>a.username===u); if(idx>=0) pixoroSwitchAccount(idx);
+  let list=pixoroSavedAccounts(); let a=list.find(a=>a.username===u); if(!a) return;
+  // ✅ ID la Switch da - Username la Illa da
+  if(typeof window.pixoroSwitchAccount==='function' && window.MY_OWNED_PROFILES){
+    // profile.js la Irukka Real Switch ah Koopidu da
+    try{ window.pixoroSwitchAccount(a.id); return; }catch(e){}
+  }
+  pixoroSwitchAccountLocal(a);
 }
 window.pixoroSwitchAccountByUser=pixoroSwitchAccountByUser;
-async function pixoroSwitchAccount(idx){
+// ✅ Backup Switch - profile.js Illana Mattum da
+function pixoroSwitchAccountLocal(a){
+  if(!a) return;
+  try{ localStorage.setItem('pixoro_active_id', a.id); localStorage.setItem('pixoro_just_switched', a.username); }catch(e){}
+  pixoroToast(a.username+' ku switch aayiduchu da');
+  setTimeout(()=>{ location.href='profile.html?u='+encodeURIComponent(a.id)+'&v=1160'; },400);
+}
+function pixoroSwitchAccount(idx){
+  // ✅ profile.js Override Pannum da - Idhu Backup Mattum da
   let list=pixoroSavedAccounts(); let a=list[idx]; if(!a) return;
-  let curUser=window.MY_USERNAME||localStorage.getItem('pixoro_username')||'';
-  if(a.username===curUser){ pixoroToast('Idhu dhaan current account'); return; }
-  pixoroSaveCurrentAccount();
-  try{
-    localStorage.setItem('pixoro_username',a.username);
-    localStorage.setItem('pixoro_my_id',a.id);
-    if(a.avatar_url) localStorage.setItem('pixoro_avatar',a.avatar_url);
-    window.MY_USERNAME=a.username; window.ME_ID=a.id;
-  }catch(e){}
-  pixoroToast(a.username+' ku switch aayiduchu');
-  setTimeout(()=>{ location.reload(); },600);
+  pixoroSwitchAccountLocal(a);
 }
 window.pixoroSwitchAccount=pixoroSwitchAccount;
 function pixoroRemoveAccount(idx){
-  let list=pixoroSavedAccounts(); list.splice(idx,1); pixoroSaveAccounts(list); pixoroRenderAccounts(); pixoroToast('Account remove aachu - Delete aagala');
+  let list=pixoroSavedAccounts(); list.splice(idx,1); pixoroSaveAccounts(list); pixoroRenderAccounts(); pixoroToast('Account remove aachu da - Delete aagala da');
 }
 window.pixoroRemoveAccount=pixoroRemoveAccount;
+function pixoroCopyAccountKey(){ try{ var k=localStorage.getItem('pixoro_account_key')||'PIXORO-••••-••••'; navigator.clipboard.writeText(k); pixoroToast('Key Copy Aayiduchu da'); }catch(e){} }
+function pixoroShowAccountKey(){ try{ alert('Un Key da: '+(localStorage.getItem('pixoro_account_key')||'PIXORO-••••-••••')); }catch(e){} }
+window.pixoroCopyAccountKey=pixoroCopyAccountKey;
+window.pixoroShowAccountKey=pixoroShowAccountKey;
 
 document.addEventListener('DOMContentLoaded',function(){
   try{
     updatePrivacyUI(); loadAllSwitches();
     setTimeout(paintAllowBoxes,300); setTimeout(paintSegBoxes,300);
-    // ✅ settings.html la ?add=1 na - Add Sheet ah Auto Open Pannu da
-    if(location.search.includes('add=1')){ let s=document.getElementById('addSheet'); if(s) s.classList.add('show'); }
+    if(location.search.includes('add=1')){ location.href='create-new-id.html?v=1160'; }
     setTimeout(()=>{ pixoroSaveCurrentAccount(); pixoroRenderAccounts(); },800);
   }catch(e){}
 });
