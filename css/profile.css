@@ -1,11 +1,11 @@
-/* ===== PIXORO PROFILE.CSS - v1142 - FINAL CORRECT da ===== */
+/* ===== PIXORO PROFILE.CSS - v1143 - BLOCK FIX + ARROW FIX da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 .top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
 .topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:visible!important;text-overflow:ellipsis!important;max-width:300px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .topName::after{display:none!important;content:none!important}
-/* ✅ v1142 FIX - JS la Arrow Text ⌄ da - SVG Illa da - Adhan Idhu Dhaan Correct CSS da */
+/* ✅ v1143 - Arrow Text ⌄ da - Block Illa da */
 #pixoroTopName{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:240px!important;display:inline-block!important}
 #pixoroTopArrow{font-size:13px!important;line-height:1!important;color:#fff!important;display:inline-block!important;flex-shrink:0!important;min-width:12px!important;text-align:center!important;transition:transform .2s!important}
 #pixoroAccountSheet,#pixoroAddSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:9999!important}
@@ -54,11 +54,12 @@ body{background:#000!important;background-image:none!important;color:#fff;max-wi
 .bottom-nav a.active svg rect,.bottom-nav a.active svg path{fill:none!important;stroke:#fff!important}
 .bottom-nav a img.navPfp{width:26px!important;height:26px!important;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:transparent!important}
 .bottom-nav a.active::after{display:none!important;content:none!important}
-/* ✅ TABS - CHINNADHU + WHITE LINE */
-.tab{padding:9px 0!important;flex:1;text-align:center;font-size:0!important;color:#666;border-bottom:2px solid transparent;cursor:pointer;background:transparent;display:flex!important;align-items:center!important;justify-content:center!important}
+/* ✅ v1143 BLOCK FIX - Tabs Keela Periya White Block Delete da - Chinna Line Mattum da */
+.tabs,.tabBar,.tabRow{display:flex!important;border-bottom:1px solid #1a1a1a!important}
+.tab{padding:9px 0!important;flex:1;text-align:center;font-size:0!important;color:#666;border-bottom:1px solid transparent!important;cursor:pointer;background:transparent!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-bottom:-1px!important}
 .tab svg{width:20px!important;height:20px!important;fill:none!important;stroke:#8e8e8e!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .tab svg rect,.tab svg path,.tab svg circle{fill:none!important;stroke:inherit!important}
-.tab.active{color:#fff;border-bottom:2px solid #fff!important;background:transparent}
+.tab.active{color:#fff!important;border-bottom:1px solid #fff!important;background:transparent!important}
 .tab.active svg{stroke:#fff!important;stroke-width:2!important;filter:none!important}
 #tabReels svg{width:22px!important;height:22px!important}
 .highlights,#highlightList,.h-item,.h-circle,.h-text,#hlEditSheet,.hlEditBox{display:none!important}
