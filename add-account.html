@@ -35,7 +35,7 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 <div class="field" id="fUser"><input id="newUser" placeholder="giri_second" oninput="checkUser(this)"></div><div class="msg" id="msgUser"></div><div id="suggBox" style="margin-top:6px"></div>
 </div>
 <button class="btn" id="btn1" onclick="goStep2()" disabled>Next</button>
-<button class="btn2" onclick="location.href='profile.html?v=1161'">Cancel</button>
+<button class="btn2" onclick="location.href='profile.html?v=1169'">Cancel</button>
 </div>
 <div id="step2" style="display:none;text-align:center">
 <div class="h1">Add Photo</div>
@@ -52,9 +52,9 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 </div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1161"></script>
+<script src="js/supabase.js?v=1169"></script>
 <script>
-// ✅ v1161 FIX - pfpFile Add Panniten da - File ah Vechi Ko da
+// ✅ v1169 FIX - Correct Add Panniten da Ma
 let D={name:'',user:'',pfp:'',pfpFile:null};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
 function showStep(n){document.getElementById('step1').style.display=n===1?'block':'none';document.getElementById('step2').style.display=n===2?'block':'none';}
@@ -102,14 +102,13 @@ function goStep2(){
   document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
   showStep(2);
 }
-// ✅ v1161 FIX - File ah Save Panniten da
 function previewPfp(input){
   let f=input.files[0];if(!f)return;
   if(f.size>2*1024*1024){ toast('Photo 2MB kulla Podu da'); input.value=''; return; }
   D.pfpFile=f;
   let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f);
 }
-// ✅ v1161 FIX - Photo Storage la Upload da - Base64 Direct ah Podala da
+// ✅ v1169 FIX - Correct Add - Photo Storage la Upload da - Base64 Direct ah Podala da
 async function createNewId(){
   let btn=document.getElementById('btnDone');
   if(btn){ btn.disabled=true; btn.innerText='Creating...'; }
@@ -117,7 +116,7 @@ async function createNewId(){
     let supa=getSupaSafe();
     if(!supa){ toast('Server Connect Aagala da - Refresh Pannu da'); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; }
     let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
-    if(!owner){ toast('Main Login meendum sey da'); setTimeout(()=>location.href='login.html?v=1161',800); return; }
+    if(!owner){ toast('Main Login meendum sey da'); setTimeout(()=>location.href='login.html?v=1169',800); return; }
     try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku da'); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; } }catch(e){}
     let uid=''; try{ uid=crypto.randomUUID(); }catch(e){ uid=''; }
     // ✅ 1. First Profile ah Create Pannu da - Photo Illama da - Base64 Pona Cut Aayidum da
@@ -144,21 +143,31 @@ async function createNewId(){
         }
       }catch(e){ finalPhoto=D.pfp; }
     }
-    // ✅ 3. Local la - Moonum Save da - avatar + avatar_url + pixoro_avatar_<id> da
+    // ✅ 3. v1169 CORRECT ADD - Ella Key layum Save da - Onnu Vittalum Switch Aagadhu da
     try{
       if(finalPhoto) localStorage.setItem('pixoro_avatar_'+newId, finalPhoto);
       let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
       let ex=list.find(a=>String(a.id)===String(newId));
-      if(!ex) list.push({id:newId,username:D.user,avatar:finalPhoto,avatar_url:finalPhoto});
-      else { ex.avatar=finalPhoto; ex.avatar_url=finalPhoto; }
+      if(!ex) list.push({id:newId,username:D.user,display_name:D.name,avatar:finalPhoto,avatar_url:finalPhoto});
+      else { ex.avatar=finalPhoto; ex.avatar_url=finalPhoto; ex.display_name=D.name; }
       localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
       localStorage.setItem('pixoro_accounts',JSON.stringify(list));
+      // ✅ CORRECT ADD 1 - Auth ID Save da
+      localStorage.setItem('pixoro_auth_id', owner.id);
+      // ✅ CORRECT ADD 2 - Active ID Save da - Auto Switch da
       localStorage.setItem('pixoro_active_id',newId);
+      localStorage.setItem('pixoro_username', D.user);
       localStorage.setItem('pixoro_just_switched',D.user);
+      // ✅ CORRECT ADD 3 - Owned List la Add da - Switch List la Varunum da
+      let ownedIds=JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]');
+      if(!ownedIds.includes(newId)) ownedIds.push(newId);
+      localStorage.setItem('pixoro_owned_ids', JSON.stringify(ownedIds));
+      localStorage.setItem('pixoro_owned_profiles', JSON.stringify(list));
       localStorage.setItem('pixoro_settings_'+newId, JSON.stringify({}));
     }catch(e){}
     toast('New ID Created 🔥');
-    setTimeout(()=>location.href='profile.html?u='+newId+'&v=1161',700);
+    // ✅ CORRECT ADD 4 - Redirect - user= la Poo da - u= la Pogaadha da
+    setTimeout(()=>location.href='profile.html?user='+D.user+'&v=1169',700);
   }catch(e){
     toast('Fail da - Thirumba Try Pannu da');
     if(btn){btn.disabled=false;btn.innerText='Done - Create ID';}
