@@ -3,86 +3,95 @@
 <title>Pixoro - Create New ID</title>
 <style>
 *{box-sizing:border-box}
-body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:20px;margin:0;min-height:100vh}
-.h1{font-size:22px;font-weight:900;margin:8px 0 4px}
-.sub{font-size:12px;color:#888;margin-bottom:18px}
-.lab{font-size:11px;font-weight:800;color:#aaa;margin:14px 0 6px}
-.field{position:relative}
-.field input{width:100%;padding:13px 14px;border-radius:12px;border:1.2px solid #262626;background:#131313;color:#fff;font-size:15px;outline:none}
+body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;margin:0;min-height:100vh}
+.wrap{max-width:380px;margin:0 auto}
+.h1{font-size:17px;font-weight:800;margin:10px 0 2px}
+.sub{font-size:11px;color:#888;margin-bottom:14px}
+.card{background:#0d0d0d;border:1px solid #1e1e1e;border-radius:14px;padding:14px;margin-bottom:12px}
+.lab{font-size:10px;font-weight:700;color:#888;margin:10px 0 5px}
+.lab:first-child{margin-top:0}
+.field input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #222;background:#111;color:#fff;font-size:13px;outline:none}
 .field input:focus{border-color:#fff}
-.field.ok input{border-color:#00E676}.field.bad input{border-color:#FF5252}
-.msg{font-size:11px;margin:5px 0 0;min-height:14px}.msg.err{color:#FF5252}.msg.ok{color:#00E676}.msg.warn{color:#FFB300}
-.btn{width:100%;padding:13px;border-radius:12px;background:#fff;color:#000;border:0;font-weight:900;margin-top:20px;font-size:15px;cursor:pointer}
+.msg{font-size:10px;margin:4px 0 0;min-height:12px;color:#888}
+.btn{width:100%;padding:11px;border-radius:10px;background:#fff;color:#000;border:0;font-weight:800;margin-top:14px;font-size:13px;cursor:pointer}
 .btn:disabled{opacity:.35}
-.btn2{width:100%;padding:12px;border-radius:12px;background:transparent;color:#999;border:1px solid #2a2a2a;margin-top:10px;cursor:pointer;font-size:14px}
-.circle{width:90px;height:90px;border-radius:50%;background:#222;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:900;margin:14px auto;border:2px solid #333;overflow:hidden}
-.pfpWrap{position:relative;width:98px;height:98px;margin:10px auto}
-.pfpAdd{position:absolute;bottom:0;right:0;background:#fff;color:#000;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid #000;font-size:18px;font-weight:900}
-#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:9px 14px;border-radius:20px;font-weight:800;z-index:99;font-size:12px}
+.btn2{width:100%;padding:10px;border-radius:10px;background:transparent;color:#888;border:1px solid #222;margin-top:8px;cursor:pointer;font-size:12px}
+.circle{width:64px;height:64px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:10px auto;border:1px solid #222;overflow:hidden}
+.pfpWrap{position:relative;width:72px;height:72px;margin:8px auto}
+.pfpAdd{position:absolute;bottom:0;right:0;background:#fff;color:#000;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:2px solid #000;font-size:14px;font-weight:800}
+#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:8px 12px;border-radius:20px;font-weight:700;z-index:99;font-size:11px}
 </style></head><body>
+<div class="wrap">
 <div id="step1">
 <div class="h1">Create New ID</div>
 <div class="sub">Pazhaya ID Safe ah Irukkum</div>
+<div class="card">
 <div class="lab">FULL NAME</div>
 <div class="field" id="fName"><input id="newName" placeholder="Giri" oninput="checkName(this)"></div><div class="msg" id="msgName"></div>
 <div class="lab">NEW ID NAME / USERNAME</div>
 <div class="field" id="fUser"><input id="newUser" placeholder="giri_second" oninput="checkUser(this)"></div><div class="msg" id="msgUser"></div><div id="suggBox" style="margin-top:6px"></div>
+</div>
 <button class="btn" id="btn1" onclick="goStep2()" disabled>Next</button>
 <button class="btn2" onclick="location.href='profile.html'">Cancel</button>
 </div>
 <div id="step2" style="display:none">
 <div class="h1">Create Password</div>
 <div class="sub"><b id="showUser2"></b> ku Pudhu Password</div>
+<div class="card">
 <div class="lab">NEW PASSWORD</div>
 <div class="field" id="fPass"><input id="newPass" type="password" placeholder="New Password" oninput="checkPass()"></div>
 <div class="msg" id="msgPass"></div>
 <div class="lab">CONFIRM PASSWORD</div>
 <div class="field" id="fConfirm"><input id="confirmPass" type="password" placeholder="Confirm Password" oninput="checkConfirm()"></div><div class="msg" id="msgConfirm"></div>
+</div>
 <button class="btn" id="btn2" onclick="goStep3()" disabled>Next</button>
 <button class="btn2" onclick="showStep(1)">Back</button>
 </div>
 <div id="step3" style="display:none;text-align:center">
 <div class="h1">Add Photo</div>
 <div class="sub"><b id="showUser3"></b> • <span id="showName3" style="color:#888"></span></div>
+<div class="card">
 <div class="pfpWrap"><div id="newPfpCircle" class="circle" style="margin:0">G</div><span class="pfpAdd" onclick="document.getElementById('newPfpInput').click()">+</span></div>
 <input type="file" id="newPfpInput" accept="image/*" style="display:none" onchange="previewPfp(this)">
-<div style="font-size:12px;color:#888">Photo Add Pannalam / Skip Pannalam</div>
+<div style="font-size:11px;color:#888">Photo Add Pannalam / Skip Pannalam</div>
+</div>
 <button class="btn" id="btnDone" onclick="createNewId()">Done</button>
 <button class="btn2" onclick="createNewId()">Skip</button>
 <button class="btn2" onclick="showStep(2)">Back</button>
+</div>
 </div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="js/supabase.js?v=1158"></script>
 <script>
 let D={name:'',user:'',pass:'',pfp:'',key:''};
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
 function showStep(n){
   document.getElementById('step1').style.display=n===1?'block':'none';
   document.getElementById('step2').style.display=n===2?'block':'none';
   document.getElementById('step3').style.display=n===3?'block':'none';
 }
-function setMsg(id,txt,type){let e=document.getElementById(id);e.innerText=txt;e.className='msg '+type}
+function setMsg(id,txt){let e=document.getElementById(id);e.innerText=txt;e.className='msg'}
 function setField(id,state){let f=document.getElementById(id);f.className='field '+state}
 function getSupaSafe(){ try{ if(window.supa) return window.supa; if(window.__pixoroSupa) return window.__pixoroSupa; return null; }catch(e){ return null; } }
-function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok');setMsg('msgName','Good','ok')}else if(!v){setField('fName','');setMsg('msgName','','')}else{setField('fName','bad');setMsg('msgName','Min 2 letters','err')}checkStep1()}
+function checkName(el){let v=el.value.trim();if(v.length>=2){setField('fName','ok');setMsg('msgName','Good')}else if(!v){setField('fName','');setMsg('msgName','')}else{setField('fName','bad');setMsg('msgName','Min 2 letters')}checkStep1()}
 function checkStep1(){let ok=['fName','fUser'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 let debounce=null;
 function checkUser(el){
   let v=el.value.trim().toLowerCase();el.value=v;let sugg=document.getElementById('suggBox');sugg.innerHTML='';
-  if(!v){setField('fUser','');setMsg('msgUser','','');checkStep1();return}
-  if(!/^[a-z0-9_.]+$/.test(v)){setField('fUser','bad');setMsg('msgUser','Space / Emoji vendam','err');checkStep1();return}
-  if(v.length<3){setField('fUser','bad');setMsg('msgUser','Min 3 letters','warn');checkStep1();return}
-  setField('fUser','');setMsg('msgUser','Checking...','warn');
+  if(!v){setField('fUser','');setMsg('msgUser','');checkStep1();return}
+  if(!/^[a-z0-9_.]+$/.test(v)){setField('fUser','bad');setMsg('msgUser','Space / Emoji vendam');checkStep1();return}
+  if(v.length<3){setField('fUser','bad');setMsg('msgUser','Min 3 letters');checkStep1();return}
+  setField('fUser','');setMsg('msgUser','Checking...');
   clearTimeout(debounce);debounce=setTimeout(async()=>{
     let supa=getSupaSafe();let taken=false;
     if(supa){try{let r=await supa.from('profiles').select('id').eq('username',v).maybeSingle();if(r.data) taken=true;}catch(e){}}
     if(!taken){let l=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');if(l.find(a=>a.username===v)) taken=true;}
     if(taken){
-      setField('fUser','bad');setMsg('msgUser','ID already irukku','err');
+      setField('fUser','bad');setMsg('msgUser','ID already irukku');
       let s1=v+Math.floor(1000+Math.random()*9000);
-      sugg.innerHTML='<div onclick="pickSugg(\''+s1+'\')" style="padding:8px;border-bottom:1px solid #222;display:flex;justify-content:space-between;cursor:pointer"><span>'+s1+'</span><span style="color:#00E676">✓</span></div>';
-    } else { setField('fUser','ok');setMsg('msgUser','Available','ok'); }
+      sugg.innerHTML='<div onclick="pickSugg(\''+s1+'\')" style="padding:7px;border-top:1px solid #222;display:flex;justify-content:space-between;cursor:pointer;font-size:12px"><span>'+s1+'</span><span>✓</span></div>';
+    } else { setField('fUser','ok');setMsg('msgUser','Available'); }
     checkStep1();
   },400);
 }
@@ -93,8 +102,8 @@ function goStep2(){
   document.getElementById('showUser2').innerText='@'+D.user;
   showStep(2);
 }
-function checkPass(){let p=document.getElementById('newPass').value;let m=document.getElementById('msgPass');if(!p){setField('fPass','');m.innerText=''}else if(p.length<6){setField('fPass','bad');m.innerText='Min 6';m.className='msg err'}else{setField('fPass','ok');m.innerText='Good';m.className='msg ok'}checkConfirm()}
-function checkConfirm(){let p=document.getElementById('newPass').value;let c=document.getElementById('confirmPass').value;if(!c){setField('fConfirm','');setMsg('msgConfirm','','')}else if(p!==c){setField('fConfirm','bad');setMsg('msgConfirm','Password Match Aagala','err')}else{setField('fConfirm','ok');setMsg('msgConfirm','Match Aayiduchu','ok')}let ok=document.getElementById('fPass').classList.contains('ok')&&document.getElementById('fConfirm').classList.contains('ok');document.getElementById('btn2').disabled=!ok}
+function checkPass(){let p=document.getElementById('newPass').value;let m=document.getElementById('msgPass');if(!p){setField('fPass','');m.innerText=''}else if(p.length<6){setField('fPass','bad');m.innerText='Min 6'}else{setField('fPass','ok');m.innerText='Good'}checkConfirm()}
+function checkConfirm(){let p=document.getElementById('newPass').value;let c=document.getElementById('confirmPass').value;if(!c){setField('fConfirm','');setMsg('msgConfirm','')}else if(p!==c){setField('fConfirm','bad');setMsg('msgConfirm','Password Match Aagala')}else{setField('fConfirm','ok');setMsg('msgConfirm','Match Aayiduchu')}let ok=document.getElementById('fPass').classList.contains('ok')&&document.getElementById('fConfirm').classList.contains('ok');document.getElementById('btn2').disabled=!ok}
 function goStep3(){
   D.pass=document.getElementById('newPass').value;
   document.getElementById('showUser3').innerText='@'+D.user;document.getElementById('showName3').innerText=D.name;
@@ -111,6 +120,7 @@ async function createNewId(){
     let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
     if(!list.find(a=>a.username===D.user)) list.push({id:uid,username:D.user,display_name:D.name,avatar_url:D.pfp});
     localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
+    localStorage.setItem('pixoro_accounts',JSON.stringify(list));
     localStorage.setItem('pixoro_username',D.user);
     localStorage.setItem('pixoro_my_id',uid);
     if(D.pfp) localStorage.setItem('pixoro_avatar',D.pfp);
