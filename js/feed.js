@@ -1,16 +1,15 @@
 /* =====================================================
-   PIXORO FEED V1173 - FULL CORRECT CODE DA
-   V1173 FIX - Active ID + Gmail da - New ID ku Pona Feed um Maarum da
-   V1173 FIX - Block 2 Table da - blocked_users + blocks da
-   V1173 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
-   V1173 FIX - getClient pixoroProfileGetSupa la Irundhu da
+   PIXORO FEED V1175 - FULL CORRECT CODE DA
+   V1175 FIX - owner_id ILLA da - id Dhaan da
+   V1175 FIX - Active ID + Gmail da
+   V1175 FIX - Block 2 Table da - blocked_users + blocks da
+   V1175 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
    LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
    ===================================================== */
 (function () {
 "use strict";
 let loading = false; let retryCount = 0;
 function getClient() {
-  // ✅ v1173 - pixoroProfileGetSupa ah First Paaru da
   if(typeof window.pixoroProfileGetSupa === "function"){ try{ let s=window.pixoroProfileGetSupa(); if(s&&s.auth) return s; }catch(e){} }
   return typeof window.getSupa === "function" ? window.getSupa() : window.supa || window.supabaseClient || null;
 }
@@ -32,7 +31,6 @@ function isMyOwnProfile(ownerId){
   return String(ownerId)===String(getActiveId());
 }
 function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-// ✅ v1173 - cleanName - Lower + Sanitize da - Ella File layum Orey Maari da
 function cleanName(v) { return String(v||"").replace(/^@+/,"").trim().toLowerCase().replace(/[^a-z0-9_.]/g,''); }
 function safeURL(v) {
   if(!v) return ""; v = String(v).trim(); if(!v) return "";
@@ -50,7 +48,6 @@ function pickAvatar(profile, post){
   return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url || post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
 }
 function getAvatar(owner, profile, post, myId) { if (myId && String(owner) === String(myId)) return safeURL(getMyPhoto() || pickAvatar(profile, post)); return safeURL(pickAvatar(profile, post)); }
-// ✅ v1173 - Block 2 Table da
 async function getBlockedAll(myId){
   let blocked = new Set(), blockedMe = new Set();
   try{ if(myId && typeof window.pixoroGetBlockedIds === "function"){ (await window.pixoroGetBlockedIds()||[]).forEach(x=>blocked.add(String(x))); } }catch(e){}
@@ -107,16 +104,15 @@ async function loadPixoroFeed() {
       const auth = await supa.auth.getSession();
       let authId = auth.data?.session?.user?.id || "";
       if(authId){
-        let ownedRes = await supa.from("profiles").select("*").eq("owner_id", authId).limit(1).single();
-        if(ownedRes.data){ myId = ownedRes.data.id; localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }
-        else myId = authId;
+        // ✅ v1175 - owner_id ILLA da - id Dhaan da - Auth ID = Profile ID da
+        myId = authId;
+        try{ localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }catch(e){}
       }
     }
     if (myId) { window.ME_ID = myId; await pixoroSyncMyAvatar(myId); }
     const result = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(100);
     if (result.error) throw result.error;
     const posts = Array.isArray(result.data) ? result.data : [];
-    // ✅ v1173 - Block Rendum Filter da
     let { blocked, blockedMe } = await getBlockedAll(myId);
     let clean = posts.filter(post => {
       if (post.is_archived === true) return false;
@@ -149,7 +145,6 @@ async function loadPixoroFeed() {
     ["trendBar", "pixoroTopNote"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
     feed.innerHTML = clean.map(post => {
       const id = String(post.id); const owner = String(post.user_id || ""); const profile = profileMap[owner] || {};
-      // ✅ v1173 - Hardcode 'Pixoro User' Illa da - DB la Illana Skip da
       const username = cleanName(profile.username || post.username || ""); if(!username) return "";
       const avatar = getAvatar(owner, profile, post, myId); const letter = esc(username.charAt(0).toUpperCase()); const caption = esc(post.caption || "");
       const originalMedia = post.image_url || post.media_url || post.video_url || ""; const media = safeURL(originalMedia);
@@ -189,8 +184,8 @@ async function loadPixoroFeed() {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1173";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1173";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1175";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1175";
       });
     });
     if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
