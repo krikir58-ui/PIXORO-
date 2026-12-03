@@ -1,20 +1,24 @@
-/* ===== PIXORO FEED.CSS - FINAL DA - CORRECTED DA - v1165 CLEAN DA ===== */
-/* ✅ v1165 CLEAN DA - Story Circle PERUSA da - 88px da - Chinna Illa da */
-/* ✅ v1165 FIX - Core la 40px nu Irukku - Adha Override Pannu da - Feed.css Dhaan Boss da */
-/* ✅ Like CSS Ellam like.js Kulla Tha da - Feed.css la Like Illa da */
+/* ===== PIXORO FEED.CSS - v1178 - FULL SPEED + BIG STORY da ===== */
+/* ✅ v1178 - Story 88px - Perusa Dhaan da - Maathala da */
+/* ✅ v1178 - SPEED - filter Thookiten da - Block Varaadhu da */
+/* ✅ v1178 - SPEED - content-visibility - Post Onnu Onna Varum da */
+
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-html{background:#000}
+html{background:#000;scroll-behavior:auto}
 body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
+/* ✅ SPEED - Image Late Load - Block Illa da */
+img{content-visibility:auto}
 .top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:#000;position:sticky;top:0;z-index:50;border-bottom:1px solid #111;height:56px;width:100%!important;max-width:100%!important;box-sizing:border-box}
 .top > div{ display:flex !important; flex-direction:row !important; align-items:center !important; gap:18px !important; }
 .topPlus{ width:auto!important;height:auto!important; background:transparent!important;background-color:transparent!important; color:#fff!important;border:none!important;border-radius:0!important;box-shadow:none!important; display:flex!important;align-items:center!important;justify-content:center!important; font-size:28px!important;font-weight:300!important;line-height:1!important; cursor:pointer!important;flex-shrink:0!important;padding:0 6px!important; }
 .topPlus:active{transform:scale(0.92)!important}
 .bellWhite{display:flex!important;width:auto!important;height:auto!important;background:transparent!important;color:#fff!important;font-size:22px!important;cursor:pointer;border:none!important;padding:0 8px!important;align-items:center!important;justify-content:center!important;position:relative}
 .bellWhite svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important}
-.post{background:#000!important;border:0!important;border-bottom:1px solid #1a1a1a!important;border-radius:0!important;margin:0!important;overflow:hidden;padding-bottom:10px;box-shadow:none!important;width:100%!important;max-width:100%!important}
+.post{background:#000!important;border:0!important;border-bottom:1px solid #1a1a1a!important;border-radius:0!important;margin:0!important;overflow:hidden;padding-bottom:10px;box-shadow:none!important;width:100%!important;max-width:100%!important;content-visibility:auto;contain-intrinsic-size:0 480px}
 .postTop{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .postTop b{font-size:14px!important;font-weight:700!important;cursor:pointer}
-.post img:not(.feedPfpImg):not(.navPfp):not(.myPfp), .post img.main{width:100%!important;height:auto!important;min-height:250px!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;border-radius:0!important;background:#111;filter:contrast(1.05) saturate(1.05);visibility:visible!important;opacity:1!important}
+/* ✅ SPEED - filter Thookiten da - Ippo Fast da */
+.post img:not(.feedPfpImg):not(.navPfp):not(.myPfp), .post img.main{width:100%!important;height:auto!important;min-height:250px!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;border-radius:0!important;background:#111;visibility:visible!important;opacity:1!important}
 .post video, .post video.main{width:100%!important;height:auto!important;min-height:250px!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;background:#111;border-radius:0!important;visibility:visible!important;opacity:1!important}
 .post img[src=""], .post img:not([src]){display:none!important}
 .actions{padding:12px 14px!important;display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:18px!important}
@@ -31,8 +35,8 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .postActionsBar .rCount, .postActionsBar .cmtCount{font-size:14px!important}
 .post-media, .postMedia, .pixoro-media{position:relative!important;overflow:hidden!important;border-radius:0!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;user-select:none!important;width:100%!important}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:100%!important;margin:0 auto;width:100%;height:52px;background:#000;border-top:1px solid #1f1f1f;display:flex;justify-content:space-around;align-items:center;z-index:100}
-.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#8e8e8e;flex:1;transition:0.15s}
-.bottom-nav a svg{width:24px;height:24px;fill:none;stroke:#8e8e8e;stroke-width:1.8;transition:0.15s}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#8e8e8e;flex:1}
+.bottom-nav a svg{width:24px;height:24px;fill:none;stroke:#8e8e8e;stroke-width:1.8}
 .bottom-nav a.active{color:#fff!important}
 .bottom-nav a.active svg{stroke:#fff!important;fill:none!important}
 .bottom-nav a.active svg rect{fill:none!important;stroke:#fff!important}
@@ -40,7 +44,6 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .bottom-nav span{font-size:10px;color:#8e8e8e}
 .bottom-nav a.active span{color:#fff!important;font-weight:800}
 .bottom-nav a img.navPfp{width:24px!important;height:24px!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:#111}
-/* ✅ Post PFP - Chinna Dhaan da - 36px da - Story ah Thodadha da */
 .pfpRing{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00,#a259ff)!important;padding:2px!important;cursor:pointer;flex-shrink:0;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .pfpInner{width:32px!important;height:32px!important;border-radius:50%;background:#000;padding:0!important;overflow:hidden;position:relative!important;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .pfpInner img, .post .pfpInner img, .post .pfpInner img.feedPfpImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;position:absolute!important;top:0!important;left:0!important;z-index:2!important;border:0!important;display:block!important}
@@ -48,8 +51,8 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .postTop .pfpRing{width:36px!important;height:36px!important;background:linear-gradient(135deg,#ff5ea8,#ff7a00,#a259ff)!important;padding:2px!important;border:0!important;box-shadow:none!important}
 .postTop .pfpInner{width:32px!important;height:32px!important;background:#000!important;padding:0!important;position:relative!important;overflow:hidden!important;border:0!important;box-shadow:none!important}
 .postTop .pfpInner img{background:#000!important;object-fit:cover!important;position:absolute!important;top:0!important;left:0!important;z-index:2!important;border:0!important}
-/* ✅ v1165 - Story Circle PERUSA da - 88px da - Chinna Illa da */
-#storyBar, .storyBar{display:flex!important;gap:14px!important;padding:12px 0 12px 0!important;margin:0!important;overflow-x:auto!important;overflow-y:visible!important;background:#000!important;border-bottom:1px solid #111!important;min-height:118px!important;scrollbar-width:none!important;justify-content:flex-start!important;width:100%!important}
+/* ✅ v1178 - Story Circle PERUSA da - 88px da - Idha Maathala da */
+#storyBar, .storyBar{display:flex!important;gap:14px!important;padding:12px 0 12px 0!important;margin:0!important;overflow-x:auto!important;overflow-y:visible!important;background:#000!important;border-bottom:1px solid #111!important;min-height:118px!important;scrollbar-width:none!important;justify-content:flex-start!important;width:100%!important;will-change:scroll-position}
 #storyBar::-webkit-scrollbar, .storyBar::-webkit-scrollbar{display:none!important}
 #storyBox{padding:0 0 0 12px!important;margin:0!important;display:flex!important;gap:14px!important;justify-content:flex-start!important;width:100%!important;border:0!important;box-shadow:none!important;overflow-x:auto!important;overflow-y:visible!important}
 #storyRow{display:flex!important;gap:14px!important;padding:0!important;margin:0!important;justify-content:flex-start!important;width:auto!important;border:0!important;box-shadow:none!important;overflow-y:visible!important}
@@ -81,13 +84,13 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .followBtnPost.following,[data-follow-user].following{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important}
 #feed{min-height:300px;padding-bottom:110px!important;display:block!important;background:#000!important;width:100%!important;max-width:100%!important}
 #feed:empty::after{ content:none!important; display:none!important; }
-.skel{height:340px;background:#111;border-radius:0!important;margin:0!important;animation:sk 1s infinite alternate}
-@keyframes sk{from{opacity:.6}to{opacity:1}}
+/* ✅ SPEED - Skeleton Animation Thookiten da - Odadhu da - Speed da */
+.skel{height:340px;background:#111;border-radius:0!important;margin:0!important}
 #feed:not(:empty) .skel{display:none!important}
 .post,.reel-card{display:block!important;visibility:visible!important;opacity:1!important}
 .post img.main,.reel-card img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:250px!important;aspect-ratio:4/5!important;object-fit:cover!important;border-radius:0!important}
 .post video.main,.reel-card video{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:250px!important;aspect-ratio:4/5!important;object-fit:cover!important;border-radius:0!important}
-.reel-card{background:#000!important;border:0!important;border-bottom:1px solid #1a1a1a!important;border-radius:0!important;margin:0!important;overflow:hidden!important;padding:0!important;padding-bottom:10px!important;box-shadow:none!important}
+.reel-card{background:#000!important;border:0!important;border-bottom:1px solid #1a1a1a!important;border-radius:0!important;margin:0!important;overflow:hidden!important;padding:0!important;padding-bottom:10px!important;box-shadow:none!important;content-visibility:auto;contain-intrinsic-size:0 480px}
 .reel-card img,.reel-card video{border-radius:0!important;background:#111!important}
 #pixoroTopNote{ display:none!important; }
 .bottom-nav a{background:transparent!important;background-color:transparent!important;box-shadow:none!important}
@@ -110,7 +113,6 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .pfpInner .avaLetterHome{ width:100% !important; height:100% !important; font-size:16px !important; }
 #feedError{display:none!important}
 #feedError.show{display:block!important;color:#fff;text-align:center;padding:20px}
-/* ✅ v1165 FIX - Core oda 40px ah Override Pannu da - Story PERUSA Dhaan da - Idhu Kadasiya Irukkanum da */
 .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .storiesRow .pfpRing, .story-item .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:88px!important; height:88px!important; min-width:88px!important; }
 .story-ring .pfpInner, .storyCircle .pfpInner, .story-item .pfpInner{ width:82px!important; height:82px!important; }
 .story-item, .storyItem, .story{ width:96px!important; min-width:96px!important; }
