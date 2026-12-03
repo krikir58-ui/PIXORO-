@@ -1,8 +1,9 @@
 /* =====================================================
-   PIXORO REELS V1166 - THANI JS FILE da - ALEGU STYLE da
-   V1166 FIX - Icons PERUSA da - 27px -> 34px da - Like/Comment/Share/Save/Audio Ellam Perusa da
-   V1166 FIX - Scroll SPEED da - Snap Scroll da - Oru Oru Reels Dhaan Scroll Aagum da
-   V1166 FIX - Active ID Dhaan da - Auth ID Illa da
+   PIXORO REELS V1173 - THANI JS FILE da
+   V1173 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
+   V1173 FIX - Block Rendum Filter da - Ne Block + Unna Block da
+   V1173 FIX - Follow Username la da - ID la Illa da
+   V1173 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
    ===================================================== */
 (function () {
   "use strict";
@@ -11,7 +12,8 @@
   let _likeLock = false;
   function getClient() { return typeof window.getSupa === "function" ? window.getSupa() : window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : window.supa || window.supabaseClient || null; }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
-  function cleanName(v){ return String(v||"").replace(/^@+/,"").trim(); }
+  function cleanName(v){ return String(v||"").replace(/^@+/,"").trim().toLowerCase().replace(/[^a-z0-9_.]/g,''); }
+  // ✅ v1173 - Active ID Dhaan da - Auth ID Illa da - Gmail um Maarum da
   function getActiveId(){
     try{
       var a = localStorage.getItem('pixoro_active_id') || '';
@@ -21,6 +23,7 @@
     }catch(e){}
     return window.ME_ID || '';
   }
+  function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
   function safeURL(v) {
     if(!v) return ""; v = String(v).trim(); if(!v) return "";
     if(v.startsWith("http")) return v;
@@ -51,6 +54,22 @@
     if(myId && String(owner)===String(myId)) return safeURL(getMyPhoto() || pickAvatar(profile, post));
     return safeURL(pickAvatar(profile, post));
   }
+  // ✅ v1173 - Block Rendum da - Ne Block + Unna Block da
+  async function getBlockedAll(myId){
+    let blocked = new Set(), blockedMe = new Set();
+    try{ if(myId && typeof window.pixoroGetBlockedIds === "function"){ (await window.pixoroGetBlockedIds()||[]).forEach(x=>blocked.add(String(x))); } }catch(e){}
+    try{ if(window.PIXORO_BLOCKED_USERS) window.PIXORO_BLOCKED_USERS.forEach(x=>blocked.add(String(x))); if(window.PIXORO_BLOCKED_ME) window.PIXORO_BLOCKED_ME.forEach(x=>blockedMe.add(String(x))); }catch(e){}
+    try{
+      let supa = getClient();
+      if(supa && myId){
+        let r1 = await supa.from('blocked_users').select('blocked_user_id').eq('user_id', myId); (r1.data||[]).forEach(x=>blocked.add(String(x.blocked_user_id)));
+        let r2 = await supa.from('blocked_users').select('user_id').eq('blocked_user_id', myId); (r2.data||[]).forEach(x=>blockedMe.add(String(x.user_id)));
+        let r3 = await supa.from('blocks').select('blocked_id').eq('blocker_id', myId); (r3.data||[]).forEach(x=>{ if(x.blocked_id) blocked.add(String(x.blocked_id)); });
+        let r4 = await supa.from('blocks').select('blocker_id').eq('blocked_id', myId); (r4.data||[]).forEach(x=>{ if(x.blocker_id) blockedMe.add(String(x.blocker_id)); });
+      }
+    }catch(e){}
+    return { blocked, blockedMe };
+  }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
   window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u); };
@@ -62,18 +81,14 @@
     });
   }
   window.toggleMuteAll = function () { window._MUTED = !window._MUTED; let cur = document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]'); if(cur) playOnlyOne(cur); };
-  // ✅ V1166 - Icons PERUSA + Scroll SNAP da - Oru Oru Reels Dhaan da
   if (!document.getElementById("pixoro-like-css")) {
     let st = document.createElement("style"); st.id = "pixoro-like-css";
     st.textContent = `
-    /* ✅ V1166 - Reels Wrap - Snap Scroll da - Oru Oru Reels Dhaan da - Speed da */
     #reelWrap{ scroll-snap-type:y mandatory!important; overflow-y:auto!important; height:100dvh!important; scroll-behavior:smooth!important; -webkit-overflow-scrolling:touch!important; overscroll-behavior-y:contain!important; }
     #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; min-height:100dvh!important; }
     #reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
     #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
-    /* ✅ V1166 - vBar Gap Perusa da - 18 -> 22px da */
     .vBar{position:absolute !important;right:10px !important;bottom:100px !important;gap:22px !important;z-index:50 !important;pointer-events:auto !important}
-    /* ✅ V1166 - Icons PERUSA da - 27 -> 34px da - Btn 41 -> 54px da */
     .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:54px !important;gap:5px !important}
     .vBtn svg{width:34px !important;height:34px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
     .vBtn span{font-size:13px !important;font-weight:700 !important}
@@ -87,13 +102,11 @@
     .vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}
     .vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}
     .audioWrap{margin:0 !important;padding:0 !important;order:10 !important}
-    /* ✅ V1166 - Audio PERUSA da - 40 -> 48px da */
     .audioDiscInBar{width:48px !important;height:48px !important;min-width:48px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
     .audioDiscInBar::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}
     .audioDiscInBar .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
     .audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
     .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:92px !important}
-    /* ✅ V1166 - PFP PERUSA da - 40 -> 48px da - Audio ku Equal da */
     .reel-pfp-wrap{width:48px !important;height:48px !important;min-width:48px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important}
     .reel-pfp-wrap::before{content:'' !important;position:absolute !important;inset:0 !important;border-radius:50% !important;padding:2.2px !important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%) !important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0) !important;-webkit-mask-composite:xor !important;mask-composite:exclude !important;pointer-events:none !important}
     .reel-pfp-wrap .pfp-gap{position:absolute !important;inset:6px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
@@ -113,10 +126,7 @@
   function ensureReelsTitle(){
     let top = document.querySelector(".reelsTop");
     if(top && !top.querySelector(".reelsTitleLeft")){
-      let t = document.createElement("div");
-      t.className = "reelsTitleLeft";
-      t.innerHTML = 'REELS';
-      top.prepend(t);
+      let t = document.createElement("div"); t.className = "reelsTitleLeft"; t.innerHTML = 'REELS'; top.prepend(t);
     }
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureReelsTitle);
@@ -124,45 +134,23 @@
   setTimeout(ensureReelsTitle, 500);
   let _heartLock = false;
   function spawnReelHeart(reel, x, y){
-    if(!reel || _heartLock) return;
-    _heartLock = true;
-    setTimeout(()=> _heartLock = false, 900);
-    let r = reel.getBoundingClientRect();
-    let h = document.createElement("div");
-    h.className = "reel-float-heart";
-    h.style.left = (x - r.left) + "px";
-    h.style.top = (y - r.top) + "px";
-    h.style.width = "52px";
-    h.style.height = "52px";
+    if(!reel || _heartLock) return; _heartLock = true; setTimeout(()=> _heartLock = false, 900);
+    let r = reel.getBoundingClientRect(); let h = document.createElement("div"); h.className = "reel-float-heart";
+    h.style.left = (x - r.left) + "px"; h.style.top = (y - r.top) + "px"; h.style.width = "52px"; h.style.height = "52px";
     h.innerHTML = `<svg viewBox="0 0 24 24" fill="#FF3040" stroke="#fff" stroke-width="1.0"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
-    reel.appendChild(h);
-    setTimeout(()=> h.remove(), 900);
+    reel.appendChild(h); setTimeout(()=> h.remove(), 900);
   }
   window.spawnReelHeart = spawnReelHeart;
   function paintBtn(btn, liked) {
-    if (!btn) return;
-    btn.classList.toggle("liked", liked);
-    btn.setAttribute("data-liked", liked ? "true" : "false");
-    btn.setAttribute("aria-pressed", liked ? "true" : "false");
+    if (!btn) return; btn.classList.toggle("liked", liked); btn.setAttribute("data-liked", liked ? "true" : "false"); btn.setAttribute("aria-pressed", liked ? "true" : "false");
     let svg = btn.querySelector("svg"); if (svg) { svg.setAttribute("fill", liked ? "#FF3040" : "none"); svg.setAttribute("stroke", "#fff"); svg.setAttribute("stroke-width", "1.9"); svg.style.fill = liked ? "#FF3040" : "none"; svg.style.stroke = "#fff"; }
     let path = btn.querySelector("svg path"); if (path) { path.setAttribute("fill", liked ? "#FF3040" : "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "1.9"); path.style.fill = liked ? "#FF3040" : "none"; path.style.stroke = "#fff"; }
   }
   function playLikeAnim(btn){
-    if(!btn) return;
-    let heartIcon = btn.querySelector(".vIcon, svg");
-    if(!heartIcon) return;
+    if(!btn) return; let heartIcon = btn.querySelector(".vIcon, svg"); if(!heartIcon) return;
     try{ heartIcon.getAnimations().forEach(a=>a.cancel()); }catch(_){}
-    heartIcon.classList.remove("pixoro-thudikku");
-    void heartIcon.offsetWidth;
-    heartIcon.classList.add("pixoro-thudikku");
-    heartIcon.animate(
-      [{ transform: "scale(1)" },
-       { transform: "scale(1.35)" },
-       { transform: "scale(0.92)" },
-       { transform: "scale(1.12)" },
-       { transform: "scale(1)" }],
-      { duration: 380, easing: "ease-out" }
-    );
+    heartIcon.classList.remove("pixoro-thudikku"); void heartIcon.offsetWidth; heartIcon.classList.add("pixoro-thudikku");
+    heartIcon.animate([{ transform: "scale(1)" },{ transform: "scale(1.35)" },{ transform: "scale(0.92)" },{ transform: "scale(1.12)" },{ transform: "scale(1)" }],{ duration: 380, easing: "ease-out" });
     setTimeout(()=> heartIcon.classList.remove("pixoro-thudikku"), 400);
   }
   function getLikes(){ try{ return new Set(JSON.parse(localStorage.getItem("pixoro_likes")||"[]").map(String)); }catch(_){ return new Set(); } }
@@ -179,13 +167,8 @@
     let remaining = [];
     for(let item of q){
       try{
-        if(item.type==='like' && isUuid(item.post_id)){
-          if(item.liked) await supa.from("likes").insert({post_id:item.post_id, user_id:uid});
-          else await supa.from("likes").delete().eq("post_id",item.post_id).eq("user_id",uid);
-        }
-        if(item.type==='comment' && isUuid(item.post_id)){
-          await supa.from("comments").insert({post_id:item.post_id, user_id:uid, username:item.username||'user', text:item.text});
-        }
+        if(item.type==='like' && isUuid(item.post_id)){ if(item.liked) await supa.from("likes").insert({post_id:item.post_id, user_id:uid}); else await supa.from("likes").delete().eq("post_id",item.post_id).eq("user_id",uid); }
+        if(item.type==='comment' && isUuid(item.post_id)){ await supa.from("comments").insert({post_id:item.post_id, user_id:uid, username:item.username||'', text:item.text}); }
       }catch(e){ remaining.push(item); }
     }
     try{ localStorage.setItem("pixoro_sync_queue", JSON.stringify(remaining)); }catch(_){}
@@ -194,102 +177,64 @@
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
   window.likeReel = function (id, el, e) {
     if (e) { e.stopPropagation(); e.preventDefault(); }
-    if (!el || _likeLock) return;
-    _likeLock = true; setTimeout(()=>_likeLock=false, 180);
-    let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
-    if (!clean) return;
-    let liked = !el.classList.contains('liked');
-    paintBtn(el, liked);
-    playLikeAnim(el);
-    let cnt = el.querySelector(".rCount");
-    let oldC = Number(cnt?.textContent || 0);
-    let newC = liked ? oldC + 1 : Math.max(0, oldC - 1);
-    if(cnt) cnt.textContent = newC;
-    let likes = getLikes(); let counts = getCounts();
-    if(liked) likes.add(clean); else likes.delete(clean);
-    counts[clean] = newC;
-    saveLikes(likes, counts);
-    pushQueue({type:'like', post_id:clean, liked, t:Date.now()});
-    syncQueue();
+    if (!el || _likeLock) return; _likeLock = true; setTimeout(()=>_likeLock=false, 180);
+    let clean = cleanId(id || el.closest(".reel")?.dataset?.id || ""); if (!clean) return;
+    let liked = !el.classList.contains('liked'); paintBtn(el, liked); playLikeAnim(el);
+    let cnt = el.querySelector(".rCount"); let oldC = Number(cnt?.textContent || 0); let newC = liked ? oldC + 1 : Math.max(0, oldC - 1); if(cnt) cnt.textContent = newC;
+    let likes = getLikes(); let counts = getCounts(); if(liked) likes.add(clean); else likes.delete(clean); counts[clean] = newC; saveLikes(likes, counts);
+    pushQueue({type:'like', post_id:clean, liked, t:Date.now()}); syncQueue();
   };
   let _dblTapLock = 0;
   window.likeOnlyReel = function(id, el){
-    if(!el) return;
-    let now = Date.now();
-    if(now - _dblTapLock < 600) { playLikeAnim(el); return; }
-    _dblTapLock = now;
-    window._justDoubleTapped = now;
+    if(!el) return; let now = Date.now(); if(now - _dblTapLock < 600) { playLikeAnim(el); return; } _dblTapLock = now; window._justDoubleTapped = now;
     let clean = cleanId(id || el.closest(".reel")?.dataset?.id || "");
     let alreadyLiked = el.classList.contains('liked') || el.getAttribute("data-liked") === "true" || getLikes().has(clean);
-    if(alreadyLiked){
-      paintBtn(el, true);
-      playLikeAnim(el);
-      return;
-    }
+    if(alreadyLiked){ paintBtn(el, true); playLikeAnim(el); return; }
     window.likeReel(id, el, null);
   };
   (function(){
     let _old = window.pixoroPaintAllLikes;
     if(_old && !_old._reelsWrapped){
-      let wrapped = function(){
-        try{ _old(); }catch(_){}
-        setTimeout(()=>{
-          let likes = getLikes();
-          document.querySelectorAll('#reelWrap .reel').forEach(r=>{
-            let btn = r.querySelector('[data-action="like"]'); if(!btn) return;
-            paintBtn(btn, likes.has(cleanId(r.dataset.id)));
-          });
-        }, 50);
-      };
-      wrapped._reelsWrapped = true;
-      window.pixoroPaintAllLikes = wrapped;
+      let wrapped = function(){ try{ _old(); }catch(_){} setTimeout(()=>{ let likes = getLikes(); document.querySelectorAll('#reelWrap .reel').forEach(r=>{ let btn = r.querySelector('[data-action="like"]'); if(!btn) return; paintBtn(btn, likes.has(cleanId(r.dataset.id))); }); }, 50); };
+      wrapped._reelsWrapped = true; window.pixoroPaintAllLikes = wrapped;
     }
   })();
   window.openReelComments = async function(id){
-    let clean = cleanId(id);
-    window._CUR = clean; window._commentPostId = clean; window.CURRENT_COMMENT_POST = clean; window.LAST_CLICKED_POST_ID = clean;
+    let clean = cleanId(id); window._CUR = clean; window._commentPostId = clean; window.CURRENT_COMMENT_POST = clean; window.LAST_CLICKED_POST_ID = clean;
     let sheet = document.getElementById("commentSheet");
     if(sheet){ sheet.classList.add("open","show"); sheet.style.display = "flex"; sheet.style.visibility = "visible"; sheet.style.opacity = "1"; sheet.style.zIndex = "9999"; }
     else { console.log("PIXORO - commentSheet ID Illa da - reels.html la Paaru da"); return; }
     window.openSheet("commentSheet");
     let list = document.getElementById("commentList"); if(!list) return;
     let local = []; try{ local = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); }catch(_){}
-    let render = (server)=>{
-      let all = [...local, ...(server||[])];
-      list.innerHTML = all.length ? all.map(c=>`<div style="display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #eee"><b>${escapeHTML(c.username||'user')}</b><span>${escapeHTML(c.text||c.content||c.comment||'')}</span></div>`).join('') : '<p style="text-align:center;color:#999;padding:20px">Innum Comment Illa da - First Comment Nee Podu da ❤️</p>';
-    };
+    let render = (server)=>{ let all = [...local, ...(server||[])]; list.innerHTML = all.length ? all.map(c=>`<div style="display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #eee"><b>${escapeHTML(c.username||'')}</b><span>${escapeHTML(c.text||c.content||c.comment||'')}</span></div>`).join('') : '<p style="text-align:center;color:#999;padding:20px">Innum Comment Illa da - First Comment Nee Podu da ❤️</p>'; };
     render([]);
     let supa = getClient(); if(!supa || !isUuid(clean)) return;
-    let {data} = await supa.from("comments").select("*").eq("post_id", clean).order("created_at",{ascending:true}).limit(50);
-    render(data||[]);
+    let {data} = await supa.from("comments").select("*").eq("post_id", clean).order("created_at",{ascending:true}).limit(50); render(data||[]);
   };
-  window.openComments = window.openReelComments;
-  window.openComment = window.openReelComments;
-  window.pixoroOpenComments = window.openReelComments;
+  window.openComments = window.openReelComments; window.openComment = window.openReelComments; window.pixoroOpenComments = window.openReelComments;
   window.postComment = function(){
-    let inp = document.getElementById("commentInput");
-    let txt = (inp?.value||'').trim(); if(!txt) return;
+    let inp = document.getElementById("commentInput"); let txt = (inp?.value||'').trim(); if(!txt) return;
     let clean = cleanId(window._commentPostId || window._CUR);
-    let uname = window.MY_USERNAME || window.ME_RAW || 'user';
+    // ✅ v1173 - Comment Username - Dynamic da - ME_RAW la Irundhu da - 'user' Hardcode Illa da
+    let uname = cleanName(window.MY_USERNAME || window.ME_RAW || localStorage.getItem('pixoro_username') || '');
+    if(!uname) return;
     let obj = {username:uname, text:txt, t:Date.now()};
     try{ let arr = JSON.parse(localStorage.getItem("pixoro_comments_"+clean)||"[]"); arr.push(obj); localStorage.setItem("pixoro_comments_"+clean, JSON.stringify(arr)); }catch(_){}
-    if(inp) inp.value='';
-    window.openReelComments(clean);
-    let cc = document.querySelector('[data-comment-count="'+clean+'"]');
-    if(cc) cc.textContent = Number(cc.textContent||0)+1;
-    pushQueue({type:'comment', post_id:clean, username:uname, text:txt, t:Date.now()});
-    syncQueue();
+    if(inp) inp.value=''; window.openReelComments(clean);
+    let cc = document.querySelector('[data-comment-count="'+clean+'"]'); if(cc) cc.textContent = Number(cc.textContent||0)+1;
+    pushQueue({type:'comment', post_id:clean, username:uname, text:txt, t:Date.now()}); syncQueue();
   };
   async function loadReels() {
-    const wrap = document.getElementById("reelWrap");
-    if (!wrap || loading) return;
-    const supa = getClient();
-    if (!supa) { wrap.innerHTML = '<div style="color:white;text-align:center;padding-top:40vh">Database not ready</div>'; return; }
+    const wrap = document.getElementById("reelWrap"); if (!wrap || loading) return;
+    const supa = getClient(); if (!supa) { wrap.innerHTML = '<div style="color:white;text-align:center;padding-top:40vh">Database not ready</div>'; return; }
     loading = true;
     try {
       let MY_ID = getActiveId();
       if(!MY_ID){ try { const s = await supa.auth.getSession(); MY_ID = s.data?.session?.user?.id || ""; } catch (e) {} }
       window.MY_ID = MY_ID; window.ME_ID = MY_ID;
+      // ✅ v1173 - Gmail um Sync da - Active Account oda Gmail da
+      if(getActiveGmail()){ window.MY_GMAIL = getActiveGmail(); }
       const postResult = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
       if (postResult.error) throw postResult.error;
       let posts = Array.isArray(postResult.data) ? [...postResult.data] : [];
@@ -304,14 +249,13 @@
           });
         }
       } catch (e) {}
-      let blocked = [];
-      try { if (MY_ID && typeof window.pixoroGetBlockedIds === "function") blocked = await window.pixoroGetBlockedIds(); } catch(e){}
-      if(!Array.isArray(blocked)) blocked = [];
-      const blockedSet = new Set(blocked.map(String));
+      // ✅ v1173 - Block Rendum Filter da
+      let { blocked, blockedMe } = await getBlockedAll(MY_ID);
       let cleanPosts = posts.filter(p => {
         if(p.is_archived === true) return false;
         if(p.visibility === "private_share") return false;
-        if(p.user_id && blockedSet.has(String(p.user_id))) return false;
+        if(p.user_id && blocked.has(String(p.user_id))) return false;
+        if(p.user_id && blockedMe.has(String(p.user_id))) return false;
         if(cleanName(p.username).toLowerCase() === "pixoro") return false;
         return true;
       });
@@ -319,36 +263,31 @@
       if (!videos.length) { wrap.innerHTML = `<div style="color:white;text-align:center;padding-top:40vh">Innum Reels Illa da 😅<br>Post la Video Upload Pannu da</div>`; return; }
       window.PIXORO_REELS_POSTS = videos; window.__pixoroPosts = videos;
       const commentCountMap = {};
-      try {
-        const allIds = videos.map(p => String(p.id));
-        if(allIds.length){ const cres = await supa.from("comments").select("post_id").in("post_id", allIds); if(!cres.error) (cres.data||[]).forEach(r=>{ const k=String(r.post_id); commentCountMap[k]=(commentCountMap[k]||0)+1; }); }
-      }catch(e){}
-      window.PIXORO_COMMENT_COUNTS = commentCountMap;
-      videos.forEach(p=>{ p.comments_count = commentCountMap[String(p.id)] || 0; });
-      const userIds = [...new Set(videos.map(p => p.user_id).filter(Boolean))];
-      const profileMap = {};
-      if (userIds.length) {
-        const pr = await supa.from("profiles").select("*").in("id", userIds);
-        if (!pr.error) (pr.data || []).forEach(p => { profileMap[String(p.id)] = p; });
-      }
+      try { const allIds = videos.map(p => String(p.id)); if(allIds.length){ const cres = await supa.from("comments").select("post_id").in("post_id", allIds); if(!cres.error) (cres.data||[]).forEach(r=>{ const k=String(r.post_id); commentCountMap[k]=(commentCountMap[k]||0)+1; }); } }catch(e){}
+      window.PIXORO_COMMENT_COUNTS = commentCountMap; videos.forEach(p=>{ p.comments_count = commentCountMap[String(p.id)] || 0; });
+      const userIds = [...new Set(videos.map(p => p.user_id).filter(Boolean))]; const profileMap = {};
+      if (userIds.length) { const pr = await supa.from("profiles").select("*").in("id", userIds); if (!pr.error) (pr.data || []).forEach(p => { profileMap[String(p.id)] = p; }); }
       window.profileMap = profileMap;
       if (MY_ID && profileMap[String(MY_ID)]) {
         window.ME_RAW = cleanName(profileMap[String(MY_ID)].username || window.ME_RAW);
         const myPhoto = pickAvatar(profileMap[String(MY_ID)], {});
         if(myPhoto){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar_"+MY_ID, window.MY_PFP); localStorage.setItem("pixoro_avatar", window.MY_PFP); }catch(e){} }
+        if(profileMap[String(MY_ID)].gmail || profileMap[String(MY_ID)].email){ try{ localStorage.setItem('pixoro_gmail', String(profileMap[String(MY_ID)].gmail || profileMap[String(MY_ID)].email).toLowerCase()); }catch(e){} }
       }
       if (MY_ID && profileMap[MY_ID]?.avatar_url) { window.MY_PFP = profileMap[MY_ID].avatar_url; document.querySelectorAll("#navPfp,.navPfp").forEach(img => { img.src = window.MY_PFP; }); }
       if (reelObserver) { reelObserver.disconnect(); reelObserver = null; }
       wrap.innerHTML = videos.map(post => {
         const id = escapeHTML(post.id); const owner = escapeHTML(post.user_id || "");
         const profile = profileMap[String(post.user_id)] || {};
-        const username = escapeHTML(cleanName(profile.username || post.username || "Pixoro User"));
+        // ✅ v1173 - Hardcode 'Pixoro User' Illa da - DB la Irundhu Dhaan da
+        const username = escapeHTML(cleanName(profile.username || post.username || ""));
+        if(!username) return "";
         const caption = escapeHTML(post.caption || ""); const avatar = getAvatar(owner, profile, post, MY_ID);
         const media = safeURL(post.video_url || post.media_url || ""); if (!media) return "";
         const letter = username.charAt(0).toUpperCase();
         const isMine = MY_ID && String(post.user_id) === String(MY_ID);
         return `
-        <div class="reel" data-id="${id}" data-owner="${owner}">
+        <div class="reel" data-id="${id}" data-owner="${owner}" data-username="${username}">
           <video class="reel-main" src="${media}" loop playsinline muted preload="metadata"></video>
           <div class="progress"></div>
           <div class="centerCtrl"><div class="centerIcon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
@@ -356,7 +295,7 @@
             <div style="display:flex;align-items:center;gap:8px">
               <div class="reel-pfp-wrap" data-profile="${username}"><div class="pfp-gap">${avatar ? `<img src="${avatar}" onerror="this.remove()">` : `<div style="width:100%;height:100%;background:#FF4D8D;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%">${letter}</div>`}</div></div>
               <span class="reel-username" data-profile="${username}">${username}</span>
-              ${isMine ? `` : `<button class="followBtnPerusa" data-action="follow" data-user="${owner}">Follow</button>`}
+              ${isMine ? `` : `<button class="followBtnPerusa" data-action="follow" data-user="${username}" data-owner="${owner}">Follow</button>`}
             </div>
             <div class="reel-caption">${caption}</div>
           </div>
@@ -371,57 +310,32 @@
         </div>`;
       }).join("");
       try{
-        let ids = videos.map(v=>String(v.id)).filter(isUuid);
-        let likes = getLikes(); let counts = getCounts();
+        let ids = videos.map(v=>String(v.id)).filter(isUuid); let likes = getLikes(); let counts = getCounts();
         if(ids.length){
           let {data:likesData} = await supa.from("likes").select("post_id,user_id").in("post_id", ids);
-          let likeMap = {}; let myLiked = new Set();
-          (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
+          let likeMap = {}; let myLiked = new Set(); (likesData||[]).forEach(l=>{ likeMap[l.post_id]=(likeMap[l.post_id]||0)+1; if(String(l.user_id)===String(MY_ID)) myLiked.add(String(l.post_id)); });
           myLiked.forEach(id=>likes.add(String(id)));
-          videos.forEach(v=>{
-            let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]');
-            if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = (likeMap[v.id]!==undefined ? likeMap[v.id] : (Number(v.likes_count)||0)); counts[v.id] = Number(c.textContent); }
-            let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]');
-            if(cc && commentCountMap[v.id]!==undefined) cc.textContent=commentCountMap[v.id];
-          });
+          videos.forEach(v=>{ let btn = wrap.querySelector('.reel[data-id="'+v.id+'"] [data-action="like"]'); if(btn){ let isLiked = likes.has(String(v.id)); paintBtn(btn, isLiked); let c=btn.querySelector('.rCount'); if(c) c.textContent = (likeMap[v.id]!==undefined ? likeMap[v.id] : (Number(v.likes_count)||0)); counts[v.id] = Number(c.textContent); } let cc = wrap.querySelector('[data-comment-count="'+v.id+'"]'); if(cc && commentCountMap[v.id]!==undefined) cc.textContent=commentCountMap[v.id]; });
           saveLikes(likes, counts);
         }
         if(window.pixoroPaintAllLikes) setTimeout(()=>window.pixoroPaintAllLikes(),100);
         if(window.pixoroSyncLikes) setTimeout(()=>window.pixoroSyncLikes(),150);
       }catch(e){}
-      reelObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if(!entry.isIntersecting) return; window._CUR = cleanId(entry.target.dataset.id); playOnlyOne(entry.target); });
-      }, { threshold: 0.6 });
+      reelObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if(!entry.isIntersecting) return; window._CUR = cleanId(entry.target.dataset.id); playOnlyOne(entry.target); }); }, { threshold: 0.6 });
       wrap.querySelectorAll(".reel").forEach(item => {
-        const video = item.querySelector("video"); const center = item.querySelector(".centerCtrl");
-        reelObserver.observe(item);
+        const video = item.querySelector("video"); const center = item.querySelector(".centerCtrl"); reelObserver.observe(item);
         let lastTap = 0, singleTimer = null;
         item.addEventListener("touchend", e => {
           if (e.target.closest(".vBar,.followBtnPerusa,.reel-pfp-wrap,.reel-username")) return;
           const now = Date.now();
-          if (now - lastTap < 320) {
-            clearTimeout(singleTimer); lastTap = 0;
-            e.preventDefault();
-            let tx = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
-            let ty = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0;
-            spawnReelHeart(item, tx, ty);
-            const likeBtn = item.querySelector('[data-action="like"]');
-            if (likeBtn) window.likeOnlyReel(item.dataset.id, likeBtn);
-            if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); }
-          } else {
-            lastTap = now; clearTimeout(singleTimer);
-            singleTimer = setTimeout(() => {
-              if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); }
-              else { video.pause(); center?.classList.add("show"); }
-            }, 330);
-          }
+          if (now - lastTap < 320) { clearTimeout(singleTimer); lastTap = 0; e.preventDefault(); let tx = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0; let ty = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : 0; spawnReelHeart(item, tx, ty); const likeBtn = item.querySelector('[data-action="like"]'); if (likeBtn) window.likeOnlyReel(item.dataset.id, likeBtn); if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); } }
+          else { lastTap = now; clearTimeout(singleTimer); singleTimer = setTimeout(() => { if (video.paused) { video.play().catch(() => {}); center?.classList.remove("show"); } else { video.pause(); center?.classList.add("show"); } }, 330); }
         }, { passive: false });
       });
       if(!wrap.dataset.reelsClickBound){
         wrap.dataset.reelsClickBound = "1";
         wrap.addEventListener("click", e => {
-          let btn = e.target.closest("[data-action]"); if (!btn) return;
-          e.stopPropagation();
+          let btn = e.target.closest("[data-action]"); if (!btn) return; e.stopPropagation();
           if(btn.dataset.action === "like" && window._justDoubleTapped && (Date.now() - window._justDoubleTapped < 600)) return;
           const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
           switch (btn.dataset.action) {
@@ -429,22 +343,13 @@
             case "comments": window.openReelComments(id); break;
             case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
             case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
-            case "follow": if (window.toggleFollow) window.toggleFollow(btn); else if(window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); break;
+            // ✅ v1173 - Follow ku Username Dhaan da - ID Illa da
+            case "follow": if (window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); else if(window.toggleFollow) window.toggleFollow(btn); break;
             case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
           }
         });
       }
-      wrap.querySelectorAll('[data-action="comments"]').forEach(cbtn=>{
-        let fresh = cbtn.cloneNode(true);
-        cbtn.parentNode.replaceChild(fresh, cbtn);
-        let goComment = (e)=>{
-          if(e){ e.preventDefault(); e.stopPropagation(); }
-          let reel = fresh.closest(".reel");
-          window.openReelComments(cleanId(reel?.dataset?.id));
-        };
-        fresh.addEventListener("click", goComment);
-        fresh.addEventListener("touchend", goComment, { passive:false });
-      });
+      wrap.querySelectorAll('[data-action="comments"]').forEach(cbtn=>{ let fresh = cbtn.cloneNode(true); cbtn.parentNode.replaceChild(fresh, cbtn); let goComment = (e)=>{ if(e){ e.preventDefault(); e.stopPropagation(); } let reel = fresh.closest(".reel"); window.openReelComments(cleanId(reel?.dataset?.id)); }; fresh.addEventListener("click", goComment); fresh.addEventListener("touchend", goComment, { passive:false }); });
       wrap.querySelectorAll("[data-profile]").forEach(el => { el.addEventListener("click", () => { window.openFriendProfile(el.dataset.profile); }); });
       window.dispatchEvent(new Event("pixoro-reels-rendered"));
       if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
