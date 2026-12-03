@@ -1,11 +1,12 @@
-// ===== PIXORO DM - v1008 - THANI FILE DA =====
+// ===== PIXORO DM - v1173 - THANI FILE DA - 1 EMAIL 1 ID - ACTIVE ID DA =====
 let supa=null;
 function getSupa(){
-  if(window.supa) supa=window.supa;
-  if(!supa && window.supabase && window.PIXORO_URL && window.PIXORO_KEY){
-    try{ window.supa=window.supabase.createClient(window.PIXORO_URL, window.PIXORO_KEY); supa=window.supa; }catch(e){}
-  }
-  return window.supa||supa;
+  // ✅ v1173 - PIXORO_KEY Theda Koodadhu da - supabase.js la KEY Remove Pannitom da
+  if(window.supa) { supa=window.supa; return supa; }
+  if(typeof window.pixoroProfileGetSupa==='function'){ try{ let s=window.pixoroProfileGetSupa(); if(s&&s.auth){ supa=s; window.supa=s; return s; } }catch(e){} }
+  if(typeof window.getSupa==='function' && window.getSupa!==getSupa){ try{ let s2=window.getSupa(); if(s2&&s2.auth){ supa=s2; return s2; } }catch(e){} }
+  if(window.__pixoroSupa && window.__pixoroSupa.auth){ supa=window.__pixoroSupa; return supa; }
+  return window.supa||supa||null;
 }
 window.getSupa=getSupa;
 let ME_RAW='', ME_ID='', profileMap={}, profileById={}, CUR_TAB='all', ALL_CHATS=[], NOTES_MAP={}, SEARCH_Q='', UNREAD_MAP={}, SHEET_USER='', SHEET_UNAME='', PINNED=[], MUTED=[], ARCHIVED=[], BLOCKED=[], BLOCKED_BY_ME=new Set(), BLOCKED_ME=new Set();
@@ -15,6 +16,9 @@ let DM_OTP_BLOCK=true, DM_LINK_WARN=true, DM_ANTISPAM=true, ALLOW_AUDIO=true, AL
 let GIRL_SAFETY={photo:true,call:true,voice:true};
 let KIDS_MODE=false, KIDS_HELP=true;
 let DM_CUR=null, DM_STACK=[], DM_LAST_GROUP=null, DM_AUTH_DONE=false;
+// ✅ v1173 - Active ID + Gmail da - Switch Panna DM um Maarum da
+function getActiveId(){ try{ let a=localStorage.getItem('pixoro_active_id')||''; if(a) return a; }catch(e){} return window.ME_ID||''; }
+function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
 const DM_GROUPS=[
   {title:'What you see', items:[{k:'msgRequest',t:'Message Request'},{k:'privacy',t:'Privacy'}]},
   {title:'Your app and media', items:[{k:'media',t:'Media & Calls'},{k:'safety',t:'Safety'}]},
@@ -82,11 +86,7 @@ function openDmDetail(k, from){
   DM_STACK=['level1','level2','level3'];
 }
 function goBackDm(){
-  if(DM_STACK.length>=3 && DM_LAST_GROUP && DM_SUB[DM_LAST_GROUP]){
-    showDmPage2(DM_TITLES[DM_LAST_GROUP], DM_SUB[DM_LAST_GROUP]);
-  } else {
-    renderDmLevel1();
-  }
+  if(DM_STACK.length>=3 && DM_LAST_GROUP && DM_SUB[DM_LAST_GROUP]){ showDmPage2(DM_TITLES[DM_LAST_GROUP], DM_SUB[DM_LAST_GROUP]); } else { renderDmLevel1(); }
 }
 function setDmMsgRequest(v){ MSG_REQUEST=v; saveUserSettings(); openDmDetail('msgRequest','level1'); }
 function setDmAllowDetail(v){ DM_ALLOW=v; saveUserSettings(); openDmDetail('allow','level2'); }
@@ -110,21 +110,19 @@ function openProfileUser(u){
   closeAllSheets();
   let p = profileMap[cleanUser(u)] || profileById[u];
   let pid = p ? String(p.id) : String(u||'');
-  if(pid) location.href='profile.html?u='+encodeURIComponent(pid);
-  else location.href='profile.html?u='+encodeURIComponent(u);
+  if(pid) location.href='profile.html?user='+encodeURIComponent(cleanUser(u)||pid)+'&v=1173';
+  else location.href='profile.html?user='+encodeURIComponent(u)+'&v=1173';
 }
 function goSearch(){ closeAllSheets(); location.href='search.html'; }
 function syncMassUI(){ renderDmLevel1(); }
 async function saveUserSettings(){
-  supa=getSupa();
-  if(!ME_ID||!supa) return;
+  supa=getSupa(); if(!ME_ID||!supa) return;
   let all = collectAllSettings();
   let {error} = await supa.from('user_settings').upsert({user_id:ME_ID,msg_request:MSG_REQUEST,req_photo:REQ_PHOTO,req_voice:REQ_VOICE,req_preview:REQ_PREVIEW,dm_active:DM_ACTIVE,dm_typing:DM_TYPING,dm_seen:DM_SEEN,dm_allow:DM_ALLOW,show_lastseen:SHOW_LASTSEEN,dm_settings:all,updated_at:new Date().toISOString()},{onConflict:'user_id'});
   if(error) console.log('SERVER SAVE FAIL:',error.message); else console.log('SERVER SAVE OK');
 }
 async function loadUserSettings(){
-  supa=getSupa();
-  if(!ME_ID||!supa) return;
+  supa=getSupa(); if(!ME_ID||!supa) return;
   let {data,error} = await supa.from('user_settings').select('*').eq('user_id',ME_ID).maybeSingle();
   if(error){ console.log('SERVER LOAD FAIL:',error.message); return; }
   if(!data) return;
@@ -140,7 +138,7 @@ function avatarHtml(u, size, isOnline){ let url=realPfp(u); let L=letterFor(u); 
 function fmtTime(t){ let d=new Date(t); let now=new Date(); if(d.toDateString()===now.toDateString()) return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); let y=new Date(); y.setDate(now.getDate()-1); if(d.toDateString()===y.toDateString()) return 'Yesterday'; return d.toLocaleDateString([], {day:'numeric',month:'short'}); }
 function lastSeenText(p){ if(!p) return 'Offline'; if(p.is_online) return '● Online'; if(!SHOW_LASTSEEN) return 'Offline'; if(!p.last_seen) return 'Offline'; let d=new Date(p.last_seen); let now=new Date(); let diff=Math.floor((now-d)/1000); if(diff<60) return 'Active just now'; if(diff<3600) return 'Active '+Math.floor(diff/60)+'m ago'; if(d.toDateString()===now.toDateString()) return 'Active today '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); let y=new Date(); y.setDate(now.getDate()-1); if(d.toDateString()===y.toDateString()) return 'Active Yesterday '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); return 'Active '+d.toLocaleDateString([], {day:'numeric',month:'short'}); }
 async function updatePresence(o){ supa=getSupa(); if(!ME_ID || !supa) return; if(!DM_ACTIVE){ o=false; } await supa.from('profiles').update({is_online:o,last_seen:new Date().toISOString()}).eq('id',ME_ID); }
-function isMineMsg(m){ return String(m.sender_id)===ME_ID || cleanUser(m.sender)===ME_RAW; }
+function isMineMsg(m){ return String(m.sender_id)===String(ME_ID) || cleanUser(m.sender)===ME_RAW; }
 function otherIdOf(m){ if(isMineMsg(m) && m.receiver_id) return String(m.receiver_id); if(!isMineMsg(m) && m.sender_id) return String(m.sender_id); let name = isMineMsg(m) ? cleanUser(m.receiver) : cleanUser(m.sender); let p = profileMap[name]; return p ? String(p.id) : name; }
 function isBlockedChat(other){ return BLOCKED_BY_ME.has(String(other)) || BLOCKED_ME.has(String(other)); }
 function onSearch(v){ SEARCH_Q=v.toLowerCase().trim(); render(); }
@@ -149,27 +147,22 @@ function openSheet(user,uname){ SHEET_USER=user; SHEET_UNAME=uname; document.get
 function doPin(){ let i=PINNED.indexOf(SHEET_USER); if(i>=0) PINNED.splice(i,1); else PINNED.unshift(SHEET_USER); closeAllSheets(); render(); }
 function doMute(){ let i=MUTED.indexOf(SHEET_USER); if(i>=0) MUTED.splice(i,1); else MUTED.push(SHEET_USER); closeAllSheets(); render(); }
 function doArchive(){ if(!ARCHIVED.includes(SHEET_USER)) ARCHIVED.push(SHEET_USER); closeAllSheets(); render(); }
+// ✅ v1173 - Block ku ID + Username Rendum Anuppu da - Username Mattum Illa da
 async function doBlockFromSheet(){
   closeAllSheets(); showToast('Blocking...');
-  if(window.pixoroBlockUser){ await window.pixoroBlockUser(SHEET_UNAME); }
-  BLOCKED_BY_ME.add(String(SHEET_USER));
-  if(!BLOCKED.includes(SHEET_USER)) BLOCKED.push(SHEET_USER);
+  if(window.pixoroBlockUser){ await window.pixoroBlockUser(SHEET_USER, SHEET_UNAME); }
+  BLOCKED_BY_ME.add(String(SHEET_USER)); if(!BLOCKED.includes(SHEET_USER)) BLOCKED.push(SHEET_USER);
   ALL_CHATS=ALL_CHATS.filter(c=>c.other!==SHEET_USER); render();
 }
 async function doUnblock(id,uname){
   let s=getSupa();
-  if(s){ await s.from('blocked_users').delete().eq('user_id',ME_ID).eq('blocked_user_id',id); }
+  if(s){ await s.from('blocked_users').delete().eq('user_id',ME_ID).eq('blocked_user_id',id); await s.from('blocks').delete().eq('blocker_id',ME_ID).eq('blocked_id',id); }
   BLOCKED=BLOCKED.filter(x=>x!==id); BLOCKED_BY_ME.delete(String(id)); showToast('Unblocked'); render();
 }
 function doDeleteChatOnly(){ ALL_CHATS=ALL_CHATS.filter(c=>c.other!==SHEET_USER); closeAllSheets(); showToast('Deleted'); render(); }
 async function doDeleteAll(){
-  let other = SHEET_USER;
-  ALL_CHATS=ALL_CHATS.filter(c=>c.other!==other); closeAllSheets(); showToast('Deleted'); render();
-  try{
-    supa=getSupa(); if(!supa) return;
-    await supa.from('messages').delete().eq('sender_id',ME_ID).eq('receiver_id',other);
-    await supa.from('messages').delete().eq('sender_id',other).eq('receiver_id',ME_ID);
-  }catch(e){}
+  let other = SHEET_USER; ALL_CHATS=ALL_CHATS.filter(c=>c.other!==other); closeAllSheets(); showToast('Deleted'); render();
+  try{ supa=getSupa(); if(!supa) return; await supa.from('messages').delete().eq('sender_id',ME_ID).eq('receiver_id',other); await supa.from('messages').delete().eq('sender_id',other).eq('receiver_id',ME_ID); }catch(e){}
 }
 async function loadNotes(){ supa=getSupa(); if(!supa) return; let {data}=await supa.from('notes').select('*').gt('expires_at', new Date().toISOString()).order('created_at',{ascending:false}).limit(50); NOTES_MAP={}; (data||[]).forEach(n=>{ let uid = n.user_id ? String(n.user_id) : ''; if(uid && isBlockedChat(uid)) return; NOTES_MAP[cleanUser(n.username)]=n.text; }); let usersWithNote = Object.keys(NOTES_MAP).filter(u=>u!==ME_RAW); let myNote = NOTES_MAP[ME_RAW]; let html=''; html+=`<div class="nItem" onclick="document.getElementById('notePop').style.display='block'"><div class="nRing"><div class="nRingInner">${avatarHtml(ME_RAW,'small',true)}${myNote?`<div class="noteBubble">${myNote}</div>`:''}</div></div><div style="font-size:10px;margin-top:4px;color:#aaa">Your note</div></div>`; html+=usersWithNote.slice(0,10).map(u=>`<div class="nItem" onclick="openChatUser('${u}')"><div class="nRing"><div class="nRingInner">${avatarHtml(u,'small',true)}<div class="noteBubble">${NOTES_MAP[u]}</div></div></div><div style="font-size:10px;margin-top:4px;color:#aaa">${u}</div></div>`).join(''); document.getElementById('notes').style.display = (myNote || usersWithNote.length) ? 'flex' : 'none'; document.getElementById('notes').innerHTML=html; }
 async function saveNote(){ supa=getSupa(); if(!supa) return showToast('Supabase Connect Aagala da'); let t=document.getElementById('noteText').value.trim(); if(!t) return; let exp=new Date(); exp.setHours(exp.getHours()+24); await supa.from('notes').delete().eq('user_id',ME_ID); let {error}=await supa.from('notes').insert({user_id:ME_ID,username:ME_RAW,text:t,expires_at:exp.toISOString()}); if(error) return showToast('Note Save Aagala da'); document.getElementById('notePop').style.display='none'; loadNotes(); }
@@ -198,10 +191,8 @@ function render(){
   let seenOff = !DM_SEEN;
   document.getElementById('list').innerHTML=list.map(c=>{
     let uname=profileById[c.other]?.username||c.other; let uc=UNREAD_MAP[c.other]||0; let badge=uc?`<span class="unreadBadge ${MUTED.includes(c.other)?'grey':''}">${uc>99?'99+':uc}</span>`:``; let isPin=PINNED.includes(c.other); let isMute=MUTED.includes(c.other);
-    let isMine=isMineMsg(c.msg);
-    let tick = seenOff ? '' : (isMine?`<span class="tick ${c.msg.seen?'blue':'grey'}">${c.msg.seen?'✓✓':'✓'}</span> `:'');
-    let p=profileById[c.other]; let isOn=!!p?.is_online;
-    let statusTxt = isOn ? `<span style="color:#22C55E;font-size:11px">● Online</span>` : ``;
+    let isMine=isMineMsg(c.msg); let tick = seenOff ? '' : (isMine?`<span class="tick ${c.msg.seen?'blue':'grey'}">${c.msg.seen?'✓✓':'✓'}</span> `:'');
+    let p=profileById[c.other]; let isOn=!!p?.is_online; let statusTxt = isOn ? `<span style="color:#22C55E;font-size:11px">● Online</span>` : ``;
     let previewTxt = (CUR_TAB==='requests' && !REQ_PREVIEW) ? 'Message Request' : c.preview;
     if(CUR_TAB==='requests' && !REQ_PHOTO && (c.msg.media_path || c.msg.media_type==='image')) previewTxt='Photo Request';
     if(CUR_TAB==='requests' && !REQ_VOICE && c.msg.media_type==='voice') previewTxt='Voice Request';
@@ -210,14 +201,18 @@ function render(){
     return `<div class="chatRow" onmousedown="pressTimer=setTimeout(()=>openSheet('${c.other}','${cleanUser(uname)}'),600)" onmouseup="clearTimeout(pressTimer)" ontouchstart="pressTimer=setTimeout(()=>openSheet('${c.other}','${cleanUser(uname)}'),600)" ontouchend="clearTimeout(pressTimer)"><div class="avaWrap ${isOn?'':'off'}" onclick="event.stopPropagation();openProfileUser('${cleanUser(uname)}')">${avatarHtml(cleanUser(uname),'',isOn)}${isOn?`<span class="onlineDot"></span>`:``}</div><div class="chatMain" onclick="openChatUser('${cleanUser(uname)}')"><div class="chatTopRow"><span class="chatName" onclick="event.stopPropagation();openProfileUser('${cleanUser(uname)}')">${isPin?'📌 ':''}${cleanUser(uname)}${tickGold} ${isMute?'🔕':''}</span><span class="chatTime">${fmtTime(c.msg.created_at)}</span></div><div class="chatPrevRow"><span class="chatPrev">${tick}${previewTxt}</span>${badge}</div>${statusTxt}${reqBtn}</div></div>`
   }).join('');
 }
-async function doBlockFromSheet2(id,uname){ if(window.pixoroBlockUser){ await window.pixoroBlockUser(uname); } BLOCKED_BY_ME.add(String(id)); if(!BLOCKED.includes(id)) BLOCKED.push(id); ALL_CHATS=ALL_CHATS.filter(c=>c.other!==id); showToast('Blocked'); render(); }
+async function doBlockFromSheet2(id,uname){ if(window.pixoroBlockUser){ await window.pixoroBlockUser(id, uname); } BLOCKED_BY_ME.add(String(id)); if(!BLOCKED.includes(id)) BLOCKED.push(id); ALL_CHATS=ALL_CHATS.filter(c=>c.other!==id); showToast('Blocked'); render(); }
+// ✅ v1173 - Block 2 Table layum Paaru da - blocked_users + blocks da
 async function loadBlockedBoth(){
   supa=getSupa(); if(!supa) return;
   try{
-    let {data: mine} = await supa.from('blocked_users').select('blocked_user_id').eq('user_id',ME_ID);
-    BLOCKED_BY_ME = new Set((mine||[]).map(x=>String(x.blocked_user_id)));
-    let {data: meBlocked} = await supa.from('blocked_users').select('user_id').eq('blocked_user_id',ME_ID);
-    BLOCKED_ME = new Set((meBlocked||[]).map(x=>String(x.user_id)));
+    if(window.PIXORO_BLOCKED_USERS) window.PIXORO_BLOCKED_USERS.forEach(x=>BLOCKED_BY_ME.add(String(x)));
+    if(window.PIXORO_BLOCKED_ME) window.PIXORO_BLOCKED_ME.forEach(x=>BLOCKED_ME.add(String(x)));
+    if(typeof window.pixoroLoadBlockedAll==='function'){ let r=await window.pixoroLoadBlockedAll(); (r.blockedUsers||[]).forEach(x=>BLOCKED_BY_ME.add(String(x))); (r.blockedMe||[]).forEach(x=>BLOCKED_ME.add(String(x))); }
+    let {data: mine} = await supa.from('blocked_users').select('blocked_user_id').eq('user_id',ME_ID); (mine||[]).forEach(x=>BLOCKED_BY_ME.add(String(x.blocked_user_id)));
+    let {data: meBlocked} = await supa.from('blocked_users').select('user_id').eq('blocked_user_id',ME_ID); (meBlocked||[]).forEach(x=>BLOCKED_ME.add(String(x.user_id)));
+    let {data: mine2} = await supa.from('blocks').select('blocked_id').eq('blocker_id',ME_ID); (mine2||[]).forEach(x=>{ if(x.blocked_id) BLOCKED_BY_ME.add(String(x.blocked_id)); });
+    let {data: meBlocked2} = await supa.from('blocks').select('blocker_id').eq('blocked_id',ME_ID); (meBlocked2||[]).forEach(x=>{ if(x.blocker_id) BLOCKED_ME.add(String(x.blocker_id)); });
     BLOCKED = [...BLOCKED_BY_ME];
   }catch(e){}
 }
@@ -225,16 +220,30 @@ async function init(){
   if(DM_AUTH_DONE) return; DM_AUTH_DONE=true;
   for(let i=0;i<30;i++){ if(getSupa()) break; await new Promise(r=>setTimeout(r,200)); }
   supa=getSupa();
-  if(!supa){
-    DM_AUTH_DONE=false;
-    document.getElementById('list').innerHTML='<div style="padding:40px;color:#888">Supabase Connect Aagala da<br><button onclick="location.reload()" style="margin-top:12px;background:#FF4D8D;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:700">Refresh</button></div>';
-    return;
-  }
+  if(!supa){ DM_AUTH_DONE=false; document.getElementById('list').innerHTML='<div style="padding:40px;color:#888">Supabase Connect Aagala da<br><button onclick="location.reload()" style="margin-top:12px;background:#FF4D8D;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:700">Refresh</button></div>'; return; }
   let {data:{session}}=await supa.auth.getSession();
   if(!session){ await new Promise(r=>setTimeout(r,800)); let s2=await supa.auth.getSession(); session=s2.data.session; }
   if(!session){location.href='login.html';return}
-  ME_ID=session.user.id; window.ME_ID=ME_ID; let {data:my}=await supa.from('profiles').select('*').eq('id',ME_ID).maybeSingle(); ME_RAW=cleanUser(my?.username||session.user.email.split('@')[0]); window.ME_RAW=ME_RAW; let navPfp=document.getElementById('navPfp'); if(navPfp && my?.avatar_url) navPfp.src=my.avatar_url;
-  let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,is_online,last_seen').limit(200); (profs||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p;profileById[p.id]=p});
+  let authId=session.user.id; let effectiveEmail=String(session.user.email||'').toLowerCase();
+  // ✅ v1173 - Active ID Dhaan da - Auth ID Illa da - Switch Panna DM Maarum da
+  let activeId=getActiveId(); let myProfile=null;
+  try{
+    let {data:owned}=await supa.from('profiles').select('*').eq('owner_id',authId);
+    if(owned && owned.length){
+      myProfile = owned.find(p=>String(p.id)===String(activeId)) || owned.find(p=>String(p.gmail||p.email||'').toLowerCase()===effectiveEmail) || owned[0];
+      // ✅ Active ID la Irundha Profile oda Gmail Dhaan da - Pazhaya Gmail Illa da
+      if(myProfile && myProfile.gmail) { try{ localStorage.setItem('pixoro_gmail', String(myProfile.gmail).toLowerCase()); }catch(e){} }
+    }
+  }catch(e){}
+  if(myProfile){ ME_ID=String(myProfile.id); ME_RAW=cleanUser(myProfile.username||''); }
+  else {
+    ME_ID=authId; let {data:my}=await supa.from('profiles').select('*').eq('id',ME_ID).maybeSingle(); ME_RAW=cleanUser(my?.username||effectiveEmail.split('@')[0]||'');
+    if(my && my.avatar_url){ let navPfp=document.getElementById('navPfp'); if(navPfp) navPfp.src=my.avatar_url; }
+  }
+  window.ME_ID=ME_ID; window.ME_RAW=ME_RAW;
+  try{ localStorage.setItem('pixoro_username', ME_RAW); if(getActiveGmail()) localStorage.setItem('pixoro_gmail', getActiveGmail()); }catch(e){}
+  let navPfp2=document.getElementById('navPfp'); if(navPfp2 && myProfile?.avatar_url) navPfp2.src=myProfile.avatar_url;
+  let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,is_online,last_seen,is_gold,is_verified').limit(200); (profs||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p;profileById[p.id]=p});
   await loadBlockedBoth();
   await loadUserSettings();
   updatePresence(true); setInterval(()=>updatePresence(true),30000); loadNotes(); load();
@@ -245,7 +254,7 @@ async function init(){
 }
 async function load(){
   supa=getSupa(); if(!supa) return;
-  let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,is_online,last_seen').limit(200); (profs||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p;profileById[p.id]=p});
+  let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,is_online,last_seen,is_gold,is_verified').limit(200); (profs||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p;profileById[p.id]=p});
   await loadBlockedBoth();
   let {data} = await supa.from('messages').select('*').or(`sender_id.eq.${ME_ID},receiver_id.eq.${ME_ID}`).order('created_at',{ascending:false}).limit(200);
   if(!data) data=[];
