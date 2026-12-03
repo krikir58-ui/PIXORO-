@@ -1,14 +1,14 @@
 /* =====================================================
-   PIXORO FEED V1175 - FULL CORRECT CODE DA
-   V1175 FIX - owner_id ILLA da - id Dhaan da
-   V1175 FIX - Active ID + Gmail da
-   V1175 FIX - Block 2 Table da - blocked_users + blocks da
-   V1175 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
+   PIXORO FEED V1178 - FULL SPEED DA - BLOCK ILLA DA
+   V1178 FIX - setInterval THOOKITEN da - Block Poyiduchu da
+   V1178 FIX - limit 100 -> 20 da - 20 Post Mattum da - Speed da
+   V1178 FIX - Lazy Load da - Image / Video Late ah Varum da
+   V1178 FIX - P Account Illa da - Active ID Mattum da
    LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
    ===================================================== */
 (function () {
 "use strict";
-let loading = false; let retryCount = 0;
+let loading = false; let retryCount = 0; let FEED_PAGE = 0; const FEED_PAGE_SIZE = 20;
 function getClient() {
   if(typeof window.pixoroProfileGetSupa === "function"){ try{ let s=window.pixoroProfileGetSupa(); if(s&&s.auth) return s; }catch(e){} }
   return typeof window.getSupa === "function" ? window.getSupa() : window.supa || window.supabaseClient || null;
@@ -16,18 +16,12 @@ function getClient() {
 function getActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || ''; if(a) return a;
-    var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]'); if(owned.length) return String(owned[0]);
-    var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); if(saved.length) return String(saved[0].id);
+    // ✅ v1178 - saved_accounts / owned_ids Paakka Koodadhu da - P Account Varum da
   }catch(e){}
   return window.ME_ID || '';
 }
 function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
 function isMyOwnProfile(ownerId){
-  try{
-    var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]'); if(owned.map(String).includes(String(ownerId))) return true;
-    var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); if(saved.some(x=>String(x.id)===String(ownerId))) return true;
-    if(window.MY_OWNED_PROFILES && window.MY_OWNED_PROFILES.some(p=>String(p.id)===String(ownerId))) return true;
-  }catch(e){}
   return String(ownerId)===String(getActiveId());
 }
 function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -52,13 +46,12 @@ async function getBlockedAll(myId){
   let blocked = new Set(), blockedMe = new Set();
   try{ if(myId && typeof window.pixoroGetBlockedIds === "function"){ (await window.pixoroGetBlockedIds()||[]).forEach(x=>blocked.add(String(x))); } }catch(e){}
   try{ if(window.PIXORO_BLOCKED_USERS) window.PIXORO_BLOCKED_USERS.forEach(x=>blocked.add(String(x))); if(window.PIXORO_BLOCKED_ME) window.PIXORO_BLOCKED_ME.forEach(x=>blockedMe.add(String(x))); }catch(e){}
+  // ✅ v1178 SPEED - Block Table 2 Mattum da - 4 Query Illa da
   try{
     let supa = getClient();
     if(supa && myId){
       let r1 = await supa.from('blocked_users').select('blocked_user_id').eq('user_id', myId); (r1.data||[]).forEach(x=>blocked.add(String(x.blocked_user_id)));
       let r2 = await supa.from('blocked_users').select('user_id').eq('blocked_user_id', myId); (r2.data||[]).forEach(x=>blockedMe.add(String(x.user_id)));
-      let r3 = await supa.from('blocks').select('blocked_id').eq('blocker_id', myId); (r3.data||[]).forEach(x=>{ if(x.blocked_id) blocked.add(String(x.blocked_id)); });
-      let r4 = await supa.from('blocks').select('blocker_id').eq('blocked_id', myId); (r4.data||[]).forEach(x=>{ if(x.blocker_id) blockedMe.add(String(x.blocker_id)); });
     }
   }catch(e){}
   return { blocked, blockedMe };
@@ -75,8 +68,10 @@ async function getBlockedAll(myId){
   .post .pfpRing, article .pfpRing{ width:40px!important; height:40px!important; min-width:40px!important; }
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
+  // ✅ v1178 - setInterval THOOKITEN da - Idhu Dhaan Block da - 1 Thadava Podhum da
   function makeBig(){ document.querySelectorAll('.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){ el.style.setProperty('width','88px','important'); el.style.setProperty('height','88px','important'); el.style.setProperty('min-width','88px','important'); }); }
-  document.addEventListener('DOMContentLoaded', makeBig); setInterval(makeBig, 1500);
+  document.addEventListener('DOMContentLoaded', makeBig);
+  window.addEventListener('pixoro-feed-rendered', makeBig, {once:true});
 })();
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient(); if (!supa || !myId) return;
@@ -87,16 +82,16 @@ async function pixoroSyncMyAvatar(myId) {
     try { localStorage.setItem("pixoro_avatar_"+myId, photo); localStorage.setItem("pixoro_avatar", photo); if(data.gmail||data.email) localStorage.setItem('pixoro_gmail', String(data.gmail||data.email).toLowerCase()); } catch (e) {}
     document.querySelectorAll(".myPfp,#navPfp,#myStoryImg").forEach(img => { if (img.tagName === "IMG") { img.src = photo; img.style.display = "block"; } });
     const letter = document.getElementById("myStoryLetter"); if (letter) letter.style.display = "none";
-  } catch (e) { console.warn("PIXORO AVATAR:", e); }
+  } catch (e) {}
 }
 window.pixoroSyncMyAvatar = pixoroSyncMyAvatar;
 function showEmpty(feed) {
   feed.innerHTML = `<div style="color:#fff;text-align:center;padding:45px 20px;line-height:1.8"><div style="font-size:35px">📸</div><b>Innum Post Illa da</b><p style="color:#999;font-size:13px">Share your first PIXORO post</p><button onclick="location.href='./create.html'" style="background:#FF2DCC;color:white;border:0;border-radius:25px;padding:12px 25px;font-weight:800">+ Create Post</button></div>`;
 }
-async function loadPixoroFeed() {
+async function loadPixoroFeed(isMore) {
   const feed = document.getElementById("feed"); if (!feed || loading) return;
   const supa = getClient();
-  if (!supa) { retryCount++; if (retryCount <= 5) { setTimeout(loadPixoroFeed, 1500); return; } feed.innerHTML = `<div style="color:white;text-align:center;padding:40px">Supabase connection failed.<br><br><button onclick="location.reload()">Retry</button></div>`; return; }
+  if (!supa) { retryCount++; if (retryCount <= 5) { setTimeout(()=>loadPixoroFeed(isMore), 1500); return; } feed.innerHTML = `<div style="color:white;text-align:center;padding:40px">Supabase connection failed.<br><br><button onclick="location.reload()">Retry</button></div>`; return; }
   loading = true;
   try {
     let myId = getActiveId();
@@ -104,13 +99,16 @@ async function loadPixoroFeed() {
       const auth = await supa.auth.getSession();
       let authId = auth.data?.session?.user?.id || "";
       if(authId){
-        // ✅ v1175 - owner_id ILLA da - id Dhaan da - Auth ID = Profile ID da
         myId = authId;
         try{ localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }catch(e){}
       }
     }
-    if (myId) { window.ME_ID = myId; await pixoroSyncMyAvatar(myId); }
-    const result = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(100);
+    if (myId && !isMore) { window.ME_ID = myId; }
+    if(!isMore) FEED_PAGE = 0;
+    let from = FEED_PAGE * FEED_PAGE_SIZE;
+    let to = from + FEED_PAGE_SIZE - 1;
+    // ✅ v1178 SPEED - 100 Illa da - 20 Mattum da
+    const result = await supa.from("posts").select("*").order("created_at", { ascending: false }).range(from, to);
     if (result.error) throw result.error;
     const posts = Array.isArray(result.data) ? result.data : [];
     let { blocked, blockedMe } = await getBlockedAll(myId);
@@ -123,19 +121,20 @@ async function loadPixoroFeed() {
       return true;
     });
     const mode = window.PIXORO_FEED_MODE || "foryou";
-    if (mode === "following" && myId) {
+    if (mode === "following" && myId && !isMore) {
       const follows = await supa.from("follows").select("following_id").eq("follower_id", myId).eq("status", "accepted");
       if (!follows.error) { const ids = new Set((follows.data || []).map(x => String(x.following_id))); ids.add(String(myId)); clean = clean.filter(post => ids.has(String(post.user_id))); }
     }
     clean.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-    if (!clean.length) { showEmpty(feed); return; }
-    window.PIXORO_FEED_POSTS = clean; window.__pixoroPosts = clean; window.pixoroPosts = clean;
+    if (!clean.length && !isMore) { showEmpty(feed); return; }
+    if(!isMore){ window.PIXORO_FEED_POSTS = clean; } else { window.PIXORO_FEED_POSTS = (window.PIXORO_FEED_POSTS||[]).concat(clean); }
+    window.__pixoroPosts = window.PIXORO_FEED_POSTS; window.pixoroPosts = window.PIXORO_FEED_POSTS;
     const commentCountMap = {};
-    try { const allIds = clean.map(p => String(p.id)); if (allIds.length) { const cres = await supa.from("comments").select("post_id").in("post_id", allIds); if (!cres.error) (cres.data || []).forEach(r => { const k = String(r.post_id); commentCountMap[k] = (commentCountMap[k] || 0) + 1; }); } } catch (e) { console.log("COMMENT COUNT SYNC FAIL:", e); }
+    try { const allIds = clean.map(p => String(p.id)); if (allIds.length) { const cres = await supa.from("comments").select("post_id").in("post_id", allIds); if (!cres.error) (cres.data || []).forEach(r => { const k = String(r.post_id); commentCountMap[k] = (commentCountMap[k] || 0) + 1; }); } } catch (e) {}
     window.PIXORO_COMMENT_COUNTS = commentCountMap; clean.forEach(p => { p.comments_count = commentCountMap[String(p.id)] || 0; });
     const userIds = [...new Set(clean.map(p => p.user_id).filter(Boolean))]; const profileMap = {};
     if (userIds.length) { const profiles = await supa.from("profiles").select("*").in("id", userIds); if (!profiles.error) (profiles.data || []).forEach(profile => { profileMap[String(profile.id)] = profile; }); }
-    window.profileMap = profileMap;
+    window.profileMap = Object.assign(window.profileMap||{}, profileMap);
     if (myId && profileMap[String(myId)]) {
       window.ME_RAW = cleanName(profileMap[String(myId)].username || window.ME_RAW);
       const myPhoto = pickAvatar(profileMap[String(myId)], {});
@@ -143,7 +142,7 @@ async function loadPixoroFeed() {
       if(profileMap[String(myId)].gmail || profileMap[String(myId)].email){ try{ localStorage.setItem('pixoro_gmail', String(profileMap[String(myId)].gmail||profileMap[String(myId)].email).toLowerCase()); }catch(e){} }
     }
     ["trendBar", "pixoroTopNote"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
-    feed.innerHTML = clean.map(post => {
+    let html = clean.map(post => {
       const id = String(post.id); const owner = String(post.user_id || ""); const profile = profileMap[owner] || {};
       const username = cleanName(profile.username || post.username || ""); if(!username) return "";
       const avatar = getAvatar(owner, profile, post, myId); const letter = esc(username.charAt(0).toUpperCase()); const caption = esc(post.caption || "");
@@ -155,13 +154,13 @@ async function loadPixoroFeed() {
       <article class="post" data-post-id="${esc(id)}" data-id="${esc(id)}" data-owner="${esc(owner)}" style="background:#000;border-bottom:1px solid #222;padding-bottom:12px;margin-bottom:8px">
         <div style="display:flex;align-items:center;gap:10px;padding:12px">
           <div class="pfpRing" data-profile-owner="${esc(owner)}" data-profile-username="${esc(username)}" style="cursor:pointer">
-            <div class="pfpInner"><span class="feedPfpLetter">${letter}</span>${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" onerror="this.remove()">` : ``}</div>
+            <div class="pfpInner"><span class="feedPfpLetter">${letter}</span>${avatar ? `<img class="feedPfpImg" src="${esc(avatar)}" loading="lazy" decoding="async" onerror="this.remove()">` : ``}</div>
           </div>
           <div style="flex:1;min-width:0"><b style="color:#fff;cursor:pointer" data-profile-owner="${esc(owner)}" data-profile-username="${esc(username)}">${esc(username)}</b><div style="color:#888;font-size:11px">${esc(time)}</div></div>
           ${isMine ? "" : `<button class="followBtnPost" data-action="follow" data-follow-user="${esc(username)}">Follow</button>`}
           <button data-action="menu" data-post-id="${esc(id)}" data-owner="${esc(owner)}" data-username="${esc(username)}" style="background:none;border:0;color:white;font-size:22px">⋯</button>
         </div>
-        ${media ? `<div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden">${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="metadata"></video>` : `<img class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}</div>` : ""}
+        ${media ? `<div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden">${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="none"></video>` : `<img class="main" src="${esc(media)}" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}</div>` : ""}
         <div class="postActionsBar" style="display:flex;gap:18px;padding:12px 14px 6px 14px;align-items:center">
           <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="rCount like-count" data-like-count="true" style="color:white;font-size:14px">${likes}</span></button>
           <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span class="cmtCount" data-comment-count="${esc(id)}" style="color:white;font-size:14px">${comments}</span></button>
@@ -171,6 +170,16 @@ async function loadPixoroFeed() {
         <div style="padding:0 12px 10px;color:white;font-size:14px"><b>${esc(username)}</b> ${caption}</div>
       </article>`;
     }).join("");
+    if(isMore){ feed.insertAdjacentHTML('beforeend', html); } else { feed.innerHTML = html; }
+    // ✅ SPEED - Scroll Panna Mattum Next 20 Varum da - Block Illa da
+    let moreBtn = document.getElementById('pixoroLoadMore');
+    if(!moreBtn){
+      moreBtn = document.createElement('button'); moreBtn.id='pixoroLoadMore'; moreBtn.innerText='Load More Posts';
+      moreBtn.style.cssText='width:100%;padding:14px;background:#111;color:#fff;border:0;font-weight:700;cursor:pointer';
+      moreBtn.onclick = ()=>{ FEED_PAGE++; loadPixoroFeed(true); };
+      feed.parentNode.insertBefore(moreBtn, feed.nextSibling);
+    }
+    if(clean.length < FEED_PAGE_SIZE && moreBtn) moreBtn.style.display='none'; else if(moreBtn) moreBtn.style.display='block';
     feed.querySelectorAll("[data-action]").forEach(btn => {
       btn.addEventListener("click", async () => {
         const action = btn.dataset.action; const id = btn.dataset.postId;
@@ -184,21 +193,21 @@ async function loadPixoroFeed() {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1175";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1175";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1178";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1178";
       });
     });
     if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
     if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
     if (window.pixoroCheckBell) window.pixoroCheckBell();
-    if (myId) pixoroSyncMyAvatar(myId);
+    if (myId && !isMore) pixoroSyncMyAvatar(myId);
     window.dispatchEvent(new Event("pixoro-feed-rendered"));
     if (window.pixoroPaintAllLikes) setTimeout(() => window.pixoroPaintAllLikes(), 100);
     if (window.pixoroSyncLikes) setTimeout(() => window.pixoroSyncLikes(), 150);
     retryCount = 0;
   } catch (e) {
     console.error("PIXORO FEED ERROR:", e);
-    feed.innerHTML = `<div style="color:white;text-align:center;padding:40px;line-height:1.8"><b>Feed Load Aagala</b><p style="color:#ff7777;font-size:12px;overflow-wrap:anywhere">${esc(e.message || e)}</p><button onclick="location.reload()" style="background:#FF2DCC;color:white;border:0;border-radius:22px;padding:12px 22px">Retry</button></div>`;
+    if(!isMore) feed.innerHTML = `<div style="color:white;text-align:center;padding:40px;line-height:1.8"><b>Feed Load Aagala</b><p style="color:#ff7777;font-size:12px;overflow-wrap:anywhere">${esc(e.message || e)}</p><button onclick="location.reload()" style="background:#FF2DCC;color:white;border:0;border-radius:22px;padding:12px 22px">Retry</button></div>`;
   } finally { loading = false; }
 }
 window.openComment = function(id) {
@@ -220,12 +229,12 @@ window.openPostMenu = function(id, owner, username) {
   if (sheet) sheet.style.display = "block";
 };
 window.closePostMenu = function() { const sheet = document.getElementById("postMenu"); if (sheet) sheet.style.display = "none"; };
-window.savePostFeed = async function(id, btn) { try { if (typeof window.pixoroSave !== "function") { console.warn("PIXORO SAVE MODULE NOT FOUND"); return; } await window.pixoroSave(id); if (btn) btn.style.color = "#FF2DCC"; } catch (e) { console.error("SAVE ERROR:", e); } };
+window.savePostFeed = async function(id, btn) { try { if (typeof window.pixoroSave !== "function") { return; } await window.pixoroSave(id); if (btn) btn.style.color = "#FF2DCC"; } catch (e) { console.error("SAVE ERROR:", e); } };
 window.setFeedMode = function(mode) {
   window.PIXORO_FEED_MODE = mode || "foryou"; document.querySelectorAll(".feedTab").forEach(tab => tab.classList.remove("active"));
-  const tabIds = { foryou: "tabForYou", following: "tabFollowing", latest: "tabLatest" }; const active = document.getElementById(tabIds[mode] || "tabForYou"); if (active) active.classList.add("active"); loadPixoroFeed();
+  const tabIds = { foryou: "tabForYou", following: "tabFollowing", latest: "tabLatest" }; const active = document.getElementById(tabIds[mode] || "tabForYou"); if (active) active.classList.add("active"); loadPixoroFeed(false);
 };
 window.loadPixoroFeed = loadPixoroFeed;
-window.addEventListener("pixoro-supa-ready", () => { retryCount = 0; loadPixoroFeed(); });
-if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", loadPixoroFeed, { once: true }); } else { loadPixoroFeed(); }
+window.addEventListener("pixoro-supa-ready", () => { retryCount = 0; loadPixoroFeed(false); });
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", ()=>loadPixoroFeed(false), { once: true }); } else { loadPixoroFeed(false); }
 })();
