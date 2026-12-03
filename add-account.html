@@ -27,21 +27,23 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 <div class="wrap">
 <div id="step1">
 <div class="h1">Create New ID</div>
-<div class="sub">Pazhaya ID Safe ah Irukkum • Password Illa • OTP Illa</div>
+<div class="sub">Pazhaya ID Safe ah Irukkum • Oru Email ku Oru ID Dhaan</div>
 <div class="card">
 <div class="lab">FULL NAME</div>
-<div class="field" id="fName"><input id="newName" placeholder="Giri" oninput="checkName(this)"></div><div class="msg" id="msgName"></div>
+<div class="field" id="fName"><input id="newName" placeholder="Your Name" oninput="checkName(this)"></div><div class="msg" id="msgName"></div>
 <div class="lab">NEW ID NAME / USERNAME</div>
-<div class="field" id="fUser"><input id="newUser" placeholder="giri_second" oninput="checkUser(this)"></div><div class="msg" id="msgUser"></div><div id="suggBox" style="margin-top:6px"></div>
+<div class="field" id="fUser"><input id="newUser" placeholder="your_new_id" oninput="checkUser(this)"></div><div class="msg" id="msgUser"></div><div id="suggBox" style="margin-top:6px"></div>
+<div class="lab">EMAIL - PUDHU GMAIL</div>
+<div class="field" id="fEmail"><input id="newEmail" type="email" placeholder="new@gmail.com" oninput="checkEmail(this)"></div><div class="msg" id="msgEmail"></div>
 </div>
 <button class="btn" id="btn1" onclick="goStep2()" disabled>Next</button>
-<button class="btn2" onclick="location.href='profile.html?v=1169'">Cancel</button>
+<button class="btn2" onclick="location.href='profile.html?v=1172'">Cancel</button>
 </div>
 <div id="step2" style="display:none;text-align:center">
 <div class="h1">Add Photo</div>
-<div class="sub"><b id="showUser2"></b> • <span id="showName2" style="color:#888"></span></div>
+<div class="sub"><b id="showUser2"></b> • <span id="showName2" style="color:#888"></span> • <span id="showEmail2" style="color:#888"></span></div>
 <div class="card">
-<div class="pfpWrap"><div id="newPfpCircle" class="circle" style="margin:0">G</div><span class="pfpAdd" onclick="document.getElementById('newPfpInput').click()">+</span></div>
+<div class="pfpWrap"><div id="newPfpCircle" class="circle" style="margin:0">U</div><span class="pfpAdd" onclick="document.getElementById('newPfpInput').click()">+</span></div>
 <input type="file" id="newPfpInput" accept="image/*" style="display:none" onchange="previewPfp(this)">
 <div style="font-size:11px;color:#888">Photo Add Pannalam / Skip Pannalam</div>
 </div>
@@ -52,10 +54,10 @@ body{background:#000;color:#fff;font-family:'Segoe UI',system-ui;padding:14px;ma
 </div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1169"></script>
+<script src="js/supabase.js?v=1172"></script>
 <script>
-// ✅ v1169 FIX - Correct Add Panniten da Ma
-let D={name:'',user:'',pfp:'',pfpFile:null};
+// ✅ v1172 CORRECT - Oru Email ku Oru ID Dhaan da - Peru Hardcode Illa da
+let D={name:'',user:'',email:'',pfp:'',pfpFile:null};
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
 function showStep(n){document.getElementById('step1').style.display=n===1?'block':'none';document.getElementById('step2').style.display=n===2?'block':'none';}
 function setMsg(id,txt){let e=document.getElementById(id);e.innerText=txt;}
@@ -68,6 +70,7 @@ function getSupaSafe(){
     return null;
   }catch(e){ return null; }
 }
+function cleanUser(u){if(!u)return '';u=String(u).trim();if(u.includes('@'))u=u.split('@')[0];u=u.replace(/[^a-zA-Z0-9_.]/g,'').toLowerCase();return u||'';}
 function checkName(el){
   let v=el.value.trim();
   if(v.length>=2){setField('fName','ok');setMsg('msgName','Good')}
@@ -75,10 +78,38 @@ function checkName(el){
   else{setField('fName','bad');setMsg('msgName','Min 2 letters')}
   checkStep1();
 }
-function checkStep1(){let ok=['fName','fUser'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
+// ✅ v1172 CORRECT - Email Check da - Oru Email ku Oru ID Dhaan da
+let debounceEmail=null;
+function checkEmail(el){
+  let v=el.value.trim().toLowerCase(); el.value=v;
+  if(!v){setField('fEmail','');setMsg('msgEmail','');checkStep1();return;}
+  if(!v.includes('@')||!v.includes('.')){setField('fEmail','bad');setMsg('msgEmail','Correct Email Kudu da');checkStep1();return;}
+  setField('fEmail','');setMsg('msgEmail','Checking...');
+  clearTimeout(debounceEmail);debounceEmail=setTimeout(async()=>{
+    let supa=getSupaSafe();let taken=false;let oldUser='';
+    // 1. DB la Check Pannu da - Indha Email la Already ID Irukka ?
+    if(supa){
+      try{let r=await supa.from('profiles').select('id,username').eq('gmail',v).maybeSingle(); if(r.data){taken=true;oldUser=r.data.username||'';} }catch(e){}
+      try{ if(!taken){let r2=await supa.from('profiles').select('id,username').eq('email',v).maybeSingle(); if(r2.data){taken=true;oldUser=r2.data.username||'';} } }catch(e){}
+    }
+    // 2. Local la Check Pannu da
+    if(!taken){
+      let l=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
+      let f=l.find(a=>String(a.gmail||a.email||'').toLowerCase()===v);
+      if(f){taken=true;oldUser=f.username||'';}
+    }
+    // 3. Pazhaya Email na - Pudhu ID Create Panna Koodadhu da
+    let curGmail=''; try{curGmail=String(localStorage.getItem('pixoro_gmail')||'').toLowerCase();}catch(e){}
+    if(v===curGmail){setField('fEmail','bad');setMsg('msgEmail','Idhu Pazhaya Email da - Pazhaya ID Dhaan Varum da');checkStep1();return;}
+    if(taken){setField('fEmail','bad');setMsg('msgEmail','Indha Email la Already ID Irukku da - @'+oldUser); }
+    else {setField('fEmail','ok');setMsg('msgEmail','Available - Pudhu ID Create Pannalam da');}
+    checkStep1();
+  },400);
+}
+function checkStep1(){let ok=['fName','fUser','fEmail'].every(id=>document.getElementById(id).classList.contains('ok'));document.getElementById('btn1').disabled=!ok}
 let debounce=null;
 function checkUser(el){
-  let v=el.value.trim().toLowerCase();el.value=v;let sugg=document.getElementById('suggBox');sugg.innerHTML='';
+  let v=cleanUser(el.value);el.value=v;let sugg=document.getElementById('suggBox');sugg.innerHTML='';
   if(!v){setField('fUser','');setMsg('msgUser','');checkStep1();return}
   if(!/^[a-z0-9_.]+$/.test(v)){setField('fUser','bad');setMsg('msgUser','Space / Emoji vendam');checkStep1();return}
   if(v.length<3){setField('fUser','bad');setMsg('msgUser','Min 3 letters');checkStep1();return}
@@ -97,8 +128,8 @@ function checkUser(el){
 }
 function pickSugg(s){document.getElementById('newUser').value=s;checkUser(document.getElementById('newUser'))}
 function goStep2(){
-  D.name=document.getElementById('newName').value.trim();D.user=document.getElementById('newUser').value.trim().toLowerCase();
-  document.getElementById('showUser2').innerText='@'+D.user;document.getElementById('showName2').innerText=D.name;
+  D.name=document.getElementById('newName').value.trim();D.user=cleanUser(document.getElementById('newUser').value);D.email=document.getElementById('newEmail').value.trim().toLowerCase();
+  document.getElementById('showUser2').innerText='@'+D.user;document.getElementById('showName2').innerText=D.name;document.getElementById('showEmail2').innerText=D.email;
   document.getElementById('newPfpCircle').innerText=(D.name||D.user).trim().charAt(0).toUpperCase();
   showStep(2);
 }
@@ -108,7 +139,6 @@ function previewPfp(input){
   D.pfpFile=f;
   let r=new FileReader();r.onload=e=>{let c=document.getElementById('newPfpCircle');c.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';D.pfp=e.target.result};r.readAsDataURL(f);
 }
-// ✅ v1169 FIX - Correct Add - Photo Storage la Upload da - Base64 Direct ah Podala da
 async function createNewId(){
   let btn=document.getElementById('btnDone');
   if(btn){ btn.disabled=true; btn.innerText='Creating...'; }
@@ -116,21 +146,30 @@ async function createNewId(){
     let supa=getSupaSafe();
     if(!supa){ toast('Server Connect Aagala da - Refresh Pannu da'); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; }
     let owner=null; try{ let g=await supa.auth.getUser(); owner=g.data.user; }catch(e){}
-    if(!owner){ toast('Main Login meendum sey da'); setTimeout(()=>location.href='login.html?v=1169',800); return; }
+    if(!owner){ toast('Main Login meendum sey da'); setTimeout(()=>location.href='login.html?v=1172',800); return; }
+    // ✅ v1172 CORRECT - Oru Email ku Oru ID Dhaan da - Final Check da
+    try{
+      let dupEmail=await supa.from('profiles').select('id,username').eq('gmail',D.email).maybeSingle();
+      if(dupEmail.data){ toast('Indha Email la Already ID Irukku da - @'+dupEmail.data.username); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; }
+    }catch(e){}
     try{ let dup=await supa.from('profiles').select('id').eq('username',D.user).maybeSingle(); if(dup.data){ toast('ID already irukku da'); showStep(1); if(btn){btn.disabled=false;btn.innerText='Done - Create ID';} return; } }catch(e){}
     let uid=''; try{ uid=crypto.randomUUID(); }catch(e){ uid=''; }
-    // ✅ 1. First Profile ah Create Pannu da - Photo Illama da - Base64 Pona Cut Aayidum da
-    let payload={username:D.user,display_name:D.name,avatar_url:'',owner_id:owner.id,bio:''};
+    // ✅ v1172 - gmail + email Rendum Save Pannu da - Oru Email ku Oru ID Lock da
+    let payload={username:D.user,display_name:D.name,avatar_url:'',owner_id:owner.id,bio:'',gmail:D.email,email:D.email};
     if(uid) payload.id=uid;
     let ins=await supa.from('profiles').insert(payload).select('*').single();
     if(ins.error){
-      toast('Create Aagala da: '+ins.error.message);
+      // ✅ UNIQUE Error Vandha - Pazhaya ID Dhaan da - Pudhu ID Varaadhu da
+      if(String(ins.error.message||'').toLowerCase().includes('duplicate') || String(ins.error.message||'').toLowerCase().includes('unique')){
+        toast('Indha Email la Already ID Irukku da');
+      } else {
+        toast('Create Aagala da: '+ins.error.message);
+      }
       if(btn){btn.disabled=false;btn.innerText='Done - Create ID';}
       return;
     }
     let newId=ins.data.id;
     let finalPhoto='';
-    // ✅ 2. Photo Irundha - Storage la Upload Pannu da - Link Dhaan Save Aagum da
     if(D.pfpFile){
       try{
         let up=await supa.storage.from('avatars').upload(newId+'.jpg', D.pfpFile, {upsert:true, contentType: D.pfpFile.type});
@@ -138,27 +177,22 @@ async function createNewId(){
           let pub=supa.storage.from('avatars').getPublicUrl(newId+'.jpg');
           finalPhoto=pub.data.publicUrl;
           await supa.from('profiles').update({avatar_url: finalPhoto}).eq('id', newId);
-        } else {
-          finalPhoto=D.pfp;
-        }
+        } else { finalPhoto=D.pfp; }
       }catch(e){ finalPhoto=D.pfp; }
     }
-    // ✅ 3. v1169 CORRECT ADD - Ella Key layum Save da - Onnu Vittalum Switch Aagadhu da
     try{
       if(finalPhoto) localStorage.setItem('pixoro_avatar_'+newId, finalPhoto);
       let list=JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]');
       let ex=list.find(a=>String(a.id)===String(newId));
-      if(!ex) list.push({id:newId,username:D.user,display_name:D.name,avatar:finalPhoto,avatar_url:finalPhoto});
-      else { ex.avatar=finalPhoto; ex.avatar_url=finalPhoto; ex.display_name=D.name; }
+      if(!ex) list.push({id:newId,username:D.user,display_name:D.name,gmail:D.email,email:D.email,avatar:finalPhoto,avatar_url:finalPhoto});
+      else { ex.avatar=finalPhoto; ex.avatar_url=finalPhoto; ex.display_name=D.name; ex.gmail=D.email; ex.email=D.email; }
       localStorage.setItem('pixoro_saved_accounts',JSON.stringify(list));
       localStorage.setItem('pixoro_accounts',JSON.stringify(list));
-      // ✅ CORRECT ADD 1 - Auth ID Save da
       localStorage.setItem('pixoro_auth_id', owner.id);
-      // ✅ CORRECT ADD 2 - Active ID Save da - Auto Switch da
       localStorage.setItem('pixoro_active_id',newId);
       localStorage.setItem('pixoro_username', D.user);
+      localStorage.setItem('pixoro_gmail', D.email);
       localStorage.setItem('pixoro_just_switched',D.user);
-      // ✅ CORRECT ADD 3 - Owned List la Add da - Switch List la Varunum da
       let ownedIds=JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]');
       if(!ownedIds.includes(newId)) ownedIds.push(newId);
       localStorage.setItem('pixoro_owned_ids', JSON.stringify(ownedIds));
@@ -166,8 +200,7 @@ async function createNewId(){
       localStorage.setItem('pixoro_settings_'+newId, JSON.stringify({}));
     }catch(e){}
     toast('New ID Created 🔥');
-    // ✅ CORRECT ADD 4 - Redirect - user= la Poo da - u= la Pogaadha da
-    setTimeout(()=>location.href='profile.html?user='+D.user+'&v=1169',700);
+    setTimeout(()=>location.href='profile.html?user='+D.user+'&v=1172',700);
   }catch(e){
     toast('Fail da - Thirumba Try Pannu da');
     if(btn){btn.disabled=false;btn.innerText='Done - Create ID';}
