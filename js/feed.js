@@ -1,9 +1,10 @@
 /* =====================================================
-   PIXORO FEED V1178 - FULL SPEED DA - BLOCK ILLA DA
-   V1178 FIX - setInterval THOOKITEN da - Block Poyiduchu da
-   V1178 FIX - limit 100 -> 20 da - 20 Post Mattum da - Speed da
-   V1178 FIX - Lazy Load da - Image / Video Late ah Varum da
-   V1178 FIX - P Account Illa da - Active ID Mattum da
+   PIXORO FEED V1179 - FULL SPEED DA - BLOCK ILLA DA
+   V1179 FIX - Story 110px da - Perusa da
+   V1179 FIX - Photo Illana Kooda Post Varum da - Karuppu Screen Illa da
+   V1179 FIX - setInterval Illa da - Block Illa da
+   V1179 FIX - limit 20 da - Speed da
+   V1179 FIX - P Account Illa da - Active ID Mattum da
    LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
    ===================================================== */
 (function () {
@@ -16,7 +17,6 @@ function getClient() {
 function getActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || ''; if(a) return a;
-    // ✅ v1178 - saved_accounts / owned_ids Paakka Koodadhu da - P Account Varum da
   }catch(e){}
   return window.ME_ID || '';
 }
@@ -46,7 +46,6 @@ async function getBlockedAll(myId){
   let blocked = new Set(), blockedMe = new Set();
   try{ if(myId && typeof window.pixoroGetBlockedIds === "function"){ (await window.pixoroGetBlockedIds()||[]).forEach(x=>blocked.add(String(x))); } }catch(e){}
   try{ if(window.PIXORO_BLOCKED_USERS) window.PIXORO_BLOCKED_USERS.forEach(x=>blocked.add(String(x))); if(window.PIXORO_BLOCKED_ME) window.PIXORO_BLOCKED_ME.forEach(x=>blockedMe.add(String(x))); }catch(e){}
-  // ✅ v1178 SPEED - Block Table 2 Mattum da - 4 Query Illa da
   try{
     let supa = getClient();
     if(supa && myId){
@@ -59,17 +58,16 @@ async function getBlockedAll(myId){
 (function(){
   if(document.getElementById('pixoro-story-big')) return;
   var css = `
-  .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:12px!important; overflow-x:auto!important; padding:10px 12px!important; }
-  .story-item, .storyItem, .story{ width:96px!important; min-width:96px!important; flex-shrink:0!important; text-align:center!important; }
-  .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring{ width:88px!important; height:88px!important; min-width:88px!important; }
+  .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:14px!important; overflow-x:auto!important; padding:12px!important; }
+  .story-item, .storyItem, .story{ width:118px!important; min-width:118px!important; flex-shrink:0!important; text-align:center!important; }
+  .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring{ width:110px!important; height:110px!important; min-width:110px!important; }
   .story-ring .pfpInner, .storyCircle .pfpInner, .myStoryCircle .pfpInner, .story-item .pfpInner{ inset:5px!important; }
   .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; }
-  .story-item span, .storyName, .story-username{ font-size:12px!important; color:#fff!important; display:block!important; margin-top:6px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
+  .story-item span, .storyName, .story-username{ font-size:13px!important; color:#fff!important; display:block!important; margin-top:8px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
   .post .pfpRing, article .pfpRing{ width:40px!important; height:40px!important; min-width:40px!important; }
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
-  // ✅ v1178 - setInterval THOOKITEN da - Idhu Dhaan Block da - 1 Thadava Podhum da
-  function makeBig(){ document.querySelectorAll('.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){ el.style.setProperty('width','88px','important'); el.style.setProperty('height','88px','important'); el.style.setProperty('min-width','88px','important'); }); }
+  function makeBig(){ document.querySelectorAll('.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){ el.style.setProperty('width','110px','important'); el.style.setProperty('height','110px','important'); el.style.setProperty('min-width','110px','important'); }); }
   document.addEventListener('DOMContentLoaded', makeBig);
   window.addEventListener('pixoro-feed-rendered', makeBig, {once:true});
 })();
@@ -107,7 +105,6 @@ async function loadPixoroFeed(isMore) {
     if(!isMore) FEED_PAGE = 0;
     let from = FEED_PAGE * FEED_PAGE_SIZE;
     let to = from + FEED_PAGE_SIZE - 1;
-    // ✅ v1178 SPEED - 100 Illa da - 20 Mattum da
     const result = await supa.from("posts").select("*").order("created_at", { ascending: false }).range(from, to);
     if (result.error) throw result.error;
     const posts = Array.isArray(result.data) ? result.data : [];
@@ -160,7 +157,7 @@ async function loadPixoroFeed(isMore) {
           ${isMine ? "" : `<button class="followBtnPost" data-action="follow" data-follow-user="${esc(username)}">Follow</button>`}
           <button data-action="menu" data-post-id="${esc(id)}" data-owner="${esc(owner)}" data-username="${esc(username)}" style="background:none;border:0;color:white;font-size:22px">⋯</button>
         </div>
-        ${media ? `<div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden">${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="none"></video>` : `<img class="main" src="${esc(media)}" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}</div>` : ""}
+        ${media ? `<div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden;min-height:280px;background:#111">${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;background:#111" playsinline preload="none" onerror="this.style.display='none'"></video>` : `<img class="main" src="${esc(media)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'padding:40px;text-align:center;color:#888;font-size:13px\\'>📸 Photo Load Aagala da</div>'" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111">`}</div>` : `<div style="padding:40px;text-align:center;color:#888;font-size:13px;background:#111">📸 Photo Illa da</div>`}
         <div class="postActionsBar" style="display:flex;gap:18px;padding:12px 14px 6px 14px;align-items:center">
           <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="rCount like-count" data-like-count="true" style="color:white;font-size:14px">${likes}</span></button>
           <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span class="cmtCount" data-comment-count="${esc(id)}" style="color:white;font-size:14px">${comments}</span></button>
@@ -171,7 +168,6 @@ async function loadPixoroFeed(isMore) {
       </article>`;
     }).join("");
     if(isMore){ feed.insertAdjacentHTML('beforeend', html); } else { feed.innerHTML = html; }
-    // ✅ SPEED - Scroll Panna Mattum Next 20 Varum da - Block Illa da
     let moreBtn = document.getElementById('pixoroLoadMore');
     if(!moreBtn){
       moreBtn = document.createElement('button'); moreBtn.id='pixoroLoadMore'; moreBtn.innerText='Load More Posts';
@@ -193,8 +189,8 @@ async function loadPixoroFeed(isMore) {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1178";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1178";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1179";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1179";
       });
     });
     if (window.pixoroLoadAvatars) window.pixoroLoadAvatars();
