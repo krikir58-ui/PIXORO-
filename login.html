@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixoro Login</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js?v=1175"></script>
+<script src="js/supabase.js?v=1177"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="js/pixoro-core.js?v=1175"></script>
+<script src="js/pixoro-core.js?v=1177"></script>
 <style>
 body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif!important;display:flex;justify-content:center;padding:20px}
 .box{width:360px;text-align:center}.card{border:1px solid #262626;padding:20px;border-radius:12px;margin-bottom:10px;background:#0a0a0a}
@@ -60,7 +60,7 @@ svg{fill:none !important;stroke-linecap:round;stroke-linejoin:round}
 </div>
 <div class="card hide" id="s3">
 <div class="row"><svg class="ic-lg" viewBox="0 0 24 24" stroke="#FFD700" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p style="color:#888;margin:0">Profile Photo</p></div>
-<img id="pfpPrev" src="https://ui-avatars.com/api/?name=G&background=222&color=fff&size=200" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:2px solid #FFD700">
+<img id="pfpPrev" src="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:2px solid #FFD700">
 <p id="pfpWarn"></p>
 <input type="file" id="pfpFile" accept="image/png,image/jpg,image/jpeg" onchange="previewPfp(this)" style="border:0">
 <p style="font-size:11px;color:#888">JPG / PNG mattum - 2MB kulla</p>
@@ -94,8 +94,8 @@ function getOTP(){return ['o1','o2','o3','o4','o5','o6'].map(id=>document.getEle
 function checkAuto(){if(getOTP().length===6) verifyOTP()}
 function startTimer(){let s=60;document.getElementById('resendBtn').classList.add('hide');clearInterval(timerInt);timerInt=setInterval(()=>{s--;document.getElementById('timer').innerText='Resend in '+s+'s';if(s<=0){clearInterval(timerInt);document.getElementById('timer').innerText='OTP Varala ya?';document.getElementById('resendBtn').classList.remove('hide')}},1000)}
 function showPfpWarn(msg){let w=document.getElementById('pfpWarn'); w.innerText=msg; w.style.display='block'; document.getElementById('pfpFile').value=''}
-function pixoroMakeKeyFromId(id){ let s=String(id||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase(); if(!s) s='GIRIOFFICE'; while(s.length<8) s=s+s; return 'PIXORO-'+s.slice(0,4)+'-'+s.slice(4,8); }
-function pixoroGetAccountKey(){ let k=null; try{ k=localStorage.getItem('pixoro_account_key'); }catch(e){} if(k) return k; let uid=''; k=pixoroMakeKeyFromId(uid || curEmail || 'giri_office'); try{ localStorage.setItem('pixoro_account_key',k); }catch(e){} return k; }
+function pixoroMakeKeyFromId(id){ let s=String(id||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase(); if(!s) s='PIXOROUSER'; while(s.length<8) s=s+s; return 'PIXORO-'+s.slice(0,4)+'-'+s.slice(4,8); }
+function pixoroGetAccountKey(){ let k=null; try{ k=localStorage.getItem('pixoro_account_key'); }catch(e){} if(k) return k; k=pixoroMakeKeyFromId(curEmail || 'pixoro'); try{ localStorage.setItem('pixoro_account_key',k); }catch(e){} return k; }
 function pixoroCopyAccountKey(){ let k=pixoroGetAccountKey(); try{ navigator.clipboard.writeText(k); alert('Key Copy Aayiduchu da'); }catch(e){ prompt('Copy Pannu da:',k); } }
 async function waitSupa(){
   for(let i=0;i<50;i++){
@@ -106,7 +106,6 @@ async function waitSupa(){
   }
   return window.supa;
 }
-// ✅ v1175 CORRECT - 1 Gmail = 1 ID da - owner_id Illa da - Pala ID Illa da
 async function checkAlreadyLoggedIn(){
   if(LOGIN_CHECK_DONE) return; LOGIN_CHECK_DONE=true;
   supa = await waitSupa();
@@ -115,12 +114,11 @@ async function checkAlreadyLoggedIn(){
   let {data:{session}} = await supa.auth.getSession();
   if(!session || !session.user) return;
   let authId = session.user.id;
-  // ✅ Orey Check da - id == authId na Mattum da - Vera Check Illa da
   let {data: profile} = await supa.from('profiles').select('*').eq('id', authId).maybeSingle();
   if(profile){
     try{ localStorage.setItem('pixoro_active_id', profile.id); localStorage.setItem('pixoro_my_id', profile.id); }catch(e){}
     await loginToFirebase();
-    location.href = 'index.html?v=1175';
+    location.href = 'index.html?v=1177';
     return;
   }
   curEmail = session.user.email || '';
@@ -147,7 +145,6 @@ async function sendOTP(isResend){
   document.getElementById('otpInfo').innerText='OTP sent to '+curEmail+' - Veliya Pogatha da - Notification la Paaru da';
   go('sOTP'); startTimer(); setTimeout(()=>document.getElementById('o1').focus(),100);
 }
-// ✅ v1175 - Verify - 1 ID Irundha Home ku Poo da - Illana Create ku Poo da
 async function verifyOTP(){
   let code=getOTP()
   if(code.length<6) return showErr('msgOTP','6 Digit OTP Podu da')
@@ -165,15 +162,13 @@ async function verifyOTP(){
     return showErr('msgOTP','Session Save Aagala da - Refresh panni Thirumba Try pannu da');
   }
   let user = session.user;
-  // ✅ Orey Check da
   let {data: profile} = await supa.from('profiles').select('*').eq('id', user.id).maybeSingle();
   if(profile){
     try{ localStorage.setItem('pixoro_active_id', profile.id); localStorage.setItem('pixoro_my_id', profile.id); }catch(e){}
-    await loginToFirebase(); location.href='index.html?v=1175'; return;
+    await loginToFirebase(); location.href='index.html?v=1177'; return;
   }
   go('s2')
 }
-// ✅ v1175 CORRECT - Save Profile - 1 Gmail = 1 ID - Auth ID Dhaan Profile ID da
 async function saveProfile(){
   supa = supa || await waitSupa();
   let u=document.getElementById('newUser').value.trim().toLowerCase().replace(/[^a-z0-9_.]/g,'')
@@ -182,26 +177,22 @@ async function saveProfile(){
   if(!nm) return showErr('msg2','Full Name Podu da');
   let dob=(document.getElementById('newDob')||{}).value||'';
   if(dob){ let age=(new Date()-new Date(dob))/(1000*60*60*24*365.25); if(age<13) return showErr('msg2','13+ Vayasu Venum da'); }
-  // ✅ Username Check
   let {data:ex}=await supa.from('profiles').select('id').eq('username',u).maybeSingle()
   if(ex) return showErr('msg2','Username Already Irukku da')
   let {data:{user}}=await supa.auth.getUser()
   if(!user) return showErr('msg2','Session Illa da - OTP Thirumba Podu da');
-  // ✅ DOUBLE LOCK - Already Profile Irukka Check Pannu da - Irundha Overwrite Panna Koodadhu da
   let {data:already}=await supa.from('profiles').select('id').eq('id', user.id).maybeSingle();
   if(already){
     try{ localStorage.setItem('pixoro_active_id', already.id); }catch(e){}
-    alert("Unakku Already ID Irukku da - Login ku Porom da 🔒");
-    location.href='index.html?v=1175'; return;
+    alert("Unakku Already ID Irukku da - Login ku Porom da");
+    location.href='index.html?v=1177'; return;
   }
-  // ✅ Email Check - Vera ID la Indha Email Irukka nu Paaru da
   let {data:emailUsed}=await supa.from('profiles').select('id').eq('email', curEmail).maybeSingle();
   if(emailUsed){
-    return showErr('msg2','Indha Gmail la Already ID Irukku da - Login Pannu da 🔒');
+    return showErr('msg2','Indha Gmail la Already ID Irukku da - Login Pannu da');
   }
   let k=pixoroMakeKeyFromId(user.id);
   try{ localStorage.setItem('pixoro_account_key',k); }catch(e){}
-  // ✅ CORRECT - id = user.id Dhaan da - Pudhu UUID Illa da - owner_id Illa da
   let payload = { id: user.id, username:u, display_name:nm, dob:dob||null, email:curEmail, avatar_url:'https://ui-avatars.com/api/?name='+u.charAt(0).toUpperCase()+'&background=111&color=fff' };
   let {data:created, error:profErr} = await supa.from('profiles').insert(payload).select('*').single();
   if(profErr){
@@ -224,12 +215,11 @@ function previewPfp(inp){
   document.getElementById('pfpPrev').src=URL.createObjectURL(f)
 }
 async function savePhoto(){
-  let f=document.getElementById('pfpFile').files[0]; if(!f) return location.href='index.html?v=1175'
+  let f=document.getElementById('pfpFile').files[0]; if(!f) return location.href='index.html?v=1177'
   if(!['image/jpeg','image/jpg','image/png'].includes(f.type)) return showPfpWarn('Thappu File da! JPG / PNG mattum da!')
   if(f.size > 2*1024*1024) return showPfpWarn('Photo romba perusu da! 2MB ku kulla podu da!')
-  // ✅ Orey ID da - Auth ID Dhaan da
   let {data:{user}}=await supa.auth.getUser();
   let targetId = user.id;
-  let {error}=await supa.storage.from('avatars').upload(targetId+'.jpg', f, {upsert:true}); if(error) return showPfpWarn('Upload Fail da - Skip pannu da'); let {data}=supa.storage.from('avatars').getPublicUrl(targetId+'.jpg'); await supa.from('profiles').update({avatar_url:data.publicUrl}).eq('id',targetId); location.href='index.html?v=1175'
+  let {error}=await supa.storage.from('avatars').upload(targetId+'.jpg', f, {upsert:true}); if(error) return showPfpWarn('Upload Fail da - Skip pannu da'); let {data}=supa.storage.from('avatars').getPublicUrl(targetId+'.jpg'); await supa.from('profiles').update({avatar_url:data.publicUrl}).eq('id',targetId); location.href='index.html?v=1177'
 }
 </script></body></html>
