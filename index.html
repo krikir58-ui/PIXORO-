@@ -4,30 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Pixoro - Final Mass Killa</title>
-<link rel="stylesheet" href="style.css?v=1054">
-<link rel="stylesheet" href="css/comments.css?v=32">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1086">
-<link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/feed.css?v=1086">
-<link rel="stylesheet" href="css/top-fix.css?v=1054">
-<link rel="stylesheet" href="css/feed-fix.css?v=1054">
-<link rel="stylesheet" href="css/like.css?v=93">
-<link rel="stylesheet" href="css/pixoro-circle.css?v=1086">
+<link rel="stylesheet" href="style.css?v=1173">
+<link rel="stylesheet" href="css/comments.css?v=1173">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1173">
+<link rel="stylesheet" href="css/top-plus.css?v=1173">
+<link rel="stylesheet" href="css/feed.css?v=1173">
+<link rel="stylesheet" href="css/top-fix.css?v=1173">
+<link rel="stylesheet" href="css/feed-fix.css?v=1173">
+<link rel="stylesheet" href="css/like.css?v=1173">
+<link rel="stylesheet" href="css/pixoro-circle.css?v=1173">
 <style>
 #trendBar, .trendBar, #pixoroTopNote{ display:none!important; }
 #feedError{ display:none!important; }
 </style>
 <script>
   try{
-    var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+    // ✅ v1173 - Active ID Key la Edu da - Generic pixoro_avatar Illa da - Switch Panna Photo Maarum da
+    var _activeId = localStorage.getItem("pixoro_active_id") || "";
+    var _myPfp = "";
+    if(_activeId) _myPfp = localStorage.getItem("pixoro_avatar_"+_activeId) || "";
+    if(!_myPfp) _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
     if(_myPfp){ window.MY_PFP = _myPfp; }
-    var _myUser = localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "";
-    if(_myUser){ window.MY_USERNAME = _myUser; window.PIXORO_USERNAME = _myUser; }
+    // ✅ v1173 - Username - Active ID oda Username da - Generic Illa da
+    var _myUser = localStorage.getItem("pixoro_username") || "";
+    if(_myUser){ window.MY_USERNAME = _myUser; window.PIXORO_USERNAME = _myUser; window.ME_RAW = _myUser; }
+    if(_activeId){ window.ME_ID = _activeId; }
+    var _myGmail = localStorage.getItem("pixoro_gmail") || "";
+    if(_myGmail){ window.MY_GMAIL = _myGmail; }
   }catch(e){}
 </script>
 </head>
 <body>
-<!-- ✅ V1086 - Home Top - Pixoro + & Bell - Right Ooram la da -->
+<!-- ✅ V1173 - Home Top - Pixoro + & Bell - Right Ooram la da -->
 <div class="top"><b>Pixoro</b><div class="topRight"><div class="topPlus" onclick="location.href='./create.html'">+</div><div class="bellWhite" onclick="location.href='./notification.html'"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div></div></div>
 
 <div id="singleBanner" class="singleBanner" style="display:none">Single Post View - <span onclick="location.href='./index.html'">Back to Feed</span></div>
@@ -37,7 +45,8 @@
     <div class="sAddWrap pixoro-ring">
       <div class="pfp-gap">
         <img id="myStoryImg" class="sAddImg myPfp" src="" alt="" onerror="this.style.display='none';document.getElementById('myStoryLetter').style.display='grid'">
-        <div class="sLetter" id="myStoryLetter">G</div>
+        <!-- ✅ v1173 - 'G' Hardcode Illa da - JS la Un Peru First Letter Podum da -->
+        <div class="sLetter" id="myStoryLetter">P</div>
       </div>
       <div class="sAddPlus">+</div>
     </div>
@@ -59,10 +68,11 @@
 
 <div class="bottom-nav">
 <a class="active" href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<a href="./profile.html"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
+<a href="./search.html?v=1173"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1173"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1173"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
+<!-- ✅ v1173 - Profile Link - JS la user= Username Podum da - Static Illa da -->
+<a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 
 <div id="commentModal"></div>
@@ -75,7 +85,8 @@
     <div id="storyStickerLayer"></div>
     <div id="storyViewerTop">
       <div class="pixoro-ring"><div class="pfp-gap"><img id="storyViewerPfp" src=""></div></div>
-      <div><b id="storyViewerName">User</b><div id="storyViewerTime">Now</div></div>
+      <!-- ✅ v1173 - 'User' Hardcode Illa da - JS la Real Username Podum da -->
+      <div><b id="storyViewerName"></b><div id="storyViewerTime">Now</div></div>
       <div id="storyViewerClose" onclick="closeStoryViewer()">×</div>
     </div>
   </div>
@@ -83,27 +94,41 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1054"></script>
-<script src="js/pixoro-core.js?v=1086"></script>
-<script src="js/avatar.js?v=1054"></script>
-<script src="js/follow.js?v=1054"></script>
-<script src="js/comments.js?v=102"></script>
-<script src="js/share.js?v=1054"></script>
-<script src="js/save.js?v=1054"></script>
-<script src="js/story.js?v=1054"></script>
-<script src="js/like.js?v=93"></script>
-<script src="js/feed.js?v=1086"></script>
+<!-- ✅ v1173 - Ella Script um v1173 da - Oru File Kooda Pazhaya Version la Irukka Koodadhu da -->
+<script src="js/supabase.js?v=1173"></script>
+<script src="js/pixoro-core.js?v=1173"></script>
+<script src="js/avatar.js?v=1173"></script>
+<script src="js/follow.js?v=1173"></script>
+<script src="js/comments.js?v=1173"></script>
+<script src="js/share.js?v=1173"></script>
+<script src="js/save.js?v=1173"></script>
+<script src="js/story.js?v=1173"></script>
+<script src="js/like.js?v=1173"></script>
+<script src="js/feed.js?v=1173"></script>
 <script>
 window.PIXORO_FEED_MODE = 'foryou';
 window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); };
 window.closeComments = window.closeComment;
 (function(){
   try{
-    var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
-    if(!p) return;
-    var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
-    var story = document.getElementById("myStoryImg"); if(story){ story.src = p; story.style.display = "block"; }
-    var letter = document.getElementById("myStoryLetter"); if(letter) letter.style.display = "none";
+    // ✅ v1173 - Avatar - Active ID Key Dhaan da
+    var activeId = "";
+    try{ activeId = localStorage.getItem("pixoro_active_id") || ""; }catch(e){}
+    var p = window.MY_PFP || (activeId ? localStorage.getItem("pixoro_avatar_"+activeId) : "") || localStorage.getItem("pixoro_avatar") || "";
+    if(p){
+      var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
+      var story = document.getElementById("myStoryImg"); if(story){ story.src = p; story.style.display = "block"; }
+      var letter = document.getElementById("myStoryLetter"); if(letter) letter.style.display = "none";
+    } else {
+      // ✅ v1173 - Photo Illana - Un Peru First Letter da - 'G' Illa da
+      var uname = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "P");
+      var L = String(uname).trim().charAt(0).toUpperCase() || "P";
+      var letter2 = document.getElementById("myStoryLetter"); if(letter2){ letter2.innerText = L; letter2.style.display = "grid"; }
+    }
+    // ✅ v1173 - Profile Link - user= Username la Poo da
+    var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
+    var pl = document.getElementById("navProfileLink");
+    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1173"; }
   }catch(e){}
 })();
 </script>
