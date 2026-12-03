@@ -2,18 +2,30 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no">
 <title>Pixoro - Final Mass Killa</title>
-<link rel="stylesheet" href="style.css?v=1175">
-<link rel="stylesheet" href="css/comments.css?v=1175">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1175">
-<link rel="stylesheet" href="css/top-plus.css?v=1175">
-<link rel="stylesheet" href="css/feed.css?v=1175">
-<link rel="stylesheet" href="css/top-fix.css?v=1175">
-<link rel="stylesheet" href="css/feed-fix.css?v=1175">
-<link rel="stylesheet" href="css/like.css?v=1175">
-<link rel="stylesheet" href="css/pixoro-circle.css?v=1175">
-<link rel="stylesheet" href="css/index-page.css?v=1175">
+<!-- ✅ v1179 SPEED - Preconnect da - Block Illa da -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="stylesheet" href="style.css?v=1179">
+<link rel="stylesheet" href="css/comments.css?v=1179">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1179">
+<link rel="stylesheet" href="css/top-plus.css?v=1179">
+<link rel="stylesheet" href="css/feed.css?v=1179">
+<link rel="stylesheet" href="css/top-fix.css?v=1179">
+<link rel="stylesheet" href="css/feed-fix.css?v=1179">
+<link rel="stylesheet" href="css/like.css?v=1179">
+<link rel="stylesheet" href="css/pixoro-circle.css?v=1179">
+<link rel="stylesheet" href="css/index-page.css?v=1179">
+<style>
+/* ✅ v1179 - Story 110px - Feed.css ah Override Pannadhu da - Confirm da */
+#storyBar .sItem, #storyBox .sItem, #storyRow .sItem{ min-width:110px!important; max-width:110px!important; flex:0 0 110px!important; }
+#storyBar .sRing, #storyBox .sRing, .sAddWrap{ width:110px!important; height:110px!important; min-width:110px!important; }
+#storyBar .sAddImg{ width:110px!important; height:110px!important; }
+#storyBar .sLetter{ width:110px!important; height:110px!important; font-size:32px!important; }
+#storyBar{ min-height:140px!important; }
+img{ content-visibility:auto; }
+</style>
 <script>
   try{
     var _activeId = localStorage.getItem("pixoro_active_id") || "";
@@ -38,8 +50,8 @@
   <div class="sItem" onclick="location.href='./story-upload.html'">
     <div class="sAddWrap pixoro-ring">
       <div class="pfp-gap">
-        <img id="myStoryImg" class="sAddImg myPfp" src="" alt="" onerror="this.style.display='none';document.getElementById('myStoryLetter').style.display='grid'">
-        <div class="sLetter" id="myStoryLetter">P</div>
+        <img id="myStoryImg" class="sAddImg myPfp" src="" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';document.getElementById('myStoryLetter').style.display='grid'">
+        <div class="sLetter" id="myStoryLetter"></div>
       </div>
       <div class="sAddPlus">+</div>
     </div>
@@ -61,10 +73,10 @@
 
 <div class="bottom-nav">
 <a class="active" href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1175"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1175"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1175"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
+<a href="./search.html?v=1179"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1179"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1179"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
+<a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src="" loading="lazy"><span>Profile</span></a>
 </div>
 
 <div id="commentModal"></div>
@@ -85,16 +97,16 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1175"></script>
-<script src="js/pixoro-core.js?v=1175"></script>
-<script src="js/avatar.js?v=1175"></script>
-<script src="js/follow.js?v=1175"></script>
-<script src="js/comments.js?v=1175"></script>
-<script src="js/share.js?v=1175"></script>
-<script src="js/save.js?v=1175"></script>
-<script src="js/story.js?v=1175"></script>
-<script src="js/like.js?v=1175"></script>
-<script src="js/feed.js?v=1175"></script>
+<script src="js/supabase.js?v=1179"></script>
+<script src="js/pixoro-core.js?v=1179"></script>
+<script src="js/avatar.js?v=1179"></script>
+<script src="js/follow.js?v=1179"></script>
+<script src="js/comments.js?v=1179"></script>
+<script src="js/share.js?v=1179"></script>
+<script src="js/save.js?v=1179"></script>
+<script src="js/story.js?v=1179"></script>
+<script src="js/like.js?v=1179"></script>
+<script src="js/feed.js?v=1179"></script>
 <script>
 window.PIXORO_FEED_MODE = 'foryou';
 window.closeComment = function(){ if(window.closeCommentModal) return window.closeCommentModal(); };
@@ -109,13 +121,14 @@ window.closeComments = window.closeComment;
       var story = document.getElementById("myStoryImg"); if(story){ story.src = p; story.style.display = "block"; }
       var letter = document.getElementById("myStoryLetter"); if(letter) letter.style.display = "none";
     } else {
-      var uname = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "P");
-      var L = String(uname).trim().charAt(0).toUpperCase() || "P";
+      // ✅ v1179 - P Hardcode Illa da - Un Username oda First Letter Dhaan da
+      var uname = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
+      var L = uname ? String(uname).trim().charAt(0).toUpperCase() : "";
       var letter2 = document.getElementById("myStoryLetter"); if(letter2){ letter2.innerText = L; letter2.style.display = "grid"; }
     }
     var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
     var pl = document.getElementById("navProfileLink");
-    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1175"; }
+    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1179"; }
   }catch(e){}
 })();
 </script>
