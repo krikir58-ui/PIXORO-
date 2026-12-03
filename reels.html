@@ -4,29 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Pixoro — Reels</title>
-<link rel="stylesheet" href="style.css?v=1054">
-<link rel="stylesheet" href="css/comments.css?v=32">
-<link rel="stylesheet" href="css/pixoro-style.css?v=1086">
-<link rel="stylesheet" href="css/top-plus.css?v=1054">
-<link rel="stylesheet" href="css/reels.css?v=1086">
-<link rel="stylesheet" href="css/top-fix.css?v=1054">
-<link rel="stylesheet" href="css/feed-fix.css?v=1054">
-<link rel="stylesheet" href="css/like.css?v=93">
-<link rel="stylesheet" href="css/pixoro-circle.css?v=1086">
+<link rel="stylesheet" href="style.css?v=1173">
+<link rel="stylesheet" href="css/comments.css?v=1173">
+<link rel="stylesheet" href="css/pixoro-style.css?v=1173">
+<link rel="stylesheet" href="css/top-plus.css?v=1173">
+<link rel="stylesheet" href="css/reels.css?v=1173">
+<link rel="stylesheet" href="css/top-fix.css?v=1173">
+<link rel="stylesheet" href="css/feed-fix.css?v=1173">
+<link rel="stylesheet" href="css/like.css?v=1173">
+<link rel="stylesheet" href="css/pixoro-circle.css?v=1173">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <script>
   try{
-    var _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+    // ✅ v1173 - Active ID Key la Edu da - Generic Illa da
+    var _activeId = localStorage.getItem("pixoro_active_id") || "";
+    var _myPfp = "";
+    if(_activeId) _myPfp = localStorage.getItem("pixoro_avatar_"+_activeId) || "";
+    if(!_myPfp) _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
     if(_myPfp){ window.MY_PFP = _myPfp; }
-    var _myUser = localStorage.getItem("pixoro_username") || localStorage.getItem("pixoro_user") || "";
+    var _myUser = localStorage.getItem("pixoro_username") || "";
     if(_myUser){ window.MY_USERNAME = _myUser; window.PIXORO_USERNAME = _myUser; window.ME_RAW = _myUser; }
+    if(_activeId){ window.ME_ID = _activeId; }
+    var _myGmail = localStorage.getItem("pixoro_gmail") || "";
+    if(_myGmail){ window.MY_GMAIL = _myGmail; }
   }catch(e){}
 </script>
 </head>
 <body>
-<!-- ✅ V1086 - Left - REELS 15px Chinna + Full White da - (.) Illa da - Right - + & Sound & Bell - Right Ooram la da -->
+<!-- ✅ V1173 - Left - REELS 15px Chinna + Full White da - (.) Illa da - Right - + & Sound & Bell - Right Ooram la da -->
 <div class="reelsTop" style="padding:0 4px 0 14px !important">
   <div class="reelsTitleLeft">REELS</div>
   <div class="topRight" style="gap:10px !important;padding-right:0 !important;margin-right:0 !important">
@@ -43,11 +50,12 @@
 <span onclick="if(window.pixoroCancelUpload) window.pixoroCancelUpload(); else document.getElementById('miniBox').style.display='none'">X</span>
 </div>
 <div class="bottom-nav">
-<a href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a class="active" href="./reels.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<a href="./profile.html"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
+<a href="./index.html?v=1173"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
+<a href="./search.html?v=1173"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a class="active" href="./reels.html?v=1173"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1173"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
+<!-- ✅ v1173 - Profile Link - JS la user= Username Podum da -->
+<a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 <div id="commentModal"></div>
 <div id="postMenu" class="postMenuSheet" onclick="if(event.target==this)closePostMenu()"><div class="postMenuBox" id="postMenuBox"></div></div>
@@ -98,16 +106,17 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1054"></script>
-<script src="js/pixoro-core.js?v=1086"></script>
-<script src="js/avatar.js?v=1054"></script>
-<script src="js/follow.js?v=1054"></script>
-<script src="js/comments.js?v=102"></script>
-<script src="js/share.js?v=1054"></script>
-<script src="js/save.js?v=1054"></script>
-<script src="js/story.js?v=1054"></script>
-<script src="js/like.js?v=93"></script>
-<script src="js/reels.js?v=1086"></script>
+<!-- ✅ v1173 - Ella Script um v1173 da -->
+<script src="js/supabase.js?v=1173"></script>
+<script src="js/pixoro-core.js?v=1173"></script>
+<script src="js/avatar.js?v=1173"></script>
+<script src="js/follow.js?v=1173"></script>
+<script src="js/comments.js?v=1173"></script>
+<script src="js/share.js?v=1173"></script>
+<script src="js/save.js?v=1173"></script>
+<script src="js/story.js?v=1173"></script>
+<script src="js/like.js?v=1173"></script>
+<script src="js/reels.js?v=1173"></script>
 <script>
 (function(){
   "use strict";
@@ -122,9 +131,17 @@
   window.closeComments = window.closeComment;
   (function(){
     try{
-      var p = window.MY_PFP || localStorage.getItem("pixoro_avatar") || "";
-      if(!p) return;
-      var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
+      // ✅ v1173 - Avatar - Active ID Key Dhaan da
+      var activeId = "";
+      try{ activeId = localStorage.getItem("pixoro_active_id") || ""; }catch(e){}
+      var p = window.MY_PFP || (activeId ? localStorage.getItem("pixoro_avatar_"+activeId) : "") || localStorage.getItem("pixoro_avatar") || "";
+      if(p){
+        var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
+      }
+      // ✅ v1173 - Profile Link - user= Username la Poo da
+      var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
+      var pl = document.getElementById("navProfileLink");
+      if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1173"; }
     }catch(e){}
   })();
 })();
