@@ -1,3 +1,8 @@
+/* ===== PIXORO REELS.CSS - v1194 - CLEAN da ===== */
+/* ✅ v1194 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1194 - Pink Line - #FF2DCC Delete Panniten da */
+/* ✅ v1194 - Scroll / Icons / PFP 48px - Apdiye Irukku da */
+
 html{background:#000}*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hidden}
 /* ✅ V1166 - Scroll SPEED da - auto -> smooth da - Oru Oru Reels Dhaan da - Snap da */
@@ -55,16 +60,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .volBtn,.searchTopBtn{background:transparent!important;border:none!important;width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:18px;position:relative}
 .volBtn svg,.searchTopBtn svg{width:18px!important;height:18px!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important}
 .hashtag{color:#FF4D8D!important;font-weight:700!important;cursor:pointer!important}
-.bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100vw!important;height:48px!important;background:#000!important;border-top:1px solid #1f1f1f!important;display:flex!important;justify-content:space-around!important;align-items:center!important;z-index:100!important}
-.bottom-nav a{color:#8e8e8e!important;text-decoration:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;padding-bottom:4px!important;flex:1!important}
-.bottom-nav a svg{width:20px!important;height:20px!important;stroke:#8e8e8e!important;stroke-width:1.7!important;fill:none!important}
-.bottom-nav a.active{color:#fff!important;border-bottom:2px solid #FF2DCC!important}
-.bottom-nav a.active svg{stroke:#fff!important;fill:none!important}
-.bottom-nav a.active svg rect{fill:none!important;stroke:#fff!important}
-.bottom-nav a.active svg path{fill:#fff!important}
-.bottom-nav span{font-size:10px!important;color:#8e8e8e!important}
-.bottom-nav a.active span{color:#fff!important;font-weight:800!important}
-.bottom-nav a img.navPfp{width:22px!important;height:22px!important;border-radius:50%!important;border:1.5px solid #fff!important;object-fit:cover!important}
+/* ❌ v1194 - Bottom Nav Delete Panniten da - Base la Irukku da - #FF2DCC Pink Line Inga Dhaan Irundhuchu da */
 .centerCtrl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .25s;z-index:25;background:rgba(0,0,0,0.4);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .centerCtrl.show{opacity:1}
 .centerIcon svg{width:28px!important;height:28px!important;fill:#fff!important}
@@ -142,3 +138,6 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 /* ✅ V1166 - FINAL OVERRIDE - Scroll + Icons - Idhu Kadasiya Irukkanum da */
 #reelWrap, .reelWrap{ scroll-snap-type:y mandatory!important; scroll-behavior:smooth!important; }
 #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; }
+/* ✅ v1194 - Pink Line Full Kill - Kadasiya Irukkanum da */
+.bottom-nav a, .bottom-nav a.active{border:none!important;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
+.bottom-nav a.active::after,.bottom-nav a.active::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
