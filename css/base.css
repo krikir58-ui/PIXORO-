@@ -1,4 +1,4 @@
-/* ===== PIXORO BASE - v1190 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1191 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
 
@@ -6,23 +6,27 @@
 html{background:var(--bg);scroll-behavior:auto}
 body{background:var(--bg)!important;color:var(--white);max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 
-/* ✅ Top Bar - Ella Page kum Onnu da */
-.top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--pink);height:var(--top-height);width:100%!important;max-width:100%!important;box-sizing:border-box}
+/* ✅ Top Bar - Ella Page kum Onnu da - PINK LINE ILLA da */
+.top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;z-index:50;border-bottom:none !important;border-bottom:1px solid #222 !important;height:var(--top-height);width:100%!important;max-width:100%!important;box-sizing:border-box}
 .top > div{display:flex!important;flex-direction:row!important;align-items:center!important;gap:var(--post-gap)!important}
 
-/* ✅ Bottom Nav - 1st Photo Mari Pink da - Ella Page kum Onnu da */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:100%!important;margin:0 auto;width:100%;height:var(--nav-height);background:var(--bg);border-top:1px solid var(--pink);display:flex;justify-content:space-around;align-items:center;z-index:100}
-.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--pink-light);flex:1;background:transparent!important}
-.bottom-nav a svg{width:var(--nav-icon);height:var(--nav-icon);fill:none;stroke:var(--pink-light);stroke-width:1.8}
-.bottom-nav a.active{color:var(--pink)!important;background:transparent!important;border-bottom:2px solid var(--pink)!important}
-.bottom-nav a.active svg{stroke:var(--pink)!important;fill:none!important}
-.bottom-nav a.active svg rect{fill:none!important;stroke:var(--pink)!important}
-.bottom-nav a.active svg path{fill:var(--pink)!important}
-.bottom-nav span{font-size:var(--nav-text);color:var(--pink-light)}
-.bottom-nav a.active span{color:var(--pink)!important;font-weight:800}
-.bottom-nav a img.navPfp{width:var(--nav-icon)!important;height:var(--nav-icon)!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:1.5px solid var(--pink);background:var(--bg-soft)}
+/* ✅ Bottom Nav - PINK LINE ILLA da - White + Grey Mattum da */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:100%!important;margin:0 auto;width:100%;height:var(--nav-height);background:var(--bg);border-top:1px solid #222 !important;display:flex;justify-content:space-around;align-items:center;z-index:100}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#999;flex:1;background:transparent!important;border:none !important;border-bottom:none !important}
+.bottom-nav a svg{width:var(--nav-icon);height:var(--nav-icon);fill:none;stroke:#999;stroke-width:1.8}
+.bottom-nav a.active{color:#fff !important;background:transparent!important;border:none !important;border-bottom:none !important;box-shadow:none !important}
+.bottom-nav a.active svg{stroke:#fff !important;fill:none!important}
+.bottom-nav a.active svg rect{fill:none!important;stroke:#fff !important}
+.bottom-nav a.active svg path{fill:#fff !important}
+.bottom-nav a.active::after,.bottom-nav a.active::before{display:none !important;content:none !important}
+.bottom-nav span{font-size:var(--nav-text);color:#999}
+.bottom-nav a.active span{color:#fff !important;font-weight:800}
+.bottom-nav a img.navPfp{width:var(--nav-icon)!important;height:var(--nav-icon)!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--bg-soft)}
 
 /* ✅ Heart Box - Ella Page layum Remove da */
 .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{display:none!important;visibility:hidden!important;opacity:0!important;background:transparent!important;border:0!important}
 .centerCtrl *{display:none!important}
 video{-webkit-touch-callout:none!important}
+
+/* ✅ v1191 - Vera Engayum Pink Line Vandha - Idhu Remove Pannidum da */
+.top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none !important;content:none !important}
