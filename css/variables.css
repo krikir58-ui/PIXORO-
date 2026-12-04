@@ -1,0 +1,42 @@
+/* ===== PIXORO VARIABLES - v1190 - INSTAGRAM MARI da ===== */
+/* ✅ Size / Colour Maatha Venum na - INGA MATTUM Maathu da */
+/* ✅ Vera File la Theda Vendaam da */
+
+:root{
+  /* ✅ Story - 90px da */
+  --story-size: 90px;
+  --story-item: 95px;
+  --story-gap: 14px;
+  --story-name: 13px;
+  --story-letter: 28px;
+
+  /* ✅ Profile Pic - Feed la */
+  --pfp-size: 36px;
+  --pfp-inner: 32px;
+
+  /* ✅ Bottom Nav - 1st Photo Mari da */
+  --nav-height: 52px;
+  --nav-icon: 24px;
+  --nav-text: 10px;
+
+  /* ✅ Top Bar */
+  --top-height: 56px;
+
+  /* ✅ Post */
+  --post-gap: 18px;
+  --post-icon: 28px;
+  --post-min: 280px;
+
+  /* ✅ Colour - 1st Photo Mari da */
+  --pink: #FF2DCC;
+  --pink-light: #FF5EA8;
+  --gray: #888;
+  --gray-dark: #8e8e8e;
+  --border: #111;
+  --border-light: #1a1a1a;
+  --bg: #000;
+  --bg-soft: #111;
+  --white: #fff;
+  --blue: #0095f6;
+  --red: #ff3040;
+}
