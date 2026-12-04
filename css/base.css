@@ -1,7 +1,8 @@
-/* ===== PIXORO BASE - v1194 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1199 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1194 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1199 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1199 - Ring - Permanent Colour da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:var(--bg);scroll-behavior:auto}
@@ -33,3 +34,22 @@ video{-webkit-touch-callout:none!important}
 /* ✅ v1194 - Vera Engayum Pink Line Vandha - Idhu Remove Pannidum da */
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
+
+/* ✅ v1199 - Ring Permanent Colour - Story Irundhalum Illanalum - Colour Dhaan da */
+.pixoro-ring, .pfpRing, .profile-pfp-wrap, .sRing, .sAddWrap{
+  background:linear-gradient(135deg,#ff5ea8,#ff7a00,#a259ff)!important;
+  padding:3px!important;border-radius:50%!important;
+  display:block!important;position:relative!important;
+  border:0!important;box-shadow:none!important;
+}
+.pixoro-ring::before, .pfpRing::before, .profile-pfp-wrap::before, .sRing::before, .sAddWrap::before{
+  display:none!important;content:none!important;
+}
+.pixoro-ring .pfp-gap, .pfpRing .pfp-gap, .profile-pfp-wrap .pfp-gap, .sRing .pfp-gap, .sAddWrap .pfp-gap{
+  width:100%!important;height:100%!important;
+  background:#000!important;border-radius:50%!important;
+  overflow:hidden!important;padding:2px!important;display:block!important;
+}
+.pixoro-ring img, .pfpRing img, .profile-pfp-wrap img{
+  width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;
+}
