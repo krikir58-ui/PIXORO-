@@ -1,15 +1,21 @@
+/* ===== PIXORO DM.CSS - v1194 - CLEAN da ===== */
+/* ✅ v1194 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1194 - Pink Line - Full Kill da */
+/* ✅ v1194 - DM Pink Accent - Tab / Online / FAB - Apdiye Irukku da */
+
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:#000!important;color:#fff;max-width:450px;margin:0 auto;padding-bottom:76px}
+body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:76px;overflow-x:hidden}
 .logo{font-size:26px;font-weight:900;letter-spacing:.5px;color:#fff}
 .logo span{background:linear-gradient(90deg,#FF4D8D,#FF8A00,#8A7CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top{background:#000;padding:14px 14px 8px;position:sticky;top:0;z-index:50}
+.top{background:#000;padding:14px 14px 8px;position:sticky;top:0;z-index:50;border-bottom:1px solid #222!important;box-shadow:none!important}
+.top::after,.top::before{display:none!important;content:none!important}
 .topRow{display:flex;justify-content:space-between;align-items:center}
 .topIco{font-size:22px;margin-left:14px;cursor:pointer;color:#fff}
 .searchBar{margin:10px 12px;background:#1F1F1F;border:1px solid #2A2A2A;border-radius:24px;padding:12px 14px;display:flex;gap:8px;align-items:center}
 .searchBar input{flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:15px}
 .searchBar input::placeholder{color:#888}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:8px 14px;border-radius:20px;background:#1F1F1F;color:#aaa;font-size:13px;font-weight:700;border:0;cursor:pointer}
+.tab{flex:0 0 auto;padding:8px 14px;border-radius:20px;background:#1F1F1F;color:#aaa;font-size:13px;font-weight:700;border:0;cursor:pointer;text-decoration:none!important;box-shadow:none!important}
 .tab.on{background:#FF4D8D;color:#fff}
 .tab small{background:#fff;color:#FF4D8D;border-radius:10px;padding:0 5px;margin-left:4px;font-size:11px}
 .onlineRow{display:flex;gap:12px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}.onlineRow::-webkit-scrollbar{display:none}
@@ -46,12 +52,7 @@ body{background:#000!important;color:#fff;max-width:450px;margin:0 auto;padding-
 .unreadBadge.grey{background:#444;box-shadow:none}
 .tick{letter-spacing:-1px}.tick.blue{color:#FF4D8D}.tick.grey{color:#888}
 .actionSheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;background:#111;border:1px solid #FF4D8D;border-radius:22px 22px 0 0;padding:18px;z-index:1000;display:none}.actionSheet button{width:100%;padding:13px;border:0;background:#1F1F1F;color:#fff;border-radius:14px;margin:5px 0;text-align:left;font-size:15px;font-weight:600}
-.bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;max-width:450px!important;margin:0 auto!important;width:100%!important;height:64px!important;background:#000!important;border-top:1px solid #222!important;display:flex!important;justify-content:space-around!important;align-items:center!important;z-index:100!important}
-.bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;text-decoration:none!important;color:#888!important;position:relative!important}
-.bottom-nav a.active{color:#fff!important}
-.bottom-nav a.active span{color:#fff!important;font-weight:800!important}
-.bottom-nav span{font-size:11px!important;color:#888!important}
-.bottom-nav a img.navPfp{width:26px!important;height:26px!important;border-radius:50%!important;object-fit:cover!important;background:#000;border:2px solid #FF4D8D!important}
+/* ❌ v1194 - Bottom Nav Delete Panniten da - Base la Irukku da */
 .navBadge{position:absolute;top:-4px;right:8px;background:#FF4D8D;color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-weight:700}
 .fab{position:fixed;bottom:78px;right:14px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF4D8D,#FF2E63);display:grid;place-items:center;font-size:22px;z-index:90;cursor:pointer;color:#fff}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#FF4D8D;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;font-weight:700;z-index:9999;display:none;white-space:nowrap}
@@ -72,3 +73,6 @@ body{background:#000!important;color:#fff;max-width:450px;margin:0 auto;padding-
 @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 .backBtn2{background:#222;border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
 .blockRow{display:flex;gap:12px;padding:12px;align-items:center;width:calc(100% - 20px);margin:0 10px 8px;background:#141414;border:1px solid #222;border-radius:18px}
+/* ✅ v1194 - Pink Line Full Kill - Kadasiya Irukkanum da */
+.bottom-nav a, .bottom-nav a.active{border:none!important;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
+.bottom-nav a.active::after,.bottom-nav a.active::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
