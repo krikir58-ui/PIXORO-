@@ -1,9 +1,10 @@
-// ===== PIXORO CORE - v1173 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
-// ✅ V1173 FIX - Active ID + Gmail da - 1 Email 1 ID da - Block 2 Table da
+// ===== PIXORO CORE - v1182 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
+// ✅ V1182 FIX - Gray Full Remove da - Ella Page kum Pixoro Permanent Colour da
+// ✅ V1182 FIX - #8e8e8e -> #FF5EA8 da - #aaa/#666 -> Pixoro Gradient da - #222 -> #FF2DCC da
+// ✅ V1182 FIX - Active ID + Gmail da - 1 Email 1 ID da - Block 2 Table da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 function pixoroGetSupa(){
-  // ✅ v1173 - pixoroProfileGetSupa ah First Paaru da - getSupa Loop Vara Koodadhu da
   if(typeof window.__pixoroRealGetSupa==='function'){ try{ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }catch(e){} }
   if(window.supa && window.supa.auth) return window.supa;
   if(window.__pixoroSupa && window.__pixoroSupa.auth) return window.__pixoroSupa;
@@ -13,7 +14,6 @@ window.pixoroGetSupa = pixoroGetSupa; window.pixoroProfileGetSupa = pixoroGetSup
 function pixoroGetActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || ''; if(a) return a;
-    // ✅ v1173 - pixoro_my_id Delete da - Adhu Auth ID da - Thappu da
     var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]'); if(owned.length) return String(owned[0]);
     var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); if(saved.length) return String(saved[0].id);
   }catch(e){}
@@ -33,21 +33,21 @@ window.pixoroCleanNameCore = pixoroCleanNameCore;
   .pixoro-logo, .top b, .topTitle{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:26px!important; font-weight:900!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
   .reelsTop b, .reelsTitleLeft{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:15px!important; font-weight:900!important; letter-spacing:2px!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
   .reelsTitleLeft span{ display:none!important; }
-  .reel-username{font-size:15px!important;font-weight:700!important;cursor:pointer!important}
-  .msgBtn, .messageBtn{ background:transparent!important;color:#fff!important;border:1.2px solid #fff!important; }
+  .reel-username{font-size:15px!important;font-weight:700!important;cursor:pointer!important;color:#fff!important}
+  .msgBtn, .messageBtn{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;color:#fff!important;border:0!important; }
   .reel-main{ background:#000!important; }
   .reel-main.bgRemove{ object-fit:contain!important;background:#000!important; }
   .bellWrap{position:relative!important;cursor:pointer!important}
   #pixoroBellDot{position:absolute!important;top:-2px!important;right:-2px!important;width:9px!important;height:9px!important;background:#ff3040!important;border-radius:50%!important;display:none;z-index:5}
-  .bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;max-width:450px!important;margin:0 auto!important;width:100%!important;height:60px!important;background:#000!important;border-top:1px solid #222!important;display:flex!important;justify-content:space-around!important;align-items:center!important;z-index:100!important}
-  .bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;text-decoration:none!important;color:#8e8e8e!important;font-size:10px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
-  .bottom-nav a svg{width:22px!important;height:22px!important;fill:none!important;stroke:#8e8e8e!important;stroke-width:1.8!important;display:block!important}
-  .bottom-nav a.active{color:#fff!important;background:transparent!important;background-color:transparent!important;border-radius:0!important;padding:4px 10px!important;box-shadow:none!important;border-bottom:2px solid #FF2DCC!important}
-  .bottom-nav a.active svg{stroke:#fff!important;fill:none!important}
-  .bottom-nav a.active span{color:#fff!important;font-weight:900!important}
-  .bottom-nav span{font-size:10px!important}
-  .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:transparent!important;color:#fff!important;border:1.5px solid #fff!important;padding:4px 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important }
-  .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ border-color:#666!important;color:#aaa!important }
+  .bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;max-width:450px!important;margin:0 auto!important;width:100%!important;height:60px!important;background:#000!important;border-top:2px solid #FF2DCC!important;display:flex!important;justify-content:space-around!important;align-items:center!important;z-index:100!important}
+  .bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;text-decoration:none!important;color:#FF5EA8!important;font-size:10px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+  .bottom-nav a svg{width:22px!important;height:22px!important;fill:none!important;stroke:#FF5EA8!important;stroke-width:1.8!important;display:block!important}
+  .bottom-nav a.active{color:#FF2DCC!important;background:transparent!important;background-color:transparent!important;border-radius:0!important;padding:4px 10px!important;box-shadow:none!important;border-bottom:2px solid #FF2DCC!important}
+  .bottom-nav a.active svg{stroke:#FF2DCC!important;fill:none!important}
+  .bottom-nav a.active span{color:#FF2DCC!important;font-weight:900!important}
+  .bottom-nav span{font-size:10px!important;color:#FF5EA8!important}
+  .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;color:#fff!important;border:0!important;padding:4px 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important }
+  .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ background:transparent!important;border:2px solid #FF2DCC!important;color:#fff!important }
   #pixoroTopNote{ display:none!important; }
   #trendBar, .trendBar{ display:none!important; }
   .pfpRing,.pixoro-ring,.reel-pfp-wrap,.audioDiscInBar,.post-pfp-wrap,.profile-pfp-wrap,.story-ring{ width:40px!important;height:40px!important;min-width:40px!important;position:relative!important;overflow:visible!important;border:none!important;background:transparent!important;flex-shrink:0; }
@@ -59,7 +59,7 @@ window.pixoroCleanNameCore = pixoroCleanNameCore;
   .vBar{position:absolute!important;right:10px!important;bottom:110px!important;z-index:50!important;pointer-events:auto!important}
   .vBtn{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;transform:none!important}
   .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
-  .vBtn .rCount{display:block!important;transform:none!important;animation:none!important}
+  .vBtn .rCount{display:block!important;transform:none!important;animation:none!important;color:#fff!important}
   .vBtn:active{transform:none!important}
   .vBtn:active .vIcon{transform:scale(0.90)!important}
   .vBtn.liked svg,.vBtn.liked svg path{fill:#FF3040!important;stroke:#FF3040!important}
@@ -87,7 +87,6 @@ async function pixoroFixMe(){
     let s = pixoroGetSupa(); if(!s) return;
     let {data:{session}} = await s.auth.getSession();
     if(session?.user?.id){
-      // ✅ v1173 - Auth ID ah Active ah Vaikaadha da - Owned la Irundhu Edu da
       try{ let {data:owned}=await s.from('profiles').select('id,username,gmail,email').eq('owner_id', session.user.id); if(owned && owned.length){ window.ME_ID = String(owned[0].id); window.ME_RAW = pixoroCleanNameCore(owned[0].username); try{ localStorage.setItem('pixoro_active_id', window.ME_ID); localStorage.setItem('pixoro_auth_id', session.user.id); if(owned[0].gmail||owned[0].email) localStorage.setItem('pixoro_gmail', String(owned[0].gmail||owned[0].email).toLowerCase()); }catch(e){} pixoroLoadFollowing(); return; } }catch(e){}
       window.ME_ID = session.user.id;
       try{ localStorage.setItem('pixoro_active_id', window.ME_ID); }catch(e){}
@@ -105,7 +104,6 @@ async function getAllPixoroPosts(){
 async function pixoroRemoveFromGrid(postId){ if(!pixoroIsUuid(postId)) return; let s = pixoroGetSupa(); if(!s) return; await s.from('posts').update({is_archived:true}).eq('id',postId); location.reload(); }
 async function pixoroUnhidePost(postId){ if(!pixoroIsUuid(postId)) return; let s = pixoroGetSupa(); if(!s) return; await s.from('posts').update({is_archived:false}).eq('id',postId); location.reload(); }
 async function pixoroMuteUser(userId){ if(!pixoroIsUuid(window.ME_ID) || !pixoroIsUuid(userId)) return; let s = pixoroGetSupa(); if(!s) return; try{ await s.from('muted_users').insert({user_id:window.ME_ID, muted_user_id:userId}); }catch(e){} location.reload(); }
-// ✅ v1173 - Block - RPC Illa da - Direct 2 Table la Podu da - ID + Username Rendum Support da
 async function pixoroBlockUser(target, username){
   let raw = String(target||'').trim(); let uname = pixoroCleanNameCore(username||'');
   if(!raw && !uname) return;
@@ -114,7 +112,6 @@ async function pixoroBlockUser(target, username){
   await pixoroFixMe(); if(!pixoroIsUuid(window.ME_ID)) return;
   let targetId = pixoroIsUuid(raw) ? raw : '';
   if(!targetId){
-    // Username la Irundhu ID Edu da
     try{ let {data:pr}=await s.from('profiles').select('id,username').eq('username', pixoroCleanNameCore(raw||uname)).maybeSingle(); if(pr) targetId=String(pr.id); }catch(e){}
   }
   if(!targetId || targetId===String(window.ME_ID)) return;
@@ -124,7 +121,6 @@ async function pixoroBlockUser(target, username){
   window.PIXORO_BLOCKED_USERS = [...(window.PIXORO_BLOCKED_USERS||[]), targetId];
   setTimeout(()=> location.reload(), 500);
 }
-// ✅ v1173 - Unblock - 2 Table layum Delete da
 async function pixoroUnblockUser(targetId){
   if(!pixoroIsUuid(targetId)) return; let s=pixoroGetSupa(); if(!s) return; await pixoroFixMe();
   try{ await s.from('blocked_users').delete().eq('user_id',window.ME_ID).eq('blocked_user_id',targetId); }catch(e){}
@@ -134,7 +130,6 @@ async function pixoroUnblockUser(targetId){
 window.pixoroUnblockUser = pixoroUnblockUser;
 async function pixoroGetHiddenIds(){ let s = pixoroGetSupa(); if(!s) return []; try{ let {data} = await s.from('posts').select('id').eq('is_archived',true).limit(100); return (data||[]).map(p=>String(p.id)); }catch(e){ return []; } }
 async function pixoroGetMutedIds(){ if(!pixoroIsUuid(window.ME_ID)) return []; let s = pixoroGetSupa(); if(!s) return []; try{ let {data} = await s.from('muted_users').select('muted_user_id').eq('user_id',window.ME_ID); return (data||[]).map(x=>String(x.muted_user_id)); }catch(e){ return []; } }
-// ✅ v1173 - Blocked IDs - 2 Table + 2 Direction da - Ne Block + Unna Block da
 async function pixoroGetBlockedIds(){
   if(!pixoroIsUuid(window.ME_ID)) await pixoroFixMe();
   if(!pixoroIsUuid(window.ME_ID)) return [];
@@ -179,7 +174,6 @@ async function pixoroSavePost(fileUrl, isReel, caption){
   let s = pixoroGetSupa(); if(!s) return;
   let myId = pixoroGetActiveId() || window.ME_ID;
   if(!myId){ let {data:{session}} = await s.auth.getSession(); if(!session) return; myId = session.user.id; }
-  // ✅ v1173 - Username Dynamic da - ME_RAW la Irundhu da
   await pixoroFixMe();
   let cap = caption || 'Just Pixoro';
   let row = { user_id: myId, username: window.ME_RAW, media_url: fileUrl, video_url: isReel ? fileUrl : null, image_url: !isReel ? fileUrl : null, media_type: isReel ? 'reel' : 'post', caption: cap, is_archived:false, visibility:'public' };
@@ -195,15 +189,15 @@ async function loadProfileRealCount(){
   document.querySelectorAll('#reelCount, .reelCount').forEach(e=> e.innerText = reels.length);
   return {mine, reels};
 }
-// ✅ v1173 - Follow List - Profile Link user= da
 async function pixoroOpenFollowList(type){
   if(!window.ME_ID) await pixoroFixMe(); let s = pixoroGetSupa(); if(!s) return; let list = [];
   if(type==='following'){ let {data} = await s.from('follows').select('*').eq('follower_id', window.ME_ID).eq('status','accepted'); list = data||[]; }
   else { let {data} = await s.from('follows').select('*').eq('following_id', window.ME_ID).eq('status','accepted'); list = data||[]; }
   let ids = list.map(f=> type==='following' ? f.following_id : f.follower_id).filter(Boolean); let profs = [];
   if(ids.length){ let {data} = await s.from('profiles').select('id,username,avatar_url').in('id', ids); profs = data||[]; }
-  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #222">${pfp ? `<div class="pixoro-ring"><div class="pfp-gap"><img src="${pfp}"></div></div>` : `<div style="width:40px;height:40px;border-radius:50%;background:#FF4D8D;display:grid;place-items:center;color:#fff;font-weight:800">${letter}</div>`}<b style="flex:1;color:#fff;cursor:pointer" onclick="location.href='./profile.html?user=${encodeURIComponent(uname)}&v=1173'">${uname}</b><button onclick="location.href='./profile.html?user=${encodeURIComponent(uname)}&v=1173'" style="background:transparent;color:#fff;border:1.2px solid #fff;padding:6px 14px;border-radius:20px;font-weight:700">View</button></div>`; }).join('') || `<div style="color:#888;text-align:center;padding:20px">No ${type} yet</div>`;
-  let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:flex-end;justify-content:center'; m.onclick = (e)=>{ if(e.target===m) m.remove(); }; m.innerHTML = `<div style="background:#1a1a1d;width:100%;max-width:480px;border-radius:20px 20px 0 0;max-height:70vh;overflow-y:auto;padding:10px 0 30px"><div style="text-align:center;color:#fff;font-weight:800;padding:10px">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
+  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="pixoro-ring"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
+  let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1182'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -254,7 +248,6 @@ function pixoroToggleFollow(target, btn){
   (async()=>{
     try{
       let r = await pixoroResolveName(name); let id = r.id; let s = pixoroGetSupa(); if(!s) return;
-      // ✅ v1173 - RPC Illana - Direct Follows Table la Podu da - RPC Mattum Namba Koodadhu da
       let rpcOk = false;
       try{ let {data, error} = await s.rpc('toggle_follow_by_name', {target_name: name}); if(!error){ rpcOk=true; if(id){ if(data) window.PIXORO_FOLLOWING.add(id); else window.PIXORO_FOLLOWING.delete(id); if(data) window.PIXORO_FOLLOWING_NAMES.add(name); else window.PIXORO_FOLLOWING_NAMES.delete(name); } } }catch(e){}
       if(!rpcOk && id && pixoroIsUuid(window.ME_ID)){
@@ -290,4 +283,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1173 LOADED - ACTIVE ID + GMAIL + BLOCK 2 TABLE ❤️');
+console.log('PIXORO CORE v1182 LOADED - ELLA PAGE KUM PIXORO PERMANENT COLOUR DA ❤️');
