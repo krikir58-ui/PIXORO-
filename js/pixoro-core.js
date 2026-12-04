@@ -1,8 +1,8 @@
-// ===== PIXORO CORE - v1188 - PERMANENT 1st PHOTO STYLE =====
-// ✅ V1188 FIX - Core.js la SIZE Illa da - width / height / font-size / padding Ellam Remove da
-// ✅ V1188 FIX - Bottom Nav - 1st Photo Mari PINK da - #FF5EA8 / #FF2DCC da
-// ✅ V1188 FIX - Follow Button - 1st Photo Mari WHITE Border da - Gradient Illa da
-// ✅ V1188 FIX - Size - Home Page ku - css/feed.css la Dhaan da - Core.js Thodadhu da
+// ===== PIXORO CORE - v1196 - PERMANENT 1st PHOTO STYLE =====
+// ✅ V1196 FIX - Core.js la SIZE Illa da - width / height / font-size / padding Ellam Remove da
+// ✅ V1196 FIX - Bottom Nav - PINK ILLA da - White / Grey Mattum da
+// ✅ V1196 FIX - Follow Button - WHITE Border da - Gradient Illa da
+// ✅ V1196 FIX - Size - Home Page ku - css/feed.css la Dhaan da - Core.js Thodadhu da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 function pixoroGetSupa(){
@@ -36,15 +36,16 @@ window.pixoroCleanNameCore = pixoroCleanNameCore;
   .reel-main{ background:#000!important; }
   .reel-main.bgRemove{ background:#000!important; }
   #pixoroBellDot{ background:#ff3040!important; }
-  /* ✅ v1188 - Bottom Nav - 1st Photo Mari PINK da */
-  .bottom-nav{ background:#000!important; border-top-color:#FF2DCC!important; }
-  .bottom-nav a{ color:#FF5EA8!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; }
-  .bottom-nav a svg{ fill:none!important; stroke:#FF5EA8!important; }
-  .bottom-nav a.active{ color:#FF2DCC!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border-bottom-color:#FF2DCC!important; }
-  .bottom-nav a.active svg{ stroke:#FF2DCC!important; fill:none!important; }
-  .bottom-nav a.active span{ color:#FF2DCC!important; }
-  .bottom-nav span{ color:#FF5EA8!important; }
-  /* ✅ v1188 - Follow - 1st Photo Mari WHITE Border da - Gradient Illa da */
+  /* ✅ v1196 - Bottom Nav - PINK ILLA da - White / Grey Mattum da */
+  .bottom-nav{ background:#000!important; border-top:1px solid #222!important; border-top-color:#222!important; }
+  .bottom-nav a{ color:#999!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border:none!important; border-bottom:none!important; }
+  .bottom-nav a svg{ fill:none!important; stroke:#999!important; }
+  .bottom-nav a.active{ color:#fff!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border:none!important; border-bottom:none!important; }
+  .bottom-nav a.active svg{ stroke:#fff!important; fill:none!important; }
+  .bottom-nav a.active svg path{ fill:#fff!important; }
+  .bottom-nav a.active span{ color:#fff!important; }
+  .bottom-nav span{ color:#999!important; }
+  /* ✅ v1196 - Follow - WHITE Border da - Gradient Illa da */
   .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:transparent!important; background-color:transparent!important; color:#fff!important; border:1.5px solid #fff!important; }
   .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ background:transparent!important; background-color:transparent!important; border-color:rgba(255,255,255,.6)!important; color:#fff!important; }
   .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; }
@@ -183,7 +184,7 @@ async function pixoroOpenFollowList(type){
   if(ids.length){ let {data} = await s.from('profiles').select('id,username,avatar_url').in('id', ids); profs = data||[]; }
   let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="pixoro-ring"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1188'; }); });
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1196'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -269,4 +270,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1188 LOADED - 1st PHOTO MARI DA - Follow White + Bottom Pink ❤️');
+console.log('PIXORO CORE v1196 LOADED - Bottom White + Follow White ❤️');
