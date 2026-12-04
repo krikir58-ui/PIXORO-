@@ -1,8 +1,8 @@
-/* ===== PIXORO BASE - v1199 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1200 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1199 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1199 - Ring - Permanent Colour da */
+/* ✅ v1200 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1200 - Ring - Profile Colour - Ella Page kum Onnu da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:var(--bg);scroll-behavior:auto}
@@ -35,9 +35,9 @@ video{-webkit-touch-callout:none!important}
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1199 - Ring Permanent Colour - Story Irundhalum Illanalum - Colour Dhaan da */
+/* ✅ v1200 - Ring Permanent Colour - Profile Colour Dhaan da - Story Irundhalum Illanalum Colour Dhaan da */
 .pixoro-ring, .pfpRing, .profile-pfp-wrap, .sRing, .sAddWrap{
-  background:linear-gradient(135deg,#ff5ea8,#ff7a00,#a259ff)!important;
+  background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;
   padding:3px!important;border-radius:50%!important;
   display:block!important;position:relative!important;
   border:0!important;box-shadow:none!important;
