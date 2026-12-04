@@ -1,8 +1,8 @@
-/* ===== PIXORO BASE - v1200 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1201 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1200 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1200 - Ring - Profile Colour - Ella Page kum Onnu da */
+/* ✅ v1201 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1201 - Ring - Veliya Colour - Ulla Keppu - Adhukulla Photo da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:var(--bg);scroll-behavior:auto}
@@ -35,21 +35,40 @@ video{-webkit-touch-callout:none!important}
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1200 - Ring Permanent Colour - Profile Colour Dhaan da - Story Irundhalum Illanalum Colour Dhaan da */
+/* ✅ v1201 - Ring - Veliya Colour - Ulla Keppu - Adhukulla Photo da - Ella Page kum Onnu da */
+/* 1. VELIYA COLOUR CIRCLE da */
 .pixoro-ring, .pfpRing, .profile-pfp-wrap, .sRing, .sAddWrap{
   background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;
   padding:3px!important;border-radius:50%!important;
-  display:block!important;position:relative!important;
-  border:0!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex-shrink:0!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
 }
 .pixoro-ring::before, .pfpRing::before, .profile-pfp-wrap::before, .sRing::before, .sAddWrap::before{
   display:none!important;content:none!important;
 }
-.pixoro-ring .pfp-gap, .pfpRing .pfp-gap, .profile-pfp-wrap .pfp-gap, .sRing .pfp-gap, .sAddWrap .pfp-gap{
+/* 2. ULLA KARUPPU KEPPU - GAP da - Idhu Illana Photo Ottikum da */
+.pixoro-ring .pfp-gap, .pfpRing .pfp-gap, .profile-pfp-wrap .pfp-gap,
+.pfpRing .pfpInner, .sRing .sRingInner, .sRing .pfpInner,
+.sAddWrap .sAddImg, .sRing .sRingInner{
   width:100%!important;height:100%!important;
   background:#000!important;border-radius:50%!important;
-  overflow:hidden!important;padding:2px!important;display:block!important;
+  overflow:hidden!important;padding:2px!important;
+  display:block!important;position:relative!important;
+  border:0!important;box-shadow:none!important;flex-shrink:0!important;
 }
-.pixoro-ring img, .pfpRing img, .profile-pfp-wrap img{
-  width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;
+/* 3. ADHUKULLA PHOTO CIRCLE da */
+.pixoro-ring img, .pfpRing img, .profile-pfp-wrap img, .sRing img, .sAddWrap img{
+  width:100%!important;height:100%!important;
+  border-radius:50%!important;object-fit:cover!important;
+  border:2px solid #000!important;display:block!important;
+  background:#000!important;
+}
+/* ✅ Letter Irundha - Adhum Photo Mariye - Circle la Varum da */
+.pixoro-ring .pfpLetter, .pfpRing .feedPfpLetter, .sRing .sLetter, .sRing .sLetter2, .sRing .avaLetterHome{
+  width:100%!important;height:100%!important;
+  border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;
+  color:#fff!important;font-weight:900!important;
+  border:2px solid #000!important;
 }
