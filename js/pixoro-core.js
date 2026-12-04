@@ -1,7 +1,7 @@
-// ===== PIXORO CORE - v1182 - CORRECTED - FULL - PERMANENT PIXORO STYLE =====
-// ✅ V1182 FIX - Gray Full Remove da - Ella Page kum Pixoro Permanent Colour da
-// ✅ V1182 FIX - #8e8e8e -> #FF5EA8 da - #aaa/#666 -> Pixoro Gradient da - #222 -> #FF2DCC da
-// ✅ V1182 FIX - Active ID + Gmail da - 1 Email 1 ID da - Block 2 Table da
+// ===== PIXORO CORE - v1184 - PERMANENT PIXORO STYLE =====
+// ✅ V1184 FIX - Core.js la SIZE Illa da - width / height / font-size / padding Ellam Remove da
+// ✅ V1184 FIX - Core.js la COLOUR Mattum da - Pixoro Permanent Colour da - Gray Illa da
+// ✅ V1184 FIX - Size - Home Page ku - css/index-page.css la Dhaan da - Core.js Thodadhu da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 function pixoroGetSupa(){
@@ -27,46 +27,29 @@ window.pixoroCleanNameCore = pixoroCleanNameCore;
 (function(){
   if(document.getElementById('pixoro-speed-css')) return;
   let css = `
-  *{ -webkit-tap-highlight-color:transparent!important; tap-highlight-color:transparent!important; }
-  button{ touch-action:manipulation!important; }
   body{ background:#000!important; }
-  .pixoro-logo, .top b, .topTitle{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:26px!important; font-weight:900!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
-  .reelsTop b, .reelsTitleLeft{ font-family:'Segoe UI',system-ui,sans-serif!important; font-size:15px!important; font-weight:900!important; letter-spacing:2px!important; color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
-  .reelsTitleLeft span{ display:none!important; }
-  .reel-username{font-size:15px!important;font-weight:700!important;cursor:pointer!important;color:#fff!important}
-  .msgBtn, .messageBtn{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;color:#fff!important;border:0!important; }
+  .pixoro-logo, .top b, .topTitle{ color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
+  .reelsTop b, .reelsTitleLeft{ color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
+  .reel-username{ color:#fff!important; }
+  .msgBtn, .messageBtn{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; color:#fff!important; border:0!important; }
   .reel-main{ background:#000!important; }
-  .reel-main.bgRemove{ object-fit:contain!important;background:#000!important; }
-  .bellWrap{position:relative!important;cursor:pointer!important}
-  #pixoroBellDot{position:absolute!important;top:-2px!important;right:-2px!important;width:9px!important;height:9px!important;background:#ff3040!important;border-radius:50%!important;display:none;z-index:5}
-  .bottom-nav{position:fixed!important;bottom:0!important;left:0!important;right:0!important;max-width:450px!important;margin:0 auto!important;width:100%!important;height:60px!important;background:#000!important;border-top:2px solid #FF2DCC!important;display:flex!important;justify-content:space-around!important;align-items:center!important;z-index:100!important}
-  .bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;text-decoration:none!important;color:#FF5EA8!important;font-size:10px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
-  .bottom-nav a svg{width:22px!important;height:22px!important;fill:none!important;stroke:#FF5EA8!important;stroke-width:1.8!important;display:block!important}
-  .bottom-nav a.active{color:#FF2DCC!important;background:transparent!important;background-color:transparent!important;border-radius:0!important;padding:4px 10px!important;box-shadow:none!important;border-bottom:2px solid #FF2DCC!important}
-  .bottom-nav a.active svg{stroke:#FF2DCC!important;fill:none!important}
-  .bottom-nav a.active span{color:#FF2DCC!important;font-weight:900!important}
-  .bottom-nav span{font-size:10px!important;color:#FF5EA8!important}
-  .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;color:#fff!important;border:0!important;padding:4px 12px!important;border-radius:8px!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important }
-  .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ background:transparent!important;border:2px solid #FF2DCC!important;color:#fff!important }
-  #pixoroTopNote{ display:none!important; }
-  #trendBar, .trendBar{ display:none!important; }
-  .pfpRing,.pixoro-ring,.reel-pfp-wrap,.audioDiscInBar,.post-pfp-wrap,.profile-pfp-wrap,.story-ring{ width:40px!important;height:40px!important;min-width:40px!important;position:relative!important;overflow:visible!important;border:none!important;background:transparent!important;flex-shrink:0; }
-  .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before,.story-ring::before{ content:''!important;position:absolute!important;inset:0!important;border-radius:50%!important;padding:2.2px!important;background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important; }
-  .pfpInner,.pixoro-ring .pfp-gap,.reel-pfp-wrap .pfp-gap,.audioDiscInBar .pfp-gap,.post-pfp-wrap .pfp-gap,.profile-pfp-wrap .pfp-gap,.story-ring .pfp-gap{ position:absolute!important;inset:6px!important;width:auto!important;height:auto!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;display:block!important; }
-  .pfpInner img,.pixoro-ring .pfp-gap img,.reel-pfp-wrap .pfp-gap img,.audioDiscInBar .pfp-gap img{ width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;border:none!important; }
-  .pfpInner img[src=""], .pfpInner img:not([src]){ display:none!important; }
-  .profile-pfp-wrap.big{ width:90px!important;height:90px!important;min-width:90px!important; }
-  .vBar{position:absolute!important;right:10px!important;bottom:110px!important;z-index:50!important;pointer-events:auto!important}
-  .vBtn{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;transform:none!important}
-  .vBtn .vIcon{display:flex!important;transform-origin:center!important;will-change:transform}
-  .vBtn .rCount{display:block!important;transform:none!important;animation:none!important;color:#fff!important}
-  .vBtn:active{transform:none!important}
-  .vBtn:active .vIcon{transform:scale(0.90)!important}
-  .vBtn.liked svg,.vBtn.liked svg path{fill:#FF3040!important;stroke:#FF3040!important}
-  .centerCtrl{display:none!important}.centerCtrl.show{display:flex!important}
+  .reel-main.bgRemove{ background:#000!important; }
+  #pixoroBellDot{ background:#ff3040!important; }
+  .bottom-nav{ background:#000!important; border-top-color:#FF2DCC!important; }
+  .bottom-nav a{ color:#FF5EA8!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; }
+  .bottom-nav a svg{ fill:none!important; stroke:#FF5EA8!important; }
+  .bottom-nav a.active{ color:#FF2DCC!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border-bottom-color:#FF2DCC!important; }
+  .bottom-nav a.active svg{ stroke:#FF2DCC!important; fill:none!important; }
+  .bottom-nav a.active span{ color:#FF2DCC!important; }
+  .bottom-nav span{ color:#FF5EA8!important; }
+  .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; color:#fff!important; border:0!important; }
+  .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ background:transparent!important; border-color:#FF2DCC!important; color:#fff!important; }
+  .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; }
+  .pfpInner,.pixoro-ring .pfp-gap,.reel-pfp-wrap .pfp-gap,.audioDiscInBar .pfp-gap,.post-pfp-wrap .pfp-gap,.profile-pfp-wrap .pfp-gap{ background:#000!important; }
+  .vBtn .rCount{ color:#fff!important; }
+  .vBtn.liked svg,.vBtn.liked svg path{ fill:#FF3040!important; stroke:#FF3040!important; }
   `;
   let s = document.createElement('style'); s.id='pixoro-speed-css'; s.innerText = css; document.head.appendChild(s);
-  if(location.pathname.includes('index') || location.pathname.endsWith('/')){ if(document.body) document.body.classList.add('isHome'); else document.addEventListener('DOMContentLoaded', ()=>{ if(document.body) document.body.classList.add('isHome'); }); }
 })();
 window._PIXORO_PFP_CACHE = {};
 window.getPfp = function(p){ if(!p) return ''; if(typeof p === 'string' && p.includes('http')) return p; if(p.avatar_url) return p.avatar_url; if(p.profile_pic) return p.profile_pic; if(p.photo_url) return p.photo_url; return ''; };
@@ -197,7 +180,7 @@ async function pixoroOpenFollowList(type){
   if(ids.length){ let {data} = await s.from('profiles').select('id,username,avatar_url').in('id', ids); profs = data||[]; }
   let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="pixoro-ring"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1182'; }); });
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1184'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -283,4 +266,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1182 LOADED - ELLA PAGE KUM PIXORO PERMANENT COLOUR DA ❤️');
+console.log('PIXORO CORE v1184 LOADED - SIZE ILLA DA - COLOUR MATTUM DA ❤️');
