@@ -1,4 +1,4 @@
-// ===== PIXORO STORY.JS - v1213 - STORY RING 3 STEP - LOCKED da =====
+// ===== PIXORO STORY.JS - v1214 - STORY RING 3 STEP - LOCKED da =====
 // ✅ Core = Logic da - Base = Colour da - Feed = Size da - Story.js = Render Mattum da
 // ✅ Alert / Prompt / Confirm - Edhuvum Illa da
 // ✅ Inline Colour ILLA da - linear-gradient Pink ELLAAM Kill da
@@ -6,6 +6,45 @@
 // ✅ STEP 1 - Story Illa = story-ring-none - Ring Illa da - Photo Mattum + White + da
 // ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen - Fire + Glow da
 // ✅ STEP 3 - Story Paathutta = story-ring-seen - Grey Thin + Dark Photo da
+// ✅ v1214 FIX - Home Colour + 404 Fix da - story.html ku Pogaadhu da
+let _pixoroStoryViewerOpen = false;
+async function pixoroOpenStoryViewer(userId){
+  if(_pixoroStoryViewerOpen) return; _pixoroStoryViewerOpen = true;
+  try{
+    let s = window.getSupa ? window.getSupa() : window.supa;
+    if(!s){ _pixoroStoryViewerOpen=false; return; }
+    let since = new Date(Date.now()-24*60*60*1000).toISOString();
+    let {data} = await s.from('stories').select('*').eq('user_id', userId).gte('created_at', since).order('created_at',{ascending:false}).limit(10);
+    if(!data || !data.length){ _pixoroStoryViewerOpen=false; return; }
+    let st = data[0];
+    let media = st.media_url || st.image_url || '';
+    let isVid = String(st.media_type||'').includes('video') || media.endsWith('.mp4');
+    let old = document.getElementById('pixoroStoryViewer'); if(old) old.remove();
+    let div = document.createElement('div'); div.id='pixoroStoryViewer';
+    div.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column';
+    div.innerHTML = '<div style="width:100%;max-width:420px;height:100%;max-height:760px;position:relative;background:#000;overflow:hidden">'
+      +'<div style="position:absolute;top:12px;left:12px;right:12px;z-index:5;display:flex;gap:6px"><div style="flex:1;height:3px;background:#fff;border-radius:99px"></div></div>'
+      +'<div style="position:absolute;top:22px;left:12px;z-index:5;color:#fff;font-weight:800;font-size:14px">@'+(st.username||'user')+'</div>'
+      +'<button id="pixoroStoryClose" style="position:absolute;top:18px;right:12px;z-index:10;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;font-weight:900">×</button>'
+      +(isVid ? '<video src="'+media+'" autoplay loop playsinline style="width:100%;height:100%;object-fit:cover"></video>' : '<img src="'+media+'" style="width:100%;height:100%;object-fit:cover">')
+      +'<div style="position:absolute;bottom:18px;left:12px;right:12px;z-index:5;color:#fff;font-size:13px">'+(st.caption||'')+'</div></div>';
+    document.body.appendChild(div);
+    document.getElementById('pixoroStoryClose').onclick = ()=>{ div.remove(); _pixoroStoryViewerOpen=false; };
+    div.onclick = (e)=>{ if(e.target===div){ div.remove(); _pixoroStoryViewerOpen=false; } };
+    let isMe = String(userId)===String(window.ME_ID);
+    if(!isMe){
+      try{
+        let a=JSON.parse(localStorage.getItem('pixoro_story_viewed')||'[]');
+        if(!a.includes(String(userId))) a.push(String(userId));
+        localStorage.setItem('pixoro_story_viewed', JSON.stringify(a));
+      }catch(e){}
+      setTimeout(()=>loadStories(), 300);
+    }
+    setTimeout(()=>{ let v=document.getElementById('pixoroStoryViewer'); if(v){ v.remove(); _pixoroStoryViewerOpen=false; } }, 15000);
+  }catch(e){ _pixoroStoryViewerOpen=false; }
+}
+window.pixoroOpenStoryViewer = pixoroOpenStoryViewer;
+
 async function loadStories(){
   let bar = document.getElementById('storyRow') || document.getElementById('storyBox') || document.getElementById('storyBar');
   if(!bar) return;
@@ -47,7 +86,7 @@ async function loadStories(){
   }
 
   // ✅ STEP 1 - First Placeholder - Ring Illa da - story-ring-none Dhaan da
-  bar.innerHTML = `<div class="sItem" onclick="location.href='./story-upload.html?v=1213'">
+  bar.innerHTML = `<div class="sItem" onclick="location.href='./story-upload.html?v=1214'">
     <div id="myStoryRing" class="sAddWrap story-ring-none" style="position:relative;width:74px;height:74px;overflow:hidden">
       <img id="myStoryImg" class="sAddImg" src="" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:none">
       <div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:none;width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">G</div>
@@ -91,14 +130,14 @@ async function loadStories(){
   let myImg = `<img id="myStoryImg" class="sAddImg" src="${myAvatar}" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:${isRealPhoto(myAvatar) ? 'block' : 'none'}" onerror="this.style.display='none';let l=document.getElementById('myStoryLetter');if(l)l.style.display='grid'">`;
   let myLetterHtml = `<div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:${isRealPhoto(myAvatar) ? 'none' : 'grid'};width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">${myFirst}</div>`;
   let myHasStory = !!byUser[String(window.ME_ID)];
-  let myLink = myHasStory ? `./story.html?user=${window.ME_ID}&v=1213` : './story-upload.html?v=1213';
-  // ✅ CORRECT - My Story Ring - Core la Irundhu Varum da - Inline Colour Illa da
+  // ✅ v1214 FIX - My Story Link - story.html Illa da - Viewer Dhaan da - 404 Varaadhu da
   let myRingCls = 'story-ring-none';
   try{ if(typeof pixoroGetMyStoryRing === 'function') myRingCls = await pixoroGetMyStoryRing(); else if(typeof window.pixoroGetMyStoryRing === 'function') myRingCls = await window.pixoroGetMyStoryRing(); }catch(e){}
   if(!['story-ring-none','story-ring-unseen','story-ring-seen'].includes(myRingCls)) myRingCls = myHasStory ? 'story-ring-unseen' : 'story-ring-none';
-  // ✅ v1213 CORRECT ADD - My Story ku - Naan Paatha Kooda - Fire Dhaan da - Grey Aagaadhu da
+  // ✅ My Story ku - Naan Paatha Kooda - Fire Dhaan da - Grey Aagaadhu da - Naan Dhaan Owner da
   if(myHasStory) myRingCls = 'story-ring-unseen';
-  let html = `<div class="sItem" onclick="location.href='${myLink}'">
+  let myClick = myHasStory ? `pixoroOpenStoryViewer('${window.ME_ID}')` : `location.href='./story-upload.html?v=1214'`;
+  let html = `<div class="sItem" onclick="${myClick}">
     <div id="myStoryRing" class="sAddWrap ${myRingCls}" style="position:relative;width:74px;height:74px;overflow:hidden">${myImg}${myLetterHtml}<div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#fff;border:2px solid #000;border-radius:50%;display:${myRingCls === 'story-ring-none' ? 'grid' : 'none'};place-items:center;font-weight:900;color:#000;z-index:10">+</div></div>
     <div class="sName">My Story</div></div>`;
 
@@ -115,7 +154,8 @@ async function loadStories(){
     let ringCls = 'story-ring-unseen';
     try{ if(typeof pixoroGetStoryRing === 'function') ringCls = await pixoroGetStoryRing(first.user_id); else if(typeof window.pixoroGetStoryRing === 'function') ringCls = await window.pixoroGetStoryRing(first.user_id); }catch(e){}
     if(!['story-ring-none','story-ring-unseen','story-ring-seen'].includes(ringCls)) ringCls = 'story-ring-unseen';
-    html += `<div class="sItem" onclick="location.href='./story.html?user=${first.user_id}&v=1213'">
+    // ✅ v1214 FIX - Vera Story Kooda - story.html ku Pogaadhu da - Adhe Page la Viewer da - 404 Illa da
+    html += `<div class="sItem" onclick="pixoroOpenStoryViewer('${first.user_id}')">
       <div class="sRing ${ringCls}" data-story-user-id="${first.user_id}" style="width:74px;height:74px;border-radius:50%"><div class="sRingInner" style="position:relative;width:100%;height:100%;border-radius:50%;background:#000;padding:2px;overflow:hidden">${imgHtml}${letterHtml}</div></div>
       <div class="sName">${uname}</div></div>`;
   }
@@ -152,3 +192,6 @@ async function loadStories(){
 window.loadStories = loadStories;
 window.pixoroLoadStoryRow = loadStories;
 if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', ()=> loadStories()); } else { loadStories(); }
+// ✅ v1214 HOME FIX - Home ku Thirumba Vandha - Colour Thirumba Load Aagum da - Core Overwrite Aana Kooda da
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadStories(); });
+window.addEventListener('focus', ()=>loadStories());
