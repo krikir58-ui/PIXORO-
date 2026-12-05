@@ -1,14 +1,18 @@
-/* ===== PIXORO VARIABLES - v1190 - INSTAGRAM MARI da ===== */
+/* ===== PIXORO VARIABLES - v1214 - PIXORO STYLE da ===== */
 /* ✅ Size / Colour Maatha Venum na - INGA MATTUM Maathu da */
 /* ✅ Vera File la Theda Vendaam da */
+/* ✅ v1214 FIX - Story Size 90px -> 74px da - Story.js ku Match da */
 
 :root{
-  /* ✅ Story - 90px da */
-  --story-size: 90px;
-  --story-item: 95px;
+  /* ✅ Story - 74px da - Story.js la 74px Dhaan da - Match Aaganum da */
+  /* ✅ 90px Irundha - Home la Perusu - Vera Page la Chinna nu Theriyum da */
+  --story-size: 74px;
+  --story-item: 74px;
   --story-gap: 14px;
   --story-name: 13px;
   --story-letter: 28px;
+  --story-ring-pad: 3px;
+  --story-gap-inner: 2.5px;
 
   /* ✅ Profile Pic - Feed la */
   --pfp-size: 36px;
@@ -39,4 +43,10 @@
   --white: #fff;
   --blue: #0095f6;
   --red: #ff3040;
+
+  /* ✅ v1214 ADD - Story Ring Colour - Oru Edathula Dhaan da - Base.css um Inga Irundhu Dhaan Edukkum da */
+  --pixoro-ring: linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
+  --pixoro-ring-soft: linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);
+  --pixoro-ring-seen: #333;
+  --pixoro-ring-glow: rgba(255,45,204,.55);
 }
