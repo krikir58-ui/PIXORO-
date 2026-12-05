@@ -1,10 +1,12 @@
 /* =====================================================
-   PIXORO FEED V1200 - PALLAYA MARI DA
-   V1200 FIX - Story 90px da - .sRing / .sItem Correct Class da
-   V1200 FIX - Profile Ring Colour - Ella Page kum Onnu da - #FF3040 / #FF8A00 / #FF2DCC / #7A00FF da
-   V1200 FIX - Pallaya Mari Gray da - #888 / #999 / #aaa da - Pink Illa da
-   V1200 FIX - Photo - lazy Thookiten da - Eager da - Block Illa da
-   V1200 FIX - Video Double Click - Ottadhu da - Heart Box Remove da
+   PIXORO FEED V1203 - PALLAYA MARI DA
+   V1203 FIX - Story 56px da - Chinna da - .sRing / .sItem Correct Class da
+   V1203 FIX - Story Photo Kerrasa Illa da - object-position:center + position:relative da
+   V1203 FIX - Colour Kulla Keppu Perusa da - Outer 3px + Inner 3px + Border 2px = 8px Gap da
+   V1203 FIX - Colour 1 File da - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da
+   V1203 FIX - Pallaya Mari Gray da - #888 / #999 / #aaa da - Pink Illa da
+   V1203 FIX - Photo - lazy Thookiten da - Eager da - Block Illa da
+   V1203 FIX - Video Double Click - Ottadhu da - Heart Box Remove da
    LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
    SIZE - Home JS la Dhaan da - feed.js = Home JS da - Core.js la Illa da
    ===================================================== */
@@ -59,20 +61,21 @@ async function getBlockedAll(myId){
   }catch(e){}
   return { blocked, blockedMe };
 }
-// ✅ v1200 - Story 90px + Profile Ring Colour da - Feed.js la Dhaan da - Core.js la Illa da
+// ✅ v1203 - Story 56px + Keppu Perusa + Photo Kerrasa Illa da - Feed.js la Dhaan da - Core.js la Illa da
 (function(){
   if(document.getElementById('pixoro-story-big')) return;
   var css = `
-  #storyBar, .storyBar, #storyBox, #storyRow, .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:14px!important; overflow-x:auto!important; padding:12px!important; min-height:120px!important; }
-  .sItem, .story-item, .storyItem, .story{ width:95px!important; min-width:95px!important; max-width:95px!important; flex:0 0 95px!important; flex-shrink:0!important; text-align:center!important; }
-  .sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:90px!important; height:90px!important; min-width:90px!important; background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; padding:3px!important; border-radius:50%!important; border:0!important; box-shadow:none!important; display:flex!important; align-items:center!important; justify-content:center!important; }
-  .sRing.seen{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; }
-  .sAddImg{ width:90px!important; height:90px!important; min-height:90px!important; object-fit:cover!important; }
-  .sRing .pfpInner, .story-ring .pfpInner, .storyCircle .pfpInner, .myStoryCircle .pfpInner, .story-item .pfpInner{ inset:5px!important; width:82px!important; height:82px!important; }
-  .sRing img, .sAddImg, .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; }
-  .sName, .story-item span, .storyName, .story-username{ font-size:13px!important; color:#fff!important; display:block!important; margin-top:8px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
-  .sLetter, .avaLetterHome{ width:90px!important; height:90px!important; font-size:28px!important; background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important; }
-  .post .pfpRing, article .pfpRing{ width:40px!important; height:40px!important; min-width:40px!important; background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; padding:2px!important; border-radius:50%!important; }
+  #storyBar, .storyBar, #storyBox, #storyRow, .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:12px!important; overflow-x:auto!important; padding:10px 0 10px 0!important; min-height:80px!important; }
+  .sItem, .story-item, .storyItem, .story{ width:60px!important; min-width:60px!important; max-width:60px!important; flex:0 0 60px!important; flex-shrink:0!important; text-align:center!important; }
+  .sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:56px!important; height:56px!important; min-width:56px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important; padding:3px!important; border-radius:50%!important; border:0!important; box-shadow:none!important; display:flex!important; align-items:center!important; justify-content:center!important; box-sizing:border-box!important; }
+  .sRing.seen{ background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important; }
+  .sAddImg{ width:100%!important; height:100%!important; min-height:0!important; object-fit:cover!important; object-position:center!important; border:2px solid #000!important; border-radius:50%!important; box-sizing:border-box!important; position:relative!important; display:block!important; }
+  .sRing .pfpInner, .sRing .sRingInner, .story-ring .pfpInner, .storyCircle .pfpInner, .myStoryCircle .pfpInner, .story-item .pfpInner{ width:100%!important; height:100%!important; background:#000!important; padding:3px!important; border-radius:50%!important; overflow:hidden!important; display:block!important; box-sizing:border-box!important; inset:auto!important; }
+  .sRing img, .sAddImg, .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; object-position:center!important; border:2px solid #000!important; border-radius:50%!important; box-sizing:border-box!important; position:relative!important; top:0!important; left:0!important; display:block!important; }
+  .sName, .story-item span, .storyName, .story-username{ font-size:11px!important; color:#fff!important; display:block!important; margin-top:6px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
+  .sLetter, .avaLetterHome{ width:100%!important; height:100%!important; font-size:18px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important; border:2px solid #000!important; border-radius:50%!important; box-sizing:border-box!important; }
+  .post .pfpRing, article .pfpRing{ width:36px!important; height:36px!important; min-width:36px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important; padding:3px!important; border-radius:50%!important; box-sizing:border-box!important; }
+  .post .pfpInner, article .pfpInner{ width:100%!important; height:100%!important; background:#000!important; padding:2px!important; border-radius:50%!important; overflow:hidden!important; box-sizing:border-box!important; }
   .post, article.post{ content-visibility:visible!important; contain-intrinsic-size:none!important; }
   .post img.main{ content-visibility:visible!important; }
   .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{ display:none!important; visibility:hidden!important; opacity:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
@@ -81,16 +84,17 @@ async function getBlockedAll(myId){
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
   function makeBig(){
-    document.querySelectorAll('.sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){ el.style.setProperty('width','90px','important'); el.style.setProperty('height','90px','important'); el.style.setProperty('min-width','90px','important'); el.style.setProperty('background','linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)','important'); el.style.setProperty('padding','3px','important'); el.style.setProperty('border-radius','50%','important'); });
-    document.querySelectorAll('.sItem, .story-item').forEach(function(el){ el.style.setProperty('width','95px','important'); el.style.setProperty('min-width','95px','important'); el.style.setProperty('flex-basis','95px','important'); });
-    document.querySelectorAll('.sAddImg').forEach(function(el){ el.style.setProperty('width','90px','important'); el.style.setProperty('height','90px','important'); });
-    document.querySelectorAll('.sLetter, .avaLetterHome').forEach(function(el){ el.style.setProperty('width','90px','important'); el.style.setProperty('height','90px','important'); });
-    document.querySelectorAll('.post .pfpRing, article .pfpRing').forEach(function(el){ el.style.setProperty('background','linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)','important'); });
+    document.querySelectorAll('.sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){ el.style.setProperty('width','56px','important'); el.style.setProperty('height','56px','important'); el.style.setProperty('min-width','56px','important'); el.style.setProperty('background','var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))','important'); el.style.setProperty('padding','3px','important'); el.style.setProperty('border-radius','50%','important'); el.style.setProperty('box-sizing','border-box','important'); });
+    document.querySelectorAll('.sItem, .story-item').forEach(function(el){ el.style.setProperty('width','60px','important'); el.style.setProperty('min-width','60px','important'); el.style.setProperty('flex-basis','60px','important'); });
+    document.querySelectorAll('.sRing .pfpInner, .sRing .sRingInner, .story-item .pfpInner').forEach(function(el){ el.style.setProperty('width','100%','important'); el.style.setProperty('height','100%','important'); el.style.setProperty('background','#000','important'); el.style.setProperty('padding','3px','important'); el.style.setProperty('border-radius','50%','important'); el.style.setProperty('box-sizing','border-box','important'); });
+    document.querySelectorAll('.sAddImg').forEach(function(el){ el.style.setProperty('width','100%','important'); el.style.setProperty('height','100%','important'); el.style.setProperty('border','2px solid #000','important'); el.style.setProperty('border-radius','50%','important'); });
+    document.querySelectorAll('.sLetter, .avaLetterHome').forEach(function(el){ el.style.setProperty('width','100%','important'); el.style.setProperty('height','100%','important'); el.style.setProperty('font-size','18px','important'); });
+    document.querySelectorAll('.post .pfpRing, article .pfpRing').forEach(function(el){ el.style.setProperty('width','36px','important'); el.style.setProperty('height','36px','important'); el.style.setProperty('background','var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))','important'); el.style.setProperty('padding','3px','important'); });
   }
   document.addEventListener('DOMContentLoaded', makeBig);
   window.addEventListener('pixoro-feed-rendered', makeBig);
 })();
-// ✅ v1200 - Video Double Click - Feed.js la Ye Remove da - Core.js la Illa da
+// ✅ v1203 - Video Double Click - Feed.js la Ye Remove da - Core.js la Illa da
 (function(){
   function fixVideo(v){
     if(!v || v.dataset.pixoroFeedFixed) return; v.dataset.pixoroFeedFixed = '1';
@@ -222,8 +226,8 @@ async function loadPixoroFeed(isMore) {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1200";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1200";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1203";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1203";
       });
     });
     setTimeout(()=>{ if (window.pixoroLoadAvatars) window.pixoroLoadAvatars(); if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns(); if (window.pixoroCheckBell) window.pixoroCheckBell(); if (myId && !isMore) pixoroSyncMyAvatar(myId); }, 300);
