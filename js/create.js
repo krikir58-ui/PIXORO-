@@ -1,4 +1,6 @@
-// ===== PIXORO CREATE - FULL CORRECT FILE DA - SPEED + FIX DA =====
+// ===== PIXORO CREATE.JS - v1211 - CREATE LOGIC MATTUM da - THANI FILE da =====
+// ✅ JS Mattum da - CSS / HTML Inga Illa da
+// ✅ Supa = Core la Irundhu Edu da - Username = ME_RAW Dhaan da
 let type='post',file=null,url='',kind='image',filter='none',text='',song='Trending Audio',fontF='system-ui',adj={brightness:100,contrast:100,saturate:100},loc='Chennai, India',aud='Everyone',tag='@friend_name';
 let clips=[],galleryPhotos=[],trimStart=0,trimEnd=15,totalDur=15,uploading=false,captionVal='',textEffect='none',myStickers=[],stickerImgUrl='',tfColor='#fff',galFilter='all',soundOn=false,zoom=1,panX=0,panY=0,hintTimer=null,toastTimer=null,prevFilter='none';
 let tfSize=36,tfOpacity=100,tfRotate=0,tfAlign='center',tfBold=false,tfItalic=false,tfBg=false;
@@ -158,10 +160,7 @@ function togglePreviewPlay(e){
   else { v.pause(); document.getElementById('pvPlay').style.display='grid'; }
 }
 function showMedia(a,b,s,k){if(!a||!b)return;if(k==='video'){b.src=s;b.style.display='block';a.style.display='none';}else{a.src=s;a.style.display='block';b.style.display='none';try{b.pause();}catch(e){}}}
-
-// ✅ CORRECT - renderMedia - Lazy + 30 mattum da
 function renderMedia(){let list=galleryPhotos.filter(p=>galFilter==='all'||p.kind===galFilter);let html='';if(type!=='story'){ html='<div class="galleryBtn" onclick="document.getElementById(\'fileMulti\').click()"><div><b>Gallery la irunthu Photo / Video Add Pannu</b><div style="font-size:11px;color:#aaa">Real Gallery mattum thaan</div></div></div>'; }html+=list.slice(0,30).map(p=>{let i=galleryPhotos.indexOf(p);return '<div class="tile '+(url===p.url?'sel':'')+'" onclick="selectGallery('+i+')">'+(p.kind==='video'?'<video src="'+p.url+'" muted playsinline preload="metadata"></video><span class="dur">0:15</span>':'<img src="'+p.url+'" loading="lazy">')+'<span class="tick">'+(url===p.url?'✓':'')+'</span></div>';}).join('');let gh=document.getElementById('mediaGridHome');if(gh)gh.innerHTML=html;}
-// ✅ CORRECT - selectGallery - Double render illa da
 function selectGallery(i){let p=galleryPhotos[i];if(!p)return;url=p.url;kind=p.kind;file=p.file;saveCurMode();fitVideoFullScreen();showMedia(document.getElementById('editImg'),document.getElementById('editVid'),url,kind);renderMedia();updatePreview();syncEditVideoUI(); if(type==='reels'||type==='story') setTimeout(()=>goEdit(),200);}
 function setGalTab(f,b){galFilter=f;document.querySelectorAll('.galTabs button').forEach(x=>x.classList.remove('sel'));if(b)b.classList.add('sel');renderMedia();}
 function goSelectNext(){if(!url){document.getElementById('fileMulti').click();return;}goEdit();}
@@ -242,7 +241,9 @@ async function votePoll(storyId, stickerId, ans){
   try{
     let supa=getSupa(); if(!supa) return;
     let {data:{session}}=await supa.auth.getSession(); if(!session){ location.href='./login.html'; return; }
-    let {error}=await supa.from('story_sticker_interactions').insert({story_id:storyId,sticker_id:stickerId,sticker_type:'poll',user_id:session.user.id,username:session.user.email.split('@')[0],answer:ans});
+    let meId = window.ME_ID || session.user.id;
+    let meName = (window.ME_RAW || localStorage.getItem('pixoro_username') || session.user.email.split('@')[0]);
+    let {error}=await supa.from('story_sticker_interactions').insert({story_id:storyId,sticker_id:stickerId,sticker_type:'poll',user_id:meId,username:meName,answer:ans});
     if(error) toast('Already Voted - '+ans); else toast('Vote Saved - '+ans);
   }catch(e){ toast('Vote Error'); }
 }
@@ -349,8 +350,6 @@ function splitClip(){cutAtCurrent();}
 function deleteClip(){if(clips.length>1){clips.splice(0,1);renderFilm();updateTrimUI();toast('Clip Deleted');}else{removeText();toast('Deleted');}}
 function updateTrimUI(){let a=document.getElementById('trimInfo');if(a)a.innerText='Trim: '+fmt(trimStart)+' - '+fmt(trimEnd);let b=document.getElementById('clipInfo');if(b)b.innerText=clips.length+' Clip • '+fmt(trimEnd-trimStart);}
 function isFakeFile(f){let n=(f.name||'').toLowerCase();return n.match(/ai|generated|fake|unsplash|sample|demo|download|midjourney|dalle/)?true:false;}
-
-// ✅ CORRECT - addClip - ObjectURL thaan da - DataURL Illa da!
 function addClip(f){if(!f)return;if(isFakeFile(f)){toast('Fake Photo');return;}let k=f.type.includes('video')?'video':'image';let objUrl=URL.createObjectURL(f);let c={url:objUrl,kind:k,file:f};galleryPhotos.push(c);clips.push({url:objUrl,kind:k,file:f});url=objUrl;kind=k;file=f;saveCurMode();showMedia(document.getElementById('editImg'),document.getElementById('editVid'),url,kind);renderMedia();renderFilm();updatePreview();syncEditVideoUI();if(type==='reels')setupVideo(); if(type==='reels'||type==='story'){ setTimeout(()=>{ let cur=document.querySelector('.page.on')?.id; if(cur==='pageHome') goEdit(); },350); }}
 document.getElementById('file')?.addEventListener('change',e=>{addClip(e.target.files[0]);e.target.value='';});
 document.getElementById('fileMulti')?.addEventListener('change',e=>{Array.from(e.target.files).slice(0,10).forEach(f=>addClip(f));e.target.value='';});
@@ -412,8 +411,18 @@ document.getElementById('fileReplace')?.addEventListener('change',e=>{let f=e.ta
   pv.addEventListener('touchcancel', function(){ mode=null; activeEl=null; hideGuide(); let dd=document.getElementById('dragDelete'); if(dd) dd.classList.remove('show'); }, {passive:true});
   pv.addEventListener('dblclick',()=>{ if(!url) return; fitVideoFullScreen(); });
 })();
-function getSupa(){return window.supa;}
-// ✅ CORRECT - Sticker - activeStickers la irunthu Edu da - stickerImgUrl mattum Paakka Koodathu da
+// ✅ v1211 - getSupa - Core Supa Dhaan da - window.supa Mattum Illa da
+function getSupa(){
+  if(typeof window.pixoroGetSupa==='function'){ try{ let s=window.pixoroGetSupa(); if(s&&s.auth) return s; }catch(e){} }
+  if(typeof window.getSupa==='function' && window.getSupa!==getSupa){ try{ let s=window.getSupa(); if(s&&s.auth) return s; }catch(e){} }
+  return window.supa || null;
+}
+function pixoroMeName(session){
+  return (window.ME_RAW || localStorage.getItem('pixoro_username') || session?.user?.email?.split('@')[0] || 'user');
+}
+function pixoroMeId(session){
+  return (window.ME_ID || localStorage.getItem('pixoro_active_id') || session?.user?.id || '');
+}
 async function drawStickerOnCanvas(ctx,W,H){
   let src = stickerImgUrl || activeStickers[0]?.image_url || '';
   if(!src) return;
@@ -430,7 +439,6 @@ async function drawStickerOnCanvas(ctx,W,H){
     });
   }catch(e){}
 }
-// ✅ CORRECT - Puthu Helper - Compress da - 0.82 da
 async function makeCompressedBlob(){
   return await new Promise(res=>{
     let img = new Image();
@@ -457,41 +465,47 @@ async function shareStory(mode){
   try{
     let supa=getSupa(); if(!supa) throw new Error('Supabase connect aagala');
     let {data:{session}}=await supa.auth.getSession(); if(!session){ location.href='./login.html'; return; }
-    let ME=session.user.email.split('@')[0];
+    let ME=pixoroMeName(session); let MEID=pixoroMeId(session);
     let blob=file;
     let stickersToSave=getStickersForSave();
     if(kind!=='video'){ blob = await makeCompressedBlob(); }
-    let ext=kind==='video'?'mp4':'jpg'; let fn='stories/'+session.user.id+'/'+Date.now()+'.'+ext;
+    let ext=kind==='video'?'mp4':'jpg'; let fn='stories/'+MEID+'/'+Date.now()+'.'+ext;
     let {error:upErr}=await supa.storage.from('stories').upload(fn,blob,{contentType:kind==='video'?'video/mp4':'image/jpeg'});
     if(upErr) throw new Error('Storage: '+upErr.message);
     let {data:ud}=supa.storage.from('stories').getPublicUrl(fn);
-    let {data:inserted, error} = await supa.from('stories').insert({ user_id:session.user.id, username:ME, media_url:ud.publicUrl, media_type:kind, caption:captionVal||document.getElementById('storyCap')?.value||'', song:song, stickers:stickersToSave, privacy: mode==='close' ? 'Close Friends' : 'Everyone', expires_at: new Date(Date.now()+24*60*60*1000).toISOString() }).select().single();
+    let {data:inserted, error} = await supa.from('stories').insert({ user_id:MEID, username:ME, media_url:ud.publicUrl, image_url:ud.publicUrl, media_type:kind, caption:captionVal||document.getElementById('storyCap')?.value||'', song:song, stickers:stickersToSave, privacy: mode==='close' ? 'Close Friends' : 'Everyone', expires_at: new Date(Date.now()+24*60*60*1000).toISOString() }).select().single();
     if(error) throw new Error(error.message);
-    toast('Story Uploaded - Sticker Save Aachu!'); uploading=false; setTimeout(()=>location.href='./index.html',1000);
+    try{ window._PIXORO_STORY_RING_CACHE={}; }catch(e){}
+    toast('Story Uploaded - Sticker Save Aachu!'); uploading=false; setTimeout(()=>location.href='./index.html?v=1211',1000);
   }catch(e){ uploading=false; toast('Story Error: '+e.message); }
 }
 async function saveToServer(isDraft){
   let supa=getSupa(); if(!supa) throw new Error('Supabase connect aagala');
   let {data:{session}}=await supa.auth.getSession(); if(!session){location.href='./login.html';return false;}
-  let ME=session.user.email.split('@')[0];
+  let ME=pixoroMeName(session); let MEID=pixoroMeId(session);
   let blob;
   let stickersToSave=getStickersForSave();
   if(kind==='video'){blob=file;}
   else{blob=await makeCompressedBlob();}
   let folder=type==='story'?'stories':type==='reels'?'reels':'posts';
   let ext=kind==='video'?'mp4':'jpg';
-  let fn=folder+'/'+session.user.id+'/'+Date.now()+(isDraft?'-draft':'')+'.'+ext;
+  let fn=folder+'/'+MEID+'/'+Date.now()+(isDraft?'-draft':'')+'.'+ext;
   let {error:upErr}=await supa.storage.from(folder).upload(fn,blob,{contentType:kind==='video'?'video/mp4':'image/jpeg'});
   if(upErr) throw new Error('Storage: '+upErr.message);
   let {data:ud}=supa.storage.from(folder).getPublicUrl(fn);
-  if(isDraft){let {error}=await supa.from('drafts').insert({user_id:session.user.id,media_url:ud.publicUrl,media_type:type,caption:captionVal||'',crop_zoom:zoom,crop_x:panX,crop_y:panY});if(error)throw new Error(error.message);return true;}
-  if(type==='story'){let {error}=await supa.from('stories').insert({user_id:session.user.id,username:ME,media_url:ud.publicUrl,media_type:kind,caption:captionVal||'',song:song,stickers:stickersToSave});if(error)throw new Error(error.message);return true;}
-  let {error}=await supa.from('posts').insert({user_id:session.user.id,username:ME,media_url:ud.publicUrl,image_url:kind==='image'?ud.publicUrl:null,video_url:kind==='video'?ud.publicUrl:null,media_type:type,caption:captionVal||'Just Pixoro',location:loc||'',tagged_users:tag||'',song:song,privacy:aud,crop_zoom:zoom,crop_x:panX,crop_y:panY,is_draft:false});
+  if(isDraft){let {error}=await supa.from('drafts').insert({user_id:MEID,media_url:ud.publicUrl,media_type:type,caption:captionVal||'',crop_zoom:zoom,crop_x:panX,crop_y:panY});if(error)throw new Error(error.message);return true;}
+  if(type==='story'){let {error}=await supa.from('stories').insert({user_id:MEID,username:ME,media_url:ud.publicUrl,image_url:ud.publicUrl,media_type:kind,caption:captionVal||'',song:song,stickers:stickersToSave,expires_at:new Date(Date.now()+24*60*60*1000).toISOString()});if(error)throw new Error(error.message);return true;}
+  let {error}=await supa.from('posts').insert({user_id:MEID,username:ME,media_url:ud.publicUrl,image_url:kind==='image'?ud.publicUrl:null,video_url:kind==='video'?ud.publicUrl:null,media_type:type,caption:captionVal||'Just Pixoro',location:loc||'',tagged_users:tag||'',song:song,privacy:aud,crop_zoom:zoom,crop_x:panX,crop_y:panY,is_draft:false});
   if(error)throw new Error(error.message);return true;
 }
-async function startLive(){let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return;}let {error}=await supa.from('live_sessions').insert({user_id:session.user.id,username:session.user.email.split('@')[0],title:'Live',privacy:'Everyone',status:'live'});if(error)toast('Live Start Aagala');else toast('Live Started');}
-async function sharePost(){if(uploading)return;uploading=true;if(!file||!url){toast('Photo Add Pannu');uploading=false;return;}let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');let st=document.getElementById('status');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');setTimeout(()=>location.href='./index.html',1200);}catch(e){let st=document.getElementById('status');if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
+async function startLive(){let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return;}let {error}=await supa.from('live_sessions').insert({user_id:pixoroMeId(session),username:pixoroMeName(session),title:'Live',privacy:'Everyone',status:'live'});if(error)toast('Live Start Aagala');else toast('Live Started');}
+async function sharePost(){if(uploading)return;uploading=true;if(!file||!url){toast('Photo Add Pannu');uploading=false;return;}let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');let st=document.getElementById('status');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');setTimeout(()=>location.href='./index.html?v=1211',1200);}catch(e){let st=document.getElementById('status');if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
 async function saveDraftAndBack(){try{await saveToServer(true);toast('Draft Saved');}catch(e){toast('Draft Error: '+e.message);}showPage('pageHome');}
-(async()=>{let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session)location.href='./login.html';})();
-_pushHist();
-showPage('pageHome');renderMedia();renderQuickBar();setMode('post');updatePreview();
+// ✅ v1211 - Init - Oru Vatti Mattum da - Double setMode Illa da
+(function(){
+  if(window._PIXORO_CREATE_INIT) return; window._PIXORO_CREATE_INIT=true;
+  (async()=>{let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session)location.href='./login.html';})();
+  _pushHist();
+  showPage('pageHome');renderMedia();renderQuickBar();setMode('post');updatePreview();
+})();
+console.log('PIXORO CREATE v1211 LOADED ❤️');
