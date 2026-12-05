@@ -14,9 +14,7 @@
 <script>
 (function(){
   try{
-    // ✅ v1209 - pixoro_my_id Mattum Delete da - Avatar / Bio ah Delete Panna Koodadhu da
     localStorage.removeItem('pixoro_my_id');
-    // ✅ v1209 - Active ID + Username + Gmail - Top la Sync da
     var _a = localStorage.getItem('pixoro_active_id')||'';
     if(_a) window.ME_ID=_a;
     var _u = localStorage.getItem('pixoro_username')||'';
@@ -29,12 +27,12 @@
 })();
 </script>
 </head><body>
-<!-- ✅ v1209 - topUsername Blank da - JS la Real Username Varum da - 'giri_office' Illa da -->
 <div class="top"><b class="topName" id="topUsername"></b><div class="topRight">
 <span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
 <span class="topIcon" onclick="openSettings()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div></div>
 <div style="padding:15px">
-<div style="display:flex;gap:10px;align-items:center"><div class="pfpBig profile-pfp-wrap" onclick="openEditSheet()"><div class="pfpBigInner pfp-gap"><img id="pfpImg" style="display:none" onerror="pfpErr(this,'')"><div class="avaLetterHome pfpLetter" id="pfpLetter">P</div></div></div>
+<!-- ✅ CORRECT: Profile PFP - 3 Step da - id + story-ring-none da -->
+<div style="display:flex;gap:10px;align-items:center"><div id="profilePfpWrap" class="pfpBig profile-pfp-wrap story-ring-none" onclick="openEditSheet()"><div class="pfpBigInner pfp-gap"><img id="pfpImg" style="display:none" onerror="pfpErr(this,'')"><div class="avaLetterHome pfpLetter" id="pfpLetter">P</div></div></div>
 <div class="stats" style="flex:1;display:flex;gap:0;justify-content:space-between;width:100%">
 <div onclick="pixoroOpenFollowList('posts')" style="flex:1;text-align:center"><b id="postCount" style="font-size:15px;font-weight:900">0</b><span style="font-size:11px;font-weight:600">Posts</span></div>
 <div onclick="pixoroOpenFollowList('followers')" style="flex:1;text-align:center"><b id="followerCount" style="font-size:15px;font-weight:900">0</b><span style="font-size:11px;font-weight:600">Followers</span></div>
@@ -61,7 +59,6 @@
 <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px"><span onclick="document.getElementById('setSheet').style.display='none'" style="font-size:20px;cursor:pointer">←</span><b style="font-size:17px">Settings</b><b style="font-size:12px;letter-spacing:2px;color:#fff">PIXORO</b></div>
 <div style="background:#131313;border:1px solid #262626;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;margin:10px 0">
 <img id="setPfpImg" src="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:none"><span id="setPfpLetter" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:#111;color:#fff;border:1px solid #333">P</span>
-<!-- ✅ v1209 - setNameStyle Blank da - JS la Real Username Varum da -->
 <div style="flex:1;min-width:0"><div id="setNameStyle" style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div style="font-size:11px;color:#888"><span id="setDisplayName"></span> • <span id="setBioStyle"></span></div></div>
 <span onclick="openEditSheet();document.getElementById('setSheet').style.display='none'" style="background:transparent;color:#fff;border:1px solid #444;font-size:11px;font-weight:800;padding:6px 12px;border-radius:20px;cursor:pointer">Edit</span></div>
 <input oninput="filterSettings(this.value)" placeholder="Search settings" style="width:100%;padding:10px;border-radius:12px;border:0;background:#1a1a1a;color:#fff;margin-bottom:6px;font-size:13px">
@@ -141,7 +138,6 @@
 <a href="./profile.html" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<!-- ✅ v1209 - Ella Script um v1209 da -->
 <script src="js/supabase.js?v=1209"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
 <script src="js/pixoro-core.js?v=1209"></script>
@@ -165,12 +161,39 @@ window.openSettings=function(){try{var s=document.getElementById('setSheet');if(
 })();
 </script>
 <script>
+// ✅ Profile PFP - Story Ring 3 Step - Idha Mattum da
+async function pixoroApplyProfileRing(){
+  var el = document.getElementById('profilePfpWrap');
+  if(!el) return;
+  try{
+    var params = new URLSearchParams(location.search);
+    var user = params.get('user');
+    var cls = 'story-ring-none';
+    if(!user){
+      cls = await pixoroGetMyStoryRing();
+    } else {
+      var clean = String(user||'').trim().replace(/^@+/,'').toLowerCase();
+      if(!clean || clean === String(window.ME_RAW||'').toLowerCase()){
+        cls = await pixoroGetMyStoryRing();
+      } else if(typeof pixoroResolveName === 'function'){
+        var r = await pixoroResolveName(clean);
+        if(r && r.id) cls = await pixoroGetStoryRing(r.id);
+      }
+    }
+    el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen');
+    el.classList.add(cls);
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', pixoroApplyProfileRing);
+if(document.readyState !== 'loading') pixoroApplyProfileRing();
+setTimeout(pixoroApplyProfileRing, 1500);
+</script>
+<script>
 (function(){
   function fixReelIcons(){document.querySelectorAll('.gridReelIcon').forEach(function(el){if(el.querySelector('rect'))return;el.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';});}
   setInterval(fixReelIcons,800);
   setInterval(function(){
     var t=document.getElementById('topUsername'); if(!t) return;
-    // ✅ v1209 - VIEW_PROFILE oda Username Dhaan da - Hardcode 'giri_office' / 'kirik_giri' Illa da
     var viewName = (window.VIEW_PROFILE && window.VIEW_PROFILE.username) || window.ME_RAW || localStorage.getItem('pixoro_username') || '';
     viewName = String(viewName||'').trim().replace(/^@+/,'').toLowerCase();
     if(!viewName) return;
@@ -181,7 +204,6 @@ window.openSettings=function(){try{var s=document.getElementById('setSheet');if(
     } else {
       var n=document.getElementById('pixoroTopName'); if(n && n.innerText!==viewName) n.innerText=viewName;
     }
-    // ✅ v1209 - pfpLetter / setPfpLetter - View Profile oda First Letter da - 'G' Illa da
     var L = viewName.charAt(0).toUpperCase()||'P';
     var pl=document.getElementById('pfpLetter'); if(pl && !document.getElementById('pfpImg')?.src) pl.innerText=L;
     var sl=document.getElementById('setPfpLetter'); if(sl) sl.innerText=L;
