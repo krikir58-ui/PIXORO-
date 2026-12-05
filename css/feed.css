@@ -1,15 +1,16 @@
-/* ===== PIXORO FEED.CSS - v1203 - CLEAN da ===== */
-/* ✅ v1203 - Top + Bottom Nav - Base.css la Mattum da - Inga Kill Mattum da */
-/* ✅ v1203 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1203 - Story 56px da - Chinna da - Colour Kulla Keppu Perusa da */
-/* ✅ v1203 - Story Photo Kerrasa Illa da - Full ah Varum da */
-/* ✅ v1203 - Colour - 1 File da - Base.css la Mattum da - Inga var() Dhaan da */
+/* ===== PIXORO FEED.CSS - v1205 - CLEAN da ===== */
+/* ✅ v1205 - Top + Bottom Nav - Base.css la Mattum da - Inga Kill Mattum da */
+/* ✅ v1205 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1205 - Story 68px da - Perusa da - Ulla Keppu Chinna da - Photo Perusa da */
+/* ✅ v1205 - Post PFP 36px da - Keppu Konjam Mattum da */
+/* ✅ v1205 - Ella Page kum Orey Size Illa da - Home ku - Idhu Mattum da */
+/* ✅ v1205 - Colour - 1 File da - Base.css la Mattum da - Inga var() Dhaan da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:#000;scroll-behavior:auto}
 body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 
-/* ✅ v1203 - Top Container - Base la Irukku da - Inga TopPlus + Bell Mattum da */
+/* ✅ v1205 - Top Container - Base la Irukku da - Inga TopPlus + Bell Mattum da */
 .topPlus{width:auto!important;height:auto!important;background:transparent!important;background-color:transparent!important;color:#fff!important;border:none!important;border-radius:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:28px!important;font-weight:300!important;line-height:1!important;cursor:pointer!important;flex-shrink:0!important;padding:0 6px!important;text-decoration:none!important}
 .topPlus::after,.topPlus::before{display:none!important;content:none!important}
 .topPlus:active{transform:scale(0.92)!important}
@@ -35,31 +36,31 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .postActionsBar .like-btn svg, .postActionsBar [data-like-btn] svg{width:28px!important;height:28px!important}
 .postActionsBar .rCount, .postActionsBar .cmtCount{font-size:14px!important}
 .post-media, .postMedia, .pixoro-media{position:relative!important;overflow:hidden!important;border-radius:0!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;user-select:none!important;width:100%!important;display:block!important;background:#111!important}
-/* ✅ v1203 - Post PFP - 1.Veliya Colour 2.Ulla Keppu 3.Adhukulla Photo da */
-.pfpRing{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;padding:3px!important;cursor:pointer;flex-shrink:0;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
-.pfpInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:2px!important;overflow:hidden;position:relative!important;border:0!important;box-shadow:none!important;outline:none!important;display:block!important;box-sizing:border-box!important}
-.pfpInner img, .post .pfpInner img, .post .pfpInner img.feedPfpImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;z-index:2!important;border:2px solid #000!important;display:block!important;background:#000!important;box-sizing:border-box!important}
-.feedPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;font-size:16px!important;position:absolute!important;inset:0!important;z-index:1!important;border:2px solid #000!important;box-sizing:border-box!important}
-.postTop .pfpRing{width:36px!important;height:36px!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;padding:3px!important;border:0!important;box-shadow:none!important}
-.postTop .pfpInner{width:100%!important;height:100%!important;background:#000!important;padding:2px!important;position:relative!important;overflow:hidden!important;border:0!important;box-shadow:none!important}
-.postTop .pfpInner img{background:#000!important;object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;z-index:2!important;border:2px solid #000!important;box-sizing:border-box!important}
-/* ✅ v1203 - Story 56px da - Chinna da - Left Keppu Illa da */
-#storyBar, .storyBar{display:flex!important;gap:12px!important;padding:10px 0 10px 0!important;margin:0!important;overflow-x:auto!important;overflow-y:visible!important;background:#000!important;border-bottom:1px solid #111!important;min-height:80px!important;scrollbar-width:none!important;justify-content:flex-start!important;width:100%!important}
+/* ✅ v1205 - Post PFP - ID Name Circle da - 36px - Keppu Konjam Mattum da */
+.pfpRing{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;padding:2px!important;cursor:pointer;flex-shrink:0;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.pfpInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:1px!important;overflow:hidden;position:relative!important;border:0!important;box-shadow:none!important;outline:none!important;display:block!important;box-sizing:border-box!important}
+.pfpInner img, .post .pfpInner img, .post .pfpInner img.feedPfpImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;z-index:2!important;border:1px solid #000!important;display:block!important;background:#000!important;box-sizing:border-box!important}
+.feedPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;font-size:16px!important;position:absolute!important;inset:0!important;z-index:1!important;border:1px solid #000!important;box-sizing:border-box!important}
+.postTop .pfpRing{width:36px!important;height:36px!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;padding:2px!important;border:0!important;box-shadow:none!important}
+.postTop .pfpInner{width:100%!important;height:100%!important;background:#000!important;padding:1px!important;position:relative!important;overflow:hidden!important;border:0!important;box-shadow:none!important}
+.postTop .pfpInner img{background:#000!important;object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;z-index:2!important;border:1px solid #000!important;box-sizing:border-box!important}
+/* ✅ v1205 - Story 68px da - Perusa da - Left Keppu Illa da */
+#storyBar, .storyBar{display:flex!important;gap:12px!important;padding:10px 0 10px 0!important;margin:0!important;overflow-x:auto!important;overflow-y:visible!important;background:#000!important;border-bottom:1px solid #111!important;min-height:92px!important;scrollbar-width:none!important;justify-content:flex-start!important;width:100%!important}
 #storyBar::-webkit-scrollbar, .storyBar::-webkit-scrollbar{display:none!important}
 #storyBox{padding:0!important;margin:0!important;display:flex!important;gap:12px!important;justify-content:flex-start!important;width:100%!important;border:0!important;box-shadow:none!important;overflow-x:auto!important;overflow-y:visible!important}
 #storyRow{display:flex!important;gap:12px!important;padding:0!important;margin:0!important;justify-content:flex-start!important;width:auto!important;border:0!important;box-shadow:none!important;overflow-y:visible!important}
 #storyBox::-webkit-scrollbar, #storyRow::-webkit-scrollbar{display:none!important}
-.sItem{text-align:center;min-width:56px!important;max-width:56px!important;flex:0 0 56px!important;cursor:pointer;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;pointer-events:auto!important;overflow:visible!important}
+.sItem{text-align:center;min-width:72px!important;max-width:72px!important;flex:0 0 72px!important;cursor:pointer;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;pointer-events:auto!important;overflow:visible!important}
 .sItem:first-child{margin-left:0!important;padding-left:0!important}
-.sRing{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%;padding:3px!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;box-sizing:border-box!important}
+.sRing{width:68px!important;height:68px!important;min-width:68px!important;border-radius:50%;padding:2px!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;box-sizing:border-box!important}
 .sRing.seen{background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important}
-.sRingInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:3px!important;overflow:hidden;border:0!important;position:relative!important;display:block!important;box-sizing:border-box!important}
-.sRingInner img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:relative!important;top:0!important;left:0!important;border:2px solid #000!important;background:#000!important;box-sizing:border-box!important;display:block!important}
+.sRingInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:1px!important;overflow:hidden;border:0!important;position:relative!important;display:block!important;box-sizing:border-box!important}
+.sRingInner img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:relative!important;top:0!important;left:0!important;border:1px solid #000!important;background:#000!important;box-sizing:border-box!important;display:block!important}
 .sRingInner .sLetter2{position:absolute!important;inset:0!important}
-.sAddWrap{position:relative;width:56px!important;height:56px!important;min-width:56px!important;overflow:visible!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;padding:3px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
-.sAddImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover!important;object-position:center!important;background:#000!important;border:2px solid #000!important;position:relative!important;top:0!important;left:0!important;z-index:2;display:block;box-sizing:border-box!important}
-.sAddPlus{position:absolute;bottom:0;right:0;width:18px!important;height:18px!important;background:#0095f6!important;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:900;line-height:1;z-index:10}
-.sName{font-size:11px!important;margin-top:6px!important;color:#fff;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
+.sAddWrap{position:relative;width:68px!important;height:68px!important;min-width:68px!important;overflow:visible!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;padding:2px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.sAddImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover!important;object-position:center!important;background:#000!important;border:1px solid #000!important;position:relative!important;top:0!important;left:0!important;z-index:2;display:block;box-sizing:border-box!important}
+.sAddPlus{position:absolute;bottom:0;right:0;width:20px!important;height:20px!important;background:#0095f6!important;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:900;line-height:1;z-index:10}
+.sName{font-size:11px!important;margin-top:6px!important;color:#fff;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
 .sName::after,.sName::before{display:none!important;content:none!important}
 .postMenuSheet{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;display:none;align-items:flex-end;justify-content:center}
 .postMenuSheet.show{display:flex}
@@ -69,7 +70,7 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF));color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;display:none;white-space:nowrap}
 .trendBar, #trendBar{ display:none!important; }
 .trendChip{background:#111;border:1px solid #FF2DCC66;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
-/* ✅ v1203 - Feed Tab - PINK LINE ILLA da - White Mattum da */
+/* ✅ v1205 - Feed Tab - PINK LINE ILLA da - White Mattum da */
 .feedTabs{display:flex;border-bottom:1px solid #111;box-shadow:none!important}
 .feedTab{flex:1;text-align:center;padding:12px;font-size:13px;color:#888;cursor:pointer;font-weight:700;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
 .feedTab.active{color:#fff;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
@@ -90,9 +91,9 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .goldTick,.gold-tick,.verifiedTick,.verified-tick,.verified-badge,.verifiedBadge,.tickGold,.tick,.badgeGold,[class="goldTick"],[class="verified"],[class*="Tick"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important;font-size:0!important}
 .sAddImg,.sRingInner img{background:#000!important}
 .sRingInner{background:#000!important}
-.avaLetterHome{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:18px!important;color:#fff!important;position:absolute!important;inset:0!important;z-index:1!important;border:2px solid #000!important;box-sizing:border-box!important}
-.sLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:18px!important;color:#fff!important;position:relative!important;top:0!important;left:0!important;border:2px solid #000!important;box-sizing:border-box!important}
-.sLetter2{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:18px!important;color:#fff!important;border:2px solid #000!important;box-sizing:border-box!important}
+.avaLetterHome{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:18px!important;color:#fff!important;position:absolute!important;inset:0!important;z-index:1!important;border:1px solid #000!important;box-sizing:border-box!important}
+.sLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:20px!important;color:#fff!important;position:relative!important;top:0!important;left:0!important;border:1px solid #000!important;box-sizing:border-box!important}
+.sLetter2{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:20px!important;color:#fff!important;border:1px solid #000!important;box-sizing:border-box!important}
 .sLetter[style*="display: none"],.avaLetterHome[style*="display: none"],.sLetter2[style*="display: none"]{display:none!important}
 .pfpInner img{z-index:2!important}
 .pfpInner img[src=""],.pfpInner img:not([src]){display:none!important}
@@ -105,20 +106,20 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .pfpInner .avaLetterHome{ width:100% !important; height:100% !important; font-size:16px !important; }
 #feedError{display:none!important}
 #feedError.show{display:block!important;color:#fff;text-align:center;padding:20px}
-/* ✅ v1203 - Kadasiya Irukkanum da - 56px Dhaan da - 64px Illa da */
-.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .storiesRow .pfpRing, .story-item .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:56px!important; height:56px!important; min-width:56px!important; padding:3px!important; }
-.story-ring .pfpInner, .storyCircle .pfpInner, .story-item .pfpInner{ width:100%!important; height:100%!important; padding:3px!important; }
-.story-item, .storyItem, .story{ width:56px!important; min-width:56px!important; }
+/* ✅ v1205 - Kadasiya Irukkanum da - Story 68px / PFP 36px - Thanithaniya da */
+.story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .storiesRow .pfpRing, .story-item .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:68px!important; height:68px!important; min-width:68px!important; padding:2px!important; }
+.story-ring .pfpInner, .storyCircle .pfpInner, .story-item .pfpInner{ width:100%!important; height:100%!important; padding:1px!important; }
+.story-item, .storyItem, .story{ width:72px!important; min-width:72px!important; }
 /* ✅ Heart Box Remove da */
 .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{ display:none!important; visibility:hidden!important; opacity:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
 .centerCtrl *{ display:none!important; }
 video{ -webkit-touch-callout:none!important; }
-/* ✅ v1203 - PINK LINE FULL KILL - Kadasiya Irukkanum da */
+/* ✅ v1205 - PINK LINE FULL KILL - Kadasiya Irukkanum da */
 .top *, .logo, .logo *, .brand, .brand *, .pixoroLogo, .pixoroLogo *{text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
 .top::after,.top::before{display:none!important;content:none!important}
 a, u, .sName, .storyName, .myStoryLabel{text-decoration:none!important;border-bottom:none!important}
 .feedTabs::after,.feedTabs::before{display:none!important;content:none!important}
-/* ✅ v1203 - Bottom Nav Pink Kill - Feed la Kooda da - Kadasiya Irukkanum da */
+/* ✅ v1205 - Bottom Nav Pink Kill - Feed la Kooda da - Kadasiya Irukkanum da */
 .bottom-nav{border-top:1px solid #222!important;background:#000!important}
 .bottom-nav a{color:#999!important;border:none!important;border-bottom:none!important;box-shadow:none!important}
 .bottom-nav a svg{stroke:#999!important;fill:none!important}
@@ -126,14 +127,21 @@ a, u, .sName, .storyName, .myStoryLabel{text-decoration:none!important;border-bo
 .bottom-nav a.active svg{stroke:#fff!important;fill:none!important}
 .bottom-nav a.active svg path{fill:#fff!important}
 .bottom-nav a.active::after,.bottom-nav a.active::before{display:none!important;content:none!important}
-/* ✅ v1203 - Veliya Colour - Ulla Keppu Perusa - Adhukulla Photo - Final da - Kadasiya Irukkanum da */
-.sRing, .sAddWrap, .pfpRing, .pixoro-ring{
+/* ✅ v1205 - Final da - Kadasiya Irukkanum da - Story Thaniya / PFP Thaniya da */
+.sRing, .sAddWrap{
   background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;
-  padding:3px!important;border-radius:50%!important;box-sizing:border-box!important;
+  padding:2px!important;border-radius:50%!important;box-sizing:border-box!important;
 }
-.sRing .sRingInner, .pfpRing .pfpInner{
-  background:#000!important;padding:3px!important;border-radius:50%!important;overflow:hidden!important;box-sizing:border-box!important;
+.pfpRing, .pixoro-ring{
+  background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;
+  padding:2px!important;border-radius:50%!important;box-sizing:border-box!important;
+}
+.sRing .sRingInner{
+  background:#000!important;padding:1px!important;border-radius:50%!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+.pfpRing .pfpInner{
+  background:#000!important;padding:1px!important;border-radius:50%!important;overflow:hidden!important;box-sizing:border-box!important;
 }
 .sRing img, .pfpRing img, .sAddWrap img{
-  border:2px solid #000!important;border-radius:50%!important;box-sizing:border-box!important;object-position:center!important;
+  border:1px solid #000!important;border-radius:50%!important;box-sizing:border-box!important;object-position:center!important;
 }
