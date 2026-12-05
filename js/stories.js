@@ -1,4 +1,9 @@
-// ===== PIXORO STORY - v1004 - PINK CIRCLE + G FULL FIX DA =====
+// ===== PIXORO STORY - v1209 - STORY RING 3 STEP - LOCKED da =====
+// ✅ Core = Logic da - Base = Colour da - Feed = Size da - Story.js = Render Mattum da
+// ✅ Inline Colour ILLA da - linear-gradient Pink ELLAAM Kill da
+// ✅ STEP 1 - Story Illa = story-ring-none - Grey Thin da
+// ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen - Colour da
+// ✅ STEP 3 - Story Paathutta = story-ring-seen - Grey Block da
 async function loadStories(){
   let bar = document.getElementById('storyRow') || document.getElementById('storyBox') || document.getElementById('storyBar');
   if(!bar) return;
@@ -39,11 +44,11 @@ async function loadStories(){
     return true;
   }
 
-  // ✅ FIX DA - First Placeholder kum Absolute + overflow:hidden da - Ithu thaan Pink Circle ku Kaaranam da
+  // ✅ CORRECT: First Placeholder - Colour Illa da - story-ring-none Dhaan da - Grey Thin da
   bar.innerHTML = `<div class="sItem" onclick="location.href='./story-upload.html'">
-    <div class="sAddWrap" style="position:relative;width:74px;height:74px;overflow:hidden">
+    <div id="myStoryRing" class="sAddWrap story-ring-none" style="position:relative;width:74px;height:74px;overflow:hidden">
       <img id="myStoryImg" class="sAddImg" src="" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:none">
-      <div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:none;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);place-items:center;font-weight:900;font-size:22px;color:#fff">G</div>
+      <div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:none;width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">G</div>
       <div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#0095f6;border:2px solid #000;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;z-index:10">+</div>
     </div>
     <div class="sName">My Story</div></div>`;
@@ -81,29 +86,33 @@ async function loadStories(){
   }catch(e){}
 
   let myFirst = String(myName || 'G').replace('@','').charAt(0).toUpperCase();
-  // ✅ FIX DA - My Story Photo + Letter Rendum Same Edathula da - Onnu Mela Onnu da
   let myImg = `<img id="myStoryImg" class="sAddImg" src="${myAvatar}" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:${isRealPhoto(myAvatar) ? 'block' : 'none'}" onerror="this.style.display='none';let l=document.getElementById('myStoryLetter');if(l)l.style.display='grid'">`;
-  let myLetterHtml = `<div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:${isRealPhoto(myAvatar) ? 'none' : 'grid'};width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);place-items:center;font-weight:900;font-size:22px;color:#fff">${myFirst}</div>`;
+  let myLetterHtml = `<div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:${isRealPhoto(myAvatar) ? 'none' : 'grid'};width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">${myFirst}</div>`;
   let myHasStory = !!byUser[String(window.ME_ID)];
   let myLink = myHasStory ? `./story.html?user=${window.ME_ID}` : './story-upload.html';
+  // ✅ CORRECT: My Story Ring - Core la Irundhu Varum da - Inline Colour Illa da
+  let myRingCls = 'story-ring-none';
+  try{ if(typeof pixoroGetMyStoryRing === 'function') myRingCls = await pixoroGetMyStoryRing(); }catch(e){}
   let html = `<div class="sItem" onclick="location.href='${myLink}'">
-    <div class="sAddWrap" style="position:relative;width:74px;height:74px;overflow:hidden">${myImg}${myLetterHtml}<div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#0095f6;border:2px solid #000;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;z-index:10">+</div></div>
+    <div id="myStoryRing" class="sAddWrap ${myRingCls}" style="position:relative;width:74px;height:74px;overflow:hidden">${myImg}${myLetterHtml}<div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#0095f6;border:2px solid #000;border-radius:50%;display:${myRingCls === 'story-ring-none' ? 'grid' : 'none'};place-items:center;font-weight:900;color:#fff;z-index:10">+</div></div>
     <div class="sName">My Story</div></div>`;
 
-  Object.keys(byUser).forEach(k=>{
-    if(k === String(window.ME_ID)) return;
+  for(let k of Object.keys(byUser)){
+    if(k === String(window.ME_ID)) continue;
     let arr = byUser[k]; let first = arr[0];
     let uname = String(first.username || profMap[k]?.username || 'user').replace('@','').toLowerCase();
     let prof = profMap[k] || {};
     let avatar = String(prof.avatar_url || '').trim();
     let letter = uname.charAt(0).toUpperCase();
-    // ✅ FIX DA - Mathavanga Story kum Same Fix da - Photo + Letter Overlap Aagum da
     let imgHtml = isRealPhoto(avatar) ? `<img src="${avatar}" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove();this.parentElement.querySelector('.sLetter2').style.display='grid'">` : '';
-    let letterHtml = `<div class="sLetter2" style="position:absolute;top:0;left:0;display:${isRealPhoto(avatar) ? 'none' : 'grid'};width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);place-items:center;font-weight:900;font-size:22px;color:#fff">${letter}</div>`;
+    let letterHtml = `<div class="sLetter2" style="position:absolute;top:0;left:0;display:${isRealPhoto(avatar) ? 'none' : 'grid'};width:100%;height:100%;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">${letter}</div>`;
+    // ✅ CORRECT: Vera Story Ring - Core la Irundhu Varum da - Paathutta Grey da
+    let ringCls = 'story-ring-unseen';
+    try{ if(typeof pixoroGetStoryRing === 'function') ringCls = await pixoroGetStoryRing(first.user_id); }catch(e){}
     html += `<div class="sItem" onclick="location.href='./story.html?user=${first.user_id}'">
-      <div class="sRing" style="width:74px;height:74px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00)"><div class="sRingInner" style="position:relative;width:100%;height:100%;border-radius:50%;background:#000;padding:2px;overflow:hidden">${imgHtml}${letterHtml}</div></div>
+      <div class="sRing ${ringCls}" data-story-user-id="${first.user_id}" style="width:74px;height:74px;border-radius:50%"><div class="sRingInner" style="position:relative;width:100%;height:100%;border-radius:50%;background:#000;padding:2px;overflow:hidden">${imgHtml}${letterHtml}</div></div>
       <div class="sName">${uname}</div></div>`;
-  });
+  }
 
   bar.innerHTML = html;
   bar.style.display = 'flex';
