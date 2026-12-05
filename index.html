@@ -6,17 +6,17 @@
 <title>Pixoro - Final Mass Killa</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="https://www.gstatic.com">
-<!-- ✅ v1204 - PIXORO STYLE da - Base Kadasiya Dhaan da - Base Dhaan Boss da -->
+<!-- ✅ v1209 - PIXORO STYLE da - Base Kadasiya Dhaan da - Base Dhaan Boss da -->
 <!-- 1. VARIABLES - Size + Colour Ellam Inga Dhaan da -->
-<link rel="stylesheet" href="css/variables.css?v=1204">
+<link rel="stylesheet" href="css/variables.css?v=1209">
 <!-- 2. FEED - Home ku Mattum da - Mudhala da -->
-<link rel="stylesheet" href="css/feed.css?v=1204">
+<link rel="stylesheet" href="css/feed.css?v=1209">
 <!-- 3. COMMENTS + LIKE - Modal ku Mattum Theva da -->
-<link rel="stylesheet" href="css/comments.css?v=1204">
-<link rel="stylesheet" href="css/like.css?v=1204">
+<link rel="stylesheet" href="css/comments.css?v=1209">
+<link rel="stylesheet" href="css/like.css?v=1209">
 <!-- 4. BASE - Kadasiya da - Ella Page kum Podhu da - Idhu Dhaan Win Pannum da -->
 <!-- ✅ Base Kadasiya Vandha - Base.css la Maathina - Ella Page um Marum da -->
-<link rel="stylesheet" href="css/base.css?v=1204">
+<link rel="stylesheet" href="css/base.css?v=1209">
 </head>
 <body>
 <div class="top"><b>Pixoro</b><div class="topRight"><a class="topPlus" href="./create.html">+</a><a class="bellWhite" href="./notification.html"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></a></div></div>
@@ -24,8 +24,13 @@
 <div id="singleBanner" class="singleBanner" style="display:none">Single Post View - <a href="./index.html">Back to Feed</a></div>
 
 <div class="storyBar" id="storyBar"><div id="storyBox"><div id="storyRow" class="story-row">
+  <!-- ✅ CORRECT: My Story - 3 Step da - Instagram Mari da -->
+  <!-- ✅ STEP 1 - Story Illa na - story-ring-none - Grey Thin da -->
+  <!-- ✅ STEP 2 - Story Potta - story-ring-unseen - Colour da -->
+  <!-- ✅ STEP 3 - Story Paathutta - story-ring-seen - Grey Block da -->
+  <!-- ❌ pixoro-ring Poda Koodaadhu da - Adhu Eppovum Colour Kudukum da -->
   <a class="sItem" href="./story-upload.html">
-    <span class="sAddWrap pixoro-ring">
+    <span id="myStoryRing" class="sAddWrap story-ring-none">
       <span class="pfp-gap">
         <img id="myStoryImg" class="sAddImg myPfp" src="" alt="">
         <span class="sLetter" id="myStoryLetter"></span>
@@ -50,9 +55,9 @@
 
 <div class="bottom-nav">
 <a class="active" href="./index.html"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1204"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1204"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1204"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
+<a href="./search.html?v=1209"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1209"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1209"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
 <a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src="" alt=""><span>Profile</span></a>
 </div>
 
@@ -65,7 +70,8 @@
     <video id="storyViewerVid" playsinline loop></video>
     <div id="storyStickerLayer"></div>
     <div id="storyViewerTop">
-      <div class="pixoro-ring"><div class="pfp-gap"><img id="storyViewerPfp" src="" alt=""></div></div>
+      <!-- ✅ CORRECT: Viewer PFP ku - pixoro-ring Illa da - story-ring Dhaan da - JS la Maathum da -->
+      <div id="storyViewerRing" class="story-ring-unseen"><div class="pfp-gap"><img id="storyViewerPfp" src="" alt=""></div></div>
       <div><b id="storyViewerName"></b><div id="storyViewerTime">Now</div></div>
       <div id="storyViewerClose">×</div>
     </div>
@@ -74,16 +80,32 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1204"></script>
-<script src="js/pixoro-core.js?v=1204"></script>
-<script src="js/avatar.js?v=1204"></script>
-<script src="js/follow.js?v=1204"></script>
-<script src="js/comments.js?v=1204"></script>
-<script src="js/share.js?v=1204"></script>
-<script src="js/save.js?v=1204"></script>
-<script src="js/story.js?v=1204"></script>
-<script src="js/like.js?v=1204"></script>
-<script src="js/feed.js?v=1204"></script>
-<script src="js/index-page.js?v=1204"></script>
+<script src="js/supabase.js?v=1209"></script>
+<script src="js/pixoro-core.js?v=1209"></script>
+<script src="js/avatar.js?v=1209"></script>
+<script src="js/follow.js?v=1209"></script>
+<script src="js/comments.js?v=1209"></script>
+<script src="js/share.js?v=1209"></script>
+<script src="js/save.js?v=1209"></script>
+<script src="js/story.js?v=1209"></script>
+<script src="js/like.js?v=1209"></script>
+<script src="js/feed.js?v=1209"></script>
+<script src="js/index-page.js?v=1209"></script>
+<script>
+// ✅ My Story - 3 Step - Feed Load Aana Udane - Idha Mattum da
+async function pixoroApplyMyStory(){
+  var el = document.getElementById('myStoryRing');
+  if(!el) return;
+  try{
+    var cls = await pixoroGetMyStoryRing();
+    el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen');
+    el.classList.add(cls);
+    var plus = el.querySelector('.sAddPlus');
+    if(plus) plus.style.display = (cls === 'story-ring-none') ? 'flex' : 'none';
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', pixoroApplyMyStory);
+if(document.readyState !== 'loading') pixoroApplyMyStory();
+</script>
 </body>
 </html>
