@@ -54,6 +54,65 @@ async function pixoroFixMe(){
     }
   }catch(e){}
 }
+// ===================================================
+// 🔒 STORY RING - LOCKED - v1209 - DO NOT CHANGE
+// ✅ Core = Logic Mattum da - CSS / Colour / Size Illa da
+// ✅ Colour = base.css la Mattum da - :root --pixoro-ring da
+// ✅ Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
+// ✅ Rule: Story Illa = story-ring-none (Photo Mattum)
+// ✅ Rule: Story Potta + Paakala = story-ring-unseen (Colour Ring)
+// ✅ Rule: Story Paathutta = story-ring-seen (Grey Ring)
+// ✅ Rule: 24h Mudinja = Delete + story-ring-none
+// ❌ Idha Maatha Koodaadhu da
+// ===================================================
+function pixoroIsStoryAlive(story){
+  if(!story || !story.expires_at) return false;
+  return new Date(story.expires_at).getTime() > Date.now();
+}
+async function pixoroGetStoryRing(userId){
+  if(window.__PIXORO_STORY_RING_LOCKED !== true) return 'story-ring-none';
+  var uid = String(userId || '');
+  if(!uid) return 'story-ring-none';
+  var s = pixoroGetSupa();
+  if(!s) return 'story-ring-none';
+  try{
+    var res = await s.from('stories').select('id,expires_at').eq('user_id', uid).order('created_at', {ascending:false}).limit(20);
+    var alive = (res.data || []).filter(pixoroIsStoryAlive);
+    if(alive.length === 0) return 'story-ring-none';
+    var me = window.ME_ID || pixoroGetActiveId();
+    if(!me) return 'story-ring-unseen';
+    var v = await s.from('story_views').select('story_id').eq('viewer_id', me);
+    var seenIds = new Set((v.data || []).map(function(x){ return String(x.story_id); }));
+    var hasUnseen = alive.some(function(st){ return !seenIds.has(String(st.id)); });
+    if(hasUnseen) return 'story-ring-unseen';
+    return 'story-ring-seen';
+  }catch(e){ return 'story-ring-none'; }
+}
+async function pixoroPostStory(imageUrl){
+  var s = pixoroGetSupa();
+  if(!s || !window.ME_ID) return null;
+  var now = new Date();
+  var expire = new Date(now.getTime() + 24*60*60*1000);
+  var r = await s.from('stories').insert([{ user_id: window.ME_ID, image_url: imageUrl, expires_at: expire.toISOString(), created_at: now.toISOString() }]).select().maybeSingle();
+  return r.data || null;
+}
+async function pixoroMarkStorySeen(storyId){
+  var s = pixoroGetSupa();
+  if(!s || !window.ME_ID || !storyId) return;
+  try{ await s.from('story_views').upsert([{ story_id: storyId, viewer_id: window.ME_ID, viewed_at: new Date().toISOString() }], {onConflict:'story_id,viewer_id'}); }catch(e){}
+}
+async function pixoroCleanOldStories(){
+  var s = pixoroGetSupa();
+  if(!s) return;
+  try{ await s.from('stories').delete().lt('expires_at', new Date().toISOString()); }catch(e){}
+}
+window.__PIXORO_STORY_RING_LOCKED = true;
+window.pixoroIsStoryAlive = pixoroIsStoryAlive;
+window.pixoroGetStoryRing = pixoroGetStoryRing;
+window.pixoroPostStory = pixoroPostStory;
+window.pixoroMarkStorySeen = pixoroMarkStorySeen;
+window.pixoroCleanOldStories = pixoroCleanOldStories;
+// 🔒 STORY RING LOCK END - Idhukku Mela / Keezha Kai Vekka Koodaadhu da
 async function getAllPixoroPosts(){
   let s = pixoroGetSupa(); if(!s) return [];
   let all = [];
@@ -219,8 +278,8 @@ function pixoroToggleFollow(target, btn){
 }
 function pixoroSyncFollowBtn(targetId, following){ targetId = String(targetId); let name = window.PIXORO_ID_TO_NAME[targetId] || pixoroCleanName(targetId); if(following){ window.PIXORO_FOLLOWING.add(targetId); window.PIXORO_FOLLOWING_NAMES.add(pixoroCleanName(name)); } else { window.PIXORO_FOLLOWING.delete(targetId); window.PIXORO_FOLLOWING_NAMES.delete(pixoroCleanName(name)); } pixoroPaintAllFollowBtns(); }
 window.pixoroToggleFollow = pixoroToggleFollow; window.toggleFollow = pixoroToggleFollow; window.toggleF = pixoroToggleFollow; window.pixoroLoadFollowing = pixoroLoadFollowing; window.pixoroPaintAllFollowBtns = pixoroPaintAllFollowBtns; window.pixoroSyncFollowBtn = pixoroSyncFollowBtn; window.pixoroIsFollowing = pixoroIsFollowing; window.pixoroResolveId = async (t)=>{ let r = await pixoroResolveName(t); return r.id; };
-document.addEventListener('DOMContentLoaded', ()=>{ pixoroFixMe(); pixoroLoadFollowing(); });
-if(document.readyState !== 'loading'){ pixoroFixMe(); pixoroLoadFollowing(); }
+document.addEventListener('DOMContentLoaded', ()=>{ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); });
+if(document.readyState !== 'loading'){ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); }
 const PHOTO_CONFIG = { maxSize: 5*1024*1024, allowed: ['image/jpeg','image/png','image/webp'], maxCount: 5 };
 async function pixoroCleanPhoto(file){ if(!PHOTO_CONFIG.allowed.includes(file.type)) throw new Error('JPG / PNG / WEBP mattum da'); if(file.size > PHOTO_CONFIG.maxSize) throw new Error('Photo 5MB ku mela irukka koodathu da'); const bmp = await createImageBitmap(file); const canvas = document.createElement('canvas'); const maxW = 1080; let w=bmp.width, h=bmp.height; if(w>maxW){ h=h*maxW/w; w=maxW; } canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(bmp,0,0,w,h); const blob = await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85)); return new File([blob], 'photo_'+Date.now()+'.jpg', {type:'image/jpeg'}); }
 async function pixoroUploadPhoto(file, chatId){ const clean = await pixoroCleanPhoto(file); const path = `${window.ME_ID}/${chatId}/${Date.now()}_${clean.name}`; let s = pixoroGetSupa(); if(!s) throw new Error('Supabase illa da'); const {error} = await s.storage.from('dms').upload(path, clean, {upsert:false}); if(error) throw error; return path; }
