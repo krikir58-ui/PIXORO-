@@ -1,9 +1,9 @@
-// ===== PIXORO CORE - v1209 - LOGIC MATTUM DA =====
-// ✅ V1209 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
-// ✅ V1209 FIX - Colour = base.css la Mattum da - :root --pixoro-ring da
-// ✅ V1209 FIX - Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
-// ✅ V1209 FIX - Core = Follow / Block / Login / Supabase Mattum da
-// ✅ V1209 FIX - Follow List ku Thaniya Class da - .followRowRing = 40px da
+// ===== PIXORO CORE - v1211 - LOGIC MATTUM DA =====
+// ✅ V1211 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
+// ✅ V1211 FIX - Colour = base.css la Mattum da - :root --pixoro-ring da
+// ✅ V1211 FIX - Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
+// ✅ V1211 FIX - Core = Follow / Block / Login / Supabase Mattum da
+// ✅ V1211 FIX - Follow List ku Thaniya Class da - .followRowRing = 40px da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 function pixoroGetSupa(){
@@ -26,7 +26,7 @@ function pixoroGetActiveGmail(){ try{ return String(localStorage.getItem('pixoro
 window.pixoroGetActiveGmail = pixoroGetActiveGmail;
 function pixoroCleanNameCore(n){ return String(n||'').trim().replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,''); }
 window.pixoroCleanNameCore = pixoroCleanNameCore;
-// ✅ v1209 - CSS Inject Illa da - Colour / Size / Bottom Nav - Base.css la Dhaan da
+// ✅ v1211 - CSS Inject Illa da - Colour / Size / Bottom Nav - Base.css la Dhaan da
 window._PIXORO_PFP_CACHE = {};
 window.getPfp = function(p){ if(!p) return ''; if(typeof p === 'string' && p.includes('http')) return p; if(p.avatar_url) return p.avatar_url; if(p.profile_pic) return p.profile_pic; if(p.photo_url) return p.photo_url; return ''; };
 window.pixoroRefreshPhotos = async function(){ return; };
@@ -55,14 +55,14 @@ async function pixoroFixMe(){
   }catch(e){}
 }
 // ===================================================
-// 🔒 STORY RING - LOCKED - v1209 - DO NOT CHANGE
+// 🔒 STORY RING - LOCKED - v1211 - DO NOT CHANGE
 // ✅ Core = Logic Mattum da - CSS / Colour / Size Illa da
 // ✅ Colour = base.css la Mattum da - :root --pixoro-ring da
 // ✅ Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
-// ✅ NAMMA STORY - 3 STEP - Instagram Mari da
-// ✅ STEP 1 - Story Illa = story-ring-none - Photo Mattum - Grey Thin da
-// ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen - Colour Ring da
-// ✅ STEP 3 - Story Paathutta = story-ring-seen - Grey Ring / Block da
+// ✅ PIXORO STYLE da - Instagram Mari Illa da - Namma Style da
+// ✅ STEP 1 - Story Illa = story-ring-none - Ring Illa da - Photo Mattum + White + da
+// ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen - Fire + Glow da
+// ✅ STEP 3 - Story Paathutta = story-ring-seen - Grey Thin + Dark Photo da
 // ✅ Rule: 24h Mudinja = Delete + story-ring-none
 // ❌ Idha Maatha Koodaadhu da
 // ===================================================
@@ -95,6 +95,31 @@ async function pixoroGetMyStoryRing(){
   if(!me) return 'story-ring-none';
   return await pixoroGetStoryRing(me);
 }
+// ✅ v1211 - Ella Page la Kooda - PFP Ring ah Paint Pannidu da - Story.js + Reels.js + Feed Kooda Koopdum da
+// ✅ Selector: [data-story-user-id] Irundha - Adhu Dhaan Owner da - Vera Edhuvum Theva Illa da
+async function pixoroPaintStoryRings(){
+  try{
+    var els = document.querySelectorAll('[data-story-user-id]');
+    if(!els.length) return;
+    var cache = window._PIXORO_STORY_RING_CACHE || (window._PIXORO_STORY_RING_CACHE = {});
+    var jobs = [];
+    els.forEach(function(el){
+      var uid = String(el.getAttribute('data-story-user-id') || '');
+      if(!uid) return;
+      jobs.push((async function(){
+        var cls = cache[uid];
+        if(!cls){ cls = await pixoroGetStoryRing(uid); cache[uid] = cls; }
+        el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen');
+        el.classList.add(cls);
+        // ✅ My Story ku - Naan Paatha Kooda - Fire Dhaan da - Grey Aagaadhu da
+        if(uid === String(window.ME_ID || pixoroGetActiveId()) && cls !== 'story-ring-none'){
+          el.classList.remove('story-ring-seen'); el.classList.add('story-ring-unseen');
+        }
+      })());
+    });
+    await Promise.all(jobs);
+  }catch(e){}
+}
 async function pixoroPostStory(imageUrl){
   var s = pixoroGetSupa();
   if(!s || !window.ME_ID) return null;
@@ -107,6 +132,9 @@ async function pixoroMarkStorySeen(storyId){
   var s = pixoroGetSupa();
   if(!s || !window.ME_ID || !storyId) return;
   try{ await s.from('story_views').upsert([{ story_id: storyId, viewer_id: window.ME_ID, viewed_at: new Date().toISOString() }], {onConflict:'story_id,viewer_id'}); }catch(e){}
+  // ✅ v1211 - Story Paatha Udane - Cache Clear da - Adutha Page la Grey Thin Varum da
+  try{ window._PIXORO_STORY_RING_CACHE = {}; }catch(e){}
+  try{ pixoroPaintStoryRings(); }catch(e){}
 }
 async function pixoroCleanOldStories(){
   var s = pixoroGetSupa();
@@ -116,6 +144,7 @@ async function pixoroCleanOldStories(){
 window.pixoroIsStoryAlive = pixoroIsStoryAlive;
 window.pixoroGetStoryRing = pixoroGetStoryRing;
 window.pixoroGetMyStoryRing = pixoroGetMyStoryRing;
+window.pixoroPaintStoryRings = pixoroPaintStoryRings;
 window.pixoroPostStory = pixoroPostStory;
 window.pixoroMarkStorySeen = pixoroMarkStorySeen;
 window.pixoroCleanOldStories = pixoroCleanOldStories;
@@ -220,9 +249,11 @@ async function pixoroOpenFollowList(type){
   else { let {data} = await s.from('follows').select('*').eq('following_id', window.ME_ID).eq('status','accepted'); list = data||[]; }
   let ids = list.map(f=> type==='following' ? f.following_id : f.follower_id).filter(Boolean); let profs = [];
   if(ids.length){ let {data} = await s.from('profiles').select('id,username,avatar_url').in('id', ids); profs = data||[]; }
-  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="followRowRing"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
+  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="followRowRing story-ring-none" data-story-user-id="${pid}"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1209'; }); });
+  // ✅ v1211 - Follow List PFP Ring ah Kooda - Paint Pannidu da
+  try{ pixoroPaintStoryRings(); }catch(e){}
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1211'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -308,4 +339,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1209 LOADED - Logic Mattum ❤️');
+console.log('PIXORO CORE v1211 LOADED - Logic Mattum ❤️');
