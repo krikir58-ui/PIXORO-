@@ -1,10 +1,10 @@
-/* ===== PIXORO BASE - v1203 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1205 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1203 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1203 - Ring - Veliya Colour - Ulla Keppu Perusa - Adhukulla Photo - Kerrasa Illa da */
-/* ✅ v1203 - Colour 1 File da - Inga Mattum Maathina - Ella Page um Marum da */
-/* ✅ v1203 - Story 56px da - Chinna da */
+/* ✅ v1205 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1205 - Ring - Veliya Colour - Ulla Keppu Chinna - Adhukulla Photo Perusa da */
+/* ✅ v1205 - Colour 1 File da - Inga Mattum Maathina - Ella Page um Marum da */
+/* ✅ v1205 - Story 68px Perusa / Post PFP 36px / Profile 110px - Thanithaniya da - Orey Size Illa da */
 
 :root{
   --pixoro-ring:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
@@ -31,7 +31,7 @@ body{background:var(--bg)!important;color:var(--white);max-width:100%!important;
 .bottom-nav a.active::after,.bottom-nav a.active::before{display:none!important;content:none!important}
 .bottom-nav span{font-size:var(--nav-text);color:#999}
 .bottom-nav a.active span{color:#fff!important;font-weight:800}
-.bottom-nav a img.navPfp{width:var(--nav-icon)!important;height:var(--nav-icon)!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--bg-soft)}
+.bottom-nav a img.navPfp{width:28px!important;height:28px!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:1px solid #fff;background:var(--bg-soft)}
 
 /* ✅ Heart Box - Ella Page layum Remove da */
 .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{display:none!important;visibility:hidden!important;opacity:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
@@ -42,20 +42,40 @@ video{-webkit-touch-callout:none!important}
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1203 - Ring - Veliya Colour - Ulla Keppu Perusa - Adhukulla Photo - Ella Page kum Onnu da */
-/* 1. VELIYA COLOUR CIRCLE da - Colour Inga Mattum Dhaan da */
-.pixoro-ring, .pfpRing, .profile-pfp-wrap{
+/* ✅ v1205 - Ring - Veliya Colour - Ulla Keppu Chinna - Adhukulla Photo Perusa - Ella Page kum Onnu da */
+/* 1. VELIYA COLOUR CIRCLE da - Colour Inga Mattum Dhaan da - Size Thanithaniya da */
+/* ✅ POST PFP - ID Name Circle da - 36px - Keppu Konjam Mattum da */
+.pfpRing{
+  width:36px!important;height:36px!important;min-width:36px!important;
   background:var(--pixoro-ring)!important;
-  padding:3px!important;border-radius:50%!important;
+  padding:2px!important;border-radius:50%!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;flex-shrink:0!important;
   border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
 }
-/* ✅ STORY MATTUM - 56px - Chinna da - Vera Page ah Thodadhu da */
-.sRing, .sAddWrap{
-  width:56px!important;height:56px!important;min-width:56px!important;
+/* ✅ PROFILE PFP da - 110px - Perusa da - Thaniya da */
+.profile-pfp-wrap{
+  width:110px!important;height:110px!important;min-width:110px!important;
   background:var(--pixoro-ring)!important;
-  padding:3px!important;border-radius:50%!important;
+  padding:2px!important;border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex-shrink:0!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
+}
+/* ✅ GENERIC pixoro-ring da - Story Viewer / DM la - 36px da - Post Mariye da */
+.pixoro-ring{
+  width:36px!important;height:36px!important;min-width:36px!important;
+  background:var(--pixoro-ring)!important;
+  padding:2px!important;border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex-shrink:0!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
+}
+/* ✅ STORY MATTUM - 68px - Perusa da - Vera Page ah Thodadhu da */
+.sRing, .sAddWrap{
+  width:68px!important;height:68px!important;min-width:68px!important;
+  background:var(--pixoro-ring)!important;
+  padding:2px!important;border-radius:50%!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;flex-shrink:0!important;
   border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
@@ -63,28 +83,28 @@ a, u{text-decoration:none!important}
 .pixoro-ring::before, .pfpRing::before, .profile-pfp-wrap::before, .sRing::before, .sAddWrap::before{
   display:none!important;content:none!important;
 }
-/* 2. ULLA KARUPPU KEPPU - GAP da - 3px + 2px = Perusa Theriyum da */
+/* 2. ULLA KARUPPU KEPPU - GAP da - 1px Mattum da - Chinna da */
 .pixoro-ring .pfp-gap, .pfpRing .pfp-gap, .profile-pfp-wrap .pfp-gap,
 .pfpRing .pfpInner, .profile-pfp-wrap .pfpInner{
   width:100%!important;height:100%!important;
   background:#000!important;border-radius:50%!important;
-  overflow:hidden!important;padding:2px!important;
+  overflow:hidden!important;padding:1px!important;
   display:block!important;position:relative!important;
   border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
 }
-/* ✅ STORY INNER - Keppu Konjam Perusa da - 3px da */
-.sRing .sRingInner, .sRing .pfpInner, .sAddWrap .sAddImg{
+/* ✅ STORY INNER - Keppu 1px Mattum da - Remove Panna Mariye da */
+.sRing .sRingInner, .sRing .pfpInner, .sAddWrap .pfp-gap, .sAddWrap .sAddImg{
   width:100%!important;height:100%!important;
   background:#000!important;border-radius:50%!important;
-  overflow:hidden!important;padding:3px!important;
+  overflow:hidden!important;padding:1px!important;
   display:block!important;position:relative!important;
   border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
 }
-/* 3. ADHUKULLA PHOTO CIRCLE da - Kerrasa Illa da - Center la Full ah Varum da */
+/* 3. ADHUKULLA PHOTO CIRCLE da - Perusa da - Center la Full ah Varum da */
 .pixoro-ring img, .pfpRing img, .profile-pfp-wrap img, .sRing img, .sAddWrap img{
   width:100%!important;height:100%!important;
   border-radius:50%!important;object-fit:cover!important;object-position:center!important;
-  border:2px solid #000!important;display:block!important;
+  border:1px solid #000!important;display:block!important;
   background:#000!important;box-sizing:border-box!important;
   position:relative!important;top:0!important;left:0!important;
 }
@@ -94,5 +114,5 @@ a, u{text-decoration:none!important}
   border-radius:50%!important;display:grid!important;place-items:center!important;
   background:var(--pixoro-ring-soft)!important;
   color:#fff!important;font-weight:900!important;
-  border:2px solid #000!important;box-sizing:border-box!important;
+  border:1px solid #000!important;box-sizing:border-box!important;
 }
