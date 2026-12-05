@@ -1,12 +1,25 @@
-// ===== PIXORO CREATE.JS - v1212 - CREATE LOGIC MATTUM da - THANI FILE da =====
+// ===== PIXORO CREATE.JS - v1213 - CREATE LOGIC MATTUM da - THANI FILE da =====
 // ✅ JS Mattum da - CSS / HTML Inga Illa da
 // ✅ Supa = Core la Irundhu Edu da - Username = ME_RAW Dhaan da
 // ✅ v1212 FIX - stories la privacy Column Illa da - Privacy Delete Panniten da
+// ✅ v1213 FIX - Story Poda Colour Ring Varum da - Viewed la Own ID ah Clear Panniten da
 let type='post',file=null,url='',kind='image',filter='none',text='',song='Trending Audio',fontF='system-ui',adj={brightness:100,contrast:100,saturate:100},loc='Chennai, India',aud='Everyone',tag='@friend_name';
 let clips=[],galleryPhotos=[],trimStart=0,trimEnd=15,totalDur=15,uploading=false,captionVal='',textEffect='none',myStickers=[],stickerImgUrl='',tfColor='#fff',galFilter='all',soundOn=false,zoom=1,panX=0,panY=0,hintTimer=null,toastTimer=null,prevFilter='none';
 let tfSize=36,tfOpacity=100,tfRotate=0,tfAlign='center',tfBold=false,tfItalic=false,tfBg=false;
 let activeStickers=[];
 let currentStickerData=null;
+// ✅ v1213 - Own Story Colour ku - Helper da - Idha Mattum Pudhusa Add Panniten da
+function clearOwnStoryViewed(meId, meName){
+  try{
+    let viewed = JSON.parse(localStorage.getItem('pixoro_story_viewed')||'[]');
+    viewed = viewed.filter(x => String(x)!==String(meId) && x!==meName);
+    localStorage.setItem('pixoro_story_viewed', JSON.stringify(viewed));
+    localStorage.removeItem('pixoro_story_viewed_'+meId);
+    window._PIXORO_STORY_RING_CACHE = {};
+    // ✅ Home la Story Row ah Thirumba Load Panna Sollu da
+    try{ if(typeof window.pixoroLoadStoryRow==='function') setTimeout(()=>window.pixoroLoadStoryRow(), 300); }catch(e){}
+  }catch(e){}
+}
 function getStickersForSave(){
   if(activeStickers.length>0){
     let el=document.getElementById('ovStick');
@@ -412,7 +425,7 @@ document.getElementById('fileReplace')?.addEventListener('change',e=>{let f=e.ta
   pv.addEventListener('touchcancel', function(){ mode=null; activeEl=null; hideGuide(); let dd=document.getElementById('dragDelete'); if(dd) dd.classList.remove('show'); }, {passive:true});
   pv.addEventListener('dblclick',()=>{ if(!url) return; fitVideoFullScreen(); });
 })();
-// ✅ v1212 - getSupa - Core Supa Dhaan da - window.supa Mattum Illa da
+// ✅ v1213 - getSupa - Core Supa Dhaan da - window.supa Mattum Illa da
 function getSupa(){
   if(typeof window.pixoroGetSupa==='function'){ try{ let s=window.pixoroGetSupa(); if(s&&s.auth) return s; }catch(e){} }
   if(typeof window.getSupa==='function' && window.getSupa!==getSupa){ try{ let s=window.getSupa(); if(s&&s.auth) return s; }catch(e){} }
@@ -460,7 +473,7 @@ async function makeCompressedBlob(){
     img.src = url;
   });
 }
-// ✅ v1212 - CORRECTED - shareStory - privacy Illa da - Safe Insert da
+// ✅ v1213 - shareStory - privacy Illa + Colour Fix da
 async function shareStory(mode){
   if(!url || !file){ toast('Photo / Video Select Pannu'); return; }
   if(uploading) return; uploading=true; toast('Story Uploading...');
@@ -478,10 +491,8 @@ async function shareStory(mode){
     let cap = captionVal || document.getElementById('storyCap')?.value || '';
     if(mode==='close') cap = cap ? '[Close Friends] '+cap : '[Close Friends]';
     let expires = new Date(Date.now()+24*60*60*1000).toISOString();
-    // ✅ Try Full First da - song / stickers / image_url Irundha Save Aagum da
     let fullRow = { user_id:MEID, username:ME, media_url:ud.publicUrl, image_url:ud.publicUrl, media_type:kind, caption:cap, song:song, stickers:stickersToSave, expires_at:expires };
     let {data:inserted, error} = await supa.from('stories').insert(fullRow).select().single();
-    // ✅ Full Fail Aana - Minimal la Save Pannidu da - Privacy / Song / Stickers Illama da
     if(error){
       console.log('Story full fail, minimal try:', error.message);
       let minRow = { user_id:MEID, username:ME, media_url:ud.publicUrl, media_type:kind, caption:cap, expires_at:expires };
@@ -489,12 +500,13 @@ async function shareStory(mode){
       if(r2.error) throw new Error(r2.error.message);
       inserted = r2.data;
     }
-    try{ window._PIXORO_STORY_RING_CACHE={}; }catch(e){}
+    // ✅ v1213 - COLOUR FIX - Own ID ah Viewed la Irundhu Eduthuten da - Ippo Dhaan Colour Varum da
+    clearOwnStoryViewed(MEID, ME);
     toast('Story Uploaded 🔥'); uploading=false;
-    setTimeout(()=>location.href='./index.html?v=1212',1000);
+    setTimeout(()=>location.href='./index.html?v=1213',1000);
   }catch(e){ uploading=false; toast('Story Error: '+e.message); }
 }
-// ✅ v1212 - CORRECTED - saveToServer - Story la Privacy Illa da
+// ✅ v1213 - saveToServer - Story la Privacy Illa + Colour Fix da
 async function saveToServer(isDraft){
   let supa=getSupa(); if(!supa) throw new Error('Supabase connect aagala');
   let {data:{session}}=await supa.auth.getSession(); if(!session){location.href='./login.html';return false;}
@@ -526,18 +538,19 @@ async function saveToServer(isDraft){
       let r2=await supa.from('stories').insert(minRow);
       if(r2.error) throw new Error(r2.error.message);
     }
+    // ✅ v1213 - Colour Fix - Story via saveToServer na Kooda - Viewed Clear da
+    clearOwnStoryViewed(MEID, ME);
     return true;
   }
   let {error}=await supa.from('posts').insert({user_id:MEID,username:ME,media_url:ud.publicUrl,image_url:kind==='image'?ud.publicUrl:null,video_url:kind==='video'?ud.publicUrl:null,media_type:type,caption:captionVal||'Just Pixoro',location:loc||'',tagged_users:tag||'',song:song,privacy:aud,crop_zoom:zoom,crop_x:panX,crop_y:panY,is_draft:false});
   if(error){
-    // ✅ Posts la privacy / song / crop Fail Aana - Minimal Try da
     let r2=await supa.from('posts').insert({user_id:MEID,username:ME,media_url:ud.publicUrl,image_url:kind==='image'?ud.publicUrl:null,video_url:kind==='video'?ud.publicUrl:null,media_type:type,caption:captionVal||'Just Pixoro'});
     if(r2.error) throw new Error(r2.error.message);
   }
   return true;
 }
 async function startLive(){let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return;}let {error}=await supa.from('live_sessions').insert({user_id:pixoroMeId(session),username:pixoroMeName(session),title:'Live',privacy:'Everyone',status:'live'});if(error){let r2=await supa.from('live_sessions').insert({user_id:pixoroMeId(session),username:pixoroMeName(session),title:'Live',status:'live'});if(r2.error)toast('Live Start Aagala');else toast('Live Started');}else toast('Live Started');}
-async function sharePost(){if(uploading)return;uploading=true;if(!file||!url){toast('Photo Add Pannu');uploading=false;return;}let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');let st=document.getElementById('status');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');setTimeout(()=>location.href='./index.html?v=1212',1200);}catch(e){let st=document.getElementById('status');if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
+async function sharePost(){if(uploading)return;uploading=true;if(!file||!url){toast('Photo Add Pannu');uploading=false;return;}let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');let st=document.getElementById('status');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');setTimeout(()=>location.href='./index.html?v=1213',1200);}catch(e){let st=document.getElementById('status');if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
 async function saveDraftAndBack(){try{await saveToServer(true);toast('Draft Saved');}catch(e){toast('Draft Error: '+e.message);}showPage('pageHome');}
 (function(){
   if(window._PIXORO_CREATE_INIT) return; window._PIXORO_CREATE_INIT=true;
@@ -545,4 +558,4 @@ async function saveDraftAndBack(){try{await saveToServer(true);toast('Draft Save
   _pushHist();
   showPage('pageHome');renderMedia();renderQuickBar();setMode('post');updatePreview();
 })();
-console.log('PIXORO CREATE v1212 LOADED ❤️');
+console.log('PIXORO CREATE v1213 LOADED ❤️');
