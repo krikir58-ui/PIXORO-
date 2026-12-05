@@ -59,12 +59,14 @@ async function pixoroFixMe(){
 // ✅ Core = Logic Mattum da - CSS / Colour / Size Illa da
 // ✅ Colour = base.css la Mattum da - :root --pixoro-ring da
 // ✅ Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
-// ✅ Rule: Story Illa = story-ring-none (Photo Mattum)
-// ✅ Rule: Story Potta + Paakala = story-ring-unseen (Colour Ring)
-// ✅ Rule: Story Paathutta = story-ring-seen (Grey Ring)
+// ✅ NAMMA STORY - 3 STEP - Instagram Mari da
+// ✅ STEP 1 - Story Illa = story-ring-none - Photo Mattum - Grey Thin da
+// ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen - Colour Ring da
+// ✅ STEP 3 - Story Paathutta = story-ring-seen - Grey Ring / Block da
 // ✅ Rule: 24h Mudinja = Delete + story-ring-none
 // ❌ Idha Maatha Koodaadhu da
 // ===================================================
+window.__PIXORO_STORY_RING_LOCKED = true;
 function pixoroIsStoryAlive(story){
   if(!story || !story.expires_at) return false;
   return new Date(story.expires_at).getTime() > Date.now();
@@ -88,6 +90,11 @@ async function pixoroGetStoryRing(userId){
     return 'story-ring-seen';
   }catch(e){ return 'story-ring-none'; }
 }
+async function pixoroGetMyStoryRing(){
+  var me = window.ME_ID || pixoroGetActiveId();
+  if(!me) return 'story-ring-none';
+  return await pixoroGetStoryRing(me);
+}
 async function pixoroPostStory(imageUrl){
   var s = pixoroGetSupa();
   if(!s || !window.ME_ID) return null;
@@ -106,9 +113,9 @@ async function pixoroCleanOldStories(){
   if(!s) return;
   try{ await s.from('stories').delete().lt('expires_at', new Date().toISOString()); }catch(e){}
 }
-window.__PIXORO_STORY_RING_LOCKED = true;
 window.pixoroIsStoryAlive = pixoroIsStoryAlive;
 window.pixoroGetStoryRing = pixoroGetStoryRing;
+window.pixoroGetMyStoryRing = pixoroGetMyStoryRing;
 window.pixoroPostStory = pixoroPostStory;
 window.pixoroMarkStorySeen = pixoroMarkStorySeen;
 window.pixoroCleanOldStories = pixoroCleanOldStories;
