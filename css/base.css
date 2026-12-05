@@ -1,8 +1,15 @@
-/* ===== PIXORO BASE - v1201 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1203 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1201 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1201 - Ring - Veliya Colour - Ulla Keppu - Adhukulla Photo da */
+/* ✅ v1203 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1203 - Ring - Veliya Colour - Ulla Keppu Perusa - Adhukulla Photo - Kerrasa Illa da */
+/* ✅ v1203 - Colour 1 File da - Inga Mattum Maathina - Ella Page um Marum da */
+/* ✅ v1203 - Story 56px da - Chinna da */
+
+:root{
+  --pixoro-ring:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
+  --pixoro-ring-soft:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);
+}
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:var(--bg);scroll-behavior:auto}
@@ -35,40 +42,57 @@ video{-webkit-touch-callout:none!important}
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1201 - Ring - Veliya Colour - Ulla Keppu - Adhukulla Photo da - Ella Page kum Onnu da */
-/* 1. VELIYA COLOUR CIRCLE da */
-.pixoro-ring, .pfpRing, .profile-pfp-wrap, .sRing, .sAddWrap{
-  background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important;
+/* ✅ v1203 - Ring - Veliya Colour - Ulla Keppu Perusa - Adhukulla Photo - Ella Page kum Onnu da */
+/* 1. VELIYA COLOUR CIRCLE da - Colour Inga Mattum Dhaan da */
+.pixoro-ring, .pfpRing, .profile-pfp-wrap{
+  background:var(--pixoro-ring)!important;
   padding:3px!important;border-radius:50%!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;flex-shrink:0!important;
-  border:0!important;box-shadow:none!important;overflow:visible!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
+}
+/* ✅ STORY MATTUM - 56px - Chinna da - Vera Page ah Thodadhu da */
+.sRing, .sAddWrap{
+  width:56px!important;height:56px!important;min-width:56px!important;
+  background:var(--pixoro-ring)!important;
+  padding:3px!important;border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;flex-shrink:0!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
 }
 .pixoro-ring::before, .pfpRing::before, .profile-pfp-wrap::before, .sRing::before, .sAddWrap::before{
   display:none!important;content:none!important;
 }
-/* 2. ULLA KARUPPU KEPPU - GAP da - Idhu Illana Photo Ottikum da */
+/* 2. ULLA KARUPPU KEPPU - GAP da - 3px + 2px = Perusa Theriyum da */
 .pixoro-ring .pfp-gap, .pfpRing .pfp-gap, .profile-pfp-wrap .pfp-gap,
-.pfpRing .pfpInner, .sRing .sRingInner, .sRing .pfpInner,
-.sAddWrap .sAddImg, .sRing .sRingInner{
+.pfpRing .pfpInner, .profile-pfp-wrap .pfpInner{
   width:100%!important;height:100%!important;
   background:#000!important;border-radius:50%!important;
   overflow:hidden!important;padding:2px!important;
   display:block!important;position:relative!important;
-  border:0!important;box-shadow:none!important;flex-shrink:0!important;
+  border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
 }
-/* 3. ADHUKULLA PHOTO CIRCLE da */
+/* ✅ STORY INNER - Keppu Konjam Perusa da - 3px da */
+.sRing .sRingInner, .sRing .pfpInner, .sAddWrap .sAddImg{
+  width:100%!important;height:100%!important;
+  background:#000!important;border-radius:50%!important;
+  overflow:hidden!important;padding:3px!important;
+  display:block!important;position:relative!important;
+  border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
+}
+/* 3. ADHUKULLA PHOTO CIRCLE da - Kerrasa Illa da - Center la Full ah Varum da */
 .pixoro-ring img, .pfpRing img, .profile-pfp-wrap img, .sRing img, .sAddWrap img{
   width:100%!important;height:100%!important;
-  border-radius:50%!important;object-fit:cover!important;
+  border-radius:50%!important;object-fit:cover!important;object-position:center!important;
   border:2px solid #000!important;display:block!important;
-  background:#000!important;
+  background:#000!important;box-sizing:border-box!important;
+  position:relative!important;top:0!important;left:0!important;
 }
 /* ✅ Letter Irundha - Adhum Photo Mariye - Circle la Varum da */
 .pixoro-ring .pfpLetter, .pfpRing .feedPfpLetter, .sRing .sLetter, .sRing .sLetter2, .sRing .avaLetterHome{
   width:100%!important;height:100%!important;
   border-radius:50%!important;display:grid!important;place-items:center!important;
-  background:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;
+  background:var(--pixoro-ring-soft)!important;
   color:#fff!important;font-weight:900!important;
-  border:2px solid #000!important;
+  border:2px solid #000!important;box-sizing:border-box!important;
 }
