@@ -1,11 +1,11 @@
-/* ===== PIXORO BASE - v1206 - ELLA PAGE KUM PODHU da ===== */
+/* ===== PIXORO BASE - v1207 - ELLA PAGE KUM PODHU da ===== */
 /* ✅ Bottom Nav / Top / Body - Ella Page layum Onnu Dhaan da */
 /* ✅ Idha - Feed.css / Profile.css la Thirumba Elutha Vendaam da */
-/* ✅ v1206 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1206 - Story 74px Perusa - Keppe Illa - Colour Ottiye Photo da */
-/* ✅ v1206 - Post PFP 36px - Keppu Innum Konjam Perusa da */
-/* ✅ v1206 - Colour 1 File da - Inga Mattum Maathina - Ella Page um Marum da */
-/* ✅ v1206 - Story 74px / Post PFP 36px / Profile 110px - Thanithaniya da - Orey Size Illa da */
+/* ✅ v1207 - Pink Line - Full Kill da - White / Grey Mattum da */
+/* ✅ v1207 - Story 74px Perusa - Kulla Konjam Keppu Mattum - Neet ah da */
+/* ✅ v1207 - Post PFP 36px - Keppu Innum Konjam Perusa da */
+/* ✅ v1207 - Colour 1 File da - Inga Mattum Maathina - Ella Page um Marum da */
+/* ✅ v1207 - Story 74px / Post PFP 36px / Profile 110px - Thanithaniya da - Orey Size Illa da */
 
 :root{
   --pixoro-ring:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
@@ -43,7 +43,7 @@ video{-webkit-touch-callout:none!important}
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1206 - Ring - Story Keppe Illa - PFP Keppu Perusa - Ella Page kum Onnu da */
+/* ✅ v1207 - Ring - Story Keppu Konjam Mattum - PFP Keppu Perusa - Ella Page kum Onnu da */
 /* 1. VELIYA COLOUR CIRCLE da - Colour Inga Mattum Dhaan da - Size Thanithaniya da */
 /* ✅ POST PFP - ID Name Circle da - 36px - Keppu Innum Konjam Perusa da */
 .pfpRing{
@@ -72,11 +72,11 @@ a, u{text-decoration:none!important}
   position:relative!important;flex-shrink:0!important;
   border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
 }
-/* ✅ STORY MATTUM - 74px - Perusa da - Keppe Illa da - Vera Page ah Thodadhu da */
+/* ✅ STORY MATTUM - 74px - Perusa da - Kulla Konjam Keppu Mattum da - Vera Page ah Thodadhu da */
 .sRing, .sAddWrap{
   width:74px!important;height:74px!important;min-width:74px!important;
   background:var(--pixoro-ring)!important;
-  padding:3px!important;border-radius:50%!important;
+  padding:2px!important;border-radius:50%!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;flex-shrink:0!important;
   border:0!important;box-shadow:none!important;overflow:visible!important;box-sizing:border-box!important;
@@ -93,12 +93,13 @@ a, u{text-decoration:none!important}
   display:block!important;position:relative!important;
   border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
 }
-/* ✅ STORY INNER - Keppe Illa da - 0 da - Remove da */
+/* ✅ STORY INNER - Keppu Konjam Mattum da - 2px da - Mella / Killa Perusa Illa da */
 .sRing .sRingInner, .sRing .pfpInner, .sAddWrap .pfp-gap, .sAddWrap .sAddImg{
   width:100%!important;height:100%!important;
-  background:transparent!important;border-radius:50%!important;
-  overflow:hidden!important;padding:0!important;
-  display:block!important;position:relative!important;
+  background:#000!important;border-radius:50%!important;
+  overflow:hidden!important;padding:2px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;
   border:0!important;box-shadow:none!important;flex-shrink:0!important;box-sizing:border-box!important;
 }
 /* 3. ADHUKULLA PHOTO CIRCLE da - Perusa da - Center la Full ah Varum da */
@@ -110,12 +111,12 @@ a, u{text-decoration:none!important}
   background:#000!important;box-sizing:border-box!important;
   position:relative!important;top:0!important;left:0!important;
 }
-/* ✅ STORY Photo - Border 0 da - Colour Ottiye Photo da - Keppe Illa da */
+/* ✅ STORY Photo - Border 0 da - Keppu Konjam Mattum da - Neet ah da */
 .sRing img, .sAddWrap img{
   width:100%!important;height:100%!important;
   border-radius:50%!important;object-fit:cover!important;object-position:center!important;
   border:0!important;display:block!important;
-  background:transparent!important;box-sizing:border-box!important;
+  background:#000!important;box-sizing:border-box!important;
   position:relative!important;top:0!important;left:0!important;
 }
 /* ✅ Letter Irundha - Adhum Photo Mariye - Circle la Varum da */
@@ -127,7 +128,7 @@ a, u{text-decoration:none!important}
   color:#fff!important;font-weight:900!important;
   border:1px solid #000!important;box-sizing:border-box!important;
 }
-/* ✅ STORY Letter - Border 0 da - Keppe Illa da */
+/* ✅ STORY Letter - Border 0 da - Keppu Konjam Mattum da */
 .sRing .sLetter, .sRing .sLetter2, .sRing .avaLetterHome{
   width:100%!important;height:100%!important;
   border-radius:50%!important;display:grid!important;place-items:center!important;
