@@ -38,8 +38,11 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 .postActionsBar .like-btn svg, .postActionsBar [data-like-btn] svg{width:28px!important;height:28px!important}
 .postActionsBar .rCount, .postActionsBar .cmtCount{font-size:14px!important}
 .post-media, .postMedia, .pixoro-media{position:relative!important;overflow:hidden!important;border-radius:0!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;user-select:none!important;width:100%!important;display:block!important;background:#111!important}
-/* ✅ v1209 - Post PFP - ID Name Circle da - 36px - Home Post la Mattum da - Vera Page ah Thodadhu da */
-.post .pfpRing, .postTop .pfpRing, #feed .pfpRing{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;padding:3px!important;cursor:pointer;flex-shrink:0;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+/* ✅ v1209 - Post PFP - 36px - Home Post la Mattum da - Colour Base.css la Dhaan da - Inga Size Mattum da */
+.post .pfpRing, .postTop .pfpRing, #feed .pfpRing{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;padding:3px!important;cursor:pointer;flex-shrink:0;border:0!important;box-shadow:none!important;outline:none!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.post .pfpRing.story-ring-none{padding:0!important;border:1px solid #333!important;background:transparent!important}
+.post .pfpRing.story-ring-seen{padding:3px!important;background:#333!important}
+.post .pfpRing.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important}
 .post .pfpInner, .postTop .pfpInner, #feed .pfpInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:2px!important;overflow:hidden;position:relative!important;border:0!important;box-shadow:none!important;outline:none!important;display:block!important;box-sizing:border-box!important}
 .post .pfpInner img, .postTop .pfpInner img, #feed .pfpInner img{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:absolute!important;inset:0!important;z-index:2!important;border:1px solid #000!important;display:block!important;background:#000!important;box-sizing:border-box!important}
 .post .feedPfpLetter, #feed .feedPfpLetter{width:100%!important;height:100%!important;border-radius:50%!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;font-size:16px!important;position:absolute!important;inset:0!important;z-index:1!important;border:1px solid #000!important;box-sizing:border-box!important}
@@ -51,12 +54,25 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 #storyBox::-webkit-scrollbar, #storyRow::-webkit-scrollbar{display:none!important}
 .sItem{text-align:center;min-width:78px!important;max-width:78px!important;flex:0 0 78px!important;cursor:pointer;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;pointer-events:auto!important;overflow:visible!important}
 .sItem:first-child{margin-left:0!important;padding-left:0!important}
-#storyBar .sRing, #storyBox .sRing, #storyRow .sRing, .sItem .sRing{width:74px!important;height:74px!important;min-width:74px!important;border-radius:50%;padding:2px!important;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;box-sizing:border-box!important}
-#storyBar .sRing.seen, .sRing.seen{background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important}
+/* ✅ CORRECT: Story Ring - Colour Base.css la Dhaan da - Inga Size Mattum da - .sRing.seen ku Colour Koodaadhu da */
+#storyBar .sRing, #storyBox .sRing, #storyRow .sRing, .sItem .sRing{width:74px!important;height:74px!important;min-width:74px!important;border-radius:50%;padding:2px!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;box-sizing:border-box!important}
+#storyBar .sRing.story-ring-none, .sItem .sRing.story-ring-none{padding:0!important;background:transparent!important;border:1px solid #333!important}
+#storyBar .sRing.story-ring-unseen, .sItem .sRing.story-ring-unseen{padding:2px!important;background:var(--pixoro-ring)!important;border:0!important}
+#storyBar .sRing.story-ring-seen, .sItem .sRing.story-ring-seen{padding:2px!important;background:#333!important;border:0!important}
+#storyBar .sRing.seen, .sRing.seen{background:#333!important}
 .sRingInner{width:100%!important;height:100%!important;border-radius:50%;background:#000!important;padding:2px!important;overflow:hidden;border:0!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.sRing.story-ring-none .sRingInner{padding:0!important}
 .sRingInner img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;object-position:center!important;position:relative!important;top:0!important;left:0!important;border:0!important;background:#000!important;box-sizing:border-box!important;display:block!important}
 .sRingInner .sLetter2{position:absolute!important;inset:0!important}
-.sAddWrap{position:relative;width:74px!important;height:74px!important;min-width:74px!important;overflow:visible!important;border-radius:50%;background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;border:0!important;box-shadow:none!important;padding:2px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+/* ✅ CORRECT: My Story - sAddWrap - Namma Story 3 Step da - Story Illa na Grey Thin da */
+.sAddWrap{position:relative;width:74px!important;height:74px!important;min-width:74px!important;overflow:visible!important;border-radius:50%;border:0!important;box-shadow:none!important;padding:2px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+.sAddWrap.story-ring-none{padding:0!important;background:transparent!important;border:1px solid #333!important}
+.sAddWrap.story-ring-unseen{padding:2px!important;background:var(--pixoro-ring)!important;border:0!important}
+.sAddWrap.story-ring-seen{padding:2px!important;background:#333!important;border:0!important}
+#myStoryRing{width:74px!important;height:74px!important;min-width:74px!important}
+#myStoryRing.story-ring-none{padding:0!important;background:transparent!important;border:1px solid #333!important}
+#myStoryRing.story-ring-unseen{padding:2px!important;background:var(--pixoro-ring)!important;border:0!important}
+#myStoryRing.story-ring-seen{padding:2px!important;background:#333!important;border:0!important}
 .sAddImg{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover!important;object-position:center!important;background:#000!important;border:0!important;position:relative!important;top:0!important;left:0!important;z-index:2;display:block;box-sizing:border-box!important}
 .sAddPlus{position:absolute;bottom:0;right:0;width:20px!important;height:20px!important;background:#0095f6!important;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:900;line-height:1;z-index:10}
 .sName{font-size:11px!important;margin-top:6px!important;color:#fff;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
@@ -107,6 +123,9 @@ body{background:#000!important;color:#fff;max-width:100%!important;width:100%!im
 #feedError.show{display:block!important;color:#fff;text-align:center;padding:20px}
 /* ✅ v1209 - Kadasiya Irukkanum da - Story 74px / PFP 36px - Home ku Mattum da - Thanithaniya da */
 #storyBar .story-ring, #storyBar .storyCircle, #storyBar .myStoryCircle, #storyBar .story-item .pfpRing, #storyBar .storiesRow .pfpRing, #storyBar .story-item .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:74px!important; height:74px!important; min-width:74px!important; padding:2px!important; }
+#storyBar .story-ring.story-ring-none, #storyBar .pfpRing.story-ring-none{ padding:0!important; background:transparent!important; border:1px solid #333!important; }
+#storyBar .story-ring.story-ring-seen, #storyBar .pfpRing.story-ring-seen{ padding:2px!important; background:#333!important; border:0!important; }
+#storyBar .story-ring.story-ring-unseen, #storyBar .pfpRing.story-ring-unseen{ padding:2px!important; background:var(--pixoro-ring)!important; border:0!important; }
 #storyBar .story-ring .pfpInner, #storyBar .storyCircle .pfpInner, #storyBar .story-item .pfpInner{ width:100%!important; height:100%!important; padding:2px!important; background:#000!important; }
 .story-item, .storyItem, .story{ width:78px!important; min-width:78px!important; }
 /* ✅ Heart Box Remove da */
@@ -127,13 +146,30 @@ a, u, .sName, .storyName, .myStoryLabel{text-decoration:none!important;border-bo
 .bottom-nav a.active svg path{fill:#fff!important}
 .bottom-nav a.active::after,.bottom-nav a.active::before{display:none!important;content:none!important}
 /* ✅ v1209 - Final da - Kadasiya Irukkanum da - Story Keppu Konjam / PFP Keppu Perusa da - Home ku Mattum da */
+/* ✅ CORRECT - Final Block la - Colour ah Force Panna Koodaadhu da - Story Ring Dhaan Win Pannanum da */
 #storyBar .sRing, #storyBar .sAddWrap{
-  background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;
   padding:2px!important;border-radius:50%!important;box-sizing:border-box!important;
 }
+#storyBar .sRing.story-ring-none, #storyBar .sAddWrap.story-ring-none{
+  padding:0!important;background:transparent!important;border:1px solid #333!important;
+}
+#storyBar .sRing.story-ring-unseen, #storyBar .sAddWrap.story-ring-unseen{
+  padding:2px!important;background:var(--pixoro-ring)!important;border:0!important;
+}
+#storyBar .sRing.story-ring-seen, #storyBar .sAddWrap.story-ring-seen{
+  padding:2px!important;background:#333!important;border:0!important;
+}
 .post .pfpRing{
-  background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important;
   padding:3px!important;border-radius:50%!important;box-sizing:border-box!important;
+}
+.post .pfpRing.story-ring-none{
+  padding:0!important;background:transparent!important;border:1px solid #333!important;
+}
+.post .pfpRing.story-ring-unseen{
+  padding:3px!important;background:var(--pixoro-ring)!important;border:0!important;
+}
+.post .pfpRing.story-ring-seen{
+  padding:3px!important;background:#333!important;border:0!important;
 }
 .sRing .sRingInner{
   background:#000!important;padding:2px!important;border-radius:50%!important;overflow:hidden!important;box-sizing:border-box!important;
