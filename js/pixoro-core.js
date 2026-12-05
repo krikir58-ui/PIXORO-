@@ -1,8 +1,9 @@
-// ===== PIXORO CORE - v1196 - PERMANENT 1st PHOTO STYLE =====
-// ✅ V1196 FIX - Core.js la SIZE Illa da - width / height / font-size / padding Ellam Remove da
-// ✅ V1196 FIX - Bottom Nav - PINK ILLA da - White / Grey Mattum da
-// ✅ V1196 FIX - Follow Button - WHITE Border da - Gradient Illa da
-// ✅ V1196 FIX - Size - Home Page ku - css/feed.css la Dhaan da - Core.js Thodadhu da
+// ===== PIXORO CORE - v1209 - LOGIC MATTUM DA =====
+// ✅ V1209 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
+// ✅ V1209 FIX - Colour = base.css la Mattum da - :root --pixoro-ring da
+// ✅ V1209 FIX - Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
+// ✅ V1209 FIX - Core = Follow / Block / Login / Supabase Mattum da
+// ✅ V1209 FIX - Follow List ku Thaniya Class da - .followRowRing = 40px da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 function pixoroGetSupa(){
@@ -25,36 +26,7 @@ function pixoroGetActiveGmail(){ try{ return String(localStorage.getItem('pixoro
 window.pixoroGetActiveGmail = pixoroGetActiveGmail;
 function pixoroCleanNameCore(n){ return String(n||'').trim().replace(/^@+/,'').toLowerCase().replace(/[^a-z0-9_.]/g,''); }
 window.pixoroCleanNameCore = pixoroCleanNameCore;
-(function(){
-  if(document.getElementById('pixoro-speed-css')) return;
-  let css = `
-  body{ background:#000!important; }
-  .pixoro-logo, .top b, .topTitle{ color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
-  .reelsTop b, .reelsTitleLeft{ color:#fff!important; background:none!important; -webkit-text-fill-color:#fff!important; }
-  .reel-username{ color:#fff!important; }
-  .msgBtn, .messageBtn{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; color:#fff!important; border:0!important; }
-  .reel-main{ background:#000!important; }
-  .reel-main.bgRemove{ background:#000!important; }
-  #pixoroBellDot{ background:#ff3040!important; }
-  /* ✅ v1196 - Bottom Nav - PINK ILLA da - White / Grey Mattum da */
-  .bottom-nav{ background:#000!important; border-top:1px solid #222!important; border-top-color:#222!important; }
-  .bottom-nav a{ color:#999!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border:none!important; border-bottom:none!important; }
-  .bottom-nav a svg{ fill:none!important; stroke:#999!important; }
-  .bottom-nav a.active{ color:#fff!important; background:transparent!important; background-color:transparent!important; box-shadow:none!important; border:none!important; border-bottom:none!important; }
-  .bottom-nav a.active svg{ stroke:#fff!important; fill:none!important; }
-  .bottom-nav a.active svg path{ fill:#fff!important; }
-  .bottom-nav a.active span{ color:#fff!important; }
-  .bottom-nav span{ color:#999!important; }
-  /* ✅ v1196 - Follow - WHITE Border da - Gradient Illa da */
-  .followBtnPost,.followBtnSearch,.followBtnPerusa{ background:transparent!important; background-color:transparent!important; color:#fff!important; border:1.5px solid #fff!important; }
-  .followBtnPost.following,.followBtnSearch.following,.followBtnPerusa.following{ background:transparent!important; background-color:transparent!important; border-color:rgba(255,255,255,.6)!important; color:#fff!important; }
-  .pfpRing::before,.pixoro-ring::before,.reel-pfp-wrap::before,.audioDiscInBar::before,.post-pfp-wrap::before,.profile-pfp-wrap::before{ background:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%)!important; }
-  .pfpInner,.pixoro-ring .pfp-gap,.reel-pfp-wrap .pfp-gap,.audioDiscInBar .pfp-gap,.post-pfp-wrap .pfp-gap,.profile-pfp-wrap .pfp-gap{ background:#000!important; }
-  .vBtn .rCount{ color:#fff!important; }
-  .vBtn.liked svg,.vBtn.liked svg path{ fill:#FF3040!important; stroke:#FF3040!important; }
-  `;
-  let s = document.createElement('style'); s.id='pixoro-speed-css'; s.innerText = css; document.head.appendChild(s);
-})();
+// ✅ v1209 - CSS Inject Illa da - Colour / Size / Bottom Nav - Base.css la Dhaan da
 window._PIXORO_PFP_CACHE = {};
 window.getPfp = function(p){ if(!p) return ''; if(typeof p === 'string' && p.includes('http')) return p; if(p.avatar_url) return p.avatar_url; if(p.profile_pic) return p.profile_pic; if(p.photo_url) return p.photo_url; return ''; };
 window.pixoroRefreshPhotos = async function(){ return; };
@@ -182,9 +154,9 @@ async function pixoroOpenFollowList(type){
   else { let {data} = await s.from('follows').select('*').eq('following_id', window.ME_ID).eq('status','accepted'); list = data||[]; }
   let ids = list.map(f=> type==='following' ? f.following_id : f.follower_id).filter(Boolean); let profs = [];
   if(ids.length){ let {data} = await s.from('profiles').select('id,username,avatar_url').in('id', ids); profs = data||[]; }
-  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="pixoro-ring"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
+  let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="followRowRing"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1196'; }); });
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1209'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -270,4 +242,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1196 LOADED - Bottom White + Follow White ❤️');
+console.log('PIXORO CORE v1209 LOADED - Logic Mattum ❤️');
