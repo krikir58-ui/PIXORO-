@@ -1,11 +1,12 @@
-/* ===== PIXORO PROFILE.CSS - v1209 - BLOCK FIX + ARROW FIX + NEAT SETTINGS da ===== */
-/* ✅ v1209 - Profile ku Mattum da - Vera Page ah Thodadhu da */
-/* ✅ v1209 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1209 - Pink Line - Full Kill da */
-/* ✅ v1209 - PFP Ring / Tab White Line - Apdiye Irukku da */
-/* ✅ v1209 - Profile PFP 110px - Perusa da - Thaniya da */
-/* ✅ v1209 - Colour - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da */
-/* ✅ v1209 - Generic .pfpRing / .pixoro-ring ILLA da - Adhan Orey Size Adichiduchu da */
+/* ===== PIXORO PROFILE.CSS - v1210 - BLOCK FIX + ARROW FIX + NEAT SETTINGS da ===== */
+/* ✅ v1210 - Profile ku Mattum da - Vera Page ah Thodadhu da */
+/* ✅ v1210 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1210 - Pink Line - Full Kill da */
+/* ✅ v1210 - PFP Ring / Tab White Line - Apdiye Irukku da */
+/* ✅ v1210 - Profile PFP 110px - Perusa da - Thaniya da */
+/* ✅ v1210 - Colour - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da */
+/* ✅ v1210 - Generic .pfpRing / .pixoro-ring ILLA da - Adhan Orey Size Adichiduchu da */
+/* ✅ v1210 - PIXORO STYLE da - Instagram Illa da - Namma Style da */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -23,18 +24,20 @@ body{background:#000!important;background-image:none!important;color:#fff;max-wi
 #bioText{font-size:13px!important;margin-top:4px!important;line-height:1.6!important;white-space:pre-line!important;color:#ccc!important}
 #bioText:empty,#displayName:empty{display:none!important}
 #linkText{font-size:12px!important;color:#fff!important;margin-top:6px!important}
-/* ✅ v1209 - Profile PFP - 110px - Perusa da - Profile la Mattum da - Home ah Thodadhu da */
+/* ✅ v1210 - Profile PFP - 110px - Perusa da - Profile la Mattum da - Home ah Thodadhu da */
 /* ✅ CORRECT: Colour - Story Ring la Irundhu Dhaan Varum da - Inga Size Mattum da */
+/* ✅ PIXORO: Story Illa = Ring Illa da - Story Potta = Fire + Glow da - Paathutta = Grey Thin + Dark da */
 .profile-pfp-wrap, .pfpBig{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;min-height:110px!important;border-radius:50%!important;position:relative!important;display:block!important;flex-shrink:0!important;overflow:visible!important;padding:3px!important;cursor:pointer;border:none!important;box-shadow:none!important;margin-top:10px!important;filter:none!important;box-sizing:border-box!important}
 /* ✅ CORRECT: ::before - Double Ring Vendaam da - Story Ring Irundha - ::before ah Kill Pannidu da */
 .profile-pfp-wrap::before, .pfpBig::before{display:none!important;content:none!important}
 .profile-pfp-wrap::after, .pfpBig::after{display:none!important;content:none!important}
-/* ✅ CORRECT: Namma Story 3 Step - Profile PFP ku da */
-.profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:1px solid #333!important}
-.profile-pfp-wrap.story-ring-unseen, .pfpBig.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important}
-.profile-pfp-wrap.story-ring-seen, .pfpBig.story-ring-seen{padding:3px!important;background:#333!important;border:0!important}
-/* ✅ Story Illa na - Default ah Grey Thin da - JS Load Aagura Varaikkum da */
-.profile-pfp-wrap:not(.story-ring-unseen):not(.story-ring-seen){padding:0!important;background:transparent!important;border:1px solid #333!important}
+/* ✅ CORRECT: Namma Story 3 Step - Profile PFP ku da - PIXORO STYLE da */
+.profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.profile-pfp-wrap.story-ring-unseen, .pfpBig.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important;box-shadow:0 0 14px rgba(255,45,204,.55)!important}
+.profile-pfp-wrap.story-ring-seen, .pfpBig.story-ring-seen{padding:1.5px!important;background:#333!important;border:0!important;box-shadow:none!important}
+.profile-pfp-wrap.story-ring-seen img, .pfpBig.story-ring-seen img{filter:brightness(.75)!important}
+/* ✅ Story Illa na - Default ah Ring Illa da - JS Load Aagura Varaikkum da - Clean da */
+.profile-pfp-wrap:not(.story-ring-unseen):not(.story-ring-seen){padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
 .profile-pfp-wrap .pfp-gap, .profile-pfp-wrap .pfpInner, .pfpBigInner{position:absolute!important;inset:6px!important;border-radius:50%!important;overflow:hidden!important;background:#000!important;width:auto!important;height:auto!important;padding:2px!important;display:block!important;box-sizing:border-box!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{inset:0!important;padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;position:absolute!important;top:0!important;left:0!important;z-index:2!important;border:1px solid #000!important;box-sizing:border-box!important}
@@ -225,15 +228,16 @@ body[data-theme="blue"]{background:#000a1a!important}
 #setPfpLetter{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:24px!important;background:#111!important;color:#fff!important}
 #setPfpMini{width:56px!important;height:56px!important;min-width:56px!important;flex-shrink:0!important}
 #setNameStyle,.setNameStyle,.setNameGrad{background:none!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:#fff!important;background-clip:border-box!important;color:#fff!important;font-size:21px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
-/* ✅ v1209 - Pink Line Full Kill - Kadasiya Irukkanum da */
+/* ✅ v1210 - Pink Line Full Kill - Kadasiya Irukkanum da */
 .bottom-nav a, .bottom-nav a.active{border:none!important;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
 .bottom-nav a.active::after,.bottom-nav a.active::before{display:none!important;content:none!important}
-/* ✅ v1209 - Final da - Profile PFP 110px - Kadasiya Irukkanum da - Profile ku Mattum da */
-/* ✅ CORRECT: Final la Colour Force Panna Koodaadhu da - Story Ring Dhaan Win Pannanum da */
+/* ✅ v1210 - Final da - Profile PFP 110px - Kadasiya Irukkanum da - Profile ku Mattum da */
+/* ✅ CORRECT: Final la Colour Force Panna Koodaadhu da - Story Ring Dhaan Win Pannanum da - PIXORO STYLE da */
 .profile-pfp-wrap, .pfpBig{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;padding:3px!important;box-sizing:border-box!important}
-.profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:1px solid #333!important}
-.profile-pfp-wrap.story-ring-unseen, .pfpBig.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important}
-.profile-pfp-wrap.story-ring-seen, .pfpBig.story-ring-seen{padding:3px!important;background:#333!important;border:0!important}
+.profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.profile-pfp-wrap.story-ring-unseen, .pfpBig.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important;box-shadow:0 0 14px rgba(255,45,204,.55)!important}
+.profile-pfp-wrap.story-ring-seen, .pfpBig.story-ring-seen{padding:1.5px!important;background:#333!important;border:0!important;box-shadow:none!important}
+.profile-pfp-wrap.story-ring-seen img, .pfpBig.story-ring-seen img{filter:brightness(.75)!important}
 .profile-pfp-wrap .pfp-gap, .profile-pfp-wrap .pfpInner, .pfpBigInner{background:#000!important;padding:2px!important;box-sizing:border-box!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
