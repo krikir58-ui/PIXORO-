@@ -9,6 +9,7 @@
 :root{
   --pixoro-ring:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
   --pixoro-ring-soft:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);
+  --pixoro-ring-seen:#333;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
@@ -70,3 +71,44 @@ a, u{text-decoration:none!important}
   background:var(--pixoro-ring-soft)!important;color:#fff!important;font-weight:900!important;
   box-sizing:border-box!important;
 }
+
+/* =================================================== */
+/* 🔒 STORY RING - LOCKED - v1209 - DO NOT CHANGE */
+/* ✅ Base = Colour Mattum da - Size / Padding Inga Illa da */
+/* ✅ Size / Padding = feed.css / profile.css la Dhaan da */
+/* ✅ Rule: Story Illa = Transparent - Photo Mattum da */
+/* ✅ Rule: Story Potta + Paakala = Colour Ring da */
+/* ✅ Rule: Story Paathutta = Grey Ring da */
+/* ✅ Rule: 24h Mudinja = Thirumba Transparent da */
+/* ❌ Idha Maatha Koodaadhu da - Maathina Ella Page Ring um Kettu Poayidum da */
+/* =================================================== */
+.story-ring-none{
+  background:transparent!important;
+  border-radius:50%!important;
+  border:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+.story-ring-unseen{
+  background:var(--pixoro-ring)!important;
+  border-radius:50%!important;
+  border:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+.story-ring-seen{
+  background:var(--pixoro-ring-seen)!important;
+  border-radius:50%!important;
+  border:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+.story-ring-none::before, .story-ring-unseen::before, .story-ring-seen::before{
+  display:none!important;content:none!important;
+}
+/* ✅ Story Ring Ulla Karuppu Gap - Colour Mattum da - Size Illa da */
+.story-ring-none .pfp-gap, .story-ring-unseen .pfp-gap, .story-ring-seen .pfp-gap,
+.story-ring-none .pfpInner, .story-ring-unseen .pfpInner, .story-ring-seen .pfpInner{
+  background:#000!important;border-radius:50%!important;overflow:hidden!important;
+  border:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+/* ✅ Story Ring Photo - Circle Shape Mattum da - Size Illa da */
+.story-ring-none img, .story-ring-unseen img, .story-ring-seen img{
+  border-radius:50%!important;object-fit:cover!important;object-position:center!important;
+  display:block!important;background:#000!important;box-sizing:border-box!important;
+}
+/* 🔒 STORY RING LOCK END */
