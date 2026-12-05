@@ -1,5 +1,6 @@
-// ===== PIXORO STORY - v1210 - STORY RING 3 STEP - LOCKED da =====
+// ===== PIXORO STORY.JS - v1213 - STORY RING 3 STEP - LOCKED da =====
 // ✅ Core = Logic da - Base = Colour da - Feed = Size da - Story.js = Render Mattum da
+// ✅ Alert / Prompt / Confirm - Edhuvum Illa da
 // ✅ Inline Colour ILLA da - linear-gradient Pink ELLAAM Kill da
 // ✅ PIXORO STYLE da - Instagram Illa da - Namma Style da
 // ✅ STEP 1 - Story Illa = story-ring-none - Ring Illa da - Photo Mattum + White + da
@@ -45,8 +46,8 @@ async function loadStories(){
     return true;
   }
 
-  // ✅ CORRECT: First Placeholder - Ring Illa da - story-ring-none Dhaan da - Clean da - White + da
-  bar.innerHTML = `<div class="sItem" onclick="location.href='./story-upload.html'">
+  // ✅ STEP 1 - First Placeholder - Ring Illa da - story-ring-none Dhaan da
+  bar.innerHTML = `<div class="sItem" onclick="location.href='./story-upload.html?v=1213'">
     <div id="myStoryRing" class="sAddWrap story-ring-none" style="position:relative;width:74px;height:74px;overflow:hidden">
       <img id="myStoryImg" class="sAddImg" src="" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:none">
       <div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:none;width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">G</div>
@@ -90,12 +91,12 @@ async function loadStories(){
   let myImg = `<img id="myStoryImg" class="sAddImg" src="${myAvatar}" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:${isRealPhoto(myAvatar) ? 'block' : 'none'}" onerror="this.style.display='none';let l=document.getElementById('myStoryLetter');if(l)l.style.display='grid'">`;
   let myLetterHtml = `<div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:${isRealPhoto(myAvatar) ? 'none' : 'grid'};width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">${myFirst}</div>`;
   let myHasStory = !!byUser[String(window.ME_ID)];
-  let myLink = myHasStory ? `./story.html?user=${window.ME_ID}` : './story-upload.html';
-  // ✅ CORRECT: My Story Ring - Core la Irundhu Varum da - Inline Colour Illa da - Pixoro Style da
+  let myLink = myHasStory ? `./story.html?user=${window.ME_ID}&v=1213` : './story-upload.html?v=1213';
+  // ✅ CORRECT - My Story Ring - Core la Irundhu Varum da - Inline Colour Illa da
   let myRingCls = 'story-ring-none';
   try{ if(typeof pixoroGetMyStoryRing === 'function') myRingCls = await pixoroGetMyStoryRing(); else if(typeof window.pixoroGetMyStoryRing === 'function') myRingCls = await window.pixoroGetMyStoryRing(); }catch(e){}
   if(!['story-ring-none','story-ring-unseen','story-ring-seen'].includes(myRingCls)) myRingCls = myHasStory ? 'story-ring-unseen' : 'story-ring-none';
-  // ✅ My Story ku - Naan Paatha Kooda - Fire Dhaan da - Grey Aagaadhu da - Naan Dhaan Owner da
+  // ✅ v1213 CORRECT ADD - My Story ku - Naan Paatha Kooda - Fire Dhaan da - Grey Aagaadhu da
   if(myHasStory) myRingCls = 'story-ring-unseen';
   let html = `<div class="sItem" onclick="location.href='${myLink}'">
     <div id="myStoryRing" class="sAddWrap ${myRingCls}" style="position:relative;width:74px;height:74px;overflow:hidden">${myImg}${myLetterHtml}<div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#fff;border:2px solid #000;border-radius:50%;display:${myRingCls === 'story-ring-none' ? 'grid' : 'none'};place-items:center;font-weight:900;color:#000;z-index:10">+</div></div>
@@ -110,11 +111,11 @@ async function loadStories(){
     let letter = uname.charAt(0).toUpperCase();
     let imgHtml = isRealPhoto(avatar) ? `<img src="${avatar}" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove();this.parentElement.querySelector('.sLetter2').style.display='grid'">` : '';
     let letterHtml = `<div class="sLetter2" style="position:absolute;top:0;left:0;display:${isRealPhoto(avatar) ? 'none' : 'grid'};width:100%;height:100%;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">${letter}</div>`;
-    // ✅ CORRECT: Vera Story Ring - Core la Irundhu Varum da - Paathutta Grey Thin + Dark da
+    // ✅ CORRECT - Vera Story Ring - Core la Irundhu Varum da - Paathutta Grey Thin + Dark da
     let ringCls = 'story-ring-unseen';
     try{ if(typeof pixoroGetStoryRing === 'function') ringCls = await pixoroGetStoryRing(first.user_id); else if(typeof window.pixoroGetStoryRing === 'function') ringCls = await window.pixoroGetStoryRing(first.user_id); }catch(e){}
     if(!['story-ring-none','story-ring-unseen','story-ring-seen'].includes(ringCls)) ringCls = 'story-ring-unseen';
-    html += `<div class="sItem" onclick="location.href='./story.html?user=${first.user_id}'">
+    html += `<div class="sItem" onclick="location.href='./story.html?user=${first.user_id}&v=1213'">
       <div class="sRing ${ringCls}" data-story-user-id="${first.user_id}" style="width:74px;height:74px;border-radius:50%"><div class="sRingInner" style="position:relative;width:100%;height:100%;border-radius:50%;background:#000;padding:2px;overflow:hidden">${imgHtml}${letterHtml}</div></div>
       <div class="sName">${uname}</div></div>`;
   }
@@ -123,7 +124,7 @@ async function loadStories(){
   bar.style.display = 'flex';
   paintMyPhoto();
 
-  // ✅ PIXORO: Post PFP Ring ah Kooda - Core la Irundhu Paint Pannidu da
+  // ✅ PIXORO - Post PFP Ring ah Kooda - Core la Irundhu Paint Pannidu da
   try{
     if(typeof window.pixoroPaintStoryRings === 'function') window.pixoroPaintStoryRings();
     else if(typeof pixoroPaintStoryRings === 'function') pixoroPaintStoryRings();
@@ -149,4 +150,5 @@ async function loadStories(){
   let box = document.getElementById('storyBox'); if(box) box.style.display = 'flex';
 }
 window.loadStories = loadStories;
+window.pixoroLoadStoryRow = loadStories;
 if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', ()=> loadStories()); } else { loadStories(); }
