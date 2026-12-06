@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Pixoro — Reels</title>
-<!-- ✅ v1215 - PIXORO STYLE da - 5 File Dhaan da - Orey Version da -->
-<link rel="stylesheet" href="css/variables.css?v=1215">
-<link rel="stylesheet" href="css/base.css?v=1215">
-<link rel="stylesheet" href="css/reels.css?v=1215">
-<link rel="stylesheet" href="css/comments.css?v=1215">
-<link rel="stylesheet" href="css/like.css?v=1215">
+<!-- ✅ v1216 - PIXORO STYLE da - 5 File Dhaan da - Orey Version da -->
+<link rel="stylesheet" href="css/variables.css?v=1216">
+<link rel="stylesheet" href="css/base.css?v=1216">
+<link rel="stylesheet" href="css/reels.css?v=1216">
+<link rel="stylesheet" href="css/comments.css?v=1216">
+<link rel="stylesheet" href="css/like.css?v=1216">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <script>
   try{
-    // ✅ v1215 - Active ID Key la Edu da - Generic Illa da
     var _activeId = localStorage.getItem("pixoro_active_id") || "";
     var _myPfp = "";
     if(_activeId) _myPfp = localStorage.getItem("pixoro_avatar_"+_activeId) || "";
@@ -30,13 +29,12 @@
 </script>
 </head>
 <body>
-<!-- ✅ V1215 - Left - REELS 13px Chinna + Full White da - (.) Illa da - Right - + & Sound & Bell - Right Ooram la da -->
 <div class="reelsTop" style="padding:0 4px 0 14px !important">
   <div class="reelsTitleLeft">REELS</div>
   <div class="topRight" style="gap:10px !important;padding-right:0 !important;margin-right:0 !important">
-    <div class="topPlus" onclick="location.href='./create.html?v=1215'">+</div>
-    <div class="volBtn" onclick="toggleMuteAll()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
-    <div class="bellWhite" onclick="location.href='./notification.html?v=1215'"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div>
+    <div class="topPlus" onclick="location.href='./create.html?v=1216'">+</div>
+    <div class="volBtn" onclick="toggleMuteAll()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+    <div class="bellWhite" onclick="location.href='./notification.html?v=1216'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></div>
   </div>
 </div>
 <div id="reelWrap" class="reelWrap"></div>
@@ -46,13 +44,13 @@
 <div><div>Uploading Reel... <span id="miniPct">0%</span></div><div id="miniTxt">Mella Upload Aaguthu da - Reels Paakalam da</div><div><div id="miniFill"></div></div></div>
 <span onclick="if(window.pixoroCancelUpload) window.pixoroCancelUpload(); else document.getElementById('miniBox').style.display='none'">X</span>
 </div>
+<!-- ✅ v1216 - Bottom Nav - Ella Icon um Outline SVG da -->
 <div class="bottom-nav">
-<a href="./index.html?v=1215"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1215"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a class="active" href="./reels.html?v=1215"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1215"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<!-- ✅ v1215 - Profile Link - JS la user= Username Podum da -->
-<a href="./profile.html?v=1215" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
+<a href="./index.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+<a href="./search.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
+<a class="active" href="./reels.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5 3.5-5 3.5V8.5z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>DM</span></a>
+<a href="./profile.html?v=1216" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 <div id="commentModal"></div>
 <div id="postMenu" class="postMenuSheet" onclick="if(event.target==this)closePostMenu()"><div class="postMenuBox" id="postMenuBox"></div></div>
@@ -61,9 +59,9 @@
     <div class="sheetHandle"></div>
     <div class="pixHead"><b>Your Reel</b><p>You own this reel</p></div>
     <div class="safeCard">
-      <div class="safeItem" onclick="editReel()"><span class="icon">✏️</span><div class="txt"><div class="title">Edit Caption</div><div class="sub">Fix a typo — no re-upload needed</div></div></div>
-      <div class="safeItem" onclick="shareQR()"><span class="icon">🔳</span><div class="txt"><div class="title">Share via QR</div><div class="sub">Let friends scan &amp; watch</div></div></div>
-      <div class="safeItem" onclick="deleteSafe()"><span class="icon">🗑️</span><div class="txt"><div class="title">Delete</div><div class="sub">Moves to archive for 30 days</div></div></div>
+      <div class="safeItem" onclick="editReel()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><div class="txt"><div class="title">Edit Caption</div><div class="sub">Fix a typo — no re-upload needed</div></div></div>
+      <div class="safeItem" onclick="shareQR()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M20 20h1"/></svg></span><div class="txt"><div class="title">Share via QR</div><div class="sub">Let friends scan &amp; watch</div></div></div>
+      <div class="safeItem" onclick="deleteSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span><div class="txt"><div class="title">Delete</div><div class="sub">Moves to archive for 30 days</div></div></div>
     </div>
   </div>
 </div>
@@ -72,12 +70,12 @@
     <div class="sheetHandle"></div>
     <div class="pixHead"><b>Reel Options</b><p>Safe &amp; kind actions only</p></div>
     <div class="safeCard">
-      <div class="safeItem" onclick="saveReel(window._CUR, this)"><span class="icon">🔖</span><div class="txt"><div class="title">Save for later</div><div class="sub">Watch it again anytime</div></div></div>
-      <div class="safeItem" onclick="copyLinkSafe()"><span class="icon">🔗</span><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div>
-      <div class="safeItem" onclick="openFriendProfile(document.querySelector('.reel[data-id=&quot;'+window._CUR+'&quot;] .reel-username')?.textContent?.replace('@','') || '')"><span class="icon">👤</span><div class="txt"><div class="title">View Profile</div><div class="sub">See who posted this</div></div></div>
-      <div class="safeItem" onclick="notInterestedSafe()"><span class="icon">😐</span><div class="txt"><div class="title">Not Interested</div><div class="sub">We'll show fewer like this</div></div></div>
-      <div class="safeItem" onclick="hideReelSafe()"><span class="icon">👁️</span><div class="txt"><div class="title">Hide Reel</div><div class="sub">You won't see it again</div></div></div>
-      <div class="safeItem" onclick="reportSafe()"><span class="icon">🚩</span><div class="txt"><div class="title">Report</div><div class="sub">Help keep Pixoro safe</div></div></div>
+      <div class="safeItem" onclick="saveReel(window._CUR, this)"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5H18V20.5L12 16.5L6 20.5V3.5z"/></svg></span><div class="txt"><div class="title">Save for later</div><div class="sub">Watch it again anytime</div></div></div>
+      <div class="safeItem" onclick="copyLinkSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div>
+      <div class="safeItem" onclick="openFriendProfile(document.querySelector('.reel[data-id=&quot;'+window._CUR+'&quot;] .reel-username')?.textContent?.replace(/^@+/,'') || '')"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><div class="txt"><div class="title">View Profile</div><div class="sub">See who posted this</div></div></div>
+      <div class="safeItem" onclick="notInterestedSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8.5 15a5 5 0 0 1 7 0"/></svg></span><div class="txt"><div class="title">Not Interested</div><div class="sub">We'll show fewer like this</div></div></div>
+      <div class="safeItem" onclick="hideReelSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="txt"><div class="title">Hide Reel</div><div class="sub">You won't see it again</div></div></div>
+      <div class="safeItem" onclick="reportSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h13l-2 6 2 6H5"/></svg></span><div class="txt"><div class="title">Report</div><div class="sub">Help keep Pixoro safe</div></div></div>
     </div>
   </div>
 </div>
@@ -88,7 +86,7 @@
     <div id="commentList" style="max-height:32vh;overflow:auto;padding:0 16px"></div>
     <div style="display:flex;gap:8px;padding:12px 16px">
       <input id="commentInput" placeholder="Add a kind comment..." style="flex:1;padding:10px 14px;border-radius:20px;border:1px solid #ddd;outline:none">
-      <button onclick="postComment()" style="background:#FF3040;border:none;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer">➤</button>
+      <button onclick="postComment()" style="background:#FF3040;border:none;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
     </div>
   </div>
 </div>
@@ -97,23 +95,26 @@
     <div class="sheetHandle"></div>
     <div class="pixHead"><b>Share Reel</b><p>Spread the vibe</p></div>
     <div class="safeCard">
-      <div class="safeItem" onclick="shareWA()"><span class="icon">💬</span><div class="txt"><div class="title">WhatsApp</div><div class="sub">Send to friends</div></div></div>
-      <div class="safeItem" onclick="copyLinkSafe()"><span class="icon">🔗</span><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div>
+      <div class="safeItem" onclick="shareWA()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></span><div class="txt"><div class="title">WhatsApp</div><div class="sub">Send to friends</div></div></div>
+      <div class="safeItem" onclick="copyLinkSafe()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div>
     </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<!-- ✅ v1215 - Ella Script um v1215 da - Orey Version da -->
-<script src="js/supabase.js?v=1215"></script>
-<script src="js/pixoro-core.js?v=1215"></script>
-<script src="js/avatar.js?v=1215"></script>
-<script src="js/follow.js?v=1215"></script>
-<script src="js/comments.js?v=1215"></script>
-<script src="js/share.js?v=1215"></script>
-<script src="js/save.js?v=1215"></script>
-<script src="js/story.js?v=1215"></script>
-<script src="js/like.js?v=1215"></script>
-<script src="js/reels.js?v=1215"></script>
+<!-- ✅ v1216 - Ella Script um v1216 da - 3 Thani File Kooda da -->
+<script src="js/supabase.js?v=1216"></script>
+<script src="js/pixoro-core.js?v=1216"></script>
+<script src="js/avatar.js?v=1216"></script>
+<script src="js/follow.js?v=1216"></script>
+<script src="js/comments.js?v=1216"></script>
+<script src="js/share.js?v=1216"></script>
+<script src="js/save.js?v=1216"></script>
+<script src="js/story.js?v=1216"></script>
+<script src="js/story-viewer.js?v=1216"></script>
+<script src="js/story-edit.js?v=1216"></script>
+<script src="js/story-viewers.js?v=1216"></script>
+<script src="js/like.js?v=1216"></script>
+<script src="js/reels.js?v=1216"></script>
 <script>
 (function(){
   "use strict";
@@ -128,21 +129,17 @@
   window.closeComments = window.closeComment;
   (function(){
     try{
-      // ✅ v1215 - Avatar - Active ID Key Dhaan da
       var activeId = "";
       try{ activeId = localStorage.getItem("pixoro_active_id") || ""; }catch(e){}
       var p = window.MY_PFP || (activeId ? localStorage.getItem("pixoro_avatar_"+activeId) : "") || localStorage.getItem("pixoro_avatar") || "";
       if(p){
         var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
       }
-      // ✅ v1215 - Profile Link - user= Username la Poo da
       var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
       var pl = document.getElementById("navProfileLink");
-      if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1215"; }
+      if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1216"; }
     }catch(e){}
   })();
-  // ✅ v1215 - Reels la Story Circle Thotta Open Aagum da - story.js v1215 la Delegation Irukku da
-  // ✅ Reels PFP ku - data-story-user-id Illa na - Delegation ku Theriyaadhu da - Adha Observer la Set Pannu da
   function pixoroTagReelPfp(){
     try{
       document.querySelectorAll('.reel-pfp, .reel-avatar, .reel-user-pfp, .reel .pfp, .reel-pfp-wrap').forEach(function(el){
@@ -154,7 +151,6 @@
   }
   setInterval(pixoroTagReelPfp, 1000);
   document.addEventListener('DOMContentLoaded', pixoroTagReelPfp);
-  // ✅ v1215 - Reels ku Thirumba Vandha - Story Ring Thirumba Paint Aagum da
   window.addEventListener('focus', ()=>{ try{ if(typeof window.pixoroPaintStoryRings==='function') window.pixoroPaintStoryRings(); }catch(e){} });
 })();
 </script>
