@@ -1,5 +1,5 @@
-// ===== PIXORO STORY-VIEWER.JS - v1218 - SETTINGS + BLOCK + REPORT + CAPTION da =====
-// ✅ Un v1217 Code Dhaan da - Mela + Caption + Menu Mattum Add Panniten da
+// ===== PIXORO STORY-VIEWER.JS - v1219 - SETTINGS + BLOCK + REPORT + CAPTION da =====
+// ✅ Un v1218 Code Dhaan da - Version + Settings Bug Mattum Fix da
 // ✅ Own - Mela ⚙ Settings da - Yaaru Paakalam / Reply Yaaru da
 // ✅ Vera - Mela ⋮ Menu da - Block / Report / Mute da
 // ✅ Vera - Caption - Photo Mela Killa Ulla da
@@ -21,7 +21,7 @@ async function pixoroOpenStoryViewer(userId){
     let {data} = await s.from('stories').select('*').eq('user_id', userId).gte('created_at', since).order('created_at',{ascending:false}).limit(10);
     if(!data || !data.length){
       _pixoroStoryViewerOpen = false;
-      if(String(userId) === String(window.ME_ID)) location.href = './create.html?mode=story&v=1218';
+      if(String(userId) === String(window.ME_ID)) location.href = './create.html?mode=story&v=1219';
       return;
     }
     let st = data[0];
@@ -45,7 +45,6 @@ async function pixoroOpenStoryViewer(userId){
       : '<span style="display:grid;place-items:center;width:100%;height:100%;background:#FF2DCC;color:#fff;font-weight:900;font-size:13px">'+first+'</span>';
     let viewCount = 0;
     try{ let arr = JSON.parse(localStorage.getItem('pixoro_story_views_'+st.id)||'[]'); viewCount = arr.length; }catch(e){}
-    // ✅ Settings - Local la Save Aagum da
     let storySet = {};
     try{ storySet = JSON.parse(localStorage.getItem('pixoro_story_settings')||'{}'); }catch(e){}
     let whoCan = storySet.whoCan || 'everyone';
@@ -56,7 +55,6 @@ async function pixoroOpenStoryViewer(userId){
     let div = document.createElement('div'); div.id = 'pixoroStoryViewer';
     div.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column';
 
-    // ✅ Caption - Photo Mela Killa Ulla da - Vera Story ku Mattum da
     let captionHtml = '';
     if(st.caption){
       captionHtml = '<div style="position:absolute;bottom:66px;left:14px;right:14px;z-index:6;color:#fff;font-size:13px;line-height:1.4;text-shadow:0 1px 4px #000;white-space:pre-wrap">'+st.caption+'</div>';
@@ -80,7 +78,6 @@ async function pixoroOpenStoryViewer(userId){
         + '</div>';
     }
 
-    // ✅ Mela Right - Own na ⚙ - Vera na ⋮ da
     let topRightHtml = '';
     if(isMe){
       topRightHtml = '<button id="pixoroStorySettingsBtn" style="width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 0 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>';
@@ -142,20 +139,22 @@ async function pixoroOpenStoryViewer(userId){
   }catch(e){ _pixoroStoryViewerOpen = false; }
 }
 
-// ✅ Own - Settings Sheet da
+// ✅ Own - Settings Sheet da - v1219 FIX - View vs Reply Thani Thani da
 function pixoroOpenStorySettings(st, whoCan, whoReply){
   let old=document.getElementById('pixoroStoryMenu'); if(old) old.remove();
   let m=document.createElement('div'); m.id='pixoroStoryMenu';
   m.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center';
   m.onclick=(e)=>{ if(e.target===m) m.remove(); };
-  let opt = (val,cur,label)=>`<div onclick="pixoroSetStorySetting('${val}')" style="padding:12px 14px;border-radius:12px;cursor:pointer;background:${val===cur?'#fff':'#1a1a1a'};color:${val===cur?'#000':'#fff'};font-weight:800;font-size:13px">${label}</div>`;
+  // ✅ v1219 FIX - type um val um Rendu Anuppu da - Adhaan Bug Fix da
+  let optView = (val,cur,label)=>`<div onclick="pixoroSetStorySetting('view','${val}')" style="padding:12px 14px;border-radius:12px;cursor:pointer;background:${val===cur?'#fff':'#1a1a1a'};color:${val===cur?'#000':'#fff'};font-weight:800;font-size:13px">${label}</div>`;
+  let optReply = (val,cur,label)=>`<div onclick="pixoroSetStorySetting('reply','${val}')" style="padding:12px 14px;border-radius:12px;cursor:pointer;background:${val===cur?'#fff':'#1a1a1a'};color:${val===cur?'#000':'#fff'};font-weight:800;font-size:13px">${label}</div>`;
   m.innerHTML = `<div style="width:100%;max-width:420px;background:#111;border-radius:20px 20px 0 0;padding:16px" onclick="event.stopPropagation()">
     <div style="width:40px;height:4px;background:#333;border-radius:99px;margin:0 auto 12px"></div>
     <div style="color:#fff;font-weight:900;font-size:16px">Story Settings</div><div style="color:#888;font-size:12px;margin:4px 0 12px">Yaaru Paakalam nu Nee Dhaan Mudivu Pannu da</div>
     <div style="color:#fff;font-weight:800;font-size:13px;margin:8px 0 6px">Who Can View My Story?</div>
-    <div style="display:flex;gap:8px">${opt('everyone',whoCan,'Everyone')}${opt('followers',whoCan,'Followers')}${opt('close',whoCan,'Close Friends')}</div>
+    <div style="display:flex;gap:8px">${optView('everyone',whoCan,'Everyone')}${optView('followers',whoCan,'Followers')}${optView('close',whoCan,'Close Friends')}</div>
     <div style="color:#fff;font-weight:800;font-size:13px;margin:12px 0 6px">Who Can Reply?</div>
-    <div style="display:flex;gap:8px">${opt('everyone',whoReply,'Everyone')}${opt('followers',whoReply,'Followers')}${opt('off',whoReply,'Off')}</div>
+    <div style="display:flex;gap:8px">${optReply('everyone',whoReply,'Everyone')}${optReply('followers',whoReply,'Followers')}${optReply('off',whoReply,'Off')}</div>
     <div onclick="pixoroHideStoryFrom()" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font-weight:800;font-size:13px;cursor:pointer">Hide Story From... ›</div>
     <div onclick="pixoroDeleteCurrentStory()" style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#2a0a0a;color:#FF5252;font-weight:800;font-size:13px;cursor:pointer">Delete Story</div>
     <div onclick="document.getElementById('pixoroStoryMenu').remove()" style="margin-top:10px;text-align:center;color:#888;font-size:13px;padding:8px;cursor:pointer">Cancel</div>
@@ -163,11 +162,12 @@ function pixoroOpenStorySettings(st, whoCan, whoReply){
   document.body.appendChild(m);
 }
 window.pixoroOpenStorySettings = pixoroOpenStorySettings;
-function pixoroSetStorySetting(val){
+// ✅ v1219 FIX - type Paathu Save Pannu da - View na View Mattum, Reply na Reply Mattum da
+function pixoroSetStorySetting(type, val){
   try{
     let cur = JSON.parse(localStorage.getItem('pixoro_story_settings')||'{}');
-    if(['everyone','followers','close'].includes(val)) cur.whoCan = val;
-    if(['everyone','followers','off'].includes(val)) cur.whoReply = val;
+    if(type==='view' && ['everyone','followers','close'].includes(val)) cur.whoCan = val;
+    if(type==='reply' && ['everyone','followers','off'].includes(val)) cur.whoReply = val;
     localStorage.setItem('pixoro_story_settings', JSON.stringify(cur));
   }catch(e){}
   let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove();
