@@ -1,8 +1,9 @@
-// ===== PIXORO STORY-VIEWER.JS - v1220 - KILLA DELETE + SAFETY REAL SERVER + ELLA SVG da =====
-// ✅ Un v1219 Code Dhaan da - Version + Delete + Safety + SVG Mattum Fix da
-// ✅ Own - Mela ⚙ Settings da - Killa Delete + Highlight + Share + Download da
-// ✅ Vera - Mela ⋮ Menu da - Block / Report / Mute / Hide da - Real Server da
-// ✅ Emoji Illa da - 👁 ❌ - Ella Icon um Outline SVG da
+// ===== PIXORO STORY-VIEWER.JS - v1221 - NEAT BOTTOM + SETTINGS KULLA ELLAAM da =====
+// ✅ Un v1220 Code Dhaan da - Killa Neat Mattum Fix da
+// ✅ Killa - Orey Line - Viewers + Edit + ⋮ Mattum da - Vera Onnum Illa da
+// ✅ Highlight / Share / Download / Delete - Killa Illa da - ⚙ Settings Kulla Dhaan da
+// ✅ Mitha Settings - Profile Page la da - Story la Illa da
+// ✅ Safety Real Server da - Emoji Illa da - Ella Icon um Outline SVG da
 
 let _pixoroStoryViewerOpen = false;
 let _pixoroCurrentStory = null;
@@ -19,7 +20,7 @@ async function pixoroOpenStoryViewer(userId){
     let {data} = await s.from('stories').select('*').eq('user_id', userId).gte('created_at', since).order('created_at',{ascending:false}).limit(10);
     if(!data || !data.length){
       _pixoroStoryViewerOpen = false;
-      if(String(userId) === String(window.ME_ID)) location.href = './create.html?mode=story&v=1220';
+      if(String(userId) === String(window.ME_ID)) location.href = './create.html?mode=story&v=1221';
       return;
     }
     let st = data[0];
@@ -60,38 +61,29 @@ async function pixoroOpenStoryViewer(userId){
     let div = document.createElement('div'); div.id = 'pixoroStoryViewer';
     div.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column';
 
-    // ✅ Caption - Killa 2 Line ku Mela Varum da - Marayaadhu da
+    // ✅ Caption - Killa Orey Line ku Mela Varum da - Marayaadhu da
     let captionHtml = '';
     if(st.caption){
-      captionHtml = '<div style="position:absolute;bottom:112px;left:14px;right:14px;z-index:6;color:#fff;font-size:13px;line-height:1.4;text-shadow:0 1px 4px #000;white-space:pre-wrap">'+String(st.caption).replace(/</g,'&lt;')+'</div>';
+      captionHtml = '<div style="position:absolute;bottom:66px;left:14px;right:14px;z-index:6;color:#fff;font-size:13px;line-height:1.4;text-shadow:0 1px 4px #000;white-space:pre-wrap">'+String(st.caption).replace(/</g,'&lt;')+'</div>';
     }
 
     // ✅ ELLA ICON um Outline SVG da - Emoji Illa da
     let eyeSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
     let editSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
-    let trashSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
-    let starSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>';
-    let shareSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
     let heartSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.5L12 20l-7.5-7.5A5 5 0 0 1 12 5.5a5 5 0 0 1 7.5 7z"/></svg>';
-    let downSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
+    let shareSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
 
     let bottomHtml = '';
     if(isMe){
-      // ✅ KILLA - 2 LINE da - Line 1: Viewers + Edit + Eye - Line 2: Highlight + Share + Download + Delete da
-      bottomHtml = '<div style="position:absolute;bottom:14px;left:12px;right:12px;z-index:5;display:flex;flex-direction:column;gap:8px">'
-        + '<div style="display:flex;gap:8px;align-items:center">'
+      // ✅ NEAT BOTTOM - Orey Line - 3 Mattum da - Viewers + Edit + ⋮ da
+      // ✅ Highlight / Share / Download / Delete - Inga Illa da - Settings Kulla Dhaan da
+      bottomHtml = '<div style="position:absolute;bottom:14px;left:12px;right:12px;z-index:5;display:flex;gap:8px;align-items:center">'
         + '<div id="pixoroStoryViewersBtn" style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 10px;cursor:pointer">'
         + '<span style="width:24px;height:24px;border-radius:50%;background:#333;display:grid;place-items:center;color:#fff;flex-shrink:0">'+eyeSvg+'</span>'
         + '<span style="color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(viewCount>0?viewCount+' Viewed':'No Views Yet')+'</span></div>'
         + '<button id="pixoroStoryEditBtn" title="Edit" style="width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid #fff;background:#fff;display:grid;place-items:center;color:#000;flex-shrink:0">'+editSvg+'</button>'
-        + '<button id="pixoroStoryViewersBtn2" title="Viewers" style="height:40px;min-width:56px;padding:0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;gap:4px;flex-shrink:0;font-size:13px;font-weight:800">'+eyeSvg+viewCount+'</button>'
-        + '</div>'
-        + '<div style="display:flex;gap:8px;align-items:center">'
-        + '<button id="pixoroStoryHighlightBtn" style="flex:1;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800">'+starSvg+'Highlight</button>'
-        + '<button id="pixoroStoryShareBtn2" style="flex:1;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800">'+shareSvg+'Share</button>'
-        + '<button id="pixoroStoryDownloadBtn" title="Download" style="width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;flex-shrink:0">'+downSvg+'</button>'
-        + '<button id="pixoroStoryDeleteBtn" title="Delete Story" style="width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid #FF5252;background:rgba(80,0,0,.6);display:grid;place-items:center;color:#FF5252;flex-shrink:0">'+trashSvg+'</button>'
-        + '</div></div>';
+        + '<button id="pixoroStoryMoreBtn" title="More" style="width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;flex-shrink:0;font-size:20px;font-weight:900;line-height:1">⋮</button>'
+        + '</div>';
     } else {
       bottomHtml = '<div style="position:absolute;bottom:14px;left:12px;right:12px;z-index:5;display:flex;gap:8px;align-items:center">'
         + '<span style="width:32px;height:32px;min-width:32px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.85);flex-shrink:0;background:#222">'+smallPfpHtml+'</span>'
@@ -116,7 +108,7 @@ async function pixoroOpenStoryViewer(userId){
       + topRightHtml
       + '<button id="pixoroStoryClose" style="width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;font-weight:900;flex-shrink:0">×</button></div>'
       + (isVid ? '<video src="'+media+'" autoplay loop playsinline style="width:100%;height:100%;object-fit:cover"></video>' : '<img src="'+media+'" style="width:100%;height:100%;object-fit:cover">')
-      + '<div style="position:absolute;bottom:0;left:0;right:0;height:140px;background:linear-gradient(to top, rgba(0,0,0,.65), transparent);pointer-events:none"></div>'
+      + '<div style="position:absolute;bottom:0;left:0;right:0;height:110px;background:linear-gradient(to top, rgba(0,0,0,.65), transparent);pointer-events:none"></div>'
       + captionHtml
       + bottomHtml
       + '</div>';
@@ -140,20 +132,13 @@ async function pixoroOpenStoryViewer(userId){
     };
     let shareBtn = document.getElementById('pixoroStoryShareBtn');
     if(shareBtn) shareBtn.onclick = async (e)=>{ e.stopPropagation(); try{ await navigator.clipboard.writeText(location.origin + '/index.html'); if(typeof pixoroToast==='function') pixoroToast('Link Copied da'); }catch(err){} };
-    let shareBtn2 = document.getElementById('pixoroStoryShareBtn2');
-    if(shareBtn2) shareBtn2.onclick = (e)=>{ e.stopPropagation(); if(typeof pixoroOpenStoryShare==='function') pixoroOpenStoryShare(st); else if(typeof pixoroToast==='function') pixoroToast('Share - DM la Anuppalam da'); };
-    let hlBtn = document.getElementById('pixoroStoryHighlightBtn');
-    if(hlBtn) hlBtn.onclick = (e)=>{ e.stopPropagation(); if(typeof pixoroOpenStoryHighlight==='function') pixoroOpenStoryHighlight(st); else if(typeof pixoroToast==='function') pixoroToast('Highlight - Save Aagum da'); };
-    let dlBtn = document.getElementById('pixoroStoryDownloadBtn');
-    if(dlBtn) dlBtn.onclick = (e)=>{ e.stopPropagation(); let a=document.createElement('a'); a.href=media; a.download='pixoro-story.jpg'; a.target='_blank'; a.click(); };
-    let delBtn = document.getElementById('pixoroStoryDeleteBtn');
-    if(delBtn) delBtn.onclick = (e)=>{ e.stopPropagation(); pixoroConfirmDeleteStory(st); };
     let editBtn = document.getElementById('pixoroStoryEditBtn');
     if(editBtn) editBtn.onclick = (e)=>{ e.stopPropagation(); if(typeof pixoroOpenStoryEdit === 'function') pixoroOpenStoryEdit(st); };
     let viewBtn = document.getElementById('pixoroStoryViewersBtn');
     if(viewBtn) viewBtn.onclick = (e)=>{ e.stopPropagation(); if(typeof pixoroOpenStoryViewers === 'function') pixoroOpenStoryViewers(st.id); };
-    let viewBtn2 = document.getElementById('pixoroStoryViewersBtn2');
-    if(viewBtn2) viewBtn2.onclick = (e)=>{ e.stopPropagation(); if(typeof pixoroOpenStoryViewers === 'function') pixoroOpenStoryViewers(st.id); };
+    // ✅ Killa ⋮ Thotta - Settings Dhaan Open Aagum da - Vera Sheet Illa da
+    let moreBtn = document.getElementById('pixoroStoryMoreBtn');
+    if(moreBtn) moreBtn.onclick = (e)=>{ e.stopPropagation(); pixoroOpenStorySettings(st, whoCan, whoReply); };
     let replyInp = document.getElementById('pixoroStoryReply');
     if(replyInp) replyInp.onkeydown = async (e)=>{ if(e.key === 'Enter' && replyInp.value.trim()){ let txt=replyInp.value.trim(); replyInp.value=''; replyInp.placeholder='Sent'; try{ if(window.ME_ID) await s.from('story_replies').insert({story_id:st.id, user_id:window.ME_ID, text:txt}); }catch(_){} } };
     if(!isMe){
@@ -170,8 +155,8 @@ async function pixoroOpenStoryViewer(userId){
   }catch(e){ _pixoroStoryViewerOpen = false; }
 }
 
-// ✅ DELETE CONFIRM - Alert / Confirm Illa da - Pixoro Sheet Dhaan da
-function pixoroConfirmDeleteStory(st){
+// ✅ DELETE CONFIRM - Alert / Confirm Illa da - Pixoro Sheet Dhaan da - Settings la Irundhu Dhaan Varum da
+function pixoroConfirmDeleteStory(){
   let old=document.getElementById('pixoroStoryDeleteSheet'); if(old) old.remove();
   let m=document.createElement('div'); m.id='pixoroStoryDeleteSheet';
   m.style.cssText='position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center';
@@ -188,7 +173,7 @@ async function pixoroDoDeleteStory(){
 }
 window.pixoroDoDeleteStory = pixoroDoDeleteStory;
 
-// ✅ Own - Settings + Safety Sheet da - v1220 - Highlight + Close Friends + Delete Add da
+// ✅ STORY SETTINGS - Idhu Dhaan Thevayaana Settings Mattum da - Vera Ellaam Profile la da
 function pixoroOpenStorySettings(st, whoCan, whoReply){
   let old=document.getElementById('pixoroStoryMenu'); if(old) old.remove();
   let m=document.createElement('div'); m.id='pixoroStoryMenu';
@@ -196,22 +181,37 @@ function pixoroOpenStorySettings(st, whoCan, whoReply){
   m.onclick=(e)=>{ if(e.target===m) m.remove(); };
   let optView = (val,cur,label)=>`<div onclick="pixoroSetStorySetting('view','${val}')" style="padding:12px 14px;border-radius:12px;cursor:pointer;background:${val===cur?'#fff':'#1a1a1a'};color:${val===cur?'#000':'#fff'};font-weight:800;font-size:13px">${label}</div>`;
   let optReply = (val,cur,label)=>`<div onclick="pixoroSetStorySetting('reply','${val}')" style="padding:12px 14px;border-radius:12px;cursor:pointer;background:${val===cur?'#fff':'#1a1a1a'};color:${val===cur?'#000':'#fff'};font-weight:800;font-size:13px">${label}</div>`;
+  let act = (fn,label,red)=>`<div onclick="${fn}" style="padding:12px 14px;border-radius:12px;background:${red?'#2a0a0a':'#1a1a1a'};color:${red?'#FF5252':'#fff'};font-weight:800;font-size:13px;cursor:pointer;margin-top:8px">${label}</div>`;
+  let starI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:6px"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>';
   m.innerHTML = `<div style="width:100%;max-width:420px;max-height:85vh;overflow:auto;background:#111;border-radius:20px 20px 0 0;padding:16px" onclick="event.stopPropagation()">
     <div style="width:40px;height:4px;background:#333;border-radius:99px;margin:0 auto 12px"></div>
-    <div style="color:#fff;font-weight:900;font-size:16px">Story Settings + Safety</div><div style="color:#888;font-size:12px;margin:4px 0 12px">Yaaru Paakalam nu Nee Dhaan Mudivu Pannu da</div>
-    <div style="color:#fff;font-weight:800;font-size:13px;margin:8px 0 6px">Who Can View My Story?</div>
+    <div style="color:#fff;font-weight:900;font-size:16px">Story Settings</div><div style="color:#888;font-size:12px;margin:4px 0 12px">Indha Story ku Mattum da - Vera Settings Profile la da</div>
+    <div style="color:#fff;font-weight:800;font-size:13px;margin:8px 0 6px">Who Can View?</div>
     <div style="display:flex;gap:8px">${optView('everyone',whoCan,'Everyone')}${optView('followers',whoCan,'Followers')}${optView('close',whoCan,'Close Friends')}</div>
     <div style="color:#fff;font-weight:800;font-size:13px;margin:12px 0 6px">Who Can Reply?</div>
     <div style="display:flex;gap:8px">${optReply('everyone',whoReply,'Everyone')}${optReply('followers',whoReply,'Followers')}${optReply('off',whoReply,'Off')}</div>
-    <div onclick="pixoroHideStoryFrom()" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font-weight:800;font-size:13px;cursor:pointer">Hide Story From... ›</div>
-    <div onclick="pixoroOpenCloseFriends()" style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font-weight:800;font-size:13px;cursor:pointer">Close Friends List ›</div>
-    <div onclick="pixoroOpenStoryHighlight(_pixoroCurrentStory)" style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font-weight:800;font-size:13px;cursor:pointer">Add to Highlight ›</div>
-    <div onclick="pixoroConfirmDeleteStory(_pixoroCurrentStory)" style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#2a0a0a;color:#FF5252;font-weight:800;font-size:13px;cursor:pointer">Delete Story</div>
+    ${act(`pixoroStoryAction('highlight')`, starI+'Add to Highlight')}
+    ${act(`pixoroStoryAction('share')`, 'Share Story ›')}
+    ${act(`pixoroStoryAction('download')`, 'Download Story ›')}
+    ${act(`pixoroHideStoryFrom()`, 'Hide Story From... ›')}
+    ${act(`pixoroOpenCloseFriends()`, 'Close Friends List ›')}
+    ${act(`pixoroConfirmDeleteStory()`, 'Delete Story', true)}
+    <div onclick="pixoroOpenProfileSettings()" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font-weight:800;font-size:13px;cursor:pointer">Mitha Settings - Profile Page la Paaru ›</div>
     <div onclick="document.getElementById('pixoroStoryMenu').remove()" style="margin-top:10px;text-align:center;color:#888;font-size:13px;padding:8px;cursor:pointer">Cancel</div>
   </div>`;
   document.body.appendChild(m);
 }
 window.pixoroOpenStorySettings = pixoroOpenStorySettings;
+function pixoroStoryAction(type){
+  let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove();
+  let st=_pixoroCurrentStory; if(!st) return;
+  if(type==='highlight' && typeof pixoroOpenStoryHighlight==='function') pixoroOpenStoryHighlight(st);
+  else if(type==='highlight' && typeof pixoroToast==='function') pixoroToast('Highlight - Save Aagum da');
+  if(type==='share' && typeof pixoroOpenStoryShare==='function') pixoroOpenStoryShare(st);
+  else if(type==='share'){ try{ navigator.clipboard.writeText(location.origin+'/index.html'); }catch(e){} if(typeof pixoroToast==='function') pixoroToast('Link Copied da'); }
+  if(type==='download'){ let a=document.createElement('a'); a.href=st.media_url||st.image_url||''; a.download='pixoro-story.jpg'; a.target='_blank'; a.click(); }
+}
+window.pixoroStoryAction = pixoroStoryAction;
 async function pixoroSetStorySetting(type, val){
   try{
     let cur = JSON.parse(localStorage.getItem('pixoro_story_settings')||'{}');
@@ -226,13 +226,20 @@ async function pixoroSetStorySetting(type, val){
 window.pixoroSetStorySetting = pixoroSetStorySetting;
 function pixoroHideStoryFrom(){ let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove(); if(typeof pixoroOpenStoryHide==='function') pixoroOpenStoryHide(); else if(typeof pixoroToast==='function') pixoroToast('Hide From - List Open Aagum da'); }
 window.pixoroHideStoryFrom = pixoroHideStoryFrom;
-function pixoroOpenCloseFriends(){ let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove(); if(typeof pixoroToast==='function') pixoroToast('Close Friends - Settings la Paaru da'); }
+function pixoroOpenCloseFriends(){ let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove(); if(typeof pixoroToast==='function') pixoroToast('Close Friends - Profile Settings la Paaru da'); }
 window.pixoroOpenCloseFriends = pixoroOpenCloseFriends;
 function pixoroDeleteCurrentStory(){
   let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove();
-  pixoroConfirmDeleteStory(_pixoroCurrentStory);
+  pixoroConfirmDeleteStory();
 }
 window.pixoroDeleteCurrentStory = pixoroDeleteCurrentStory;
+// ✅ Mitha Settings - Profile Page ku Poidum da - Story la Illa da
+function pixoroOpenProfileSettings(){
+  let m=document.getElementById('pixoroStoryMenu'); if(m) m.remove();
+  pixoroCloseStoryViewer();
+  location.href = './profile.html?v=1221#story-settings';
+}
+window.pixoroOpenProfileSettings = pixoroOpenProfileSettings;
 
 // ✅ Vera - ⋮ Menu da - Block / Report / Mute / Hide da - Real Server da
 function pixoroOpenStoryMenu(userId, uname, st){
