@@ -6,31 +6,21 @@
 <title>Pixoro - Final Mass Killa</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="https://www.gstatic.com">
-<!-- ✅ v1215 - PIXORO STYLE da - Base Kadasiya Dhaan da - Base Dhaan Boss da -->
-<!-- 1. VARIABLES - Size + Colour Ellam Inga Dhaan da -->
-<link rel="stylesheet" href="css/variables.css?v=1215">
-<!-- 2. FEED - Home ku Mattum da - Mudhala da -->
-<link rel="stylesheet" href="css/feed.css?v=1215">
-<!-- 3. COMMENTS + LIKE - Modal ku Mattum Theva da -->
-<link rel="stylesheet" href="css/comments.css?v=1215">
-<link rel="stylesheet" href="css/like.css?v=1215">
-<!-- 4. BASE - Kadasiya da - Ella Page kum Podhu da - Idhu Dhaan Win Pannum da -->
-<!-- ✅ Base Kadasiya Vandha - Base.css la Maathina - Ella Page um Marum da -->
-<link rel="stylesheet" href="css/base.css?v=1215">
+<!-- ✅ v1216 - PIXORO STYLE da - Base Kadasiya Dhaan da - Base Dhaan Boss da -->
+<link rel="stylesheet" href="css/variables.css?v=1216">
+<link rel="stylesheet" href="css/feed.css?v=1216">
+<link rel="stylesheet" href="css/comments.css?v=1216">
+<link rel="stylesheet" href="css/like.css?v=1216">
+<link rel="stylesheet" href="css/base.css?v=1216">
 </head>
 <body>
-<div class="top"><b>Pixoro</b><div class="topRight"><a class="topPlus" href="./create.html?v=1215">+</a><a class="bellWhite" href="./notification.html?v=1215"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></a></div></div>
+<div class="top"><b>Pixoro</b><div class="topRight"><a class="topPlus" href="./create.html?v=1216">+</a><a class="bellWhite" href="./notification.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="pixoroBellDot"></span></a></div></div>
 
-<div id="singleBanner" class="singleBanner" style="display:none">Single Post View - <a href="./index.html?v=1215">Back to Feed</a></div>
+<div id="singleBanner" class="singleBanner" style="display:none">Single Post View - <a href="./index.html?v=1216">Back to Feed</a></div>
 
 <div class="storyBar" id="storyBar"><div id="storyBox"><div id="storyRow" class="story-row">
-  <!-- ✅ CORRECT: My Story - 3 Step da - Instagram Mari da -->
-  <!-- ✅ STEP 1 - Story Illa na - story-ring-none - Grey Thin da -->
-  <!-- ✅ STEP 2 - Story Potta - story-ring-unseen - Colour da -->
-  <!-- ✅ STEP 3 - Story Paathutta - story-ring-seen - Grey Block da -->
-  <!-- ❌ pixoro-ring Poda Koodaadhu da - Adhu Eppovum Colour Kudukum da -->
-  <!-- ✅ v1215 - Static Placeholder Mattum da - Story.js Dhaan Real ah Fill Pannum da -->
-  <div class="sItem" onclick="location.href='./create.html?mode=story&v=1215'">
+  <!-- ✅ v1216 - My Story - Story Irundha Viewer - Illa na Create da - onclick Maathiten da -->
+  <div class="sItem" onclick="pixoroMyStoryClick()">
     <span id="myStoryRing" class="sAddWrap story-ring-none" data-story-user-id="">
       <span class="pfp-gap">
         <img id="myStoryImg" class="sAddImg myPfp" src="" alt="">
@@ -54,53 +44,52 @@
 <span id="miniClose">X</span>
 </div>
 
+<!-- ✅ v1216 - Bottom Nav - Ella Icon um Outline SVG da - Filled Illa da -->
 <div class="bottom-nav">
-<a class="active" href="./index.html?v=1215"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1215"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1215"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1215"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<a href="./profile.html?v=1215" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src="" alt=""><span>Profile</span></a>
+<a class="active" href="./index.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+<a href="./search.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5 3.5-5 3.5V8.5z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>DM</span></a>
+<a href="./profile.html?v=1216" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src="" alt=""><span>Profile</span></a>
 </div>
 
 <div id="commentModal"></div>
 <div id="postMenu" class="postMenuSheet"><div class="postMenuBox" id="postMenuBox"></div></div>
-
-<div id="storyViewer">
-  <div id="storyViewerMedia">
-    <img id="storyViewerImg" src="" alt="">
-    <video id="storyViewerVid" playsinline loop></video>
-    <div id="storyStickerLayer"></div>
-    <div id="storyViewerTop">
-      <!-- ✅ CORRECT: Viewer PFP ku - pixoro-ring Illa da - story-ring Dhaan da - JS la Maathum da -->
-      <div id="storyViewerRing" class="story-ring-unseen"><div class="pfp-gap"><img id="storyViewerPfp" src="" alt=""></div></div>
-      <div><b id="storyViewerName"></b><div id="storyViewerTime">Now</div></div>
-      <div id="storyViewerClose">×</div>
-    </div>
-  </div>
-  <div><input id="storyReplyInput" placeholder="Reply..."><button id="storyReplyBtn">Send</button></div>
-</div>
+<!-- ✅ v1216 - Pazhaya #storyViewer Div Delete Panniten da - Pudhu Viewer - story-viewer.js la Dhaan Varum da -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1215"></script>
-<script src="js/pixoro-core.js?v=1215"></script>
-<script src="js/avatar.js?v=1215"></script>
-<script src="js/follow.js?v=1215"></script>
-<script src="js/comments.js?v=1215"></script>
-<script src="js/share.js?v=1215"></script>
-<script src="js/save.js?v=1215"></script>
-<script src="js/story.js?v=1215"></script>
-<script src="js/like.js?v=1215"></script>
-<script src="js/feed.js?v=1215"></script>
-<script src="js/index-page.js?v=1215"></script>
+<script src="js/supabase.js?v=1216"></script>
+<script src="js/pixoro-core.js?v=1216"></script>
+<script src="js/avatar.js?v=1216"></script>
+<script src="js/follow.js?v=1216"></script>
+<script src="js/comments.js?v=1216"></script>
+<script src="js/share.js?v=1216"></script>
+<script src="js/save.js?v=1216"></script>
+<script src="js/story.js?v=1216"></script>
+<!-- ✅ v1216 - 3 Thani File da - Order Mukkiyam da -->
+<script src="js/story-viewer.js?v=1216"></script>
+<script src="js/story-edit.js?v=1216"></script>
+<script src="js/story-viewers.js?v=1216"></script>
+<script src="js/like.js?v=1216"></script>
+<script src="js/feed.js?v=1216"></script>
+<script src="js/index-page.js?v=1216"></script>
 <script>
-// ✅ v1215 - My Story - 3 Step - Feed Load Aana Udane - Idha Mattum da
-// ✅ Home Colour Fix - Core Overwrite Pannalum - Story.js Thirumba Paint Pannum da
+// ✅ v1216 - My Story Click - Story Irundha Viewer - Illa na Create da
+function pixoroMyStoryClick(){
+  var el = document.getElementById('myStoryRing');
+  var hasStory = el && (el.classList.contains('story-ring-unseen') || el.classList.contains('story-ring-seen') || window._PIXORO_HAS_MY_STORY);
+  if(hasStory && window.ME_ID && typeof pixoroOpenStoryViewer === 'function'){
+    pixoroOpenStoryViewer(window.ME_ID);
+  } else {
+    location.href = './create.html?mode=story&v=1216';
+  }
+}
+// ✅ v1216 - My Story - 3 Step - Feed Load Aana Udane da
 async function pixoroApplyMyStory(){
   var el = document.getElementById('myStoryRing');
   if(!el) return;
   try{
     var cls = await pixoroGetMyStoryRing();
-    // ✅ Story Irundha - Fire Dhaan da - Grey Aagaadhu da
     if(window._PIXORO_HAS_MY_STORY) cls = 'story-ring-unseen';
     el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen');
     el.classList.add(cls);
@@ -110,7 +99,6 @@ async function pixoroApplyMyStory(){
 }
 document.addEventListener('DOMContentLoaded', pixoroApplyMyStory);
 if(document.readyState !== 'loading') pixoroApplyMyStory();
-// ✅ v1215 - Story Potta Udane Varum da - create.js la Flag Vechom da - Adha Check Pannu da
 function pixoroCheckJustUploaded(){
   try{
     if(localStorage.getItem('pixoro_story_just_uploaded')==='1'){
@@ -122,15 +110,12 @@ function pixoroCheckJustUploaded(){
 }
 pixoroCheckJustUploaded();
 document.addEventListener('DOMContentLoaded', pixoroCheckJustUploaded);
-// ✅ v1215 - Ella Page layum Story Circle Thotta Open Aagum da - story.js la Delegation Irukku da
-// ✅ Ippo myStoryRing ku - ME_ID ah Set Pannidu da - Illa na Yaar Story nu Theriyaadhu da
 document.addEventListener('DOMContentLoaded', ()=>{
   setTimeout(()=>{
     var ring = document.getElementById('myStoryRing');
     if(ring && window.ME_ID) ring.setAttribute('data-story-user-id', window.ME_ID);
   }, 800);
 });
-// ✅ v1215 - Home ku Thirumba Vandha - Story Row Thirumba Load Aagum da
 window.addEventListener('focus', ()=>{ if(typeof loadStories==='function') loadStories(); pixoroApplyMyStory(); pixoroCheckJustUploaded(); });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && typeof loadStories==='function') loadStories(); });
 </script>
