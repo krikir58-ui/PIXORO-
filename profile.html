@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<!-- ✅ v1215 - PIXORO STYLE da - 5 File Dhaan da -->
-<link rel="stylesheet" href="css/variables.css?v=1215">
-<link rel="stylesheet" href="css/base.css?v=1215">
-<link rel="stylesheet" href="css/profile.css?v=1215">
-<link rel="stylesheet" href="css/profile-edit.css?v=1215">
-<link rel="stylesheet" href="css/settings.css?v=1215">
+<!-- ✅ v1216 - PIXORO STYLE da - 5 File Dhaan da -->
+<link rel="stylesheet" href="css/variables.css?v=1216">
+<link rel="stylesheet" href="css/base.css?v=1216">
+<link rel="stylesheet" href="css/profile.css?v=1216">
+<link rel="stylesheet" href="css/profile-edit.css?v=1216">
+<link rel="stylesheet" href="css/settings.css?v=1216">
 <style>
 .setSec{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#666;margin:14px 0 6px}
 #topUsername{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -28,11 +28,9 @@
 </script>
 </head><body>
 <div class="top"><b class="topName" id="topUsername"></b><div class="topRight">
-<span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-<span class="topIcon" onclick="openSettings()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div></div>
+<span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="topIcon" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div></div>
 <div style="padding:15px">
-<!-- ✅ CORRECT: Profile PFP - 3 Step da - id + story-ring-none da -->
-<!-- ✅ v1215 - PFP Thotta Story Open Aagum da - Story Illa na Dhaan Edit da - openEditSheet Illa da -->
 <div style="display:flex;gap:10px;align-items:center"><div id="profilePfpWrap" class="pfpBig profile-pfp-wrap story-ring-none" data-story-user-id="" onclick="pixoroProfilePfpClick()"><div class="pfpBigInner pfp-gap"><img id="pfpImg" style="display:none" onerror="pfpErr(this,'')"><div class="avaLetterHome pfpLetter" id="pfpLetter">P</div></div></div>
 <div class="stats" style="flex:1;display:flex;gap:0;justify-content:space-between;width:100%">
 <div onclick="pixoroOpenFollowList('posts')" style="flex:1;text-align:center"><b id="postCount" style="font-size:15px;font-weight:900">0</b><span style="font-size:11px;font-weight:600">Posts</span></div>
@@ -43,15 +41,15 @@
 <div style="display:flex;gap:8px;margin-top:12px" id="actionArea"><button class="btn btnPrimary" onclick="openEditSheet()">Edit Profile</button><button class="btn" onclick="shareProfile()">Share Profile</button></div>
 <div id="blockedBanner">This user is blocked<br><button onclick="unblockUserMain()">Unblock</button></div>
 <div style="display:flex;border-top:1px solid #222;margin-top:18px">
-<div class="tab active" id="tabPosts" onclick="showTab('all')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
-<div class="tab" id="tabReels" onclick="showTab('reels')"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg></div>
-<div class="tab" id="tabSaved" onclick="showTab('saved')"><svg viewBox="0 0 24 24"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg></div></div>
+<div class="tab active" id="tabPosts" onclick="showTab('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div>
+<div class="tab" id="tabReels" onclick="showTab('reels')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg></div>
+<div class="tab" id="tabSaved" onclick="showTab('saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg></div></div>
 <div id="myGrid" class="grid"></div></div>
 <div id="pixoroMenu" class="pixoroMenu"></div>
-<div id="followModal" class="followModal"><div class="followModalBox"><div class="followModalTop"><span onclick="document.getElementById('followModal').classList.remove('show')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b id="followModalUser"></b><span class="followModalPlus"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span></div>
+<div id="followModal" class="followModal"><div class="followModalBox"><div class="followModalTop"><span onclick="document.getElementById('followModal').classList.remove('show')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span><b id="followModalUser"></b><span class="followModalPlus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span></div>
 <div class="followModalCounts"><span onclick="pixoroOpenFollowList('followers')"><b id="followModalFollowersCount">0</b> followers</span><span onclick="pixoroOpenFollowList('following')"><b id="followModalFollowingCount">0</b> following</span><span>0 Subscriptions</span></div>
 <div class="followSearchBox"><input id="followSearchInput" oninput="pixoroFilterFollowList(this.value)" placeholder="Search"></div>
-<div class="followSort"><span>Sorted by Default</span><span><svg viewBox="0 0 24 24"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 20V7"/></svg></span></div>
+<div class="followSort"><span>Sorted by Default</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 20V7"/></svg></span></div>
 <div id="followModalTitle" style="display:none">Followers</div><div id="followModalList"></div></div></div>
 <div id="hlEditSheet"><div class="hlEditBox"><div class="hlEditTitle">Edit Highlight</div><div id="hlCoverPicker"></div><input id="hlEditName" placeholder="Highlight Name"><button onclick="saveHighlightEdit()" class="whiteBtn">Save Changes</button><button onclick="deleteHighlight()" class="hlDeleteBtn">Delete Highlight</button><div onclick="document.getElementById('hlEditSheet').style.display='none'" class="hlCancel">Cancel</div></div></div>
 <input type="file" id="hlCoverInput" accept="image/*" style="display:none">
@@ -63,24 +61,24 @@
 <div style="flex:1;min-width:0"><div id="setNameStyle" style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div style="font-size:11px;color:#888"><span id="setDisplayName"></span> • <span id="setBioStyle"></span></div></div>
 <span onclick="openEditSheet();document.getElementById('setSheet').style.display='none'" style="background:transparent;color:#fff;border:1px solid #444;font-size:11px;font-weight:800;padding:6px 12px;border-radius:20px;cursor:pointer">Edit</span></div>
 <input oninput="filterSettings(this.value)" placeholder="Search settings" style="width:100%;padding:10px;border-radius:12px;border:0;background:#1a1a1a;color:#fff;margin-bottom:6px;font-size:13px">
-<div class="setRow" onclick="openSubSheet('sAccounts')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M16 11h6M19 8v6"/></svg><div><b>Add / Switch Account</b><small id="pixoroAccountCount">Accounts • Switch • Safe</small></div></div><span style="color:#888">›</span></div>
+<div class="setRow" onclick="openSubSheet('sAccounts')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/><path d="M16 11h6M19 8v6"/></svg><div><b>Add / Switch Account</b><small id="pixoroAccountCount">Accounts • Switch • Safe</small></div></div><span style="color:#888">›</span></div>
 <div class="setSec">ACCOUNT</div>
-<div class="setRow" onclick="openSubSheet('s1')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><div><b>Account & Security</b><small>Password • Key • 2FA</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('s2')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Privacy & Safety</b><small>Private • Tag • Mention</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('sBlocked')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg><div><b>Blocked Accounts</b><small>Block list</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s1')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><div><b>Account & Security</b><small>Password • Key • 2FA</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s2')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Privacy & Safety</b><small>Private • Tag • Mention</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('sBlocked')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg><div><b>Blocked Accounts</b><small>Block list</small></div></div><span style="color:#666">›</span></div>
 <div class="setSec">APP</div>
-<div class="setRow" onclick="openSubSheet('s3')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><div><b>Notifications</b><small>Like • Comment • Follow</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('s4')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M21 12.5A9 9 0 1 1 11.5 3 7 7 0 0 0 21 12.5z"/></svg><div><b>Appearance</b><small>Theme • Colour</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('s5')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Chat & Messages</b><small>Seen • Online</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="openSubSheet('s6')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><div><b>Advanced</b><small>Hidden Words • Spam</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s3')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><div><b>Notifications</b><small>Like • Comment • Follow</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s4')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A9 9 0 1 1 11.5 3 7 7 0 0 0 21 12.5z"/></svg><div><b>Appearance</b><small>Theme • Colour</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s5')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Chat & Messages</b><small>Seen • Online</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('s6')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><div><b>Advanced</b><small>Hidden Words • Spam</small></div></div><span style="color:#666">›</span></div>
 <div class="setSec">HELP</div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1215 • Pixoro</small></div></div><span style="color:#666">›</span></div>
-<div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" style="stroke:#FF5252"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1216 • Pixoro</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin:10px 0">Back</button>
 </div></div>
 <div id="sAccounts" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a">
 <div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b style="font-size:16px">Add / Switch Account</b></div>
-<div style="background:#131313;border:1px solid #262626;border-radius:12px;padding:11px;margin:12px 0;display:flex;gap:8px;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20" style="stroke:#fff;fill:none;stroke-width:1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span style="color:#fff;font-size:12px"><b>Safe:</b> Password save aagadhu. Click panna switch aagum.</span></div>
+<div style="background:#131313;border:1px solid #262626;border-radius:12px;padding:11px;margin:12px 0;display:flex;gap:8px;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span style="color:#fff;font-size:12px"><b>Safe:</b> Password save aagadhu. Click panna switch aagum.</span></div>
 <div id="pixoroAccountsList"></div>
 <button onclick="pixoroAddAccount()" style="width:100%;padding:12px;border-radius:12px;background:#fff;color:#000;border:0;font-weight:900;margin-top:10px;cursor:pointer">+ Add Account</button>
 <button onclick="pixoroRefreshAccounts()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin-top:8px;cursor:pointer">Refresh List</button>
@@ -124,30 +122,34 @@
 <div class="inRow"><div><b>Screenshot Privacy</b><small>Screenshot block</small><span class="pixHint" style="display:block;font-size:11px;color:#888;margin-top:3px"></span></div><label class="pixSwitch"><input type="checkbox" data-skey="screenshot" onchange="toggleMiniSwitch(this,'screenshot')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Blocked Accounts</b></div><div style="margin-top:12px;font-size:12px;color:#888">Blocked list - Unblock panna mudiyum</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1215<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1216<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox"><b class="editTitle">Edit Profile</b>
 <div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="document.getElementById('pfpInput').click()" class="changePhotoBtn">Change Photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
 <div class="fieldBox"><span>Name</span><input id="editName"></div><div class="fieldBox"><span>Username</span><input id="editUsername"></div><div class="fieldBox"><span>Bio</span><textarea id="editBio" rows="2"></textarea></div><div class="fieldBox"><span>Link</span><input id="editLink"></div>
 <button onclick="saveEdit()" class="saveBtn">Save - Server Sync</button><div onclick="document.getElementById('editSheet').style.display='none'" class="sheetCancelText">Cancel</div></div></div>
-<div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropReset">Reset</button><button onclick="applyCrop()" class="cropSave">Crop & Save</button></div></div></div>
+<div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropReset">Reset</button><button onclick="applyCrop()" class="cropSave">Crop & Save</button></div></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1215"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1215"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1215"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1215"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<a href="./profile.html?v=1215" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
+<a href="./index.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+<a href="./search.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1216"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>DM</span></a>
+<a href="./profile.html?v=1216" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1215"></script>
+<script src="js/supabase.js?v=1216"></script>
 <script>if(typeof window.getSupa==='function'){window.__pixoroRealGetSupa=window.getSupa;}</script>
-<script src="js/pixoro-core.js?v=1215"></script>
-<script src="js/profile-settings.js?v=1215"></script>
-<script src="js/profile-sync.js?v=1215"></script>
-<script src="js/profile.js?v=1215"></script>
-<script src="js/avatar.js?v=1215"></script>
-<script src="js/profile-edit.js?v=1215"></script>
-<script src="js/story.js?v=1215"></script>
+<script src="js/pixoro-core.js?v=1216"></script>
+<script src="js/profile-settings.js?v=1216"></script>
+<script src="js/profile-sync.js?v=1216"></script>
+<script src="js/profile.js?v=1216"></script>
+<script src="js/avatar.js?v=1216"></script>
+<script src="js/profile-edit.js?v=1216"></script>
+<script src="js/story.js?v=1216"></script>
+<!-- ✅ v1216 - 3 Thani File da - Order Mukkiyam da -->
+<script src="js/story-viewer.js?v=1216"></script>
+<script src="js/story-edit.js?v=1216"></script>
+<script src="js/story-viewers.js?v=1216"></script>
 <script>
 window.openSettings=function(){try{var s=document.getElementById('setSheet');if(s){s.style.display='flex';if(typeof window.syncSettingTop==='function')window.syncSettingTop();if(typeof window.updatePrivacyUI==='function')window.updatePrivacyUI();if(typeof window.loadAllSwitches==='function')window.loadAllSwitches();if(typeof window.paintAllowBoxes==='function')window.paintAllowBoxes();if(typeof window.paintSegBoxes==='function')window.paintSegBoxes();if(typeof window.updateSettingHints==='function')window.updateSettingHints();if(typeof window.autoFixSettingUI==='function')window.autoFixSettingUI();if(typeof window.pixoroRefreshAccounts==='function')window.pixoroRefreshAccounts();return;}}catch(e){}};
 (function(){
@@ -158,25 +160,21 @@ window.openSettings=function(){try{var s=document.getElementById('setSheet');if(
   };
   setTimeout(function(){
     if(typeof window.pixoroAddPixoro==='function') window.pixoroAddAccount=window.pixoroAddPixoro;
-    window.pixoroCreateNewAccount=function(){ location.href='create-new-id.html?v=1215'; };
+    window.pixoroCreateNewAccount=function(){ location.href='create-new-id.html?v=1216'; };
   }, 1000);
 })();
 </script>
 <script>
-// ✅ v1215 - Profile PFP - Story Ring 3 Step + PFP Thotta Story Open Aagum da - Idha Mattum da
-// ✅ Story Irundha - Story Open Aagum da - Story Illa na - Vera Profile na Onnum Aagaadhu da - Own Profile na Edit Open Aagum da
 window.pixoroProfilePfpClick = async function(){
   try{
     var el = document.getElementById('profilePfpWrap');
     var uid = el ? el.getAttribute('data-story-user-id') : '';
     if(!uid) uid = window.ME_ID || '';
-    // ✅ Ring la Colour Irundha - Story Irukku nu Artham da - Story Open Pannu da
     var hasRing = el && (el.classList.contains('story-ring-unseen') || el.classList.contains('story-ring-seen'));
     if(hasRing && uid && typeof window.pixoroOpenStoryViewer==='function'){
       window.pixoroOpenStoryViewer(uid);
       return;
     }
-    // ✅ Vera Profile - Story Illa na - Onnum Pannaadha da - Edit Koodaadhu da
     var params = new URLSearchParams(location.search);
     var user = params.get('user');
     var isOwn = !user || String(user).replace(/^@+/,'').toLowerCase() === String(window.ME_RAW||'').toLowerCase();
@@ -205,20 +203,18 @@ async function pixoroApplyProfileRing(){
     el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen');
     el.classList.add(cls);
     if(uid) el.setAttribute('data-story-user-id', uid);
-    // ✅ Own Story Irundha - Fire Dhaan da - Grey Illa da
     if(!user && window._PIXORO_HAS_MY_STORY){ el.classList.remove('story-ring-none','story-ring-seen'); el.classList.add('story-ring-unseen'); }
   }catch(e){}
 }
 document.addEventListener('DOMContentLoaded', pixoroApplyProfileRing);
 if(document.readyState !== 'loading') pixoroApplyProfileRing();
 setTimeout(pixoroApplyProfileRing, 1500);
-// ✅ v1215 - Profile ku Thirumba Vandha - Ring Thirumba Load Aagum da
 window.addEventListener('focus', ()=>pixoroApplyProfileRing());
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pixoroApplyProfileRing(); });
 </script>
 <script>
 (function(){
-  function fixReelIcons(){document.querySelectorAll('.gridReelIcon').forEach(function(el){if(el.querySelector('rect'))return;el.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';});}
+  function fixReelIcons(){document.querySelectorAll('.gridReelIcon').forEach(function(el){if(el.querySelector('rect'))return;el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg>';});}
   setInterval(fixReelIcons,800);
   setInterval(function(){
     var t=document.getElementById('topUsername'); if(!t) return;
