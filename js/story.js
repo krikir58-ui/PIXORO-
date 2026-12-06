@@ -1,18 +1,16 @@
-// ===== PIXORO STORY.JS - v1216 - STORY ROW MATTUM da - VIEWER ILLA da =====
+// ===== PIXORO STORY.JS - v1219 - STORY ROW MATTUM da - VIEWER ILLA da =====
 // ✅ Viewer - js/story-viewer.js la Dhaan da - Inga Illa da
 // ✅ Edit - js/story-edit.js la da - Viewers - js/story-viewers.js la da
-// ✅ story.js la - pixoroOpenStoryViewer Function Irukka Koodaadhu da - Adhu Dhaan Problem da
+// ✅ story.js la - pixoroOpenStoryViewer Function Irukka Koodaadhu da
 // ✅ Core = Logic da - Base = Colour da - Feed = Size da - Story.js = Render Mattum da
 // ✅ Alert / Prompt / Confirm - Edhuvum Illa da
 // ✅ Inline Colour ILLA da - linear-gradient Pink ELLAAM Kill da
 // ✅ STEP 1 - Story Illa = story-ring-none da
 // ✅ STEP 2 - Story Potta + Paakala = story-ring-unseen da
 // ✅ STEP 3 - Story Paathutta = story-ring-seen da
+// ✅ v1219 LOCKED - Un v1216 Code Dhaan da - Version Mattum Maathiten da
 
-// ❌ v1215 la Inga Pazhaya Viewer Irundhuchu da - Adha Full Delete Panniten da
-// ✅ Ippo Viewer - story-viewer.js la Irundhu Dhaan Varum da
-
-// ✅ v1216 - ELLA PAGE layum - Story Circle Thotta - Story Open Aagum da - Delegation da
+// ✅ v1219 - ELLA PAGE layum - Story Circle Thotta - Story Open Aagum da - Delegation da
 // ✅ Home / Profile / Reels / Search / DM - Ella Page layum Work Aagum da
 document.addEventListener('click', function(e){
   let t = e.target.closest('[data-story-user-id], .sRing, .sAddWrap, #myStoryRing, .pfpRing, .profile-pfp-wrap, .reel-pfp-wrap, .followRowRing');
@@ -71,7 +69,7 @@ async function loadStories(){
   }
 
   // ✅ STEP 1 - First Placeholder - Ring Illa da - story-ring-none Dhaan da
-  bar.innerHTML = `<div class="sItem" onclick="location.href='./create.html?mode=story&v=1216'">
+  bar.innerHTML = `<div class="sItem" onclick="location.href='./create.html?mode=story&v=1219'">
     <div id="myStoryRing" class="sAddWrap story-ring-none" data-story-user-id="" style="position:relative;width:74px;height:74px;overflow:hidden">
       <img id="myStoryImg" class="sAddImg" src="" style="position:absolute;top:0;left:0;width:74px;height:74px;border-radius:50%;object-fit:cover;display:none">
       <div class="sLetter avaLetterHome" id="myStoryLetter" style="position:absolute;top:0;left:0;display:none;width:74px;height:74px;border-radius:50%;place-items:center;font-weight:900;font-size:22px;color:#fff">G</div>
@@ -120,7 +118,7 @@ async function loadStories(){
   try{ if(typeof pixoroGetMyStoryRing === 'function') myRingCls = await pixoroGetMyStoryRing(); else if(typeof window.pixoroGetMyStoryRing === 'function') myRingCls = await window.pixoroGetMyStoryRing(); }catch(e){}
   if(!['story-ring-none','story-ring-unseen','story-ring-seen'].includes(myRingCls)) myRingCls = myHasStory ? 'story-ring-unseen' : 'story-ring-none';
   if(myHasStory) myRingCls = 'story-ring-unseen';
-  let myClick = myHasStory ? `pixoroOpenStoryViewer('${window.ME_ID}')` : `location.href='./create.html?mode=story&v=1216'`;
+  let myClick = myHasStory ? `pixoroOpenStoryViewer('${window.ME_ID}')` : `location.href='./create.html?mode=story&v=1219'`;
   let html = `<div class="sItem" onclick="${myClick}">
     <div id="myStoryRing" class="sAddWrap ${myRingCls}" data-story-user-id="${window.ME_ID}" style="position:relative;width:74px;height:74px;overflow:hidden">${myImg}${myLetterHtml}<div class="sAddPlus" style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:#fff;border:2px solid #000;border-radius:50%;display:${myRingCls === 'story-ring-none' ? 'grid' : 'none'};place-items:center;font-weight:900;color:#000;z-index:10">+</div></div>
     <div class="sName">My Story</div></div>`;
