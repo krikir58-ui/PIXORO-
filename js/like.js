@@ -1,17 +1,21 @@
 /* =====================================================
-   PIXORO LIKE V93 CORRECTED DA
+   PIXORO LIKE V94 CORRECTED DA
    LIKE BUTTON  = LIKE / UNLIKE
    PHOTO DOUBLE TAP = POP HEART + LIKE ONLY
    SUPABASE = SERVER SAVE
-   ✅ V93 - COMMENT AH THODATHU DA - #commentModal / .cmtLike SKIP DA
+   ✅ V94 - SCROLL = DOUBLE TAP ILLA DA - Thanaave Heart Varaadhu da
+   ✅ V94 - DISTANCE CHECK - Same Edathula Tap Panna Dhaan Double Tap da
+   ✅ V94 - UNLIKE ku HEART ILLA DA - Like ku Mattum da
+   ✅ V94 - COMMENT AH THODATHU DA - #commentModal / .cmtLike SKIP DA
    ===================================================== */
 
 (() => {
   "use strict";
 
-  if (window.PIXORO_LIKE_V93) return;
+  if (window.PIXORO_LIKE_V94) return;
+  window.PIXORO_LIKE_V94 = true;
   window.PIXORO_LIKE_V93 = true;
-  window.PIXORO_LIKE_V70 = true; // ✅ Pazhaya Check ku da
+  window.PIXORO_LIKE_V70 = true;
 
   const TABLE = "likes";
   const DOUBLE_TAP_DELAY = 300;
@@ -25,8 +29,9 @@
   let heartId = 0;
   let syncRunning = false;
   let syncAgain = false;
+  // ✅ V94 - Tap Start Position da - Scroll Check ku da
+  let _pixoroTapStart = null;
 
-  // ✅ V93 ADD DA - Comment ah Check Pannu da
   function isCommentArea(el){
     return !!el?.closest?.("#commentModal, #cmtOptionModal, .cmtLike, .cmtRow, .cmtBox, .cmtList, .cmtInputArea");
   }
@@ -76,7 +81,7 @@
   }
 
   function getPost(element) {
-    if(isCommentArea(element)) return null; // ✅ V93 - Comment la Post Illa da
+    if(isCommentArea(element)) return null;
     return element?.closest("article.post[data-post-id], .post[data-post-id]") || null;
   }
 
@@ -138,7 +143,7 @@
     const px = Number.isFinite(x) ? x : rect.left + rect.width / 2;
     const py = Number.isFinite(y) ? y : rect.top + rect.height / 2;
     const heart = document.createElement("div");
-    const gid = "pixoroV93Heart" + (++heartId);
+    const gid = "pixoroV94Heart" + (++heartId);
     heart.className = "pixoro-big-heart";
     heart.style.cssText = `position:fixed;z-index:999999;pointer-events:none;left:${px}px;top:${py}px;width:84px;height:84px;transform:translate(-50%,-50%) scale(0);opacity:0;`;
     heart.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(255,45,149,.6))"><defs><linearGradient id="${gid}"><stop offset="0%" stop-color="#FF2D95"/><stop offset="55%" stop-color="#FF5E8A"/><stop offset="100%" stop-color="#C86BFF"/></linearGradient></defs><path fill="url(#${gid})" stroke="#FFFFFF" stroke-width=".6" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
@@ -248,34 +253,67 @@
     toggleLike(postId, post, true);
   }
 
+  // ✅ V94 CORRECT - Double Tap Check - pointerup la Dhaan da - Scroll na Double Tap Illa da
+  function pixoroIsRealDoubleTap(postId, x, y){
+    let now = Date.now();
+    let prev = lastTap.get(postId);
+    if(!prev) return false;
+    let timeDiff = now - prev.time;
+    let dist = Math.sqrt(Math.pow(x - prev.x, 2) + Math.pow(y - prev.y, 2));
+    // ✅ 300ms kulla + 30px kulla - Same Edathula Tap Panna Dhaan Double Tap da
+    if(timeDiff <= DOUBLE_TAP_DELAY && dist <= 30) return true;
+    return false;
+  }
+
+  // ✅ V94 - pointerdown la - Start Position ah Mattum Save Pannidu da - Double Tap Decide Pannaadha da
   document.addEventListener("pointerdown", event => {
-    if(isCommentArea(event.target)) return; // ✅ V93 - Comment Double Tap Block da
+    if(isCommentArea(event.target)) return;
     if (event.target.closest("button, a, input, textarea, select, .like-btn, .like-button, [data-like-btn]")) return;
     const post = getPost(event.target);
     if (!post) return;
-    const postId = getPostId(event.target);
-    if (!postId) return;
     const media = findMedia(event.target);
     if (!media) return;
-    const now = Date.now();
-    const previous = lastTap.get(postId);
-    if (previous && now - previous.time <= DOUBLE_TAP_DELAY) {
+    _pixoroTapStart = { x: event.clientX, y: event.clientY, time: Date.now(), postId: getPostId(event.target) };
+  }, true);
+
+  // ✅ V94 - pointerup la Dhaan Double Tap Check da - Scroll Mudinjadhum Check Pannum da
+  document.addEventListener("pointerup", event => {
+    if(isCommentArea(event.target)) return;
+    if(!_pixoroTapStart) return;
+    let start = _pixoroTapStart;
+    _pixoroTapStart = null;
+    if(event.target.closest("button, a, input, textarea, select, .like-btn, .like-button, [data-like-btn]")) return;
+    const post = getPost(event.target);
+    if (!post) return;
+    const postId = getPostId(event.target);
+    if (!postId || String(postId) !== String(start.postId)) return;
+    const media = findMedia(event.target);
+    if (!media) return;
+    // ✅ 1. SCROLL CHECK - 10px ku Mela Move Panna - Scroll da - Double Tap Illa da
+    let moveDist = Math.sqrt(Math.pow(event.clientX - start.x, 2) + Math.pow(event.clientY - start.y, 2));
+    if(moveDist > 10){ lastTap.delete(postId); return; }
+    // ✅ 2. LONG PRESS CHECK - 400ms ku Mela Pidicha - Long Press da - Double Tap Illa da
+    if(Date.now() - start.time > 400){ lastTap.delete(postId); return; }
+    // ✅ 3. DOUBLE TAP CHECK - Time + Distance Rendum Correct na Dhaan Heart da
+    if(pixoroIsRealDoubleTap(postId, event.clientX, event.clientY)){
       lastTap.delete(postId);
       handleDoubleTap(media, postId, post, event.clientX, event.clientY);
     } else {
-      lastTap.set(postId, { time: now, x: event.clientX, y: event.clientY });
+      lastTap.set(postId, { time: Date.now(), x: event.clientX, y: event.clientY });
     }
   }, true);
 
   document.addEventListener("click", event => {
-    if(isCommentArea(event.target)) return; // ✅ V93 - Comment Click ah Vidaama da - comments.js Tha Paathukkum da
+    if(isCommentArea(event.target)) return;
     const button = event.target.closest("[data-like-btn], .like-btn, .like-button");
     if (button) {
       event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
       const post = getPost(button);
       const postId = getPostId(button);
       if (!post || !postId) return;
-      showUnlikeHeart(button);
+      // ✅ V94 - Like Panna Dhaan Heart da - Unlike Panna Heart Illa da
+      let alreadyLiked = window.FEED_LIKES.has(String(postId));
+      if(!alreadyLiked) showUnlikeHeart(button);
       buttonAnimation(post);
       toggleLike(postId, post, false);
       return;
@@ -324,9 +362,9 @@
   window.pixoroPaintAllLikes = paintAll;
 
   function addStyles() {
-    if (document.getElementById("pixoro-like-v93-css")) return;
+    if (document.getElementById("pixoro-like-v94-css")) return;
     const style = document.createElement("style");
-    style.id = "pixoro-like-v93-css";
+    style.id = "pixoro-like-v94-css";
     style.textContent = `
       .like-btn, .like-button, [data-like-btn] { background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; overflow: visible !important; cursor: pointer !important; -webkit-tap-highlight-color: transparent !important; min-width: 40px !important; min-height: 40px !important; padding: 5px !important; margin-left: 2px !important; flex-shrink: 0 !important; }
       .like-btn svg, .like-button svg, [data-like-btn] svg { transform-origin: center !important; flex-shrink: 0 !important; overflow: visible !important; width: 28px !important; height: 28px !important; }
@@ -353,5 +391,5 @@
     document.addEventListener("DOMContentLoaded", start, { once: true });
   } else { start(); }
 
-  console.log("PIXORO LIKE V93 READY ❤️");
+  console.log("PIXORO LIKE V94 READY ❤️");
 })();
