@@ -1,11 +1,13 @@
 // =====================================================
-//   PIXORO REELS V1211 - THANI JS FILE da
-//   V1211 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
-//   V1211 FIX - Block Rendum Filter da - Ne Block + Unna Block da
-//   V1211 FIX - Follow Username la da - ID la Illa da
-//   V1211 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
-//   V1211 FIX - PIXORO STYLE da - Gradient Ring Kill da - Story Ring Class Dhaan da
-//   V1211 FIX - CHINNA SIZE da - Btn 42px + Icons 26px + PFP 38px + Audio 38px da
+//   PIXORO REELS V1226 - THANI JS FILE da
+//   V1226 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
+//   V1226 FIX - Block Rendum Filter da - Ne Block + Unna Block da
+//   V1226 FIX - Follow Username la da - ID la Illa da
+//   V1226 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
+//   V1226 FIX - PIXORO STYLE da - Gradient Ring Kill da - Story Ring Class Dhaan da
+//   V1226 FIX - MEDIUM SIZE da - Btn 48px + Icons 30px + PFP 42px + Audio 42px da
+//   V1226 FIX - MORE (...) ILLA da - Pixoro Menu Line da - 2 Thick Rounded Line da
+//   LIKE = like.js V94 Dhaan da - REELS = RENDER MATTUM da
 // ===================================================== */
 (function () {
   "use strict";
@@ -15,7 +17,6 @@
   function getClient() { return typeof window.getSupa === "function" ? window.getSupa() : window.pixoroProfileGetSupa ? window.pixoroProfileGetSupa() : window.supa || window.supabaseClient || null; }
   function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
   function cleanName(v){ return String(v||"").replace(/^@+/,"").trim().toLowerCase().replace(/[^a-z0-9_.]/g,''); }
-  // ✅ v1211 - Active ID Dhaan da - Auth ID Illa da - Gmail um Maarum da
   function getActiveId(){
     try{
       var a = localStorage.getItem('pixoro_active_id') || '';
@@ -28,6 +29,7 @@
   function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
   function safeURL(v) {
     if(!v) return ""; v = String(v).trim(); if(!v) return "";
+    if(v.startsWith("data:")) return ""; // ✅ V1226 - Base64 URL na Return Illa da
     if(v.startsWith("http")) return v;
     if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/")){
       try{ const supa = getClient(); const base = supa?.supabaseUrl || supa?.supabase_url || ""; if(base) return base + "/storage/v1/object/public/" + v; }catch(e){}
@@ -43,20 +45,23 @@
     const m = String(p.media_url || "").trim(); if (!m) return false;
     try { const u = new URL(m, location.href); return /\.(mp4|mov|webm|m4v|ogv)$/i.test(u.pathname); } catch (e) { return /\.(mp4|mov|webm|m4v|ogv)(\?|#|$)/i.test(m); }
   }
+  // ✅ V1226 - Base64 Avatar na Edukkaadha da
   function getMyPhoto(){
     var myId = getActiveId();
-    try{ if(myId){ var p = localStorage.getItem("pixoro_avatar_"+myId) || ""; if(p) return p; } }catch(e){}
-    return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+    try{ if(myId){ var p = localStorage.getItem("pixoro_avatar_"+myId) || ""; if(p && p.indexOf('data:image')!==0 && p.length<500) return p; } }catch(e){}
+    if(window.MY_PFP && String(window.MY_PFP).indexOf('data:image')!==0 && String(window.MY_PFP).length<500) return window.MY_PFP;
+    return "";
   }
   function pickAvatar(profile, post){
-    return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
+    let a = profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url ||
            post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
+    if(a && (String(a).indexOf('data:image')===0 || String(a).length>500)) return "";
+    return a;
   }
   function getAvatar(owner, profile, post, myId){
     if(myId && String(owner)===String(myId)) return safeURL(getMyPhoto() || pickAvatar(profile, post));
     return safeURL(pickAvatar(profile, post));
   }
-  // ✅ v1211 - Block Rendum da - Ne Block + Unna Block da
   async function getBlockedAll(myId){
     let blocked = new Set(), blockedMe = new Set();
     try{ if(myId && typeof window.pixoroGetBlockedIds === "function"){ (await window.pixoroGetBlockedIds()||[]).forEach(x=>blocked.add(String(x))); } }catch(e){}
@@ -74,7 +79,7 @@
   }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
-  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u); };
+  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u) + "&v=1226"; };
   function playOnlyOne(activeReel){
     document.querySelectorAll(".reel video").forEach(v=>{
       let r = v.closest(".reel");
@@ -90,29 +95,36 @@
     #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; min-height:100dvh!important; }
     #reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
     #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
-    /* ✅ v1211 - CHINNA SIZE da - Gap 16px + Bottom 88px da */
-    .vBar{position:absolute !important;right:10px !important;bottom:88px !important;gap:16px !important;z-index:50 !important;pointer-events:auto !important}
-    .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:42px !important;gap:4px !important}
-    .vBtn svg{width:26px !important;height:26px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
-    .vBtn span{font-size:11px !important;font-weight:700 !important}
+    /* ✅ V1226 - MEDIUM SIZE da - Gap 18px + Bottom 96px da */
+    .vBar{position:absolute !important;right:12px !important;bottom:96px !important;gap:18px !important;z-index:50 !important;pointer-events:auto !important}
+    .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:48px !important;gap:5px !important}
+    .vBtn svg{width:30px !important;height:30px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
+    .vBtn span{font-size:13px !important;font-weight:700 !important}
     .vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}
-    .vBtn .rCount{display:block !important;transform:none !important;font-size:11px !important}
-    .vBtn.tildeBtn{width:42px !important;height:26px !important}
-    .vBtn.tildeBtn svg{width:26px !important;height:26px !important;stroke-width:1.9 !important}
+    .vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}
+    /* ✅ V1226 - PIXORO MENU LINE da - More (...) Illa da - 2 Thick Rounded Line da */
+    .vBtn.tildeBtn{width:48px !important;height:28px !important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:transparent!important;border:none!important}
+    .vBtn.tildeBtn svg{display:none!important}
     .vBtn.tildeBtn span{display:none !important}
+    .pixoroMenuLine{width:32px!important;height:28px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:transparent!important;border:none!important;padding:0!important;cursor:pointer!important}
+    .pixoroMenuLine .pixoroLine{display:block!important;height:4.5px!important;background:#fff!important;border-radius:100px!important;box-shadow:0 1px 6px rgba(0,0,0,.7), 0 0 10px rgba(255,255,255,.35)!important}
+    .pixoroMenuLine .pixoroLine1{width:22px!important}
+    .pixoroMenuLine .pixoroLine2{width:28px!important}
+    .pixoroMenuLine:active{transform:scale(.92)!important}
+    .pixoroMenuLine:active .pixoroLine{background:#FF2DCC!important;box-shadow:0 0 12px rgba(255,45,204,.8)!important}
     .vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}
     .vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}
     .vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}
     .vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}
     .audioWrap{margin:0 !important;padding:0 !important;order:10 !important}
-    /* ✅ v1211 - Audio CHINNA da - 38px da - Gradient Kill da - Pixoro Style da */
-    .audioDiscInBar{width:38px !important;height:38px !important;min-width:38px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
+    /* ✅ V1226 - Audio MEDIUM da - 42px da */
+    .audioDiscInBar{width:42px !important;height:42px !important;min-width:42px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
     .audioDiscInBar::before{display:none !important;content:none !important}
     .audioDiscInBar .pfp-gap{position:absolute !important;inset:4px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
     .audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
-    .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:68px !important}
-    /* ✅ v1211 - PFP CHINNA da - 38px da - Gradient Kill da - Pixoro Style da */
-    .reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important;box-sizing:border-box !important}
+    .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:76px !important}
+    /* ✅ V1226 - PFP MEDIUM da - 42px da */
+    .reel-pfp-wrap{width:42px !important;height:42px !important;min-width:42px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important;box-sizing:border-box !important}
     .reel-pfp-wrap.story-ring-none{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
     .reel-pfp-wrap.story-ring-unseen{padding:2px !important;background:var(--pixoro-ring) !important;border:0 !important;box-shadow:0 0 10px rgba(255,45,204,.55) !important}
     .reel-pfp-wrap.story-ring-seen{padding:1.5px !important;background:#333 !important;border:0 !important;box-shadow:none !important}
@@ -122,8 +134,8 @@
     .reel-pfp-wrap.story-ring-none .pfp-gap{inset:0 !important}
     .reel-pfp-wrap .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
     .reel-pfp-wrap > div{border:none !important;outline:none !important;box-shadow:none !important}
-    .reel-username{font-size:12px !important;font-weight:700 !important;color:#fff !important;display:block !important;visibility:visible !important;opacity:1 !important}
-    .reel-caption{margin-top:3px !important;font-size:11px !important}.reel-caption b{display:none !important}
+    .reel-username{font-size:14px !important;font-weight:700 !important;color:#fff !important;display:block !important;visibility:visible !important;opacity:1 !important}
+    .reel-caption{margin-top:4px !important;font-size:13px !important}.reel-caption b{display:none !important}
     .reelsTop{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:90 !important;display:flex !important;justify-content:space-between !important;align-items:center !important;padding:0 4px 0 14px !important;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent) !important;pointer-events:none !important}
     .topRight{display:flex !important;gap:10px !important;align-items:center !important;pointer-events:auto !important;padding-right:0 !important;margin-right:0 !important}
     .reelsTitleLeft{font-size:13px !important;font-weight:700 !important;letter-spacing:1.5px !important;line-height:1 !important;text-transform:uppercase !important;font-style:normal !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 1px 6px rgba(0,0,0,.6) !important;filter:none !important;pointer-events:auto !important;display:block !important;visibility:visible !important}
@@ -146,7 +158,7 @@
   function spawnReelHeart(reel, x, y){
     if(!reel || _heartLock) return; _heartLock = true; setTimeout(()=> _heartLock = false, 900);
     let r = reel.getBoundingClientRect(); let h = document.createElement("div"); h.className = "reel-float-heart";
-    h.style.left = (x - r.left) + "px"; h.style.top = (y - r.top) + "px"; h.style.width = "52px"; h.style.height = "52px";
+    h.style.left = (x - r.left) + "px"; h.style.top = (y - r.top) + "px"; h.style.width = "60px"; h.style.height = "60px";
     h.innerHTML = `<svg viewBox="0 0 24 24" fill="#FF3040" stroke="#fff" stroke-width="1.0"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
     reel.appendChild(h); setTimeout(()=> h.remove(), 900);
   }
@@ -226,7 +238,6 @@
   window.postComment = function(){
     let inp = document.getElementById("commentInput"); let txt = (inp?.value||'').trim(); if(!txt) return;
     let clean = cleanId(window._commentPostId || window._CUR);
-    // ✅ v1211 - Comment Username - Dynamic da - ME_RAW la Irundhu da - 'user' Hardcode Illa da
     let uname = cleanName(window.MY_USERNAME || window.ME_RAW || localStorage.getItem('pixoro_username') || '');
     if(!uname) return;
     let obj = {username:uname, text:txt, t:Date.now()};
@@ -243,7 +254,6 @@
       let MY_ID = getActiveId();
       if(!MY_ID){ try { const s = await supa.auth.getSession(); MY_ID = s.data?.session?.user?.id || ""; } catch (e) {} }
       window.MY_ID = MY_ID; window.ME_ID = MY_ID;
-      // ✅ v1211 - Gmail um Sync da - Active Account oda Gmail da
       if(getActiveGmail()){ window.MY_GMAIL = getActiveGmail(); }
       const postResult = await supa.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
       if (postResult.error) throw postResult.error;
@@ -259,7 +269,6 @@
           });
         }
       } catch (e) {}
-      // ✅ v1211 - Block Rendum Filter da
       let { blocked, blockedMe } = await getBlockedAll(MY_ID);
       let cleanPosts = posts.filter(p => {
         if(p.is_archived === true) return false;
@@ -281,7 +290,8 @@
       if (MY_ID && profileMap[String(MY_ID)]) {
         window.ME_RAW = cleanName(profileMap[String(MY_ID)].username || window.ME_RAW);
         const myPhoto = pickAvatar(profileMap[String(MY_ID)], {});
-        if(myPhoto){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar_"+MY_ID, window.MY_PFP); localStorage.setItem("pixoro_avatar", window.MY_PFP); }catch(e){} }
+        // ✅ V1226 - Base64 na Local la Save Pannaadha da
+        if(myPhoto && String(myPhoto).indexOf('data:image')!==0 && String(myPhoto).length<500){ window.MY_PFP = myPhoto; try{ localStorage.setItem("pixoro_avatar_"+MY_ID, window.MY_PFP); }catch(e){} }
         if(profileMap[String(MY_ID)].gmail || profileMap[String(MY_ID)].email){ try{ localStorage.setItem('pixoro_gmail', String(profileMap[String(MY_ID)].gmail || profileMap[String(MY_ID)].email).toLowerCase()); }catch(e){} }
       }
       if (MY_ID && profileMap[MY_ID]?.avatar_url) { window.MY_PFP = profileMap[MY_ID].avatar_url; document.querySelectorAll("#navPfp,.navPfp").forEach(img => { img.src = window.MY_PFP; }); }
@@ -289,7 +299,6 @@
       wrap.innerHTML = videos.map(post => {
         const id = escapeHTML(post.id); const owner = escapeHTML(post.user_id || "");
         const profile = profileMap[String(post.user_id)] || {};
-        // ✅ v1211 - Hardcode 'Pixoro User' Illa da - DB la Irundhu Dhaan da
         const username = escapeHTML(cleanName(profile.username || post.username || ""));
         if(!username) return "";
         const caption = escapeHTML(post.caption || ""); const avatar = getAvatar(owner, profile, post, MY_ID);
@@ -314,12 +323,12 @@
             <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
             <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 15L12 14 3 5z"/><path d="M12 11.5L12 5"/></svg></div>
             <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
-            <div class="vBtn tildeBtn" data-action="more"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></div>
+            <!-- ✅ V1226 - MORE (...) ILLA da - Pixoro Menu Line da - Photo la Maari da -->
+            <div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div>
             <div class="audioWrap"><div class="audioDiscInBar"><div class="pfp-gap">${avatar ? `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover">` : letter}</div></div></div>
           </div>
         </div>`;
       }).join("");
-      // ✅ v1211 - Reels PFP Ring ah - Core la Irundhu Paint Pannidu da - Story Illa na Ring Illa da
       try{ if(typeof window.pixoroPaintStoryRings === 'function') window.pixoroPaintStoryRings(); }catch(e){}
       try{
         let ids = videos.map(v=>String(v.id)).filter(isUuid); let likes = getLikes(); let counts = getCounts();
@@ -355,7 +364,6 @@
             case "comments": window.openReelComments(id); break;
             case "share": if (window.openShare) window.openShare(id); else window.openSheet("shareSheet"); break;
             case "save": if (window.saveReel) window.saveReel(id, btn); else if(window.savePixoroPost) window.savePixoroPost(id); break;
-            // ✅ v1211 - Follow ku Username Dhaan da - ID Illa da
             case "follow": if (window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.user||"", btn); else if(window.toggleFollow) window.toggleFollow(btn); break;
             case "more": window._CUR = id; window.openSheet("viewerSheet"); break;
           }
