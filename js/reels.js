@@ -1,12 +1,12 @@
 // =====================================================
-//   PIXORO REELS V1227 - THANI JS FILE da
-//   V1227 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
-//   V1227 FIX - Block Rendum Filter da - Ne Block + Unna Block da
-//   V1227 FIX - Follow Username la da - ID la Illa da
-//   V1227 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
-//   V1227 FIX - PIXORO STYLE da - Gradient Ring Kill da - Story Ring Class Dhaan da
-//   V1227 FIX - MEDIUM SIZE da - Btn 48px + Icons 30px + PFP 42px + Audio 42px da
-//   V1227 FIX - MENU - Instagram White Line Illa da - Pixoro Gradient Line + Dot da
+//   PIXORO REELS V1228 - THANI JS FILE da
+//   V1228 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
+//   V1228 FIX - Block Rendum Filter da - Ne Block + Unna Block da
+//   V1228 FIX - Follow Username la da - ID la Illa da
+//   V1228 FIX - Hardcode Peru Illa da - Dynamic Dhaan da
+//   V1228 FIX - PIXORO STYLE da - Gradient Ring Kill da - Story Ring Class Dhaan da
+//   V1228 FIX - MEDIUM SIZE da - Btn 48px + Icons 30px + PFP 42px + Audio 42px da
+//   V1228 FIX - MENU - Colour Illa da - Dot Illa da - White 2 Line Mattum da - Vera Style da
 //   LIKE = like.js V94 Dhaan da - REELS = RENDER MATTUM da
 // ===================================================== */
 (function () {
@@ -78,7 +78,7 @@
   }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
-  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u) + "&v=1227"; };
+  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u) + "&v=1228"; };
   function playOnlyOne(activeReel){
     document.querySelectorAll(".reel video").forEach(v=>{
       let r = v.closest(".reel");
@@ -94,38 +94,38 @@
     #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; min-height:100dvh!important; }
     #reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
     #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
-    /* ✅ V1227 - MEDIUM SIZE da - Gap 18px + Bottom 96px da */
+    /* ✅ V1228 - MEDIUM SIZE da - Gap 18px + Bottom 96px da */
     .vBar{position:absolute !important;right:12px !important;bottom:96px !important;gap:18px !important;z-index:50 !important;pointer-events:auto !important}
     .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:48px !important;gap:5px !important}
     .vBtn svg{width:30px !important;height:30px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
     .vBtn span{font-size:13px !important;font-weight:700 !important}
     .vBtn .vIcon{display:flex !important;transform-origin:center !important;will-change:transform}
     .vBtn .rCount{display:block !important;transform:none !important;font-size:13px !important}
-    /* ✅ V1227 - PIXORO MENU - Instagram White Line Illa da - Gradient Line + Dot da */
-    .vBtn.tildeBtn{width:48px !important;height:32px !important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;padding:0!important}
+    /* ✅ V1228 - PIXORO MENU - White 2 Line da - Colour Illa da - Dot Illa da - Vera Style da */
+    .vBtn.tildeBtn{width:48px !important;height:28px !important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;padding:0!important}
     .vBtn.tildeBtn svg{display:none!important}
-    .vBtn.tildeBtn span.pixoroLine,.vBtn.tildeBtn span.pixoroDot{display:block !important}
-    .vBtn.tildeBtn span:not(.pixoroLine):not(.pixoroDot){display:none !important}
-    .pixoroMenuLine{width:32px!important;height:30px!important;min-width:32px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:none!important;outline:none!important;padding:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
-    .pixoroMenuLine .pixoroLine{display:block!important;height:4px!important;border-radius:100px!important;background:linear-gradient(90deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF)!important;box-shadow:0 0 8px rgba(255,45,204,.6)!important}
+    .vBtn.tildeBtn span.pixoroLine{display:block !important}
+    .vBtn.tildeBtn span.pixoroDot{display:none !important}
+    .vBtn.tildeBtn span:not(.pixoroLine){display:none !important}
+    .pixoroMenuLine{width:32px!important;height:28px!important;min-width:32px!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:7px!important;background:transparent!important;border:none!important;outline:none!important;padding:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+    .pixoroMenuLine .pixoroLine{display:block!important;height:4.5px!important;border-radius:100px!important;background:#fff!important;background-image:none!important;box-shadow:0 1px 6px rgba(0,0,0,.8), 0 0 10px rgba(255,255,255,.4)!important}
     .pixoroMenuLine .pixoroLine1{width:28px!important}
-    .pixoroMenuLine .pixoroLine2{width:20px!important}
-    .pixoroMenuLine .pixoroDot{display:block!important;width:6px!important;height:6px!important;border-radius:50%!important;background:#FF2DCC!important;box-shadow:0 0 10px #FF2DCC!important}
+    .pixoroMenuLine .pixoroLine2{width:18px!important}
+    .pixoroMenuLine .pixoroDot{display:none!important;visibility:hidden!important;width:0!important;height:0!important}
     .pixoroMenuLine:active{transform:scale(.92)!important}
-    .pixoroMenuLine:active .pixoroLine{background:linear-gradient(90deg,#FF2DCC,#7A00FF)!important;box-shadow:0 0 14px rgba(255,45,204,.9)!important}
-    .pixoroMenuLine:active .pixoroDot{background:#fff!important;box-shadow:0 0 12px #fff!important}
+    .pixoroMenuLine:active .pixoroLine{background:#FF2DCC!important;box-shadow:0 0 12px rgba(255,45,204,.9)!important}
     .vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}
     .vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:none !important;visibility:hidden !important;width:0 !important;height:0 !important;font-size:0 !important;line-height:0 !important}
     .vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}
     .vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}
     .audioWrap{margin:0 !important;padding:0 !important;order:10 !important}
-    /* ✅ V1227 - Audio MEDIUM da - 42px da */
+    /* ✅ V1228 - Audio MEDIUM da - 42px da */
     .audioDiscInBar{width:42px !important;height:42px !important;min-width:42px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
     .audioDiscInBar::before{display:none !important;content:none !important}
     .audioDiscInBar .pfp-gap{position:absolute !important;inset:4px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
     .audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
     .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:76px !important}
-    /* ✅ V1227 - PFP MEDIUM da - 42px da */
+    /* ✅ V1228 - PFP MEDIUM da - 42px da */
     .reel-pfp-wrap{width:42px !important;height:42px !important;min-width:42px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important;box-sizing:border-box !important}
     .reel-pfp-wrap.story-ring-none{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
     .reel-pfp-wrap.story-ring-unseen{padding:2px !important;background:var(--pixoro-ring) !important;border:0 !important;box-shadow:0 0 10px rgba(255,45,204,.55) !important}
@@ -324,8 +324,8 @@
             <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
             <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 15L12 14 3 5z"/><path d="M12 11.5L12 5"/></svg></div>
             <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
-            <!-- ✅ V1227 - MORE - Instagram White Line Illa da - Pixoro Gradient Line + Dot da -->
-            <div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span><span class="pixoroDot"></span></button></div>
+            <!-- ✅ V1228 - MORE - Colour Illa da - Dot Illa da - White 2 Line Mattum da -->
+            <div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div>
             <div class="audioWrap"><div class="audioDiscInBar"><div class="pfp-gap">${avatar ? `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover">` : letter}</div></div></div>
           </div>
         </div>`;
