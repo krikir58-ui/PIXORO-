@@ -1,14 +1,17 @@
 // =====================================================
-//   PIXORO FEED V1225 - CORRECTED - PIXORO STYLE da
-//   V1225 FIX - Storage Full Illa da - Avatar Base64 Local la Illa da
-//   V1225 FIX - Login Kekkaadhu da - Session Retry da
-//   V1225 FIX - Story 24H Auto Delete + Pazhaya Story ku Ring Illa da
-//   V1225 FIX - Colour 1 File da - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da
+//   PIXORO FEED V1226 - CORRECTED - PIXORO STYLE da
+//   V1226 FIX - Feed Oru Vaati Mattum Load da - Flicker Illa da
+//   V1226 FIX - dblclick Handler Delete da - Heart like.js V94 Dhaan Paakkum da
+//   V1226 FIX - Storage Full Illa da - Avatar Base64 Local la Illa da
+//   V1226 FIX - Login Kekkaadhu da - Session Retry da
+//   V1226 FIX - Story 24H Auto Delete + Pazhaya Story ku Ring Illa da
 //   LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
 // ===================================================== */
 (function () {
 "use strict";
 let loading = false; let retryCount = 0; let FEED_PAGE = 0; const FEED_PAGE_SIZE = 20;
+// ✅ V1226 - Feed Double Load Guard da - Idhu Illana 3 Vaati Load Aagum da
+let _PIXORO_FEED_STARTED = false;
 
 // ✅ v1225 - STORAGE CLEAN - Feed Open Aana Udane Pazhaya Periya Key ah Delete da
 (function pixoroCleanFeedStorage(){
@@ -42,7 +45,7 @@ function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;
 function cleanName(v) { return String(v||"").replace(/^@+/,"").trim().toLowerCase().replace(/[^a-z0-9_.]/g,''); }
 function safeURL(v) {
   if(!v) return ""; v = String(v).trim(); if(!v) return "";
-  if(v.startsWith("data:")) return ""; // ✅ v1225 - Base64 URL ah Feed la Kaamikkaadha da - Storage Full + Slow da
+  if(v.startsWith("data:")) return "";
   if(v.startsWith("http")) return v;
   if(v.startsWith("blob:")) return v;
   if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/") || v.startsWith("posts/") || v.startsWith("media/") || v.startsWith("images/")){
@@ -50,7 +53,6 @@ function safeURL(v) {
   }
   try { const u = new URL(v, location.href); return ["https:", "http:", "blob:"].includes(u.protocol) ? u.href : ""; } catch { return ""; }
 }
-// ✅ v1225 CORRECT - getMyPhoto - Base64 ah Edukkaadha da - Server URL Mattum da
 function getMyPhoto() {
   try{
     if(window.MY_PFP && String(window.MY_PFP).indexOf('data:image')!==0 && String(window.MY_PFP).length<500) return window.MY_PFP;
@@ -59,7 +61,6 @@ function getMyPhoto() {
   }catch(e){}
   return "";
 }
-// ✅ v1225 - Avatar ah Local la Save Panna Koodaadhu da - Guard Function da
 function pixoroSafeSaveAvatar(id, url){
   try{
     if(!url) return;
@@ -94,7 +95,6 @@ async function getBlockedAll(myId){
   }catch(e){}
   return { blocked, blockedMe };
 }
-// ✅ v1225 - Story Expired Clean - Server la Delete da - Feed Load Aana Udane da
 async function pixoroCleanExpiredStoriesFeed(supa){
   try{
     if(!supa) return;
@@ -104,7 +104,6 @@ async function pixoroCleanExpiredStoriesFeed(supa){
     try{ await supa.from('stories').delete().lt('created_at', old24); }catch(e){}
   }catch(e){}
 }
-// ✅ v1225 - Story Ring Check - 24H ku Mela Irundha Ring Illa da
 async function pixoroIsStoryAlive(supa, userId){
   try{
     if(!supa || !userId) return false;
@@ -117,7 +116,6 @@ async function pixoroIsStoryAlive(supa, userId){
 }
 window.pixoroIsStoryAlive = pixoroIsStoryAlive;
 
-// ✅ v1210 CSS - Same da - Maathala da
 (function(){
   if(document.getElementById('pixoro-story-big')) return;
   var css = `
@@ -174,20 +172,12 @@ window.pixoroIsStoryAlive = pixoroIsStoryAlive;
   document.addEventListener('DOMContentLoaded', makeBig);
   window.addEventListener('pixoro-feed-rendered', makeBig);
 })();
-(function(){
-  function fixVideo(v){
-    if(!v || v.dataset.pixoroFeedFixed) return; v.dataset.pixoroFeedFixed = '1';
-    v.addEventListener('dblclick', function(e){ e.preventDefault(); e.stopPropagation(); if(v.paused){ v.play().catch(()=>{}); } }, true);
-  }
-  document.addEventListener('dblclick', function(e){
-    var v = e.target && e.target.closest ? e.target.closest('video') : null;
-    if(v){ e.preventDefault(); e.stopPropagation(); if(v.paused) v.play().catch(()=>{}); }
-  }, true);
-  document.querySelectorAll('video').forEach(fixVideo);
-  var obs = new MutationObserver(function(){ document.querySelectorAll('video').forEach(fixVideo); });
-  if(document.body) obs.observe(document.body, {childList:true, subtree:true});
-})();
-// ✅ v1225 CORRECT - pixoroSyncMyAvatar - Local la Avatar Save Pannaadha da - Window la Mattum da
+// ✅ V1226 CORRECT - dblclick Handler FULL DELETE da - like.js V94 Dhaan Heart Paakkum da
+// ❌ Pazhaya Code - Idha Delete Panniten da:
+// (function(){ fixVideo() ... document.addEventListener('dblclick', ...) ... })();
+// ✅ Video Play / Pause - like.js V94 la - pointerup + suppressMediaClick la Paakkum da - Inga Vendaam da
+// ✅ Video ku Single Tap - Browser Default Play / Pause Dhaan da
+
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient(); if (!supa || !myId) return;
   try {
@@ -211,10 +201,8 @@ async function loadPixoroFeed(isMore) {
   if (!supa) { retryCount++; if (retryCount <= 5) { setTimeout(()=>loadPixoroFeed(isMore), 1500); return; } feed.innerHTML = `<div style="color:white;text-align:center;padding:40px">Supabase connection failed.<br><br><button onclick="location.reload()">Retry</button></div>`; return; }
   loading = true;
   try {
-    // ✅ v1225 - Expired Story Clean - Feed Load Aana Udane da
     try{ await pixoroCleanExpiredStoriesFeed(supa); }catch(e){}
     let myId = getActiveId();
-    // ✅ v1225 CORRECT - Login Fix - Oru Vaati Illa da - 3 Vaati Retry da - Pazhaya Mobile Slow da
     if(!myId){
       for(let t=0; t<3; t++){
         try{
@@ -260,7 +248,6 @@ async function loadPixoroFeed(isMore) {
     if (myId && profileMap[String(myId)]) {
       window.ME_RAW = cleanName(profileMap[String(myId)].username || window.ME_RAW);
       const myPhoto = pickAvatar(profileMap[String(myId)], {});
-      // ✅ v1225 - Avatar Local Save Guard da - Base64 na Save Pannaadha da
       if (myPhoto && String(myPhoto).indexOf('data:image')!==0 && String(myPhoto).length<500) { window.MY_PFP = myPhoto; pixoroSafeSaveAvatar(myId, window.MY_PFP); }
       if(profileMap[String(myId)].gmail || profileMap[String(myId)].email){ try{ localStorage.setItem('pixoro_gmail', String(profileMap[String(myId)].gmail||profileMap[String(myId)].email).toLowerCase()); }catch(e){} }
     }
@@ -321,8 +308,8 @@ async function loadPixoroFeed(isMore) {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1225";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1225";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1226";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1226";
       });
     });
     setTimeout(()=>{ if (window.pixoroLoadAvatars) window.pixoroLoadAvatars(); if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns(); if (window.pixoroCheckBell) window.pixoroCheckBell(); if (myId && !isMore) pixoroSyncMyAvatar(myId); }, 300);
@@ -360,6 +347,12 @@ window.setFeedMode = function(mode) {
   const tabIds = { foryou: "tabForYou", following: "tabFollowing", latest: "tabLatest" }; const active = document.getElementById(tabIds[mode] || "tabForYou"); if (active) active.classList.add("active"); loadPixoroFeed(false);
 };
 window.loadPixoroFeed = loadPixoroFeed;
-window.addEventListener("pixoro-supa-ready", () => { retryCount = 0; loadPixoroFeed(false); });
-if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", ()=>loadPixoroFeed(false), { once: true }); } else { loadPixoroFeed(false); }
+// ✅ V1226 CORRECT - Feed Start Oru Vaati Mattum da - Guard da
+function pixoroStartFeedOnce(){
+  if(_PIXORO_FEED_STARTED) return;
+  _PIXORO_FEED_STARTED = true;
+  loadPixoroFeed(false);
+}
+window.addEventListener("pixoro-supa-ready", () => { retryCount = 0; pixoroStartFeedOnce(); });
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", pixoroStartFeedOnce, { once: true }); } else { pixoroStartFeedOnce(); }
 })();
