@@ -1,20 +1,34 @@
 // =====================================================
-//   PIXORO FEED V1210 - PALLAYA MARI DA - PIXORO STYLE da
-//   V1210 FIX - Feed.js la Colour Force Illa da - Story Ring Dhaan Win Pannum da
-//   V1210 FIX - Story 74px da - Perusa da - .sRing / .sItem Correct Class da
-//   V1210 FIX - Story Photo Perusa da - object-position:center + position:relative da
-//   V1210 FIX - Story Keppu Konjam Mattum da - Outer 2px Colour + Inner 2px + Border 0px da
-//   V1210 FIX - Story Bar Left 12px da - Otti Irukkaadhu da - Right Thalli da
-//   V1210 FIX - Post PFP 36px da - Keppu Perusa da - 3+2+1 da
-//   V1210 FIX - Colour 1 File da - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da
-//   V1210 FIX - PIXORO STYLE da - Instagram Illa da - Namma Style da
-//   V1210 FIX - Story Illa = Ring Illa da - Story Potta = Fire + Glow da - Paathutta = Grey Thin + Dark da
+//   PIXORO FEED V1225 - CORRECTED - PIXORO STYLE da
+//   V1225 FIX - Storage Full Illa da - Avatar Base64 Local la Illa da
+//   V1225 FIX - Login Kekkaadhu da - Session Retry da
+//   V1225 FIX - Story 24H Auto Delete + Pazhaya Story ku Ring Illa da
+//   V1225 FIX - Colour 1 File da - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da
 //   LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
-//   SIZE - Home JS la Dhaan da - feed.js = Home JS da - Core.js la Illa da
 // ===================================================== */
 (function () {
 "use strict";
 let loading = false; let retryCount = 0; let FEED_PAGE = 0; const FEED_PAGE_SIZE = 20;
+
+// ✅ v1225 - STORAGE CLEAN - Feed Open Aana Udane Pazhaya Periya Key ah Delete da
+(function pixoroCleanFeedStorage(){
+  try{
+    let del = [];
+    for(let i=0;i<localStorage.length;i++){
+      let k = localStorage.key(i); if(!k) continue;
+      if(k.indexOf('pixoro_story_views_')===0) del.push(k);
+      if(k==='pixoro_saved_accounts' || k==='pixoro_owned_ids' || k==='pixoro_owned_profiles') del.push(k);
+      if(k.indexOf('pixoro_avatar')===0){
+        try{ let v = localStorage.getItem(k)||''; if(v.indexOf('data:image')===0 || v.length>500) del.push(k); }catch(e){}
+      }
+      if(k==='pixoro_pfp' || k==='my_avatar'){
+        try{ let v = localStorage.getItem(k)||''; if(v.indexOf('data:image')===0 || v.length>500) del.push(k); }catch(e){}
+      }
+    }
+    del.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  }catch(e){}
+})();
+
 function getClient() {
   if(typeof window.pixoroProfileGetSupa === "function"){ try{ let s=window.pixoroProfileGetSupa(); if(s&&s.auth) return s; }catch(e){} }
   return typeof window.getSupa === "function" ? window.getSupa() : window.supa || window.supabaseClient || null;
@@ -28,20 +42,37 @@ function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;
 function cleanName(v) { return String(v||"").replace(/^@+/,"").trim().toLowerCase().replace(/[^a-z0-9_.]/g,''); }
 function safeURL(v) {
   if(!v) return ""; v = String(v).trim(); if(!v) return "";
-  if(v.startsWith("data:")) return v;
+  if(v.startsWith("data:")) return ""; // ✅ v1225 - Base64 URL ah Feed la Kaamikkaadha da - Storage Full + Slow da
   if(v.startsWith("http")) return v;
   if(v.startsWith("blob:")) return v;
   if(v.startsWith("avatars/") || v.startsWith("profile") || v.startsWith("uploads/") || v.startsWith("posts/") || v.startsWith("media/") || v.startsWith("images/")){
     try{ const supa = getClient(); const base = supa?.supabaseUrl || supa?.supabase_url || ""; if(base) return base + "/storage/v1/object/public/" + v; }catch(e){}
   }
-  try { const u = new URL(v, location.href); return ["https:", "http:", "blob:", "data:"].includes(u.protocol) ? u.href : v; } catch { return v; }
+  try { const u = new URL(v, location.href); return ["https:", "http:", "blob:"].includes(u.protocol) ? u.href : ""; } catch { return ""; }
 }
+// ✅ v1225 CORRECT - getMyPhoto - Base64 ah Edukkaadha da - Server URL Mattum da
 function getMyPhoto() {
-  var myId = getActiveId(); try{ if(myId){ var p = localStorage.getItem("pixoro_avatar_"+myId) || ""; if(p) return p; } }catch(e){}
-  return window.MY_PFP || localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
+  try{
+    if(window.MY_PFP && String(window.MY_PFP).indexOf('data:image')!==0 && String(window.MY_PFP).length<500) return window.MY_PFP;
+    var myId = getActiveId();
+    if(myId){ var p = localStorage.getItem("pixoro_avatar_"+myId) || ""; if(p && p.indexOf('data:image')!==0 && p.length<500) return p; }
+  }catch(e){}
+  return "";
+}
+// ✅ v1225 - Avatar ah Local la Save Panna Koodaadhu da - Guard Function da
+function pixoroSafeSaveAvatar(id, url){
+  try{
+    if(!url) return;
+    if(String(url).indexOf('data:image')===0) return;
+    if(String(url).length>500) return;
+    if(String(url).indexOf('http')!==0 && String(url).indexOf('/')!==0) return;
+    if(id) localStorage.setItem("pixoro_avatar_"+id, url);
+  }catch(e){}
 }
 function pickAvatar(profile, post){
-  return profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url || post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
+  let a = profile?.avatar_url || profile?.photo_url || profile?.avatar || profile?.pfp || profile?.profile_pic || profile?.image_url || post?.avatar_url || post?.photo_url || post?.avatar || post?.author_avatar || post?.user_avatar || "";
+  if(a && (String(a).indexOf('data:image')===0 || String(a).length>500)) return "";
+  return a;
 }
 function getAvatar(owner, profile, post, myId) { if (myId && String(owner) === String(myId)) return safeURL(getMyPhoto() || pickAvatar(profile, post)); return safeURL(pickAvatar(profile, post)); }
 async function getBlockedAll(myId){
@@ -63,19 +94,38 @@ async function getBlockedAll(myId){
   }catch(e){}
   return { blocked, blockedMe };
 }
-// ✅ v1210 - PIXORO STYLE - Feed.js la Colour Force Illa da - Story Ring Class Dhaan Win Pannum da
+// ✅ v1225 - Story Expired Clean - Server la Delete da - Feed Load Aana Udane da
+async function pixoroCleanExpiredStoriesFeed(supa){
+  try{
+    if(!supa) return;
+    let now = new Date().toISOString();
+    let old24 = new Date(Date.now() - 24*60*60*1000).toISOString();
+    try{ await supa.from('stories').delete().lt('expires_at', now); }catch(e){}
+    try{ await supa.from('stories').delete().lt('created_at', old24); }catch(e){}
+  }catch(e){}
+}
+// ✅ v1225 - Story Ring Check - 24H ku Mela Irundha Ring Illa da
+async function pixoroIsStoryAlive(supa, userId){
+  try{
+    if(!supa || !userId) return false;
+    let {data} = await supa.from('stories').select('created_at,expires_at').eq('user_id', userId).gte('created_at', new Date(Date.now()-24*60*60*1000).toISOString()).order('created_at',{ascending:false}).limit(1).maybeSingle();
+    if(!data) return false;
+    if(data.expires_at && new Date(data.expires_at) < new Date()) return false;
+    if(data.created_at && new Date(data.created_at) < new Date(Date.now()-24*60*60*1000)) return false;
+    return true;
+  }catch(e){ return false; }
+}
+window.pixoroIsStoryAlive = pixoroIsStoryAlive;
+
+// ✅ v1210 CSS - Same da - Maathala da
 (function(){
   if(document.getElementById('pixoro-story-big')) return;
   var css = `
   #storyBar, .storyBar, #storyBox, #storyRow, .storiesRow, #storiesRow, .storyRow, #storyRow{ display:flex!important; gap:12px!important; overflow-x:auto!important; padding:10px 0 10px 12px!important; min-height:98px!important; }
   .sItem, .story-item, .storyItem, .story{ width:78px!important; min-width:78px!important; max-width:78px!important; flex:0 0 78px!important; flex-shrink:0!important; text-align:center!important; }
-  /* ✅ PIXORO - Size Mattum Inga da - Colour Base.css la Dhaan da */
   .sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing, .story-item .pixoro-ring, .storiesRow .pfpRing, .storiesRow .pixoro-ring, #storyBar .pfpRing, #storyBox .pfpRing{ width:74px!important; height:74px!important; min-width:74px!important; border-radius:50%!important; border:0!important; display:flex!important; align-items:center!important; justify-content:center!important; box-sizing:border-box!important; }
-  /* ✅ STEP 1 - Story Illa = Ring Illa da */
   .sRing.story-ring-none, .sAddWrap.story-ring-none, .story-ring.story-ring-none, #storyBar .pfpRing.story-ring-none{ padding:0!important; background:transparent!important; border:none!important; box-shadow:none!important; }
-  /* ✅ STEP 2 - Story Potta = Fire + Glow da */
   .sRing.story-ring-unseen, .sAddWrap.story-ring-unseen, .story-ring.story-ring-unseen, #storyBar .pfpRing.story-ring-unseen{ padding:3px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important; box-shadow:0 0 12px rgba(255,45,204,.55)!important; }
-  /* ✅ STEP 3 - Story Paathutta = Grey Thin + Dark da */
   .sRing.story-ring-seen, .sAddWrap.story-ring-seen, .story-ring.story-ring-seen, #storyBar .pfpRing.story-ring-seen{ padding:1.5px!important; background:#333!important; box-shadow:none!important; }
   .sRing.story-ring-seen img, .sAddWrap.story-ring-seen img{ filter:brightness(.75)!important; }
   .sRing.seen{ background:#333!important; box-shadow:none!important; }
@@ -85,7 +135,6 @@ async function getBlockedAll(myId){
   .sRing img, .sAddImg, .story-ring img, .storyCircle img, .myStoryCircle img, .story-item img{ width:100%!important; height:100%!important; object-fit:cover!important; object-position:center!important; border:0!important; border-radius:50%!important; box-sizing:border-box!important; position:relative!important; top:0!important; left:0!important; display:block!important; background:#000!important; }
   .sName, .story-item span, .storyName, .story-username{ font-size:11px!important; color:#fff!important; display:block!important; margin-top:6px!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; }
   .sLetter, .avaLetterHome{ width:100%!important; height:100%!important; font-size:20px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF))!important; border:0!important; border-radius:50%!important; box-sizing:border-box!important; }
-  /* ✅ Post PFP - Size Mattum da - Colour Story Ring la Dhaan da */
   .post .pfpRing, article .pfpRing{ width:36px!important; height:36px!important; min-width:36px!important; border-radius:50%!important; box-sizing:border-box!important; }
   .post .pfpRing.story-ring-none{ padding:0!important; background:transparent!important; border:none!important; box-shadow:none!important; }
   .post .pfpRing.story-ring-unseen{ padding:3px!important; background:var(--pixoro-ring,linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%))!important; box-shadow:0 0 10px rgba(255,45,204,.55)!important; }
@@ -101,10 +150,8 @@ async function getBlockedAll(myId){
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
   function makeBig(){
-    // ✅ v1210 - makeBig la Colour Force Panna Koodaadhu da - Size Mattum da - Story Ring Class Dhaan Colour Kudukum da
     document.querySelectorAll('.sRing, .sAddWrap, .story-ring, .storyCircle, .myStoryCircle, .story-item .pfpRing').forEach(function(el){
       el.style.setProperty('width','74px','important'); el.style.setProperty('height','74px','important'); el.style.setProperty('min-width','74px','important');
-      // ✅ Story Ring Class Illa na - Default ah story-ring-none da - Ring Illa da
       if(!el.classList.contains('story-ring-none') && !el.classList.contains('story-ring-unseen') && !el.classList.contains('story-ring-seen')) el.classList.add('story-ring-none');
       if(el.classList.contains('story-ring-none')){ el.style.setProperty('padding','0px','important'); el.style.setProperty('background','transparent','important'); el.style.setProperty('box-shadow','none','important'); }
       if(el.classList.contains('story-ring-unseen')){ el.style.setProperty('padding','3px','important'); }
@@ -117,7 +164,6 @@ async function getBlockedAll(myId){
     document.querySelectorAll('.sLetter, .avaLetterHome').forEach(function(el){ el.style.setProperty('width','100%','important'); el.style.setProperty('height','100%','important'); el.style.setProperty('font-size','20px','important'); el.style.setProperty('border','0px','important'); });
     document.querySelectorAll('.post .pfpRing, article .pfpRing').forEach(function(el){
       el.style.setProperty('width','36px','important'); el.style.setProperty('height','36px','important');
-      // ✅ Post PFP kum - Story Ring Class Illa na - story-ring-none da - Ring Illa da
       if(!el.classList.contains('story-ring-none') && !el.classList.contains('story-ring-unseen') && !el.classList.contains('story-ring-seen')) el.classList.add('story-ring-none');
       if(el.classList.contains('story-ring-none')){ el.style.setProperty('padding','0px','important'); el.style.setProperty('background','transparent','important'); el.style.setProperty('box-shadow','none','important'); }
       if(el.classList.contains('story-ring-unseen')){ el.style.setProperty('padding','3px','important'); }
@@ -128,7 +174,6 @@ async function getBlockedAll(myId){
   document.addEventListener('DOMContentLoaded', makeBig);
   window.addEventListener('pixoro-feed-rendered', makeBig);
 })();
-// ✅ v1210 - Video Double Click - Feed.js la Ye Remove da - Core.js la Illa da
 (function(){
   function fixVideo(v){
     if(!v || v.dataset.pixoroFeedFixed) return; v.dataset.pixoroFeedFixed = '1';
@@ -142,13 +187,16 @@ async function getBlockedAll(myId){
   var obs = new MutationObserver(function(){ document.querySelectorAll('video').forEach(fixVideo); });
   if(document.body) obs.observe(document.body, {childList:true, subtree:true});
 })();
+// ✅ v1225 CORRECT - pixoroSyncMyAvatar - Local la Avatar Save Pannaadha da - Window la Mattum da
 async function pixoroSyncMyAvatar(myId) {
   const supa = getClient(); if (!supa || !myId) return;
   try {
     const { data, error } = await supa.from("profiles").select("*").eq("id", myId).single(); if (error) throw error;
     const photo = pickAvatar(data, {}) || getMyPhoto(); if (!photo) return;
+    if(String(photo).indexOf('data:image')===0 || String(photo).length>500) return;
     window.MY_PFP = photo;
-    try { localStorage.setItem("pixoro_avatar_"+myId, photo); localStorage.setItem("pixoro_avatar", photo); if(data.gmail||data.email) localStorage.setItem('pixoro_gmail', String(data.gmail||data.email).toLowerCase()); } catch (e) {}
+    pixoroSafeSaveAvatar(myId, photo);
+    try { if(data.gmail||data.email) localStorage.setItem('pixoro_gmail', String(data.gmail||data.email).toLowerCase()); } catch (e) {}
     document.querySelectorAll(".myPfp,#navPfp,#myStoryImg").forEach(img => { if (img.tagName === "IMG") { img.src = photo; img.style.display = "block"; } });
     const letter = document.getElementById("myStoryLetter"); if (letter) letter.style.display = "none";
   } catch (e) {}
@@ -163,11 +211,20 @@ async function loadPixoroFeed(isMore) {
   if (!supa) { retryCount++; if (retryCount <= 5) { setTimeout(()=>loadPixoroFeed(isMore), 1500); return; } feed.innerHTML = `<div style="color:white;text-align:center;padding:40px">Supabase connection failed.<br><br><button onclick="location.reload()">Retry</button></div>`; return; }
   loading = true;
   try {
+    // ✅ v1225 - Expired Story Clean - Feed Load Aana Udane da
+    try{ await pixoroCleanExpiredStoriesFeed(supa); }catch(e){}
     let myId = getActiveId();
+    // ✅ v1225 CORRECT - Login Fix - Oru Vaati Illa da - 3 Vaati Retry da - Pazhaya Mobile Slow da
     if(!myId){
-      const auth = await supa.auth.getSession();
-      let authId = auth.data?.session?.user?.id || "";
-      if(authId){ myId = authId; try{ localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }catch(e){} }
+      for(let t=0; t<3; t++){
+        try{
+          const auth = await supa.auth.getSession();
+          let authId = auth.data?.session?.user?.id || "";
+          if(authId){ myId = authId; try{ localStorage.setItem('pixoro_active_id', myId); localStorage.setItem('pixoro_auth_id', authId); }catch(e){} break; }
+          try{ let rr = await supa.auth.refreshSession(); if(rr.data?.session?.user?.id){ myId = rr.data.session.user.id; break; } }catch(e){}
+        }catch(e){}
+        await new Promise(r=>setTimeout(r,700));
+      }
     }
     if (myId && !isMore) { window.ME_ID = myId; }
     if(!isMore) FEED_PAGE = 0;
@@ -203,11 +260,11 @@ async function loadPixoroFeed(isMore) {
     if (myId && profileMap[String(myId)]) {
       window.ME_RAW = cleanName(profileMap[String(myId)].username || window.ME_RAW);
       const myPhoto = pickAvatar(profileMap[String(myId)], {});
-      if (myPhoto) { window.MY_PFP = myPhoto; try { localStorage.setItem("pixoro_avatar_"+myId, window.MY_PFP); localStorage.setItem("pixoro_avatar", window.MY_PFP); } catch (e) {} }
+      // ✅ v1225 - Avatar Local Save Guard da - Base64 na Save Pannaadha da
+      if (myPhoto && String(myPhoto).indexOf('data:image')!==0 && String(myPhoto).length<500) { window.MY_PFP = myPhoto; pixoroSafeSaveAvatar(myId, window.MY_PFP); }
       if(profileMap[String(myId)].gmail || profileMap[String(myId)].email){ try{ localStorage.setItem('pixoro_gmail', String(profileMap[String(myId)].gmail||profileMap[String(myId)].email).toLowerCase()); }catch(e){} }
     }
     ["trendBar", "pixoroTopNote"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
-    console.log("PIXORO FEED POSTS:", clean.map(p=>({id:p.id, user:p.username, media:p.image_url||p.media_url||p.video_url||p.image||p.photo||p.media||p.url, type:p.media_type})));
     let html = clean.map((post, idx) => {
       const id = String(post.id); const owner = String(post.user_id || ""); const profile = profileMap[owner] || {};
       const username = cleanName(profile.username || post.username || ""); if(!username) return "";
@@ -239,7 +296,6 @@ async function loadPixoroFeed(isMore) {
       </article>`;
     }).join("");
     if(isMore){ feed.insertAdjacentHTML('beforeend', html); } else { feed.innerHTML = html; }
-    // ✅ v1210 - Post PFP Ring ah - Core la Irundhu Paint Pannidu da - Story Illa na Ring Illa da
     try{
       if(typeof window.pixoroPaintStoryRings === 'function') window.pixoroPaintStoryRings();
       else if(typeof pixoroPaintStoryRings === 'function') pixoroPaintStoryRings();
@@ -265,8 +321,8 @@ async function loadPixoroFeed(isMore) {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1210";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1210";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1225";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1225";
       });
     });
     setTimeout(()=>{ if (window.pixoroLoadAvatars) window.pixoroLoadAvatars(); if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns(); if (window.pixoroCheckBell) window.pixoroCheckBell(); if (myId && !isMore) pixoroSyncMyAvatar(myId); }, 300);
