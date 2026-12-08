@@ -1,26 +1,27 @@
-/* ===== PIXORO REELS.CSS - v1229 - CLEAN da ===== */
-/* ✅ v1229 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1229 - Pink Line - Full Kill da */
-/* ✅ v1229 - PIXORO STYLE da - Instagram Illa da - Gradient Ring Kill da */
-/* ✅ v1229 - CORRECT SIZE da - Icons 28px + Menu Line 24px + PFP 38px + Audio 38px da */
-/* ✅ v1229 - MENU - Colour Illa da - Dot Illa da - White 2 Line Mattum da - Vera Style da */
-/* ✅ v1229 - Ellaam Orey Nera da - Like / Comment / Share / Save / Line - Center da */
+/* ===== PIXORO REELS.CSS - v1231 - CLEAN da ===== */
+/* ✅ v1231 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1231 - Pink Line - Full Kill da */
+/* ✅ v1231 - PIXORO STYLE da - Instagram Illa da - Gradient Ring Kill da */
+/* ✅ v1231 - CORRECT SIZE da - Icons 28px + Menu Line 24px + PFP 38px + Audio 38px da */
+/* ✅ v1231 - MENU - Colour Illa da - Dot Illa da - White 2 Line Mattum da - Vera Style da */
+/* ✅ v1231 - SHARE SAVE COUNT - Real da - Number Theriyum da */
+/* ✅ v1231 - Ellaam Orey Nera da - Like / Comment / Share / Save / Line - Center da */
 
 html{background:#000}*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hidden}
-/* ✅ V1229 - Scroll SPEED da - Oru Oru Reels Dhaan da - Snap da */
+/* ✅ V1231 - Scroll SPEED da - Oru Oru Reels Dhaan da - Snap da */
 .reelWrap{width:100vw;height:100dvh;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;background:#000;position:fixed;top:0;left:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .reelWrap::-webkit-scrollbar{display:none}
 .reel{width:100vw!important;height:100dvh!important;flex-shrink:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000!important;contain:content}
 .reel-main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:2!important;display:block!important;background:#000}
 .reel .reel-main + .reel-main{display:none!important}
 .progress{position:absolute;top:0;left:0;height:2px;background:#FF4D8D;width:0%;z-index:20}
-/* ✅ V1229 - vBar - Orey Nera da - Width 48px da - Gap 16px da - Bottom 96px da */
+/* ✅ V1231 - vBar - Orey Nera da - Width 48px da - Gap 16px da - Bottom 96px da */
 .vBar{position:absolute!important;right:12px!important;bottom:96px!important;width:48px!important;display:flex!important;flex-direction:column!important;gap:16px!important;align-items:center!important;justify-content:flex-start!important;z-index:50!important;pointer-events:auto!important}
-/* ✅ V1229 - Btn - Ellaam Same Width da - Orey Nera da */
+/* ✅ V1231 - Btn - Ellaam Same Width da - Orey Nera da */
 .vBtn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:48px!important;min-width:48px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;margin:0!important}
 .vBtn span{font-size:12px!important;font-weight:700!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;width:48px!important;text-align:center!important;line-height:1!important}
-/* ✅ V1229 - Icons - 30px Illa da - 28px Correct Medium da - Ellaam Same da */
+/* ✅ V1231 - Icons - 30px Illa da - 28px Correct Medium da - Ellaam Same da */
 .vBtn svg{width:28px!important;height:28px!important}
 .vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important;display:block!important;margin:0 auto!important}
 .vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
@@ -31,13 +32,13 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn.liked svg{width:28px!important;height:28px!important;fill:#ff3040!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 .vBtn.liked svg path{fill:#ff3040!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .vBtn.saved svg{fill:#fff!important;stroke:#fff!important}
-/* ✅ V1229 - PIXORO MENU - White 2 Line da - Colour Illa da - Dot Illa da - Correct Medium da */
+/* ✅ V1231 - PIXORO MENU - White 2 Line da - Colour Illa da - Dot Illa da - Correct Medium da */
 .vBtn.tildeBtn{background:transparent!important;border:none!important;width:48px!important;height:28px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
 .vBtn.tildeBtn svg{display:none!important}
 .vBtn.tildeBtn span.pixoroLine{display:block!important}
 .vBtn.tildeBtn span.pixoroDot{display:none!important}
 .vBtn.tildeBtn span:not(.pixoroLine){display:none!important}
-/* ✅ V1229 - Pixoro Menu Button - Line Perusa Illa da - 24px Dhaan da */
+/* ✅ V1231 - Pixoro Menu Button - Line Perusa Illa da - 24px Dhaan da */
 .pixoroMenuLine{width:24px!important;height:24px!important;min-width:24px!important;background:transparent!important;border:none!important;outline:none!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:6px!important;cursor:pointer!important;padding:0!important;-webkit-tap-highlight-color:transparent!important}
 .pixoroLine{display:block!important;height:3.5px!important;border-radius:100px!important;background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.7)!important}
 .pixoroLine1{width:24px!important}
@@ -45,14 +46,14 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .pixoroDot{display:none!important;visibility:hidden!important;width:0!important;height:0!important}
 .pixoroMenuLine:active{transform:scale(.92)!important}
 .pixoroMenuLine:active .pixoroLine{background:#FF2DCC!important;box-shadow:0 0 12px rgba(255,45,204,.9)!important}
-/* ✅ V1229 - Audio - 42px Illa da - 38px Correct da - PFP ku Equal da */
+/* ✅ V1231 - Audio - 42px Illa da - 38px Correct da - PFP ku Equal da */
 .audioDiscInBar{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:50%!important;border:none!important;background:transparent!important;overflow:visible!important;animation:spin 3.5s linear infinite!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:13px!important;margin-bottom:0!important;padding:0!important;box-shadow:none!important;outline:none!important;position:relative!important}
 .audioDiscInBar .pfp-gap{position:absolute!important;inset:4px!important;width:auto!important;height:auto!important;border-radius:50%!important;background:#000!important;padding:0!important;display:block!important;box-sizing:border-box!important;overflow:hidden!important}
 .audioDiscInBar .pfp-gap img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;display:block!important}
 .audioWrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;order:10!important;width:48px!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .btm{position:absolute!important;left:12px!important;right:64px!important;bottom:76px!important;z-index:10!important;text-shadow:none!important;background:none!important;background-image:none!important;padding:20px 0 0 0;box-shadow:none!important}
-/* ✅ V1229 - PFP - 42px Illa da - 38px Correct da - Audio ku Equal da */
+/* ✅ V1231 - PFP - 42px Illa da - 38px Correct da - Audio ku Equal da */
 .reel-pfp-wrap{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:50%!important;overflow:visible!important;border:none!important;background:transparent!important;outline:none!important;box-shadow:none!important;padding:0!important;cursor:pointer;flex-shrink:0;display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;box-sizing:border-box!important}
 .reel-pfp-wrap.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
 .reel-pfp-wrap.story-ring-unseen{padding:2px!important;background:var(--pixoro-ring)!important;border:0!important;box-shadow:0 0 10px rgba(255,45,204,.55)!important}
@@ -119,21 +120,28 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn .rCount{font-size:12px!important;line-height:1!important;transform:none!important;animation:none!important;display:block!important;visibility:visible!important;opacity:1!important}
 .pixoro-big-heart{pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
-#commentSheet,#ownerSheet,#viewerSheet,#shareSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
-#commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
-#commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
+#commentSheet,#ownerSheet,#viewerSheet,#shareSheet,#likesSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
+#commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show,#likesSheet.open,#likesSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
+#commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox,#likesSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 #commentSheet .sheetBox{max-height:62vh!important}
 .reel-float-heart{position:absolute!important;z-index:60!important;pointer-events:none!important;width:60px!important;height:60px!important;display:flex!important;align-items:center!important;justify-content:center!important;animation:pixoroOneHeart 0.9s ease-out forwards!important}
 .reel-float-heart svg{width:100%!important;height:100%!important;display:block!important;filter:drop-shadow(0 0 10px rgba(255,48,64,.8)) !important}
 .reel-float-heart svg path{stroke:#fff!important;stroke-width:1.0!important}
 @keyframes pixoroOneHeart{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{transform:translate(-50%,-50%) scale(1.08);opacity:1}55%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-150%) scale(0.95);opacity:0}}
+/* ✅ V1231 - SHARE SAVE COUNT - Kaatu da - Hide Panna Koodaadhu da */
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,
-#reelWrap .reel .vBar .vBtn[data-action="save"] span{ display:none !important; visibility:hidden !important; width:0 !important; height:0 !important; font-size:0 !important; line-height:0 !important; }
-/* ✅ V1229 - Keela Override - Ippo 28px Dhaan da - 30px Illa da - Correct Medium da */
+#reelWrap .reel .vBar .vBtn[data-action="save"] span{
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  width:48px !important; height:auto !important; font-size:12px !important;
+  line-height:1 !important; text-align:center !important;
+  color:#fff !important; font-weight:700 !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.8) !important;
+}
+/* ✅ V1231 - Keela Override - Ippo 28px Dhaan da - 30px Illa da - Correct Medium da */
 #reelWrap .reel .vBar{ gap:16px !important; width:48px !important; }
 #reelWrap .reel .vBar .vBtn svg, #reelWrap .reel .vBar .vBtn .vIcon svg{ width:28px !important; height:28px !important; fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; paint-order:stroke !important; }
 #reelWrap .reel .vBar .vBtn svg path, #reelWrap .reel .vBar .vBtn .vIcon svg path{ fill:none !important; stroke:#fff !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
-/* ✅ V1229 - MORE Button - SVG Kill da - White 2 Line Dhaan da - Colour / Dot Kill da - Correct Medium da */
+/* ✅ V1231 - MORE Button - SVG Kill da - White 2 Line Dhaan da - Colour / Dot Kill da - Correct Medium da */
 #reelWrap .reel .vBar .vBtn[data-action="more"]{ width:48px !important; height:28px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
 #reelWrap .reel .vBar .vBtn[data-action="more"] svg, #reelWrap .reel .vBar .vBtn[data-action="more"] svg path{ display:none !important; }
 #reelWrap .reel .vBar .vBtn[data-action="more"] span:not(.pixoroLine){ display:none !important; }
@@ -148,7 +156,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg *,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linejoin:round!important;stroke-linecap:round!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon{transform-origin:center!important;will-change:transform!important;width:28px!important;height:28px!important}
 #reelWrap .reel .btm{ display:block !important; visibility:visible !important; opacity:1 !important; }
-/* ✅ V1229 - PFP + AUDIO - 42px Illa da - 38px Correct da */
+/* ✅ V1231 - PFP + AUDIO - 42px Illa da - 38px Correct da */
 #reelWrap .reel .reel-pfp-wrap, #reelWrap .reel .audioDiscInBar{ display:block !important; visibility:visible !important; opacity:1 !important; width:38px !important; height:38px !important; min-width:38px !important; min-height:38px !important; border:none !important; background:transparent !important; outline:none !important; box-shadow:none !important; padding:0 !important; position:relative !important; overflow:visible !important; box-sizing:border-box!important; }
 #reelWrap .reel .reel-pfp-wrap.story-ring-none, #reelWrap .reel .audioDiscInBar.story-ring-none{ padding:0!important; background:transparent!important; border:none!important; box-shadow:none!important; }
 #reelWrap .reel .reel-pfp-wrap.story-ring-unseen{ padding:2px!important; background:var(--pixoro-ring)!important; border:0!important; box-shadow:0 0 10px rgba(255,45,204,.55)!important; }
@@ -165,9 +173,9 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 @keyframes pixoroThudikku{ 0%{transform:scale(1)} 30%{transform:scale(1.35)} 55%{transform:scale(0.92)} 75%{transform:scale(1.12)} 100%{transform:scale(1)} }
 .reelsTitleLeft{font-size:13px !important;font-weight:700 !important;letter-spacing:1.5px !important;line-height:1 !important;text-transform:uppercase !important;font-style:normal !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 1px 6px rgba(0,0,0,.6) !important;filter:none !important;pointer-events:auto !important;display:block !important;visibility:visible !important}
 .reelsTitleLeft span{display:none !important}
-/* ✅ V1229 - FINAL OVERRIDE - Scroll + Icons - Idhu Kadasiya Irukkanum da */
+/* ✅ V1231 - FINAL OVERRIDE - Scroll + Icons - Idhu Kadasiya Irukkanum da */
 #reelWrap, .reelWrap{ scroll-snap-type:y mandatory!important; scroll-behavior:smooth!important; }
 #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; }
-/* ✅ v1229 - Pink Line Full Kill - Kadasiya Irukkanum da */
+/* ✅ v1231 - Pink Line Full Kill - Kadasiya Irukkanum da */
 .bottom-nav a, .bottom-nav a.active{border:none!important;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
 .bottom-nav a.active::after,.bottom-nav a.active::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
