@@ -1,20 +1,25 @@
-/* ===== PIXORO SEARCH.CSS - v1234 - CLEAN da ===== */
-/* ✅ v1234 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1234 - Pink Line - Full Kill da */
-/* ✅ v1234 - Pixoro Name - REMOVE da - Search Page la Pixoro Name Illa da - Search Box Mattum Dhaan da */
-/* ✅ v1234 - Black Fix da - Grid + Results - Full Theriyum da */
-/* ✅ v1234 - Outline SVG da - Ella Icon um Outline Dhaan da - Fill Illa da */
+/* ===== PIXORO SEARCH.CSS - v1240 - CLEAN da ===== */
+/* ✅ v1240 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1240 - Pink Line - Full Kill da */
+/* ✅ v1240 - Pixoro Name - REMOVE da - Search Page la Pixoro Name Illa da - Search Box Mattum Dhaan da */
+/* ✅ v1240 - Black Fix da - Grid + Results - Full Theriyum da */
+/* ✅ v1240 - Outline SVG da - Ella Icon um Outline Dhaan da - Fill Illa da */
+/* ✅ v1240 FIX - #searchDebug ku Style Add Pannachu da - Black la Black ah Theriyaadhu da */
+/* ✅ v1240 FIX - #trendingWrap / #results - Hide Show Fix da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 
-/* ✅ v1234 - Outline SVG - Search Page la Ella Icon um Outline Dhaan da */
+/* ✅ v1240 - Outline SVG - Search Page la Ella Icon um Outline Dhaan da */
 svg{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 svg path, svg circle, svg rect, svg line, svg polyline{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 svg.filled, svg.filled path{fill:#FF3040!important;stroke:#fff!important}
 button svg{width:28px!important;height:28px!important;display:block!important}
 
-/* ✅ v1234 - Search Top - Pixoro Name Illa da - Search Box Mattum Dhaan da */
+/* ✅ v1240 FIX - Debug Box - Ippo Theriyum da - Black la Yellow ah Irukkum da */
+#searchDebug{display:block!important;width:100%!important;background:#111!important;color:#FFD700!important;font-size:12px!important;text-align:center!important;padding:8px 10px!important;border-bottom:1px solid #222!important;visibility:visible!important;opacity:1!important;min-height:30px!important;box-sizing:border-box!important}
+
+/* ✅ v1240 - Search Top - Pixoro Name Illa da - Search Box Mattum Dhaan da */
 .top{padding:12px 12px 10px 12px!important;position:sticky;top:0;background:#000;z-index:10;border-bottom:1px solid #222!important;box-shadow:none!important;display:flex!important;align-items:center!important}
 .top::after,.top::before{display:none!important;content:none!important}
 /* ✅ Pixoro Name - FULL REMOVE da - HTML la Irundhalum Theriyaadhu da */
@@ -33,7 +38,10 @@ input::placeholder{color:#777}
 .followBtnSearch,[data-follow-user]{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.5px solid #fff!important;padding:0 12px!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;box-shadow:none!important;height:30px!important;min-width:78px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer}
 .followBtnSearch.following,[data-follow-user].following{background:transparent!important;background-color:transparent!important;border:1.5px solid rgba(255,255,255,.6)!important}
 
-/* ✅ v1234 - Black Fix - Grid Mattum Grid da - Results Block Dhaan da */
+/* ✅ v1240 - Trending Wrap - Search Panna - Idhu Hide Aaganum da */
+#trendingWrap{display:block!important;width:100%!important;background:#000!important}
+
+/* ✅ v1240 - Black Fix - Grid Mattum Grid da - Results Block Dhaan da */
 .grid, #grid, #exploreGrid, #searchGrid{
   display:grid!important; grid-template-columns:1fr 1fr 1fr!important; gap:2px!important;
   width:100%!important; min-height:200px!important; background:#000!important;
@@ -45,20 +53,20 @@ input::placeholder{color:#777}
 }
 .gridItem img,.gridItem video,.exploreItem img,.exploreItem video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none}
 .gridItem .play{position:absolute;top:6px;right:6px;font-size:14px;text-shadow:0 1px 4px #000;pointer-events:none}
-/* ✅ v1234 - Results - User List da - Block Dhaan da - Grid Illa da */
+/* ✅ v1240 - Results - User List da - Block Dhaan da - Grid Illa da */
 #results, #searchResults{
   display:block!important; width:100%!important; background:#000!important;
   visibility:visible!important; opacity:1!important;
 }
 #results:empty, #searchResults:empty{ display:none!important; min-height:0!important; }
 
-/* ✅ v1234 - Search Results - Black Illa da */
+/* ✅ v1240 - Search Results - Black Illa da */
 .searchEmpty, #searchEmpty{ display:none!important; color:#999!important; text-align:center!important; padding:40px 20px!important; }
 .searchEmpty.show, #searchEmpty.show{ display:block!important; }
 
-/* ✅ v1234 - Pink Line Full Kill - Kadasiya Irukkanum da */
+/* ✅ v1240 - Pink Line Full Kill - Kadasiya Irukkanum da */
 .bottom-nav{border-top:1px solid #222!important}
 a, u{text-decoration:none!important;border-bottom:none!important}
-/* ✅ v1234 - FINAL - Outline SVG Win Pannanum da - Kadasiya Irukkanum da - Pixoro Name Hide Win Pannanum da */
+/* ✅ v1240 - FINAL - Outline SVG Win Pannanum da - Kadasiya Irukkanum da - Pixoro Name Hide Win Pannanum da */
 .searchWrap svg, .top svg, .grid svg, .userRow svg{ fill:none!important; stroke:#fff!important; stroke-width:1.9!important; }
 .top b{ display:none!important; }
