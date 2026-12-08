@@ -1,13 +1,26 @@
-// ===== PIXORO SEARCH - v1236 - BLACK FULL FIX da =====
-// ✅ V1236 - window.getSupa ah Thoda Koodaadhu da - Core oda Dhaan da - Loop Illa da
-// ✅ V1236 - Search ku Thaniya Function da - searchGetSupa da
+// ===== PIXORO SEARCH - v1237 - BLACK FULL FIX da =====
+// ✅ V1237 FIX - searchGetSupa - Ella Edathulayum Thedudhu da - Core Vera Peru la Vechirundhaalum Kedaikkum da
+// ✅ V1237 FIX - window.getSupa ah Thoda Koodaadhu da - Set Panna Koodaadhu da - Koopda Mattum Laam da - Loop Varaadhu da
+// RULE: Page Open Aana Udane - Loading Theriyanum da - Black Irukka Koodaadhu da
 let supa=null;
 function searchGetSupa(){
-  if(typeof window.pixoroGetSupa==='function'){ try{ let s=window.pixoroGetSupa(); if(s&&s.auth){ supa=s; window.supa=s; return s; } }catch(e){} }
-  if(window.supa && window.supa.auth) return window.supa;
-  if(window.__pixoroSupa && window.__pixoroSupa.auth) return window.__pixoroSupa;
+  // ✅ 1 - Core oda Function da
+  try{ if(typeof window.pixoroGetSupa==='function'){ let s=window.pixoroGetSupa(); if(s&&s.from){ supa=s; window.supa=s; return s; } } }catch(e){}
+  try{ if(typeof window.pixoroProfileGetSupa==='function' && window.pixoroProfileGetSupa!==window.pixoroGetSupa){ let s=window.pixoroProfileGetSupa(); if(s&&s.from){ supa=s; return s; } } }catch(e){}
+  // ✅ 2 - Pazhaya getSupa - Koopda Laam da - Set Panna Koodaadhu da - Loop Varaadhu da
+  try{ if(typeof window.getSupa==='function' && window.getSupa!==searchGetSupa){ let s=window.getSupa(); if(s&&s.from){ supa=s; return s; } } }catch(e){}
+  // ✅ 3 - Direct Variable la Irundha da
+  let cands=[window.supa, window.__pixoroSupa, window.supabaseClient, window.supabase, window.client, window.__supa, window.SUPA];
+  for(let c of cands){ if(c&&c.from){ supa=c; window.supa=c; return c; } }
+  // ✅ 4 - Core Vera Peru la Vechirundha - Ella Window ah Thedu da - Idhu Dhaan Final da
+  try{
+    for(let k of Object.keys(window)){
+      try{ let v=window[k]; if(v && typeof v==='object' && typeof v.from==='function' && v.auth){ supa=v; window.supa=v; return v; } }catch(e){}
+    }
+  }catch(e){}
   return window.supa||null;
 }
+// ❌ Idha Poda Koodaadhu da - window.getSupa = getSupa - Core ah Adichidum da - Loop Varum da
 function cleanUser(u){if(!u)return'';u=String(u).trim();if(u.includes('@'))u=u.split('@')[0];return u.replace(/[^a-zA-Z0-9_.]/g,'').toLowerCase()||''}
 function getActiveId(){ try{ return localStorage.getItem('pixoro_active_id')||window.ME_ID||''; }catch(e){ return window.ME_ID||''; } }
 function safeMedia(v){
@@ -27,7 +40,7 @@ function getRealPfp(u){
 }
 function avatarHtml(u,pid,uname){
   let url=getRealPfp(u);let L=letterFor(u);
-  let link=`onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname||u)}&v=1236'"`;
+  let link=`onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname||u)}&v=1237'"`;
   if(url) return `<img src="${url}" ${link} style="cursor:pointer" onerror="this.outerHTML='<div class=&quot;avaL&quot;>${L}</div>'">`;
   return `<div class="avaL" ${link} style="cursor:pointer">${L}</div>`;
 }
@@ -41,11 +54,17 @@ function goToPost(p){let b=getBestMedia(p);if(b.isVid) location.href='reels.html
 window.goToPost=goToPost;
 async function loadTrending(){
   let grid=getGridEl(); if(!grid) return;
+  let dbg=document.getElementById('searchDebug');
+  if(dbg) dbg.textContent='Supa Theduren da... ⏳ v1237';
   grid.style.display='grid';
   grid.innerHTML='<p style="padding:30px;color:#888;text-align:center;grid-column:1/-1">Loading da... ⏳</p>';
   let s=searchGetSupa();
   for(let i=0;i<15 && !s;i++){ await new Promise(r=>setTimeout(r,200)); s=searchGetSupa(); }
-  if(!s){ showGridMsg('<p style="padding:30px;color:#fff;text-align:center">Supabase Connect Aagala da 😔<br><button onclick="location.reload()" style="background:#FF2DCC;color:#fff;border:0;padding:10px 20px;border-radius:20px;margin-top:10px">Retry</button></p>'); return; }
+  if(!s){
+    if(dbg) dbg.textContent='Supa Kedaikkala da 😔 - Home la Post Varudha da ?';
+    showGridMsg('<p style="padding:30px;color:#fff;text-align:center">Supabase Connect Aagala da 😔<br>Home Page la Post Theriyudha da ?<br><button onclick="location.reload()" style="background:#FF2DCC;color:#fff;border:0;padding:10px 20px;border-radius:20px;margin-top:10px">Retry</button></p>'); return;
+  }
+  if(dbg) dbg.textContent='Supa OK da ✅ - Post Edukkuren da...';
   supa=s;
   let all=[];
   try{
@@ -66,10 +85,12 @@ async function loadTrending(){
   }
   allPosts=deduped;
   if(!deduped.length){
+    if(dbg) dbg.textContent='Supa OK da ✅ - Aana Post Illa da 📸';
     grid.style.display='block';
     grid.innerHTML='<p style="padding:40px;color:#999;text-align:center;line-height:1.8">Innum Post Illa da 📸<br><span style="font-size:12px">Neenga First Post Podunga da</span><br><button onclick="location.reload()" style="background:#222;color:#fff;border:1px solid #333;padding:10px 20px;border-radius:20px;margin-top:12px">Refresh</button></p>';
     return;
   }
+  if(dbg) dbg.textContent='Grid Vandhuchu da ✅ v1237';
   grid.style.display='grid';
   grid.innerHTML=deduped.map((p,idx)=>{
     let b=getBestMedia(p); if(!b.url) return '';
@@ -98,7 +119,7 @@ async function doSearch(){
     if(box) box.innerHTML=list.slice(0,30).map(p=>{
       let u=cleanUser(p.username); profileMap[u]=p;
       let isF = window.pixoroIsFollowing ? window.pixoroIsFollowing(u) : false;
-      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1236'"><div class="uAva">${avatarHtml(u,p.id,u)}</div><div style="flex:1;min-width:0"><b>@${u}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" class="followBtnSearch ${isF?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isF?'Following':'Follow'}</button></div>`;
+      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1237'"><div class="uAva">${avatarHtml(u,p.id,u)}</div><div style="flex:1;min-width:0"><b>@${u}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" class="followBtnSearch ${isF?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isF?'Following':'Follow'}</button></div>`;
     }).join('');
   },250);
 }
