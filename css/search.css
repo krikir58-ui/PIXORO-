@@ -1,17 +1,25 @@
-/* ===== PIXORO SEARCH.CSS - v1194 - CLEAN da ===== */
-/* ✅ v1194 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1194 - Pink Line - Full Kill da */
-/* ✅ v1194 - Pixoro Gradient Text - Apdiye Irukku da */
+/* ===== PIXORO SEARCH.CSS - v1233 - CLEAN da ===== */
+/* ✅ v1233 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
+/* ✅ v1233 - Pink Line - Full Kill da */
+/* ✅ v1233 - Pixoro Gradient Text - Apdiye Irukku da */
+/* ✅ v1233 - Black Fix da - Grid + Results - Full Theriyum da */
+/* ✅ v1233 - Outline SVG da - Ella Icon um Outline Dhaan da - Fill Illa da */
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
+
+/* ✅ v1233 - Outline SVG - Search Page la Ella Icon um Outline Dhaan da */
+svg{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+svg path, svg circle, svg rect, svg line, svg polyline{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+svg.filled, svg.filled path{fill:#FF3040!important;stroke:#fff!important}
+button svg{width:28px!important;height:28px!important;display:block!important}
 
 /* ✅ Search Top - Base Top ku Mela - Search ku Mattum da */
 .top{padding:10px 12px;position:sticky;top:0;background:#000;z-index:10;border-bottom:1px solid #222!important;box-shadow:none!important}
 .top::after,.top::before{display:none!important;content:none!important}
 .top b{font-size:26px;font-weight:900;background:linear-gradient(90deg,#ff5ea8,#a259ff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:10px;text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
 .top b::after,.top b::before{display:none!important;content:none!important}
-.searchWrap{display:flex;align-items:center;gap:8px;background:#181818;border:1px solid #222;border-radius:22px;padding:0 14px}
+.searchWrap{display:flex!important;align-items:center!important;gap:8px!important;background:#181818!important;border:1px solid #222!important;border-radius:22px!important;padding:0 14px!important;visibility:visible!important}
 .searchWrap span{font-size:17px;color:#888}
 input{flex:1;background:transparent;border:0;padding:13px 0;color:#fff;outline:none;font-size:15px}
 input::placeholder{color:#777}
@@ -23,11 +31,27 @@ input::placeholder{color:#777}
 .avaL{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff}
 .followBtnSearch,[data-follow-user]{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.5px solid #fff!important;padding:0 12px!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;box-shadow:none!important;height:30px!important;min-width:78px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer}
 .followBtnSearch.following,[data-follow-user].following{background:transparent!important;background-color:transparent!important;border:1.5px solid rgba(255,255,255,.6)!important}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
-.gridItem{aspect-ratio:1/1;overflow:hidden;background:#111;cursor:pointer;position:relative}
-.gridItem img,.gridItem video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+
+/* ✅ v1233 - Black Fix - Grid - Full Theriyum da */
+.grid, #exploreGrid, #searchResults, #searchGrid{
+  display:grid!important; grid-template-columns:1fr 1fr 1fr!important; gap:2px!important;
+  width:100%!important; min-height:200px!important; background:#000!important;
+  visibility:visible!important; opacity:1!important;
+}
+.gridItem, .exploreItem{
+  aspect-ratio:1/1!important; overflow:hidden!important; background:#111!important;
+  cursor:pointer!important; position:relative!important; display:block!important; visibility:visible!important;
+}
+.gridItem img,.gridItem video,.exploreItem img,.exploreItem video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none}
 .gridItem .play{position:absolute;top:6px;right:6px;font-size:14px;text-shadow:0 1px 4px #000;pointer-events:none}
 
-/* ✅ v1194 - Pink Line Full Kill - Kadasiya Irukkanum da */
+/* ✅ v1233 - Search Results - Black Illa da */
+#searchResults:empty{ display:block!important; min-height:0!important; }
+.searchEmpty, #searchEmpty{ display:none!important; color:#999!important; text-align:center!important; padding:40px 20px!important; }
+.searchEmpty.show, #searchEmpty.show{ display:block!important; }
+
+/* ✅ v1233 - Pink Line Full Kill - Kadasiya Irukkanum da */
 .bottom-nav{border-top:1px solid #222!important}
 a, u{text-decoration:none!important;border-bottom:none!important}
+/* ✅ v1233 - FINAL - Outline SVG Win Pannanum da - Kadasiya Irukkanum da */
+.searchWrap svg, .top svg, .grid svg, .userRow svg{ fill:none!important; stroke:#fff!important; stroke-width:1.9!important; }
