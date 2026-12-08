@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Search - Pixoro</title>
-<!-- ✅ v1190 - PIXORO STYLE da - 3 File Dhaan da -->
-<link rel="stylesheet" href="css/variables.css?v=1194">
-<link rel="stylesheet" href="css/base.css?v=1194">
-<link rel="stylesheet" href="css/search.css?v=1194">
+<!-- ✅ v1233 - PIXORO STYLE da - Orey Version da - Mix Panna Koodaadhu da -->
+<link rel="stylesheet" href="css/variables.css?v=1233">
+<link rel="stylesheet" href="css/base.css?v=1233">
+<link rel="stylesheet" href="css/search.css?v=1233">
 <script>
   try{
-    // ✅ v1190 - Active ID Key la Edu da - Generic Illa da
     var _activeId = localStorage.getItem("pixoro_active_id") || "";
     var _myPfp = "";
     if(_activeId) _myPfp = localStorage.getItem("pixoro_avatar_"+_activeId) || "";
@@ -25,41 +24,43 @@
 </script>
 </head>
 <body>
-<!-- ✅ V1190 - Search Top - Pixoro + Search Box da -->
-<div class="top"><b>Pixoro</b><div class="searchWrap"><span>🔍</span><input id="searchInput" placeholder="Search name or ID... @name" oninput="doSearch()" autocomplete="off"></div></div>
+<!-- ✅ V1233 - Search Top - Pixoro + Search Box da -->
+<div class="top"><b>Pixoro</b><div class="searchWrap">
+  <!-- ✅ Outline SVG - Search Icon - Fill Illa da - Outline Dhaan da -->
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+  <input id="searchInput" placeholder="Search name or ID... @name" oninput="doSearch()" autocomplete="off">
+</div></div>
 <div id="results"></div>
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
 
 <div class="bottom-nav">
-<a href="./index.html?v=1190"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1190" class="active"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1190"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1190"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
-<!-- ✅ v1190 - Profile Link - JS la user= Username Podum da -->
+<!-- ✅ v1233 - Outline SVG Dhaan da - Ella Icon um - fill="none" stroke="#fff" da -->
+<a href="./index.html?v=1233"><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
+<a href="./search.html?v=1233" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1233"><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1233"><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span></a>
 <a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<!-- ✅ v1190 - Ella Script um v1190 da - Oru File Kooda Pazhaya Version la Irukka Koodadhu da -->
-<script src="js/supabase.js?v=1190"></script>
-<script src="js/pixoro-core.js?v=1190"></script>
-<script src="js/avatar.js?v=1190"></script>
-<script src="js/profile-sync.js?v=1190"></script>
-<script src="js/search.js?v=1190"></script>
+<!-- ✅ v1233 - Ella Script um v1233 da - Oru File Kooda Pazhaya Version la Irukka Koodadhu da -->
+<script src="js/supabase.js?v=1233"></script>
+<script src="js/pixoro-core.js?v=1233"></script>
+<script src="js/avatar.js?v=1233"></script>
+<script src="js/profile-sync.js?v=1233"></script>
+<script src="js/search.js?v=1233"></script>
 <script>
 (function(){
   try{
-    // ✅ v1190 - Avatar - Active ID Key Dhaan da
     var activeId = "";
     try{ activeId = localStorage.getItem("pixoro_active_id") || ""; }catch(e){}
     var p = window.MY_PFP || (activeId ? localStorage.getItem("pixoro_avatar_"+activeId) : "") || localStorage.getItem("pixoro_avatar") || "";
     if(p){
       var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; }
     }
-    // ✅ v1190 - Profile Link - user= Username la Poo da
     var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
     var pl = document.getElementById("navProfileLink");
-    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1190"; }
+    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1233"; }
   }catch(e){}
 })();
 </script>
