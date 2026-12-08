@@ -1,18 +1,28 @@
-// ===== PIXORO CORE - v1236 - LOGIC MATTUM DA =====
-// ✅ V1236 FIX - Correct Add da - window.getSupa = pixoroGetSupa da
-// ✅ V1236 FIX - Self-Call Illa da - Loop Illa da - Hang Aagaadhu da
-// ✅ V1236 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
-// ✅ V1236 FIX - Colour = base.css la Mattum da - :root --pixoro-ring da
-// ✅ V1236 FIX - Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
-// ✅ V1236 FIX - Core = Follow / Block / Login / Supabase Mattum da
+// ===== PIXORO CORE - v1237 - LOGIC MATTUM DA =====
+// ✅ V1237 FIX - Correct Add da - Original getSupa ah First Save Pannidu da - Illana Supa Tholainjidum da
+// ✅ V1237 FIX - Self-Call Illa da - window.getSupa ah Thirumba Koopda Koodaadhu da - Loop Illa da - Hang Aagaadhu da
+// ✅ V1237 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
+// ✅ V1237 FIX - Colour = base.css la Mattum da - :root --pixoro-ring da
+// ✅ V1237 FIX - Size = Page File la Mattum da - feed.css / profile.css la Dhaan da
+// ✅ V1237 FIX - Core = Follow / Block / Login / Supabase Mattum da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
+// ✅ V1237 - Idhu Dhaan Mukkiyam da - supabase.js oda Original ah Save Pannidu da - Core Overwrite Panna Munnadi da
+if(typeof window.getSupa==='function' && !window.__pixoroRealGetSupa){
+  window.__pixoroRealGetSupa = window.getSupa;
+}
+if(typeof window.pixoroGetSupa==='function' && !window.__pixoroRealGetSupa){
+  try{ if(window.pixoroGetSupa!==pixoroGetSupa) window.__pixoroRealGetSupa = window.pixoroGetSupa; }catch(e){}
+}
 function pixoroGetSupa(){
-  if(typeof window.__pixoroRealGetSupa==='function' && window.__pixoroRealGetSupa!==pixoroGetSupa){ try{ let s=window.__pixoroRealGetSupa(); if(s&&s.auth) return s; }catch(e){} }
-  if(window.supa && window.supa.auth) return window.supa;
-  if(window.__pixoroSupa && window.__pixoroSupa.auth) return window.__pixoroSupa;
-  if(typeof window.getSupa === 'function' && window.getSupa!==pixoroGetSupa){ try{ let s=window.getSupa(); if(s&&s.auth) return s; }catch(e){} }
-  return window.supa || null;
+  // ✅ 1 - supabase.js oda Original da - Idhu Dhaan Mukkiyam da
+  if(typeof window.__pixoroRealGetSupa==='function' && window.__pixoroRealGetSupa!==pixoroGetSupa){ try{ let s=window.__pixoroRealGetSupa(); if(s&&s.from) return s; }catch(e){} }
+  // ✅ 2 - Direct Variable da
+  if(window.supa && window.supa.from) return window.supa;
+  if(window.__pixoroSupa && window.__pixoroSupa.from) return window.__pixoroSupa;
+  if(window.supabaseClient && window.supabaseClient.from) return window.supabaseClient;
+  // ❌ 3 - window.getSupa ah Thirumba Koopda Koodaadhu da - Adhu Naan Dhaan da - Loop Varum da - Adha Vittudu da
+  return window.supa || window.__pixoroSupa || null;
 }
 window.pixoroGetSupa = pixoroGetSupa; window.pixoroProfileGetSupa = pixoroGetSupa;
 window.getSupa = pixoroGetSupa;
@@ -237,7 +247,7 @@ async function pixoroOpenFollowList(type){
   let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="followRowRing story-ring-none" data-story-user-id="${pid}"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
   try{ pixoroPaintStoryRings(); }catch(e){}
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1236'; }); });
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1237'; }); });
 }
 async function pixoroLoadFollowCounts(){
   if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
@@ -323,4 +333,4 @@ async function pixoroCheckBell(){
 }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1236 LOADED - Logic Mattum ❤️');
+console.log('PIXORO CORE v1237 LOADED - Logic Mattum ❤️');
