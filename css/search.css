@@ -1,72 +1,297 @@
-/* ===== PIXORO SEARCH.CSS - v1240 - CLEAN da ===== */
-/* ✅ v1240 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1240 - Pink Line - Full Kill da */
-/* ✅ v1240 - Pixoro Name - REMOVE da - Search Page la Pixoro Name Illa da - Search Box Mattum Dhaan da */
-/* ✅ v1240 - Black Fix da - Grid + Results - Full Theriyum da */
-/* ✅ v1240 - Outline SVG da - Ella Icon um Outline Dhaan da - Fill Illa da */
-/* ✅ v1240 FIX - #searchDebug ku Style Add Pannachu da - Black la Black ah Theriyaadhu da */
-/* ✅ v1240 FIX - #trendingWrap / #results - Hide Show Fix da */
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#000!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
+/* ===== PIXORO SEARCH.CSS - v1243 ===== */
+/* SEARCH PAGE ONLY - BASE CSS BOTTOM NAV UNCHANGED */
 
-/* ✅ v1240 - Outline SVG - Search Page la Ella Icon um Outline Dhaan da */
-svg{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-svg path, svg circle, svg rect, svg line, svg polyline{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-svg.filled, svg.filled path{fill:#FF3040!important;stroke:#fff!important}
-button svg{width:28px!important;height:28px!important;display:block!important}
-
-/* ✅ v1240 FIX - Debug Box - Ippo Theriyum da - Black la Yellow ah Irukkum da */
-#searchDebug{display:block!important;width:100%!important;background:#111!important;color:#FFD700!important;font-size:12px!important;text-align:center!important;padding:8px 10px!important;border-bottom:1px solid #222!important;visibility:visible!important;opacity:1!important;min-height:30px!important;box-sizing:border-box!important}
-
-/* ✅ v1240 - Search Top - Pixoro Name Illa da - Search Box Mattum Dhaan da */
-.top{padding:12px 12px 10px 12px!important;position:sticky;top:0;background:#000;z-index:10;border-bottom:1px solid #222!important;box-shadow:none!important;display:flex!important;align-items:center!important}
-.top::after,.top::before{display:none!important;content:none!important}
-/* ✅ Pixoro Name - FULL REMOVE da - HTML la Irundhalum Theriyaadhu da */
-.top b, .top > b, .top .pixoroLogo, .top .logo{display:none!important;visibility:hidden!important;width:0!important;height:0!important;margin:0!important;padding:0!important;font-size:0!important;line-height:0!important}
-.top b::after,.top b::before{display:none!important;content:none!important}
-.searchWrap{display:flex!important;flex:1!important;width:100%!important;align-items:center!important;gap:8px!important;background:#181818!important;border:1px solid #222!important;border-radius:22px!important;padding:0 14px!important;visibility:visible!important}
-.searchWrap span{font-size:17px;color:#888}
-input{flex:1;background:transparent;border:0;padding:13px 0;color:#fff;outline:none;font-size:15px}
-input::placeholder{color:#777}
-.userRow{display:flex;align-items:center;gap:12px;padding:13px 10px;border-bottom:1px solid #151515;cursor:pointer;text-decoration:none!important}
-.userRow:active{background:#111}
-.userRow::after,.userRow::before{display:none!important;content:none!important}
-.uAva{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#222}
-.uAva img{width:100%;height:100%;object-fit:cover}
-.avaL{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#ff5ea8,#ff7a00);display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff}
-.followBtnSearch,[data-follow-user]{background:transparent!important;background-color:transparent!important;color:#fff!important;border:1.5px solid #fff!important;padding:0 12px!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;box-shadow:none!important;height:30px!important;min-width:78px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer}
-.followBtnSearch.following,[data-follow-user].following{background:transparent!important;background-color:transparent!important;border:1.5px solid rgba(255,255,255,.6)!important}
-
-/* ✅ v1240 - Trending Wrap - Search Panna - Idhu Hide Aaganum da */
-#trendingWrap{display:block!important;width:100%!important;background:#000!important}
-
-/* ✅ v1240 - Black Fix - Grid Mattum Grid da - Results Block Dhaan da */
-.grid, #grid, #exploreGrid, #searchGrid{
-  display:grid!important; grid-template-columns:1fr 1fr 1fr!important; gap:2px!important;
-  width:100%!important; min-height:200px!important; background:#000!important;
-  visibility:visible!important; opacity:1!important;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
 }
-.gridItem, .exploreItem{
-  aspect-ratio:1/1!important; overflow:hidden!important; background:#111!important;
-  cursor:pointer!important; position:relative!important; display:block!important; visibility:visible!important;
-}
-.gridItem img,.gridItem video,.exploreItem img,.exploreItem video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none}
-.gridItem .play{position:absolute;top:6px;right:6px;font-size:14px;text-shadow:0 1px 4px #000;pointer-events:none}
-/* ✅ v1240 - Results - User List da - Block Dhaan da - Grid Illa da */
-#results, #searchResults{
-  display:block!important; width:100%!important; background:#000!important;
-  visibility:visible!important; opacity:1!important;
-}
-#results:empty, #searchResults:empty{ display:none!important; min-height:0!important; }
 
-/* ✅ v1240 - Search Results - Black Illa da */
-.searchEmpty, #searchEmpty{ display:none!important; color:#999!important; text-align:center!important; padding:40px 20px!important; }
-.searchEmpty.show, #searchEmpty.show{ display:block!important; }
+body {
+  background: #000 !important;
+  color: #fff;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 auto;
+  padding-bottom: 70px;
+  overflow-x: hidden;
+}
 
-/* ✅ v1240 - Pink Line Full Kill - Kadasiya Irukkanum da */
-.bottom-nav{border-top:1px solid #222!important}
-a, u{text-decoration:none!important;border-bottom:none!important}
-/* ✅ v1240 - FINAL - Outline SVG Win Pannanum da - Kadasiya Irukkanum da - Pixoro Name Hide Win Pannanum da */
-.searchWrap svg, .top svg, .grid svg, .userRow svg{ fill:none!important; stroke:#fff!important; stroke-width:1.9!important; }
-.top b{ display:none!important; }
+/* OUTLINE ICONS */
+svg {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+svg path,
+svg circle,
+svg rect,
+svg line,
+svg polyline {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 1.9 !important;
+}
+
+svg.filled,
+svg.filled path {
+  fill: #FF3040 !important;
+  stroke: #fff !important;
+}
+
+button svg {
+  width: 28px !important;
+  height: 28px !important;
+  display: block !important;
+}
+
+/* DEBUG */
+#searchDebug {
+  display: block;
+  width: 100%;
+  background: #111;
+  color: #FFD700;
+  font-size: 12px;
+  text-align: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #222;
+  min-height: 30px;
+}
+
+/* TOP SEARCH */
+.top {
+  padding: 12px !important;
+  position: sticky;
+  top: 0;
+  background: #000;
+  z-index: 10;
+  border-bottom: 1px solid #222 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.top::after,
+.top::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* HIDE PIXORO LOGO */
+.top b,
+.top .pixoroLogo,
+.top .logo {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.searchWrap {
+  display: flex !important;
+  flex: 1;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  background: #181818 !important;
+  border: 1px solid #222 !important;
+  border-radius: 22px;
+  padding: 0 14px;
+}
+
+.searchWrap span {
+  font-size: 17px;
+  color: #888;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 13px 0;
+  color: #fff;
+  outline: none;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #777;
+}
+
+/* USER RESULTS */
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  border-bottom: 1px solid #151515;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.userRow:active {
+  background: #111;
+}
+
+.userRow::after,
+.userRow::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* AVATAR */
+.uAva {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #222;
+}
+
+.uAva img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avaL {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff5ea8, #ff7a00);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 18px;
+  color: #fff;
+}
+
+/* FOLLOW BUTTON */
+.followBtnSearch,
+[data-follow-user] {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1.5px solid #fff !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  height: 30px !important;
+  min-width: 78px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+}
+
+.followBtnSearch.following,
+[data-follow-user].following {
+  background: transparent !important;
+  border: 1.5px solid rgba(255,255,255,.6) !important;
+}
+
+/* TRENDING */
+#trendingWrap {
+  width: 100%;
+  background: #000 !important;
+}
+
+/* EXPLORE GRID */
+.grid,
+#grid,
+#exploreGrid,
+#searchGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  min-height: 200px;
+  background: #000 !important;
+}
+
+.gridItem,
+.exploreItem {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  display: block;
+}
+
+.gridItem img,
+.gridItem video,
+.exploreItem img,
+.exploreItem video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.gridItem .play {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 14px;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+
+/* SEARCH RESULTS */
+#results,
+#searchResults {
+  width: 100%;
+  background: #000 !important;
+}
+
+#results:empty,
+#searchResults:empty {
+  display: none;
+}
+
+/* EMPTY SEARCH */
+.searchEmpty,
+#searchEmpty {
+  color: #999;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.searchEmpty:not(.show),
+#searchEmpty:not(.show) {
+  display: none;
+}
+
+.searchEmpty.show,
+#searchEmpty.show {
+  display: block;
+}
+
+/* BOTTOM NAV BORDER */
+.bottom-nav {
+  border-top: 1px solid #222 !important;
+}
+
+/* REMOVE UNDERLINES */
+a,
+u {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* FINAL OUTLINE */
+.searchWrap svg,
+.top svg,
+.grid svg,
+.userRow svg {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 1.9 !important;
+}
