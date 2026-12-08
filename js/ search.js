@@ -1,8 +1,10 @@
-// ===== PIXORO SEARCH - v1240 - BLACK FULL FIX da =====
-// ✅ V1240 FIX - Full File ah - IIFE Box Kulla Pottachu da - Vera File Kooda Mothave Mothaadhu da
-// ✅ V1240 FIX - profileMap / allPosts nu - Veliya Yaarukkum Theriyaadhu da - Error Varaadhu da
+// ===== PIXORO SEARCH - v1241 - BLACK FULL FIX da =====
+// ✅ V1241 FIX - File Vandha Udane - Debug ah Maathidum da - Supa ku Wait Pannaadhu da - Proof Theriyum da
+// ✅ V1241 FIX - Full File ah - IIFE Box Kulla Pottachu da - Vera File Kooda Mothave Mothaadhu da
 (function(){
 "use strict";
+try{ var _dbg0=document.getElementById('searchDebug'); if(_dbg0) _dbg0.textContent='Search.js Vandhuchu da ✅ v1241'; }catch(e){}
+console.log('SEARCH V1241 LOADED ❤️');
 var searchSupa=null;
 function searchGetSupa(){
   try{ if(typeof window.pixoroGetSupa==='function'){ var s1=window.pixoroGetSupa(); if(s1&&s1.from){ searchSupa=s1; window.supa=s1; return s1; } } }catch(e){}
@@ -34,7 +36,7 @@ function getRealPfp(u){
 }
 function avatarHtml(u,pid,uname){
   var url=getRealPfp(u);var L=letterFor(u);
-  var link="onclick=\"event.stopPropagation();location.href='profile.html?user="+encodeURIComponent(uname||u)+"&v=1240'\"";
+  var link="onclick=\"event.stopPropagation();location.href='profile.html?user="+encodeURIComponent(uname||u)+"&v=1241'\"";
   if(url) return '<img src="'+url+'" '+link+' style="cursor:pointer" onerror="this.style.display=\'none\'">';
   return '<div class="avaL" '+link+' style="cursor:pointer">'+L+'</div>';
 }
@@ -49,7 +51,7 @@ window.goToPost=goToPost;
 async function loadTrending(){
   var grid=getGridEl(); if(!grid) return;
   var dbg=document.getElementById('searchDebug');
-  if(dbg) dbg.textContent='Supa Theduren da... ⏳ v1240';
+  if(dbg) dbg.textContent='Supa Theduren da... ⏳ v1241';
   grid.style.display='grid';
   grid.innerHTML='<p style="padding:30px;color:#888;text-align:center;grid-column:1/-1">Loading da... ⏳</p>';
   var s=searchGetSupa();
@@ -85,7 +87,7 @@ async function loadTrending(){
     grid.innerHTML='<p style="padding:40px;color:#999;text-align:center;line-height:1.8">Innum Post Illa da 📸<br><span style="font-size:12px">Neenga First Post Podunga da</span><br><button onclick="location.reload()" style="background:#222;color:#fff;border:1px solid #333;padding:10px 20px;border-radius:20px;margin-top:12px">Refresh</button></p>';
     return;
   }
-  if(dbg) dbg.textContent='Grid Vandhuchu da ✅ v1240';
+  if(dbg) dbg.textContent='Grid Vandhuchu da ✅ v1241';
   grid.style.display='grid';
   grid.innerHTML=deduped.map(function(p,idx){
     var b=getBestMedia(p); if(!b.url) return '';
@@ -114,7 +116,7 @@ async function doSearch(){
     if(box) box.innerHTML=list.slice(0,30).map(function(p){
       var u=cleanUser(p.username); profileMap[u]=p;
       var isF = window.pixoroIsFollowing ? window.pixoroIsFollowing(u) : false;
-      return '<div class="userRow" onclick="location.href=\'profile.html?user='+encodeURIComponent(u)+'&v=1240\'"><div class="uAva">'+avatarHtml(u,p.id,u)+'</div><div style="flex:1;min-width:0"><b>@'+u+'</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(p.bio||'')+'</div></div><button data-follow-user="'+u+'" class="followBtnSearch '+(isF?'following':'')+'" onclick="event.stopPropagation();pixoroToggleFollow(\''+u+'\',this)">'+(isF?'Following':'Follow')+'</button></div>';
+      return '<div class="userRow" onclick="location.href=\'profile.html?user='+encodeURIComponent(u)+'&v=1241\'"><div class="uAva">'+avatarHtml(u,p.id,u)+'</div><div style="flex:1;min-width:0"><b>@'+u+'</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(p.bio||'')+'</div></div><button data-follow-user="'+u+'" class="followBtnSearch '+(isF?'following':'')+'" onclick="event.stopPropagation();pixoroToggleFollow(\''+u+'\',this)">'+(isF?'Following':'Follow')+'</button></div>';
     }).join('');
   },250);
 }
