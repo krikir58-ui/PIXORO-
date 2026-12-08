@@ -1,8 +1,8 @@
-// ===== PIXORO SEARCH - v1233 - THANI FILE DA =====
-// ✅ v1233 FIX - Search Page Black Illa da - Login Illanaalum Explore Theriyum da
-// ✅ v1233 FIX - Active ID + Gmail da - Block 2 Table da - Hardcode Illa da
-// ✅ v1233 FIX - Gold Tick Delete da - Error Varaadhu da
-// ✅ v1233 FIX - Grid ID - grid / exploreGrid - Rendum Paakkum da
+// ===== PIXORO SEARCH - v1234 - THANI FILE DA =====
+// ✅ v1234 FIX - Search Page Black Illa da - Login Illanaalum Explore Theriyum da
+// ✅ v1234 FIX - Pixoro Name - Full Remove da - No users la Kooda Pixoro Illa da
+// ✅ v1234 FIX - Media URL Relative na - Full URL aakkiten da - Photo Black Illa da
+// ✅ v1234 FIX - Photo Fail Aana Hide Panna Maaten da - Placeholder Kaattuvan da
 let supa=null;
 function getSupa(){
   if(window.supa){ supa=window.supa; return supa; }
@@ -20,27 +20,41 @@ function getActiveId(){
   }catch(e){}
   return window.ME_ID || '';
 }
-function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
+// ✅ v1234 - Media URL Fix da - Relative na Full URL da - Illana Photo Black da
+function safeMedia(v){
+  if(!v) return ""; v=String(v).trim(); if(!v) return "";
+  if(v.startsWith("http")||v.startsWith("blob:")||v.startsWith("data:")) return v;
+  try{ let s=getSupa(); let base=s?.supabaseUrl||s?.supabase_url||""; if(base) return base+"/storage/v1/object/public/"+v.replace(/^\//,""); }catch(e){}
+  return v;
+}
 let ME_RAW='',ME_ID='',profileMap={},allProfilesCache=[],allPosts=[],blockedIds=new Set(),blockedMeIds=new Set()
 function getRealPfp(u){
   let p = profileMap[cleanUser(u)] || allProfilesCache.find(x=>String(x.id)===String(u));
   let url = p ? (p.avatar_url||p.profile_pic||p.photo_url||'') : '';
+  url = safeMedia(url);
   if(url && url.includes('http') && url.length>10 && !url.includes('ui-avatars')) return url;
   if(window._PIXORO_PFP_CACHE){
     let cached = window._PIXORO_PFP_CACHE[cleanUser(u)] || window._PIXORO_PFP_CACHE[String(u)];
-    if(cached) return cached;
+    if(cached) return safeMedia(cached);
   }
   return '';
 }
 function letterFor(u){let n=cleanUser(u||'');let l=n.replace(/[^a-zA-Z]/g,'').charAt(0).toUpperCase();return l||'P';}
 function avatarHtml(u, pid, uname){
   let url=getRealPfp(u);let L=letterFor(u);
-  let link = uname ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname)}&v=1233'"` : (pid ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"` : '');
+  let link = uname ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname)}&v=1234'"` : (pid ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1234'"` : '');
   if(url) return `<img src="${url}" ${link} style="cursor:pointer" onerror="this.outerHTML='<div class=&quot;avaL&quot;>${L}</div>'">`;
   return `<div class="avaL" ${link} style="cursor:pointer">${L}</div>`;
 }
 function getPfp(u){ let r=getRealPfp(u); if(r) return r; return ''; }
-function getBestMedia(p){if(p._from==='reels') return {url:p.video_url||p.media_url||'',isVid:true};let m=(p.media_url||p.video_url||'').toLowerCase().split('?')[0];if(m.endsWith('.mp4')||m.endsWith('.mov')||m.endsWith('.webm')||m.endsWith('.m4v')) return {url:p.media_url||p.video_url,isVid:true};return {url:p.media_url||p.video_url||p.image_url||'',isVid:false};}
+function getBestMedia(p){
+  let raw = p.media_url||p.video_url||p.image_url||'';
+  raw = safeMedia(raw);
+  if(p._from==='reels') return {url:raw,isVid:true};
+  let m=raw.toLowerCase().split('?')[0];
+  if(m.endsWith('.mp4')||m.endsWith('.mov')||m.endsWith('.webm')||m.endsWith('.m4v')) return {url:raw,isVid:true};
+  return {url:raw,isVid:false};
+}
 function goToPost(p){let best=getBestMedia(p);if(best.isVid){location.href='reels.html?id='+p.id;}else{location.href='index.html?id='+p.id;}}
 window.toggleFollow = window.pixoroToggleFollow;
 window.toggleF = window.pixoroToggleFollow;
@@ -67,7 +81,6 @@ async function loadBlocked(){
 async function init(){
   if(SEARCH_AUTH_DONE) return;
   SEARCH_AUTH_DONE = true;
-  // ✅ v1233 - Supabase Illanaalum - Grid la Message Kaatu da - Black Illa da
   for(let i=0;i<15;i++){ if(getSupa()) break; await new Promise(r=>setTimeout(r,200)); }
   if(!getSupa()){
     let g = getGridEl(); if(g) g.innerHTML='<p style="padding:30px;color:#888;text-align:center">Supabase Connect Aagala da<br><button onclick="location.reload()" style="background:#FF2DCC;color:#fff;border:0;padding:10px 20px;border-radius:10px;font-weight:900;margin-top:10px">Refresh</button></p>';
@@ -77,7 +90,6 @@ async function init(){
   let session = null;
   try{ let r = await supa.auth.getSession(); session = r.data?.session || null; }catch(e){}
   if(!session){ await new Promise(r=>setTimeout(r,500)); try{ let s2 = await supa.auth.getSession(); session = s2.data.session; }catch(e){} }
-  // ✅ v1233 - Active ID Dhaan da - Auth ID Illa da - Login Illanaalum - Explore Paakkalaam da - Redirect Illa da
   ME_ID = getActiveId() || session?.user?.id || "";
   window.ME_ID=ME_ID;
   let myProf=null;
@@ -103,13 +115,14 @@ async function init(){
 async function loadTrending(){
   let s=getSupa(); if(!s) return;
   let grid = getGridEl(); if(!grid) return;
+  grid.style.display='grid';
   await loadBlocked();
   let all=[];
-  try{let r=await s.from('posts').select('*').eq('is_archived',false).order('created_at',{ascending:false}).limit(30);if(r.data) all=all.concat(r.data.map(p=>({...p,_from:'posts'})));}catch(e){}
+  try{let r=await s.from('posts').select('*').order('created_at',{ascending:false}).limit(30);if(r.data) all=all.concat(r.data.map(p=>({...p,_from:'posts'})));}catch(e){ console.log("SEARCH POSTS FAIL", e); }
   try{let r=await s.from('reels').select('*').order('created_at',{ascending:false}).limit(30);if(r.data) all=all.concat(r.data.map(p=>({...p,_from:'reels'})));}catch(e){}
   let seenUrl=new Set(),seenId=new Set(),deduped=[];
   for(let p of all){
-    let raw=(p.media_url||p.video_url||p.image_url||'').trim();if(!raw) continue;
+    let raw=safeMedia(p.media_url||p.video_url||p.image_url||'').trim();if(!raw) continue;
     if(p.is_archived === true) continue;
     if(p.user_id && blockedIds.has(String(p.user_id))) continue;
     let u=raw.split('?')[0].split('#')[0].toLowerCase().trim();
@@ -120,7 +133,8 @@ async function loadTrending(){
   }
   allPosts=deduped;
   if(!deduped.length){ grid.innerHTML='<p style="padding:30px;color:#777;text-align:center">No posts yet da 📸<br><span style="font-size:12px">Neenga First Post Podunga da</span></p>'; return; }
-  grid.innerHTML=deduped.map((p,idx)=>{let best=getBestMedia(p);if(!best.url) return '';if(best.isVid) return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><video src="${best.url}" muted playsinline preload="metadata"></video><span class="play">▶</span></div>`;return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><img src="${best.url}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;}).join('');
+  // ✅ v1234 - Photo Fail Aana Hide Panna Maaten da - Grey Box Dhaan Kaattuvan da - Black Illa da
+  grid.innerHTML=deduped.map((p,idx)=>{let best=getBestMedia(p);if(!best.url) return '';if(best.isVid) return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><video src="${best.url}" muted playsinline preload="metadata"></video><span class="play">▶</span></div>`;return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><img src="${best.url}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='#222'"></div>`;}).join('');
 }
 let _searchTimer = null;
 async function doSearch(){
@@ -144,12 +158,12 @@ async function doSearch(){
     }
     list = list.filter(p=> !blockedIds.has(String(p.id)));
     list.forEach(p=>{ profileMap[cleanUser(p.username)]=p; });
-    if(!list.length){if(box) box.innerHTML=`<p style="padding:30px 20px;color:#777;text-align:center">No users found da<br>Try: <b style="color:#fff">pixoro</b></p>`;return;}
+    // ✅ v1234 - Pixoro Word Remove da - Try: Name nu Mattum da
+    if(!list.length){if(box) box.innerHTML=`<p style="padding:30px 20px;color:#777;text-align:center">No users found da<br>Try: <b style="color:#fff">name</b></p>`;return;}
     if(box) box.innerHTML=list.slice(0,30).map(p=>{
       let u=cleanUser(p.username);
-      // ✅ v1233 - Gold Tick Delete da - Tick Varadhu da
       let isFollowing = window.pixoroIsFollowing ? window.pixoroIsFollowing(u) : (window.PIXORO_FOLLOWING_NAMES ? window.PIXORO_FOLLOWING_NAMES.has(u) : false);
-      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"><div class="uAva">${avatarHtml(u, p.id, u)}</div><div style="flex:1;min-width:0" onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"><b>@${u}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" data-follow-username="${u}" class="followBtnSearch ${isFollowing?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isFollowing?'Following':'Follow'}</button></div>`;
+      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1234'"><div class="uAva">${avatarHtml(u, p.id, u)}</div><div style="flex:1;min-width:0" onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1234'"><b>@${u}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" data-follow-username="${u}" class="followBtnSearch ${isFollowing?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isFollowing?'Following':'Follow'}</button></div>`;
     }).join('');
     if(window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
   }, 250);
