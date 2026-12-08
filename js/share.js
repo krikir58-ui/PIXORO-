@@ -1,10 +1,11 @@
-// ===== PIXORO SHARE - THANI FILE DA =====
+// ===== PIXORO SHARE - THANI FILE DA - V1231 =====
 // RULE: Share panna -> Share Sheet / Link Copy -> Appuram thaan Server la Count Save da
 //       Cancel panna - Count Illa da
 //       Save = Server la mattum thaan da - LocalStorage Illa da
 
-async function sharePost(id){
-  let u = location.origin + '/index.html?id=' + id;
+async function sharePost(id, btn){
+  let clean = String(id||'').replace(/^reel-/,'');
+  let u = location.origin + '/index.html?id=' + clean;
 
   // ✅ 1. MUDHAL LA SHARE PANNU DA - Count Appuram thaan da
   let shared = false;
@@ -15,7 +16,7 @@ async function sharePost(id){
       shared = true;
     }catch(e){
       // User Cancel pannita - Count Panna Koodathu da - Veliya Po da
-      if(e.name === 'AbortError') return;
+      if(e.name === 'AbortError') return false;
       shared = false;
     }
   } else {
@@ -33,7 +34,7 @@ async function sharePost(id){
     }
   }
 
-  if(!shared) return;
+  if(!shared) return false;
 
   // ✅ 2. Share Pannathum thaan Server la Count Save pannu da
   try{
@@ -44,24 +45,45 @@ async function sharePost(id){
         if(session) window.ME_ID = session.user.id;
       }
       // ✅ FIX - user_id null ah Anuppa Koodathu da - ME_ID iruntha mattum Anuppu da
-      let payload = { post_id: id };
+      let payload = { post_id: clean };
       if(window.ME_ID) payload.user_id = window.ME_ID;
       let r = await s.from('shares').insert(payload);
       // ✅ FIX - Already Share Panniruntha - Duplicate Error 23505 Varum da - Athu Fail Illa da - Count ah ve Edu da!
       if(r.error && String(r.error.code) !== '23505') throw r.error;
       // ✅ Real Count ah Server la irunthu Edu da - Phone la +1 Panna Koodathu da
-      let {count} = await s.from('shares').select('*',{count:'exact',head:true}).eq('post_id',id);
-      let sc = document.querySelector(`[data-share-count="${id}"]`);
+      let {count} = await s.from('shares').select('*',{count:'exact',head:true}).eq('post_id', clean);
+      let sc = btn?.querySelector('[data-share-count]') || document.querySelector(`[data-share-count="${clean}"]`);
       if(sc) sc.innerText = count || 0;
       // ✅ FEED_COUNTS la yum Update pannu da - Refresh panna kooda Count nikkanum da
       if(window.FEED_COUNTS){
-        window.FEED_COUNTS[String(id)] = window.FEED_COUNTS[String(id)] || {like:0,comment:0,share:0};
-        window.FEED_COUNTS[String(id)].share = count || 0;
+        window.FEED_COUNTS[String(clean)] = window.FEED_COUNTS[String(clean)] || {like:0,comment:0,share:0};
+        window.FEED_COUNTS[String(clean)].share = count || 0;
       }
+      // ✅ posts table la yum Count Update pannu da - Reels Load la Count Varunum da
+      await s.from('posts').update({ shares_count: count || 0 }).eq('id', clean).catch(()=>{});
     }
   }catch(e){ console.log('Share DB Fail da:', e.message); }
+  return true;
 }
 window.sharePost = sharePost;
+
+// ✅ V1231 - Reels.js la Koopura Peru da - Same Function Dhaan da
+// Reels la - window.pixoroShareReal(id, btn) nu Koopuvom da
+window.pixoroShareReal = sharePost;
+window.openShare = async function(id, btn){
+  // ✅ Reels la Share Button ah Thotta - Inga Varum da - Share Sheet Kaatu da
+  // Share.js la Share Sheet Illana - Direct ah Share Pannidu da
+  let sheet = document.getElementById("shareSheet");
+  if(sheet){
+    window._CUR = String(id||'').replace(/^reel-/,'');
+    // ✅ Sheet la Share Panna - Count Pannura Button ku - Idha Vechu da
+    // Sheet la Irukka Button la - onclick="sharePost(window._CUR)" nu Podu da
+    sheet.classList.add("open","show");
+    sheet.style.display = "flex"; sheet.style.visibility = "visible"; sheet.style.opacity = "1"; sheet.style.zIndex = "9999";
+    return;
+  }
+  await sharePost(id, btn);
+};
 
 // ✅ TOAST - Intha file la thaan irukku da
 function showToast(m){
