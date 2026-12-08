@@ -1,11 +1,13 @@
 // =====================================================
-//   PIXORO FEED V1231 - CORRECTED - PIXORO STYLE da
-//   V1231 FIX - Feed Oru Vaati Mattum Load da - Flicker Illa da
-//   V1231 FIX - dblclick Handler Delete da - Heart like.js V94 Dhaan Paakkum da
-//   V1231 FIX - Storage Full Illa da - Avatar Base64 Local la Illa da
-//   V1231 FIX - Login Kekkaadhu da - Session Retry da
-//   V1231 FIX - Story 24H Auto Delete + Pazhaya Story ku Ring Illa da
-//   V1231 FIX - HOME SAME AS REELS da - Icon Mela Count Keela + Share Save Count Real + Like List da
+//   PIXORO FEED V1232 - CORRECTED - PIXORO STYLE da
+//   V1232 FIX - Feed Oru Vaati Mattum Load da - Flicker Illa da
+//   V1232 FIX - dblclick Handler Delete da - Heart like.js V94 Dhaan Paakkum da
+//   V1232 FIX - Storage Full Illa da - Avatar Base64 Local la Illa da
+//   V1232 FIX - Login Kekkaadhu da - Session Retry da
+//   V1232 FIX - Story 24H Auto Delete + Pazhaya Story ku Ring Illa da
+//   V1232 FIX - HOME SAME AS REELS da - Icon Mela Count Keela + Share Save Count Real + Like List da
+//   V1232 FIX - Save Pakkathula White Line - DELETE da - Save Right Corner da
+//   V1232 FIX - Like/Comment/Share Kepu - 16px Correct da - Romba Perusa Illa - Kamiya Illa da
 //   LIKE ONLY IN like.js DA - FEED = RENDER MATTUM DA
 // ===================================================== */
 (function () {
@@ -141,16 +143,17 @@ window.pixoroIsStoryAlive = pixoroIsStoryAlive;
   .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{ display:none!important; visibility:hidden!important; opacity:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
   .centerCtrl *{ display:none!important; }
   video{ -webkit-touch-callout:none!important; }
-  /* ✅ V1231 - HOME ACTIONS - Reels Maari Ye da - Icon Mela Count Keela da */
-  .post .postActionsBar{ display:flex!important; gap:0!important; justify-content:space-between!important; align-items:flex-start!important; padding:12px 14px 6px 14px!important; }
-  .post .postActionsBar button{ display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; gap:4px!important; width:48px!important; min-width:48px!important; height:auto!important; background:none!important; border:0!important; cursor:pointer!important; padding:0!important; }
+  /* ✅ V1232 - HOME ACTIONS - Gap 16px Correct da - space-between Illa da */
+  .post .postActionsBar{ display:flex!important; gap:16px!important; justify-content:flex-start!important; align-items:flex-start!important; padding:12px 14px 6px 14px!important; }
+  .post .postActionsBar button{ display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; gap:4px!important; width:48px!important; min-width:48px!important; height:auto!important; background:none!important; border:0!important; cursor:pointer!important; padding:0!important; margin:0!important; }
   .post .postActionsBar button svg{ width:28px!important; height:28px!important; display:block!important; margin:0 auto!important; fill:none!important; stroke:#fff!important; stroke-width:1.9!important; stroke-linecap:round!important; stroke-linejoin:round!important; }
   .post .postActionsBar button span{ display:block!important; visibility:visible!important; opacity:1!important; width:48px!important; font-size:12px!important; line-height:1!important; text-align:center!important; color:#fff!important; font-weight:700!important; }
   .post .postActionsBar button.liked svg, .post .postActionsBar button.liked svg path{ fill:#FF3040!important; stroke:#fff!important; }
   .post .postActionsBar button.saved svg, .post .postActionsBar button.saved svg path{ fill:#fff!important; stroke:#fff!important; }
-  .post .pixoroMenuLine{ width:24px!important; height:24px!important; display:flex!important; flex-direction:column!important; align-items:flex-end!important; justify-content:center!important; gap:6px!important; background:transparent!important; border:none!important; }
-  .post .pixoroLine{ display:block!important; height:3.5px!important; border-radius:100px!important; background:#fff!important; }
-  .post .pixoroLine1{ width:24px!important; } .post .pixoroLine2{ width:15px!important; }
+  /* ✅ V1232 - Save - Right Side Corner da */
+  .post .postActionsBar button[data-action="save"]{ margin-left:auto!important; margin-right:0!important; }
+  /* ✅ V1232 - Save Pakkathula White Line - FULL HIDE da - Pazhaya HTML la Irundhalum Theriyaadhu da */
+  .post .postActionsBar button[data-action="menu"], .post .postActionsBar .pixoroMenuLine, .post .postActionsBar .pixoroLine{ display:none!important; visibility:hidden!important; width:0!important; height:0!important; margin:0!important; padding:0!important; }
   `;
   var s = document.createElement('style'); s.id='pixoro-story-big'; s.innerText = css; document.head.appendChild(s);
   function makeBig(){
@@ -275,13 +278,12 @@ async function loadPixoroFeed(isMore) {
           <button data-action="menu" data-post-id="${esc(id)}" data-owner="${esc(owner)}" data-username="${esc(username)}" style="background:none;border:0;color:white;font-size:22px">⋯</button>
         </div>
         ${media ? `<div class="post-media" data-post-id="${esc(id)}" style="position:relative;overflow:hidden;background:#111;display:block">${isVideo ? `<video class="main" src="${esc(media)}" style="width:100%;height:auto;min-height:280px;object-fit:cover;background:#111;display:block" playsinline preload="metadata"></video>` : `<img class="main" src="${esc(media)}" loading="${eager}" fetchpriority="${idx<3?'high':'auto'}" decoding="async" onload="this.style.opacity='1'" onerror="console.log('PIXORO PHOTO FAIL:', '${esc(id)}', this.src); this.outerHTML='<div style=\\'padding:50px 20px;text-align:center;color:#ff7777;font-size:13px;background:#111;line-height:1.6\\'>📸 Photo Link Odanjiduchu da<br><span style=\\'color:#888;font-size:11px;word-break:break-all\\'>'+this.src.substring(0,80)+'</span></div>'" style="width:100%;height:auto;min-height:280px;object-fit:cover;display:block;background:#111;opacity:1">`}</div>` : `<div style="padding:50px 20px;text-align:center;color:#888;font-size:13px;background:#111">📸 Photo Illa da - Post la Photo Save Aagala da<br><span style="font-size:11px">ID: ${esc(id)}</span></div>`}
-        <!-- ✅ V1231 - HOME ACTIONS - Reels Maari Ye da - Icon Mela Count Keela da -->
-        <div class="postActionsBar" style="display:flex;gap:0;padding:12px 14px 6px 14px;align-items:flex-start;justify-content:space-between">
+        <!-- ✅ V1232 - HOME ACTIONS - Menu Illa da - Like/Comment/Share Kepu 16px - Save Right Corner da -->
+        <div class="postActionsBar" style="display:flex;gap:16px;padding:12px 14px 6px 14px;align-items:flex-start;justify-content:flex-start">
           <button class="like-btn" data-like-btn="true" data-post-id="${esc(id)}" data-liked="false" aria-pressed="false" type="button" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="rCount like-count" data-like-count="true" style="color:white;font-size:12px">${likes}</span></button>
           <button data-comment-btn="true" data-action="comment" data-post-id="${esc(id)}" type="button" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span class="cmtCount rCount" data-comment-count="${esc(id)}" style="color:white;font-size:12px">${comments}</span></button>
           <button data-action="share" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span class="rCount" data-share-count="${esc(id)}" style="color:white;font-size:12px">${shares}</span></button>
-          <button data-action="save" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="rCount" data-save-count="${esc(id)}" style="color:white;font-size:12px">${saves}</span></button>
-          <button data-action="menu" data-post-id="${esc(id)}" data-owner="${esc(owner)}" data-username="${esc(username)}" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:28px"><span class="pixoroMenuLine" style="width:24px;height:24px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></span></button>
+          <button data-action="save" data-post-id="${esc(id)}" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px;margin-left:auto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="rCount" data-save-count="${esc(id)}" style="color:white;font-size:12px">${saves}</span></button>
         </div>
         <div style="padding:0 12px 10px;color:white;font-size:14px"><b>${esc(username)}</b> ${caption}</div>
       </article>`;
@@ -299,19 +301,17 @@ async function loadPixoroFeed(isMore) {
       feed.parentNode.insertBefore(moreBtn, feed.nextSibling);
     }
     if(clean.length < FEED_PAGE_SIZE && moreBtn) moreBtn.style.display='none'; else if(moreBtn) moreBtn.style.display='block';
-    // ✅ V1231 - Like Count Thotta - List Varum da - Reels Maari Ye da
+    // ✅ V1232 - Like Count Thotta - List Varum da
     feed.querySelectorAll('.like-count').forEach(cnt=>{
       let go = (e)=>{ if(e){ e.preventDefault(); e.stopPropagation(); } let art = cnt.closest(".post"); let pid = art?.dataset?.postId || art?.dataset?.id || ''; if(window.openLikesList) window.openLikesList(pid); };
       cnt.addEventListener("click", go); cnt.addEventListener("touchend", go, {passive:false}); cnt.style.cursor="pointer"; cnt.style.pointerEvents="auto";
     });
     feed.querySelectorAll("[data-action]").forEach(btn => {
       btn.addEventListener("click", async (e) => {
-        // ✅ Like Count ah Thotta - Like Aaga Koodaadhu da - List Dhaan da
         if(e.target.closest(".rCount") && btn.classList.contains("like-btn")){ if(window.openLikesList) window.openLikesList(btn.dataset.postId); return; }
         const action = btn.dataset.action; const id = btn.dataset.postId;
         if (action === "follow") { if (window.pixoroToggleFollow) window.pixoroToggleFollow(btn.dataset.followUser || "", btn); }
         if (action === "comment") window.openComment(id);
-        // ✅ V1231 - Share / Save - Reels la Irukka Same Function Dhaan da
         if (action === "share") { if(window.pixoroShareReal) await window.pixoroShareReal(id, btn); else if (typeof window.openShare === "function") window.openShare(id); }
         if (action === "save") { if(window.pixoroSaveReal) await window.pixoroSaveReal(id, btn); else await window.savePostFeed(id, btn); }
         if (action === "menu") window.openPostMenu(id, btn.dataset.owner, btn.dataset.username);
@@ -320,8 +320,8 @@ async function loadPixoroFeed(isMore) {
     feed.querySelectorAll("[data-profile-owner]").forEach(el => {
       el.addEventListener("click", () => {
         const uname = el.dataset.profileUsername || '';
-        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1231";
-        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1231";
+        if(uname) location.href = "./profile.html?user=" + encodeURIComponent(uname) + "&v=1232";
+        else location.href = "./profile.html?user=" + encodeURIComponent(el.dataset.profileOwner) + "&v=1232";
       });
     });
     setTimeout(()=>{ if (window.pixoroLoadAvatars) window.pixoroLoadAvatars(); if (window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns(); if (window.pixoroCheckBell) window.pixoroCheckBell(); if (myId && !isMore) pixoroSyncMyAvatar(myId); }, 300);
