@@ -1,8 +1,10 @@
-// ===== PIXORO SEARCH - v1173 - THANI FILE DA =====
-// ✅ v1173 FIX - Active ID + Gmail da - Block 2 Table da - Hardcode Illa da
+// ===== PIXORO SEARCH - v1233 - THANI FILE DA =====
+// ✅ v1233 FIX - Search Page Black Illa da - Login Illanaalum Explore Theriyum da
+// ✅ v1233 FIX - Active ID + Gmail da - Block 2 Table da - Hardcode Illa da
+// ✅ v1233 FIX - Gold Tick Delete da - Error Varaadhu da
+// ✅ v1233 FIX - Grid ID - grid / exploreGrid - Rendum Paakkum da
 let supa=null;
 function getSupa(){
-  // ✅ v1173 - PIXORO_KEY Theda Koodadhu da - KEY Remove Pannitom da
   if(window.supa){ supa=window.supa; return supa; }
   if(typeof window.pixoroProfileGetSupa==='function'){ try{ let s=window.pixoroProfileGetSupa(); if(s&&s.auth){ supa=s; window.supa=s; return s; } }catch(e){} }
   if(window.__pixoroSupa && window.__pixoroSupa.auth){ supa=window.__pixoroSupa; return supa; }
@@ -13,7 +15,6 @@ function cleanUser(u){if(!u)return'';u=String(u).trim();if(u.includes('@'))u=u.s
 function getActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || ''; if(a) return a;
-    // ✅ v1173 - pixoro_my_id Delete da - Adhu Auth ID da - Thappu da
     var owned = JSON.parse(localStorage.getItem('pixoro_owned_ids')||'[]'); if(owned.length) return String(owned[0]);
     var saved = JSON.parse(localStorage.getItem('pixoro_saved_accounts')||'[]'); if(saved.length) return String(saved[0].id);
   }catch(e){}
@@ -34,12 +35,10 @@ function getRealPfp(u){
 function letterFor(u){let n=cleanUser(u||'');let l=n.replace(/[^a-zA-Z]/g,'').charAt(0).toUpperCase();return l||'P';}
 function avatarHtml(u, pid, uname){
   let url=getRealPfp(u);let L=letterFor(u);
-  // ✅ v1173 - Profile Link - user= Username la da - u= ID la Illa da
-  let link = uname ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname)}&v=1173'"` : (pid ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1173'"` : '');
+  let link = uname ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(uname)}&v=1233'"` : (pid ? `onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"` : '');
   if(url) return `<img src="${url}" ${link} style="cursor:pointer" onerror="this.outerHTML='<div class=&quot;avaL&quot;>${L}</div>'">`;
   return `<div class="avaL" ${link} style="cursor:pointer">${L}</div>`;
 }
-// ✅ v1173 - ui-avatars Hardcode Illa da - Photo Illana Letter Dhaan da
 function getPfp(u){ let r=getRealPfp(u); if(r) return r; return ''; }
 function getBestMedia(p){if(p._from==='reels') return {url:p.video_url||p.media_url||'',isVid:true};let m=(p.media_url||p.video_url||'').toLowerCase().split('?')[0];if(m.endsWith('.mp4')||m.endsWith('.mov')||m.endsWith('.webm')||m.endsWith('.m4v')) return {url:p.media_url||p.video_url,isVid:true};return {url:p.media_url||p.video_url||p.image_url||'',isVid:false};}
 function goToPost(p){let best=getBestMedia(p);if(best.isVid){location.href='reels.html?id='+p.id;}else{location.href='index.html?id='+p.id;}}
@@ -48,7 +47,7 @@ window.toggleF = window.pixoroToggleFollow;
 async function pixoroSendNotification(){ return; }
 window.pixoroSendNotification = pixoroSendNotification;
 let SEARCH_AUTH_DONE = false;
-// ✅ v1173 - Block 2 Table + 2 Direction da - Ne Block + Unna Block da
+function getGridEl(){ return document.getElementById('grid') || document.getElementById('exploreGrid') || document.getElementById('searchGrid'); }
 async function loadBlocked(){
   blockedIds = new Set(); blockedMeIds = new Set();
   try{
@@ -61,53 +60,56 @@ async function loadBlocked(){
     try{ let {data: byMe} = await s.from('blocked_users').select('user_id').eq('blocked_user_id', ME_ID); (byMe||[]).forEach(x=> blockedMeIds.add(String(x.user_id))); }catch(e){}
     try{ let {data: b2} = await s.from('blocks').select('blocked_id').eq('blocker_id', ME_ID); (b2||[]).forEach(x=>{ if(x.blocked_id) blockedIds.add(String(x.blocked_id)); }); }catch(e){}
     try{ let {data: b3} = await s.from('blocks').select('blocker_id').eq('blocked_id', ME_ID); (b3||[]).forEach(x=>{ if(x.blocker_id) blockedMeIds.add(String(x.blocker_id)); }); }catch(e){}
-    // ✅ v1173 - Block Pannavan + Unna Block Pannavan - Rendum Search la Vara Koodadhu da
     blockedMeIds.forEach(x=>blockedIds.add(String(x)));
   }catch(e){}
   window.PIXORO_BLOCKED_IDS = [...blockedIds];
 }
 async function init(){
   if(SEARCH_AUTH_DONE) return;
-  for(let i=0;i<30;i++){ if(getSupa()) break; await new Promise(r=>setTimeout(r,200)); }
+  SEARCH_AUTH_DONE = true;
+  // ✅ v1233 - Supabase Illanaalum - Grid la Message Kaatu da - Black Illa da
+  for(let i=0;i<15;i++){ if(getSupa()) break; await new Promise(r=>setTimeout(r,200)); }
   if(!getSupa()){
-    document.getElementById('grid').innerHTML='<p style="padding:30px;color:#888;text-align:center">Supabase Connect Aagala da<br><button onclick="location.reload()" style="background:#FFD700;color:#000;border:0;padding:10px 20px;border-radius:10px;font-weight:900;margin-top:10px">Refresh</button></p>';
+    let g = getGridEl(); if(g) g.innerHTML='<p style="padding:30px;color:#888;text-align:center">Supabase Connect Aagala da<br><button onclick="location.reload()" style="background:#FF2DCC;color:#fff;border:0;padding:10px 20px;border-radius:10px;font-weight:900;margin-top:10px">Refresh</button></p>';
     return;
   }
-  SEARCH_AUTH_DONE = true;
   supa=getSupa();
   let session = null;
   try{ let r = await supa.auth.getSession(); session = r.data?.session || null; }catch(e){}
-  if(!session){ await new Promise(r=>setTimeout(r,800)); try{ let s2 = await supa.auth.getSession(); session = s2.data.session; }catch(e){} }
-  // ✅ v1173 - Active ID Dhaan da - Auth ID Illa da
+  if(!session){ await new Promise(r=>setTimeout(r,500)); try{ let s2 = await supa.auth.getSession(); session = s2.data.session; }catch(e){} }
+  // ✅ v1233 - Active ID Dhaan da - Auth ID Illa da - Login Illanaalum - Explore Paakkalaam da - Redirect Illa da
   ME_ID = getActiveId() || session?.user?.id || "";
-  if(!ME_ID){location.href='login.html';return}
   window.ME_ID=ME_ID;
   let myProf=null;
   try{
-    let {data:owned}=await supa.from('profiles').select('*').eq('owner_id', session?.user?.id || '');
-    if(owned && owned.length){ myProf = owned.find(p=>String(p.id)===String(ME_ID)) || owned.find(p=>String(p.gmail||p.email||'').toLowerCase()===String(session?.user?.email||'').toLowerCase()) || owned[0]; }
+    if(session?.user?.id){
+      let {data:owned}=await supa.from('profiles').select('*').eq('owner_id', session.user.id || '');
+      if(owned && owned.length){ myProf = owned.find(p=>String(p.id)===String(ME_ID)) || owned.find(p=>String(p.gmail||p.email||'').toLowerCase()===String(session?.user?.email||'').toLowerCase()) || owned[0]; }
+    }
   }catch(e){}
-  if(!myProf){ let {data:m}=await supa.from('profiles').select('*').eq('id',ME_ID).maybeSingle(); myProf=m; }
+  if(!myProf && ME_ID){ try{ let {data:m}=await supa.from('profiles').select('*').eq('id',ME_ID).maybeSingle(); myProf=m; }catch(e){} }
   ME_RAW=cleanUser(myProf?.username||session?.user?.email?.split('@')[0]||'');window.ME_RAW=ME_RAW;
-  // ✅ v1173 - Gmail Sync da - Active Account oda Gmail da
-  try{ if(myProf && (myProf.gmail||myProf.email)) localStorage.setItem('pixoro_gmail', String(myProf.gmail||myProf.email).toLowerCase()); else if(session?.user?.email) localStorage.setItem('pixoro_gmail', String(session.user.email).toLowerCase()); localStorage.setItem('pixoro_username', ME_RAW); }catch(e){}
+  try{ if(myProf && (myProf.gmail||myProf.email)) localStorage.setItem('pixoro_gmail', String(myProf.gmail||myProf.email).toLowerCase()); else if(session?.user?.email) localStorage.setItem('pixoro_gmail', String(session.user.email).toLowerCase()); if(ME_RAW) localStorage.setItem('pixoro_username', ME_RAW); }catch(e){}
   await loadBlocked();
-  let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,bio,full_name,display_name,gmail,email').limit(100);
-  allProfilesCache=(profs||[]).filter(p=>!blockedIds.has(String(p.id)) && String(p.id)!==String(ME_ID));
-  (allProfilesCache||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p});
+  try{
+    let {data:profs}=await supa.from('profiles').select('id,username,avatar_url,profile_pic,photo_url,bio,full_name,display_name,gmail,email').limit(100);
+    allProfilesCache=(profs||[]).filter(p=>!blockedIds.has(String(p.id)) && String(p.id)!==String(ME_ID));
+    (allProfilesCache||[]).forEach(p=>{profileMap[cleanUser(p.username)]=p});
+  }catch(e){}
   let el=document.getElementById('navPfp'); if(el){ let myPfp=getPfp(ME_RAW); if(myPfp) el.src=myPfp; }
-  if(window.pixoroLoadFollowing) await window.pixoroLoadFollowing();
+  if(window.pixoroLoadFollowing) try{ await window.pixoroLoadFollowing(); }catch(e){}
   loadTrending();
 }
 async function loadTrending(){
   let s=getSupa(); if(!s) return;
+  let grid = getGridEl(); if(!grid) return;
   await loadBlocked();
   let all=[];
   try{let r=await s.from('posts').select('*').eq('is_archived',false).order('created_at',{ascending:false}).limit(30);if(r.data) all=all.concat(r.data.map(p=>({...p,_from:'posts'})));}catch(e){}
   try{let r=await s.from('reels').select('*').order('created_at',{ascending:false}).limit(30);if(r.data) all=all.concat(r.data.map(p=>({...p,_from:'reels'})));}catch(e){}
   let seenUrl=new Set(),seenId=new Set(),deduped=[];
   for(let p of all){
-    let raw=(p.media_url||p.video_url||'').trim();if(!raw) continue;
+    let raw=(p.media_url||p.video_url||p.image_url||'').trim();if(!raw) continue;
     if(p.is_archived === true) continue;
     if(p.user_id && blockedIds.has(String(p.user_id))) continue;
     let u=raw.split('?')[0].split('#')[0].toLowerCase().trim();
@@ -117,18 +119,19 @@ async function loadTrending(){
     seenUrl.add(u);seenUrl.add(fileKey);seenId.add(String(p.id));deduped.push(p);
   }
   allPosts=deduped;
-  document.getElementById('grid').innerHTML=deduped.map((p,idx)=>{let best=getBestMedia(p);if(!best.url) return '';if(best.isVid) return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><video src="${best.url}" muted playsinline preload="metadata"></video><span class="play">▶</span></div>`;return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><img src="${best.url}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;}).join('');
-  if(!deduped.length) document.getElementById('grid').innerHTML='<p style="padding:30px;color:#777;text-align:center">No posts yet da</p>';
+  if(!deduped.length){ grid.innerHTML='<p style="padding:30px;color:#777;text-align:center">No posts yet da 📸<br><span style="font-size:12px">Neenga First Post Podunga da</span></p>'; return; }
+  grid.innerHTML=deduped.map((p,idx)=>{let best=getBestMedia(p);if(!best.url) return '';if(best.isVid) return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><video src="${best.url}" muted playsinline preload="metadata"></video><span class="play">▶</span></div>`;return `<div class="gridItem" onclick="goToPost(allPosts[${idx}])"><img src="${best.url}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;}).join('');
 }
 let _searchTimer = null;
 async function doSearch(){
   clearTimeout(_searchTimer);
   _searchTimer = setTimeout(async ()=>{
     let s=getSupa(); if(!s) return;
-    let qRaw=document.getElementById('searchInput').value.trim();
+    let inp = document.getElementById('searchInput'); if(!inp) return;
+    let qRaw=inp.value.trim();
     let trend=document.getElementById('trendingWrap');let box=document.getElementById('results');
-    if(!qRaw){box.innerHTML='';trend.style.display='block';return;}
-    trend.style.display='none';
+    if(!qRaw){if(box) box.innerHTML='';if(trend) trend.style.display='block';let g=getGridEl(); if(g) g.style.display='grid';return;}
+    if(trend) trend.style.display='none';
     let cleanQ=cleanUser(qRaw);
     await loadBlocked();
     let list=[];
@@ -141,17 +144,18 @@ async function doSearch(){
     }
     list = list.filter(p=> !blockedIds.has(String(p.id)));
     list.forEach(p=>{ profileMap[cleanUser(p.username)]=p; });
-    if(!list.length){box.innerHTML=`<p style="padding:30px 20px;color:#777;text-align:center">No users found da<br>Try: <b style="color:#fff">pixoro</b></p>`;return;}
-    box.innerHTML=list.slice(0,30).map(p=>{
+    if(!list.length){if(box) box.innerHTML=`<p style="padding:30px 20px;color:#777;text-align:center">No users found da<br>Try: <b style="color:#fff">pixoro</b></p>`;return;}
+    if(box) box.innerHTML=list.slice(0,30).map(p=>{
       let u=cleanUser(p.username);
-      let tick = window.goldTickHTML ? window.goldTickHTML(p) : '';
+      // ✅ v1233 - Gold Tick Delete da - Tick Varadhu da
       let isFollowing = window.pixoroIsFollowing ? window.pixoroIsFollowing(u) : (window.PIXORO_FOLLOWING_NAMES ? window.PIXORO_FOLLOWING_NAMES.has(u) : false);
-      // ✅ v1173 - Profile Link + Bio - Hardcode Illa da
-      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1173'"><div class="uAva">${avatarHtml(u, p.id, u)}</div><div style="flex:1;min-width:0" onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1173'"><b>@${u}${tick}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" data-follow-username="${u}" class="followBtnSearch ${isFollowing?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isFollowing?'Following':'Follow'}</button></div>`;
+      return `<div class="userRow" onclick="location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"><div class="uAva">${avatarHtml(u, p.id, u)}</div><div style="flex:1;min-width:0" onclick="event.stopPropagation();location.href='profile.html?user=${encodeURIComponent(u)}&v=1233'"><b>@${u}</b><div style="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.bio||''}</div></div><button data-follow-user="${u}" data-follow-username="${u}" class="followBtnSearch ${isFollowing?'following':''}" onclick="event.stopPropagation();pixoroToggleFollow('${u}',this)">${isFollowing?'Following':'Follow'}</button></div>`;
     }).join('');
     if(window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
   }, 250);
 }
 window.goToPost=goToPost;
 window.doSearch=doSearch;
-init()
+window.pixoroLoadExplore=loadTrending;
+window.addEventListener("pixoro-supa-ready", init);
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true}); else init();
