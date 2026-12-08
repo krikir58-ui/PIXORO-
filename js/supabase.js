@@ -1,10 +1,7 @@
-// Supabase Connection - Pixoro - v1173 - RACE FIX + LOGIN LOOP FIX + 1 EMAIL 1 ID + NO HARDCODE da
-// ✅ URL / KEY - Un Pazhaya File la Irundha Adhe Vechiko da - Inga Paste Panna Vendaam da
+// Supabase Connection - Pixoro - v1236 - RACE FIX + LOGIN LOOP FIX + 1 EMAIL 1 ID + NO HARDCODE da
 const SUPA_URL = 'https://yecpltndhlzfjplzhcpm.supabase.co';
 const SUPA_KEY = 'sb_publishable_byUfZPczrxfkYKTmUNco5w_oqabYQJ_';
-
 let _pixoroSupaCreating = false;
-
 function pixoroCreateSupa(){
   if(window.supa) return window.supa;
   if(_pixoroSupaCreating) return null;
@@ -12,13 +9,7 @@ function pixoroCreateSupa(){
   _pixoroSupaCreating = true;
   try{
     window.supa = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-        storage: window.localStorage,
-        storageKey: 'pixoro-auth-token'
-      }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage, storageKey: 'pixoro-auth-token' }
     });
   }catch(e){ _pixoroSupaCreating = false; return null; }
   _pixoroSupaCreating = false;
@@ -33,7 +24,9 @@ function pixoroCreateSupa(){
   }
   return window.supa;
 }
-
+// ✅ V1236 CORRECT ADD da - Core Idha Dhaan Thedudhu da - Idhu Illana Core ku Supa Kedaikkaadhu da
+window.pixoroCreateSupa = pixoroCreateSupa;
+window.__pixoroRealGetSupa = pixoroCreateSupa;
 if(!window.supa){
   if(window.supabase && window.supabase.createClient){
     pixoroCreateSupa();
@@ -47,29 +40,18 @@ if(!window.supa){
     }
   }
 }
-
 window.getSupa = function(){ return window.supa || pixoroCreateSupa(); };
 window.PIXORO_URL = SUPA_URL;
-// ❌ window.PIXORO_KEY = SUPA_KEY - Idha Remove Panniten da
-
-// =====================================================
-// ✅ v1173 CORRECT - GOLD TICK - NO HARDCODE da
-// ❌ GIRI_UID Illa da - ❌ giri_official Illa da - ❌ giri_ceo Illa da
-// ✅ Gold Tick - DB la Irundhu Dhaan Varum da - profiles Table la da
-// ✅ Yaarukku Venumo - Supabase la - is_gold = true nu Podu da - Code ah Thoda Vendaam da
-// =====================================================
+// ✅ Gold Tick - DB la Irundhu Dhaan Varum da - Hardcode Illa da
 function isGoldUser(p){
   if(!p) return false;
-  // 1. String ah Vandha - Adhu ID ah / Username ah nu Paakka Koodadhu da - DB la Paaru da - String la Gold Check Panna Koodadhu da
   if(typeof p === 'string'){
-    // ✅ String la Vandha - profileMap la Dhaan Paaru da - Hardcode Peru Paakka Koodadhu da
     try{
       let key = String(p).toLowerCase().replace(/[^a-z0-9_.]/g,'');
       if(window.profileMap && window.profileMap[key]){
         let prof = window.profileMap[key];
         return prof.is_gold === true || prof.is_verified === true || prof.gold_tick === true || prof.verified === true;
       }
-      // ✅ ID la Vandha - profileMap la ID la Thedu da
       if(window.profileMap){
         for(let k in window.profileMap){
           let prof = window.profileMap[k];
@@ -81,9 +63,7 @@ function isGoldUser(p){
     }catch(e){}
     return false;
   }
-  // 2. Object ah Vandha - DB Field ah Mattum Paaru da
   if(p.is_gold === true || p.is_verified === true || p.gold_tick === true || p.verified === true) return true;
-  // 3. profileMap la - ID / Username la Thedi - DB Field ah Paaru da
   try{
     if(window.profileMap && p.username){
       let key = String(p.username).toLowerCase().replace(/[^a-z0-9_.]/g,'');
@@ -109,6 +89,4 @@ function goldTickHTML(p){ return isGoldUser(p) ? '<span class="pixoro-verified">
 window.isGoldUser = isGoldUser;
 window.goldTickHTML = goldTickHTML;
 window.getTick = goldTickHTML;
-// ❌ window.GIRI_UID - Delete Panniten da - Hardcode ID Koodadhu da
-// ❌ window.GOLD_IDS - Delete Panniten da - Hardcode List Koodadhu da
 window.GOLD_IDS = [];
