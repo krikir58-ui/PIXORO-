@@ -1,5 +1,4 @@
-
-/* ===== PIXORO SEARCH.CSS - v1243 ===== */
+/* ===== PIXORO SEARCH.CSS - v1244 ===== */
 /* SEARCH PAGE ONLY - BASE CSS BOTTOM NAV UNCHANGED */
 
 * {
@@ -202,11 +201,12 @@ input::placeholder {
   background: #000 !important;
 }
 
-/* EXPLORE GRID */
+/* EXPLORE GRID - ✅ CORRECT ADD - display:grid Pottachu da */
 .grid,
 #grid,
 #exploreGrid,
 #searchGrid {
+  display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   width: 100%;
