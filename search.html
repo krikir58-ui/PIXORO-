@@ -1,68 +1,123 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Search</title>
-<link rel="stylesheet" href="css/variables.css?v=1245">
-<link rel="stylesheet" href="css/base.css?v=1245">
-<link rel="stylesheet" href="css/search.css?v=1245">
+<title>PIXORO Search</title>
+
+<link rel="stylesheet" href="css/variables.css?v=1246">
+<link rel="stylesheet" href="css/base.css?v=1246">
+<link rel="stylesheet" href="css/search.css?v=1246">
+
 <script>
-  try{
-    var _activeId = localStorage.getItem("pixoro_active_id") || "";
-    var _myPfp = "";
-    if(_activeId) _myPfp = localStorage.getItem("pixoro_avatar_"+_activeId) || "";
-    if(!_myPfp) _myPfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || "";
-    if(_myPfp){ window.MY_PFP = _myPfp; }
-    var _myUser = localStorage.getItem("pixoro_username") || "";
-    if(_myUser){ window.MY_USERNAME = _myUser; window.PIXORO_USERNAME = _myUser; window.ME_RAW = _myUser; }
-    if(_activeId){ window.ME_ID = _activeId; }
-    var _myGmail = localStorage.getItem("pixoro_gmail") || "";
-    if(_myGmail){ window.MY_GMAIL = _myGmail; }
-  }catch(e){}
+try {
+  var activeId = localStorage.getItem("pixoro_active_id") || "";
+  var pfp = activeId
+    ? localStorage.getItem("pixoro_avatar_" + activeId) || ""
+    : "";
+
+  if (!pfp) {
+    pfp = localStorage.getItem("pixoro_avatar") ||
+          localStorage.getItem("pixoro_pfp") ||
+          localStorage.getItem("my_avatar") || "";
+  }
+
+  if (pfp) window.MY_PFP = pfp;
+
+  var username = localStorage.getItem("pixoro_username") || "";
+  if (username) {
+    window.MY_USERNAME = username;
+    window.PIXORO_USERNAME = username;
+    window.ME_RAW = username;
+  }
+
+  if (activeId) window.ME_ID = activeId;
+
+  var gmail = localStorage.getItem("pixoro_gmail") || "";
+  if (gmail) window.MY_GMAIL = gmail;
+
+} catch(e) {}
 </script>
 </head>
+
 <body>
-<div class="top"><div class="searchWrap">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-  <input id="searchInput" placeholder="Search name or ID... @name" oninput="doSearch()" autocomplete="off">
-</div></div>
-<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">Loading da... ⏳ v1245</div>
-<div id="results"></div>
-<div id="trendingWrap"><div class="grid" id="grid"></div></div>
-<div class="bottom-nav">
-<a href="./index.html?v=1245"><span>Home</span></a>
-<a href="./search.html?v=1245" class="active"><span>Search</span></a>
-<a href="./reels.html?v=1245"><span>Reels</span></a>
-<a href="./dm.html?v=1245"><span>DM</span></a>
-<a href="./profile.html" id="navProfileLink"><span>Profile</span></a>
+
+<div class="top">
+  <div class="searchWrap">
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="#fff" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="M21 21l-4.3-4.3"/>
+    </svg>
+
+    <input
+      id="searchInput"
+      placeholder="Search name or ID... @name"
+      oninput="doSearch()"
+      autocomplete="off">
+  </div>
 </div>
+
+<div id="searchDebug"
+style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">
+Loading da... ⏳ v1246
+</div>
+
+<div id="results"></div>
+
+<div id="trendingWrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="bottom-nav">
+  <a href="./index.html?v=1246"><span>Home</span></a>
+  <a href="./search.html?v=1246" class="active"><span>Search</span></a>
+  <a href="./reels.html?v=1246"><span>Reels</span></a>
+  <a href="./dm.html?v=1246"><span>DM</span></a>
+  <a href="./profile.html" id="navProfileLink">
+    <span>Profile</span>
+  </a>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1245"></script>
-<script src="js/pixoro-core.js?v=1245"></script>
-<script src="js/avatar.js?v=1245"></script>
-<script src="js/search.js?v=1245" onerror="document.getElementById('searchDebug').textContent='search.js load aagala ❌ 404 da - File GitHub la illa da'"></script>
+
+<script src="js/supabase.js?v=1246"></script>
+<script src="js/pixoro-core.js?v=1246"></script>
+<script src="js/avatar.js?v=1246"></script>
+
+<!-- IMPORTANT: File must exist inside js folder -->
+<script
+  src="./js/search.js?v=1246"
+  onerror="document.getElementById('searchDebug').textContent='search.js 404 ❌ Check js folder'">
+</script>
+
 <script>
-(function(){
-  try{
-    var activeId = "";
-    try{ activeId = localStorage.getItem("pixoro_active_id") || ""; }catch(e){}
-    var p = window.MY_PFP || (activeId ? localStorage.getItem("pixoro_avatar_"+activeId) : "") || localStorage.getItem("pixoro_avatar") || "";
-    if(p){ var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }
-    var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
-    var pl = document.getElementById("navProfileLink");
-    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1245"; }
-  }catch(e){}
-  // ✅ CORRECT ADD - search.js odala na - Idhu Kaamikkum da
-  setTimeout(function(){
-    try{
-      var dbg = document.getElementById("searchDebug");
-      if(dbg && dbg.textContent.indexOf("v1245") > -1 && dbg.textContent.indexOf("Loading") > -1){
-        dbg.textContent = "search.js odala ❌ - js/search.js file ah check pannu da";
-      }
-    }catch(e){}
-  }, 4000);
+(function() {
+  try {
+    var activeId = localStorage.getItem("pixoro_active_id") || "";
+
+    var username = window.MY_USERNAME ||
+      localStorage.getItem("pixoro_username") || "";
+
+    var profileLink = document.getElementById("navProfileLink");
+
+    if (profileLink && username) {
+      profileLink.href =
+        "./profile.html?user=" + encodeURIComponent(username) + "&v=1246";
+    }
+  } catch(e) {}
+
+  setTimeout(function() {
+    var debug = document.getElementById("searchDebug");
+
+    if (debug && debug.textContent.indexOf("Loading") !== -1) {
+      debug.textContent = "Search JS start aagala ❌ Check console";
+    }
+  }, 5000);
 })();
 </script>
+
 </body>
 </html>
