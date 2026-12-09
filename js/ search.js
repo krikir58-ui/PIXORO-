@@ -1,7 +1,13 @@
-// ===== PIXORO SEARCH - v1244 =====
+// ===== PIXORO SEARCH - v1245 =====
 // Search only. Existing Supabase and Follow functions are reused.
 (function () {
   "use strict";
+
+  // ✅ CORRECT ADD 1 - JS load aana odane theriyanum da
+  try {
+    var _dbgEl = document.getElementById("searchDebug");
+    if (_dbgEl) _dbgEl.textContent = "JS Vandhuchu ✅ v1245";
+  } catch (e) {}
 
   window.PIXORO = window.PIXORO || {};
   window.PIXORO.search = window.PIXORO.search || {};
@@ -46,6 +52,9 @@
 
     if (window.supa && window.supa.from) {
       return window.supa;
+    }
+    if (window.__supa && window.__supa.from) {
+      return window.__supa;
     }
 
     return null;
@@ -140,7 +149,7 @@
       return;
     }
     var requestId = ++S.trendingVersion;
-    S.dbg("Supabase theduren... ⏳ v1244");
+    S.dbg("Supabase theduren... ⏳ v1245");
     grid.style.display = "grid";
     grid.textContent = "";
     grid.appendChild(
@@ -229,7 +238,7 @@
       );
       return;
     }
-    S.dbg("Search grid ready ✅ v1244");
+    S.dbg("Search grid ready ✅ v1245");
     grid.style.display = "grid";
     deduplicated.forEach(function (post) {
       var media = S.bestMedia(post);
@@ -282,7 +291,7 @@
       location.href =
         "profile.html?user=" +
         encodeURIComponent(username) +
-        "&v=1244";
+        "&v=1245";
     });
     var avatar = document.createElement("div");
     avatar.className = "uAva";
@@ -426,7 +435,7 @@
   S.start = function () {
     if (S.started) return;
     S.started = true;
-    S.dbg("Search.js loaded ✅ v1244");
+    S.dbg("Search.js loaded ✅ v1245");
     S.loadTrending();
     setTimeout(function () {
       var grid = S.gridEl();
@@ -436,12 +445,14 @@
     }, 3000);
   };
 
+  // ✅ CORRECT ADD 2 - DOMContentLoaded + load - Rendum la start aagum da
   if (document.readyState === "loading") {
     document.addEventListener(
       "DOMContentLoaded",
       S.start,
       { once: true }
     );
+    window.addEventListener("load", S.start, { once: true });
   } else {
     S.start();
   }
