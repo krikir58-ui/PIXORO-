@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Search</title>
-<link rel="stylesheet" href="css/variables.css?v=1244">
-<link rel="stylesheet" href="css/base.css?v=1244">
-<link rel="stylesheet" href="css/search.css?v=1244">
+<link rel="stylesheet" href="css/variables.css?v=1245">
+<link rel="stylesheet" href="css/base.css?v=1245">
+<link rel="stylesheet" href="css/search.css?v=1245">
 <script>
   try{
     var _activeId = localStorage.getItem("pixoro_active_id") || "";
@@ -27,21 +27,21 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
   <input id="searchInput" placeholder="Search name or ID... @name" oninput="doSearch()" autocomplete="off">
 </div></div>
-<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">Loading da... ⏳ v1244</div>
+<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">Loading da... ⏳ v1245</div>
 <div id="results"></div>
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1244"><span>Home</span></a>
-<a href="./search.html?v=1244" class="active"><span>Search</span></a>
-<a href="./reels.html?v=1244"><span>Reels</span></a>
-<a href="./dm.html?v=1244"><span>DM</span></a>
+<a href="./index.html?v=1245"><span>Home</span></a>
+<a href="./search.html?v=1245" class="active"><span>Search</span></a>
+<a href="./reels.html?v=1245"><span>Reels</span></a>
+<a href="./dm.html?v=1245"><span>DM</span></a>
 <a href="./profile.html" id="navProfileLink"><span>Profile</span></a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1244"></script>
-<script src="js/pixoro-core.js?v=1244"></script>
-<script src="js/avatar.js?v=1244"></script>
-<script src="js/search.js?v=1245"></script>
+<script src="js/supabase.js?v=1245"></script>
+<script src="js/pixoro-core.js?v=1245"></script>
+<script src="js/avatar.js?v=1245"></script>
+<script src="js/search.js?v=1245" onerror="document.getElementById('searchDebug').textContent='search.js load aagala ❌ 404 da - File GitHub la illa da'"></script>
 <script>
 (function(){
   try{
@@ -51,8 +51,17 @@
     if(p){ var nav = document.getElementById("navPfp"); if(nav){ nav.src = p; nav.style.display = "block"; } }
     var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
     var pl = document.getElementById("navProfileLink");
-    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1244"; }
+    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1245"; }
   }catch(e){}
+  // ✅ CORRECT ADD - search.js odala na - Idhu Kaamikkum da
+  setTimeout(function(){
+    try{
+      var dbg = document.getElementById("searchDebug");
+      if(dbg && dbg.textContent.indexOf("v1245") > -1 && dbg.textContent.indexOf("Loading") > -1){
+        dbg.textContent = "search.js odala ❌ - js/search.js file ah check pannu da";
+      }
+    }catch(e){}
+  }, 4000);
 })();
 </script>
 </body>
