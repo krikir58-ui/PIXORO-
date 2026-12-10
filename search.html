@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>PIXORO Search</title>
-<link rel="stylesheet" href="css/variables.css?v=1252">
-<link rel="stylesheet" href="css/base.css?v=1252">
-<link rel="stylesheet" href="css/search.css?v=1252">
+<link rel="stylesheet" href="css/variables.css?v=1256">
+<link rel="stylesheet" href="css/base.css?v=1256">
+<link rel="stylesheet" href="css/search.css?v=1256">
 <script>
 try {
   var activeId = localStorage.getItem("pixoro_active_id") || "";
@@ -26,28 +26,29 @@ try {
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
 <input id="searchInput" placeholder="Search name or ID... @name" oninput="doSearch()" autocomplete="off">
 </div></div>
-<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">Loading da... ⏳ v1252</div>
+<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">Loading da... ⏳ v1256 CORRECT ADD</div>
 <div id="results"></div>
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1252"><span>Home</span></a>
-<a href="./search.html?v=1252" class="active"><span>Search</span></a>
-<a href="./reels.html?v=1252"><span>Reels</span></a>
-<a href="./dm.html?v=1252"><span>DM</span></a>
+<a href="./index.html?v=1256"><span>Home</span></a>
+<a href="./search.html?v=1256" class="active"><span>Search</span></a>
+<a href="./reels.html?v=1256"><span>Reels</span></a>
+<a href="./dm.html?v=1256"><span>DM</span></a>
 <a href="./profile.html" id="navProfileLink"><span>Profile</span></a>
 </div>
+<!-- ✅ CORRECT ADD - Order Dhaan Mukkiyam da - Maatha Koodadhu da -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1252"></script>
-<script src="js/pixoro-core.js?v=1252"></script>
-<script src="js/avatar.js?v=1252"></script>
-<script src="./js/search.js?v=1252" onerror="document.getElementById('searchDebug').textContent='search.js 404 ❌ Check js folder'"></script>
+<script src="js/supabase.js?v=1242" onerror="document.getElementById('searchDebug').textContent='supabase.js 404 ❌ js/supabase.js Check Pannu da'"></script>
+<script src="js/pixoro-core.js?v=1256"></script>
+<script src="js/avatar.js?v=1256"></script>
+<script src="./js/search.js?v=1253" onerror="document.getElementById('searchDebug').textContent='search.js 404 ❌ Check js folder'"></script>
 <script>
 (function() {
   try {
     var activeId = localStorage.getItem("pixoro_active_id") || "";
     var username = window.MY_USERNAME || localStorage.getItem("pixoro_username") || "";
     var profileLink = document.getElementById("navProfileLink");
-    if (profileLink && username) { profileLink.href = "./profile.html?user=" + encodeURIComponent(username) + "&v=1252"; }
+    if (profileLink && username) { profileLink.href = "./profile.html?user=" + encodeURIComponent(username) + "&v=1256"; }
   } catch(e) {}
 })();
 </script>
