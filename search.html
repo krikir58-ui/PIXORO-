@@ -7,9 +7,9 @@
 
 <title>PIXORO Search</title>
 
-<link rel="stylesheet" href="css/variables.css?v=1309">
-<link rel="stylesheet" href="css/base.css?v=1309">
-<link rel="stylesheet" href="css/search.css?v=1309">
+<link rel="stylesheet" href="css/variables.css?v=1310">
+<link rel="stylesheet" href="css/base.css?v=1310">
+<link rel="stylesheet" href="css/search.css?v=1310">
 
 <script>
 window.PIXORO = window.PIXORO || {};
@@ -83,8 +83,8 @@ try {
 
 <!-- DEBUG -->
 <div id="searchDebug"
-  style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">
-  Loading da... ⏳ v1309
+style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">
+Loading da... ⏳ v1310
 </div>
 
 <!-- USER RESULTS -->
@@ -98,19 +98,19 @@ try {
 <!-- BOTTOM NAVIGATION -->
 <div class="bottom-nav">
 
-  <a href="./index.html?v=1309">
+  <a href="./index.html?v=1310">
     <span>Home</span>
   </a>
 
-  <a href="./search.html?v=1309" class="active">
+  <a href="./search.html?v=1310" class="active">
     <span>Search</span>
   </a>
 
-  <a href="./reels.html?v=1309">
+  <a href="./reels.html?v=1310">
     <span>Reels</span>
   </a>
 
-  <a href="./dm.html?v=1309">
+  <a href="./dm.html?v=1310">
     <span>DM</span>
   </a>
 
@@ -120,7 +120,7 @@ try {
 
 </div>
 
-<!-- SUPABASE -->
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 
 <!-- EXISTING PIXORO FILES -->
@@ -128,10 +128,21 @@ try {
 <script src="js/pixoro-core.js?v=1240"></script>
 <script src="js/avatar.js?v=1240"></script>
 
-<!-- SEARCH ENGINE -->
-<script src="js/search.js?v=1309"></script>
+<!-- PIXORO SEARCH ENGINE -->
+<script
+  src="./js/search.js?v=1310"
+  onload="
+    var d=document.getElementById('searchDebug');
+    if(d && d.textContent.indexOf('PIXORO Search loaded')===-1){
+      d.textContent='Search.js file loaded ✅ Checking initialization...';
+    }
+  "
+  onerror="
+    document.getElementById('searchDebug').textContent='ERROR: search.js FILE LOAD AAGALA ❌';
+  ">
+</script>
 
-<!-- PROFILE NAV -->
+<!-- PROFILE NAVIGATION -->
 <script>
 (function() {
   try {
@@ -146,11 +157,11 @@ try {
       link.href =
         "./profile.html?user=" +
         encodeURIComponent(u) +
-        "&v=1309";
+        "&v=1310";
     }
 
   } catch(e) {
-    console.error(e);
+    console.error("Profile navigation error:", e);
   }
 })();
 </script>
