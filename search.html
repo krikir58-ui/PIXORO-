@@ -7,30 +7,29 @@
 
 <title>PIXORO Search</title>
 
-<link rel="stylesheet" href="css/variables.css?v=1310">
-<link rel="stylesheet" href="css/base.css?v=1310">
-<link rel="stylesheet" href="css/search.css?v=1310">
+<link rel="stylesheet" href="./css/variables.css?v=1310">
+<link rel="stylesheet" href="./css/base.css?v=1310">
+<link rel="stylesheet" href="./css/search.css?v=1310">
 
 <script>
 window.PIXORO = window.PIXORO || {};
 
 try {
-  var activeId = localStorage.getItem("pixoro_active_id") || "";
+  const activeId = localStorage.getItem("pixoro_active_id") || "";
 
-  var pfp = activeId
+  let pfp = activeId
     ? localStorage.getItem("pixoro_avatar_" + activeId) || ""
     : "";
 
   if (!pfp) {
-    pfp =
-      localStorage.getItem("pixoro_avatar") ||
-      localStorage.getItem("pixoro_pfp") ||
-      localStorage.getItem("my_avatar") || "";
+    pfp = localStorage.getItem("pixoro_avatar") ||
+          localStorage.getItem("pixoro_pfp") ||
+          localStorage.getItem("my_avatar") || "";
   }
 
   if (pfp) window.MY_PFP = pfp;
 
-  var username = localStorage.getItem("pixoro_username") || "";
+  const username = localStorage.getItem("pixoro_username") || "";
 
   if (username) {
     window.MY_USERNAME = username;
@@ -40,33 +39,21 @@ try {
 
   if (activeId) window.ME_ID = activeId;
 
-  var gmail = localStorage.getItem("pixoro_gmail") || "";
-
-  if (gmail) window.MY_GMAIL = gmail;
-
 } catch(e) {
-  console.error("PIXORO storage error:", e);
+  console.error("PIXORO storage:", e);
 }
 </script>
 </head>
 
 <body>
 
-<!-- SEARCH HEADER -->
 <div class="top">
   <div class="searchWrap">
-
-    <svg width="20" height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#fff"
-      stroke-width="1.9"
-      stroke-linecap="round"
-      stroke-linejoin="round">
-
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="#fff" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8"/>
       <path d="M21 21l-4.3-4.3"/>
-
     </svg>
 
     <input
@@ -75,93 +62,60 @@ try {
       placeholder="Search name or ID... @name"
       autocomplete="off"
       autocapitalize="none"
-      spellcheck="false"
-    >
-
+      spellcheck="false">
   </div>
 </div>
 
-<!-- DEBUG -->
 <div id="searchDebug"
-style="color:#FFD700;text-align:center;padding:10px;font-size:13px;background:#111">
-Loading da... ⏳ v1310
+style="color:#FFD700;text-align:center;padding:10px;background:#111;font-size:13px;">
+Loading PIXORO Search...
 </div>
 
-<!-- USER RESULTS -->
 <div id="results"></div>
 
-<!-- EXPLORE -->
 <div id="trendingWrap">
   <div class="grid" id="grid"></div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
 <div class="bottom-nav">
-
-  <a href="./index.html?v=1310">
-    <span>Home</span>
-  </a>
-
-  <a href="./search.html?v=1310" class="active">
-    <span>Search</span>
-  </a>
-
-  <a href="./reels.html?v=1310">
-    <span>Reels</span>
-  </a>
-
-  <a href="./dm.html?v=1310">
-    <span>DM</span>
-  </a>
-
+  <a href="./index.html"><span>Home</span></a>
+  <a href="./search.html" class="active"><span>Search</span></a>
+  <a href="./reels.html"><span>Reels</span></a>
+  <a href="./dm.html"><span>DM</span></a>
   <a href="./profile.html" id="navProfileLink">
     <span>Profile</span>
   </a>
-
 </div>
 
-<!-- SUPABASE LIBRARY -->
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 
 <!-- EXISTING PIXORO FILES -->
-<script src="js/supabase.js?v=1242"></script>
-<script src="js/pixoro-core.js?v=1240"></script>
-<script src="js/avatar.js?v=1240"></script>
+<script src="./js/supabase.js?v=1242"></script>
+<script src="./js/pixoro-core.js?v=1240"></script>
+<script src="./js/avatar.js?v=1240"></script>
 
-<!-- PIXORO SEARCH ENGINE -->
+<!-- SEARCH ENGINE -->
 <script
   src="./js/search.js?v=1310"
-  onload="
-    var d=document.getElementById('searchDebug');
-    if(d && d.textContent.indexOf('PIXORO Search loaded')===-1){
-      d.textContent='Search.js file loaded ✅ Checking initialization...';
-    }
-  "
-  onerror="
-    document.getElementById('searchDebug').textContent='ERROR: search.js FILE LOAD AAGALA ❌';
-  ">
+  onload="document.getElementById('searchDebug').textContent='Search JS loaded ✅';"
+  onerror="document.getElementById('searchDebug').textContent='ERROR: search.js 404 - FILE PATH CHECK ❌';">
 </script>
 
-<!-- PROFILE NAVIGATION -->
 <script>
 (function() {
   try {
-    var u =
-      window.MY_USERNAME ||
-      localStorage.getItem("pixoro_username") ||
-      "";
+    const u = window.MY_USERNAME ||
+      localStorage.getItem("pixoro_username") || "";
 
-    var link = document.getElementById("navProfileLink");
+    const link = document.getElementById("navProfileLink");
 
     if (link && u) {
-      link.href =
-        "./profile.html?user=" +
-        encodeURIComponent(u) +
-        "&v=1310";
+      link.href = "./profile.html?user=" +
+        encodeURIComponent(u);
     }
-
   } catch(e) {
-    console.error("Profile navigation error:", e);
+    console.error(e);
   }
 })();
 </script>
