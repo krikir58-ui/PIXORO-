@@ -1,4 +1,4 @@
-// ===== PIXORO SEARCH - v1305 THAN I FILE da - Fallback Code Dhaan da =====
+// ===== PIXORO SEARCH - v1305 THAN I FILE da =====
 (function(){
   var S = window.PIXORO.search = window.PIXORO.search || {};
   S.dbg = function(m){ var el=document.getElementById("searchDebug"); if(el) el.textContent=m; };
