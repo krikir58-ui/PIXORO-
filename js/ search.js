@@ -1,6 +1,5 @@
+// ===== PIXORO SEARCH - v1305 THAN I FILE da - Fallback Code Dhaan da =====
 (function(){
-  // Thani File Vandhuta - Idha Odavidu da
-  if(typeof window.doSearch === "function") return;
   var S = window.PIXORO.search = window.PIXORO.search || {};
   S.dbg = function(m){ var el=document.getElementById("searchDebug"); if(el) el.textContent=m; };
   S.getSupa = function(){
@@ -16,7 +15,7 @@
   S.best = function(post){ var raw=S.media(post.media_url||post.video_url||post.image_url||""); var c=raw.toLowerCase().split("?")[0]; return {url:raw,isVid:c.indexOf(".mp4")>-1||c.indexOf(".mov")>-1||c.indexOf(".webm")>-1}; };
   S.loadTrending = async function(){
     var grid=S.gridEl(); if(!grid) return;
-    S.dbg("Supabase theduren... ⏳ v1304 FALLBACK");
+    S.dbg("Supabase theduren... ⏳ v1305 THAN I");
     grid.style.display="grid"; grid.textContent=""; grid.appendChild(S.msg("Loading posts... ⏳"));
     var supa=S.getSupa();
     for(var i=0;i<15&&!supa;i++){ await new Promise(function(r){ setTimeout(r,200); }); supa=S.getSupa(); }
@@ -28,7 +27,7 @@
     for(var j=0;j<all.length;j++){ var post=all[j]; if(!post||post.is_archived===true) continue; var m=S.best(post); if(!m.url) continue; var k=m.url.split("?")[0].toLowerCase(); if(seen[k]) continue; seen[k]=true; ded.push(post); }
     grid.textContent="";
     if(!ded.length){ S.dbg("Supabase OK ✅ Aana posts illa."); grid.appendChild(S.msg("Innum posts illa 📸")); return; }
-    S.dbg("Search grid ready ✅ v1304 FALLBACK - Thaniya Illanaalum Work Aagum da");
+    S.dbg("Search grid ready ✅ v1305 THAN I - Work Aagudhu da");
     ded.forEach(function(post){ var m=S.best(post); var item=document.createElement("div"); item.className="gridItem"; item.addEventListener("click",function(){ var id=encodeURIComponent(String(post.id||"")); if(m.isVid) location.href="reels.html?id="+id; else location.href="index.html?id="+id; }); if(m.isVid){ var v=document.createElement("video"); v.src=m.url; v.muted=true; v.playsInline=true; v.preload="metadata"; var play=document.createElement("span"); play.className="play"; play.textContent="▶"; item.appendChild(v); item.appendChild(play); } else { var img=document.createElement("img"); img.src=m.url; img.loading="lazy"; item.appendChild(img); } grid.appendChild(item); });
   };
   S.doSearch = function(){
@@ -45,11 +44,11 @@
       if(!profiles.length){ try{ var r2=await supa.from("profiles").select("*").ilike("display_name","%"+cq+"%").limit(20); if(!r2.error&&r2.data) profiles=r2.data; }catch(e){} }
       if(!profiles.length){ try{ var r3=await supa.from("profiles").select("*").ilike("full_name","%"+cq+"%").limit(20); if(!r3.error&&r3.data) profiles=r3.data; }catch(e){} }
       if(!profiles.length){ S.dbg("No users found for: "+cq); box.appendChild(S.msg("No users found. Vera username try pannunga.")); return; }
-      S.dbg("Found "+profiles.length+" users ✅ v1304");
+      S.dbg("Found "+profiles.length+" users ✅ v1305");
       profiles.forEach(function(profile){
         var raw=profile.username||profile.display_name||profile.full_name||profile.name||profile.email||"";
         var uname=S.clean(raw); if(!uname) return;
-        var row=document.createElement("div"); row.className="userRow"; row.addEventListener("click",function(){ location.href="profile.html?user="+encodeURIComponent(uname)+"&v=1304"; });
+        var row=document.createElement("div"); row.className="userRow"; row.addEventListener("click",function(){ location.href="profile.html?user="+encodeURIComponent(uname)+"&v=1305"; });
         var av=document.createElement("div"); av.className="uAva"; var photo=S.media(profile.avatar_url||profile.profile_pic||profile.photo_url||profile.avatar||"");
         if(photo){ var im=document.createElement("img"); im.src=photo; av.appendChild(im); } else { var lt=document.createElement("div"); lt.className="avaL"; lt.textContent=uname.charAt(0).toUpperCase(); av.appendChild(lt); }
         var dt=document.createElement("div"); dt.style.flex="1"; dt.style.minWidth="0"; var nm=document.createElement("b"); nm.textContent="@"+uname; var bio=document.createElement("div"); bio.style.cssText="font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"; bio.textContent=profile.bio||profile.display_name||""; dt.appendChild(nm); dt.appendChild(bio);
@@ -60,12 +59,6 @@
     },250);
   };
   window.doSearch=S.doSearch; window.pixoroLoadExplore=S.loadTrending;
-  S.dbg("Search.js loaded ✅ v1304 FALLBACK");
+  S.dbg("Search.js loaded ✅ v1305 THAN I");
   S.loadTrending();
 })();
-</script>
-<script>
-(function(){ try{ var u=window.MY_USERNAME||localStorage.getItem("pixoro_username")||""; var l=document.getElementById("navProfileLink"); if(l&&u) l.href="./profile.html?user="+encodeURIComponent(u)+"&v=1304"; }catch(e){} })();
-</script>
-</body>
-</html>
