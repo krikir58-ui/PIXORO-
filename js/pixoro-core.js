@@ -1,26 +1,34 @@
-// ===== PIXORO CORE - v1240 - LOGIC MATTUM DA =====
-// ✅ V1240 FIX - PHOTO_CONFIG -> window.PIXORO_PHOTO_CONFIG da - Vera File Kooda Mothaadhu da
-// ✅ V1240 FIX - getSupa - supabase.js Aprom Vandhaalum - Original ah Thedudhu da - Supa Tholaiyaadhu da
-// ✅ V1240 FIX - Core.js la CSS ILLA da - Colour ILLA da - Size ILLA da
+// ===== PIXORO CORE - v1240 CORRECT ADD - LOGIC MATTUM DA =====
+// ✅ CORRECT ADD - Core - getSupa ah Overwrite Panna Koodadhu da - Supabase.js Dhaan Owner da
+// ✅ CORRECT ADD - Loop Illa da - Direct supa ah Paakkum da
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
-if(typeof window.getSupa==='function' && !window.__pixoroRealGetSupa){
-  window.__pixoroRealGetSupa = window.getSupa;
-}
-if(typeof window.pixoroGetSupa==='function' && !window.__pixoroRealGetSupa){
-  try{ if(window.pixoroGetSupa!==pixoroGetSupa) window.__pixoroRealGetSupa = window.pixoroGetSupa; }catch(e){}
+
+// ✅ CORRECT ADD - Idhu Dhaan Main Fix da - Pazhaya Code la Inga Dhaan Loop Aachu da
+if(!window.__pixoroRealGetSupa){
+  if(window.PIXORO && typeof window.PIXORO.getSupa === 'function'){
+    window.__pixoroRealGetSupa = window.PIXORO.getSupa;
+  }
 }
 function pixoroGetSupa(){
-  if(typeof window.__pixoroRealGetSupa==='function' && window.__pixoroRealGetSupa!==pixoroGetSupa){ try{ let s=window.__pixoroRealGetSupa(); if(s&&s.from) return s; }catch(e){} }
   if(window.supa && window.supa.from) return window.supa;
   if(window.__pixoroSupa && window.__pixoroSupa.from) return window.__pixoroSupa;
   if(window.supabaseClient && window.supabaseClient.from) return window.supabaseClient;
-  // ✅ V1240 - supabase.js Core ku Aprom Load Aana - Adhu Vera Function ah Irukkum da - Adha Koopdalaam da - Loop Illa da - Naan Illa da
-  try{ if(typeof window.getSupa==='function' && window.getSupa!==pixoroGetSupa){ let s2=window.getSupa(); if(s2&&s2.from){ window.__pixoroRealGetSupa=window.getSupa; return s2; } } }catch(e){}
+  if(typeof window.__pixoroRealGetSupa === 'function'){
+    try{ var s0 = window.__pixoroRealGetSupa(); if(s0 && s0.from) return s0; }catch(e){}
+  }
+  // ✅ CORRECT ADD - PIXORO.getSupa - Core oda Function Illana Mattum Koopu da
+  try{
+    if(window.PIXORO && typeof window.PIXORO.getSupa === 'function' && window.PIXORO.getSupa !== pixoroGetSupa){
+      var s2 = window.PIXORO.getSupa();
+      if(s2 && s2.from) return s2;
+    }
+  }catch(e){}
   return window.supa || window.__pixoroSupa || null;
 }
 window.pixoroGetSupa = pixoroGetSupa; window.pixoroProfileGetSupa = pixoroGetSupa;
-window.getSupa = pixoroGetSupa;
+// ❌ window.getSupa = pixoroGetSupa; - Idha Poda Koodadhu da - Idhu Dhaan Loop ku Kaaranam da
+
 function pixoroGetActiveId(){
   try{
     var a = localStorage.getItem('pixoro_active_id') || ''; if(a) return a;
@@ -187,7 +195,6 @@ function pixoroSyncFollowBtn(targetId, following){ targetId = String(targetId); 
 window.pixoroToggleFollow = pixoroToggleFollow; window.toggleFollow = pixoroToggleFollow; window.toggleF = pixoroToggleFollow; window.pixoroLoadFollowing = pixoroLoadFollowing; window.pixoroPaintAllFollowBtns = pixoroPaintAllFollowBtns; window.pixoroSyncFollowBtn = pixoroSyncFollowBtn; window.pixoroIsFollowing = pixoroIsFollowing; window.pixoroResolveId = async (t)=>{ let r = await pixoroResolveName(t); return r.id; };
 document.addEventListener('DOMContentLoaded', ()=>{ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); });
 if(document.readyState !== 'loading'){ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); }
-// ✅ V1240 - const Illa da - window la Vechachu da - Mothaadhu da
 window.PIXORO_PHOTO_CONFIG = { maxSize: 5*1024*1024, allowed: ['image/jpeg','image/png','image/webp'], maxCount: 5 };
 async function pixoroCleanPhoto(file){ if(!window.PIXORO_PHOTO_CONFIG.allowed.includes(file.type)) throw new Error('JPG / PNG / WEBP mattum da'); if(file.size > window.PIXORO_PHOTO_CONFIG.maxSize) throw new Error('Photo 5MB ku mela irukka koodathu da'); const bmp = await createImageBitmap(file); const canvas = document.createElement('canvas'); const maxW = 1080; let w=bmp.width, h=bmp.height; if(w>maxW){ h=h*maxW/w; w=maxW; } canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(bmp,0,0,w,h); const blob = await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85)); return new File([blob], 'photo_'+Date.now()+'.jpg', {type:'image/jpeg'}); }
 async function pixoroUploadPhoto(file, chatId){ const clean = await pixoroCleanPhoto(file); const path = `${window.ME_ID}/${chatId}/${Date.now()}_${clean.name}`; let s = pixoroGetSupa(); if(!s) throw new Error('Supabase illa da'); const {error} = await s.storage.from('dms').upload(path, clean, {upsert:false}); if(error) throw error; return path; }
@@ -207,4 +214,4 @@ window.pixoroCleanPhoto = pixoroCleanPhoto; window.pixoroUploadPhoto = pixoroUpl
 async function pixoroCheckBell(){ try{ let s = pixoroGetSupa(); if(!s) return; if(!window.ME_ID){ let a = pixoroGetActiveId(); if(a) window.ME_ID = a; else { let {data:{session}} = await s.auth.getSession(); if(session?.user?.id) window.ME_ID = session.user.id; else return; } } let {data} = await s.from('notifications').select('id').eq('to_user_id', window.ME_ID).eq('is_read', false).limit(1); let dot = document.getElementById('pixoroBellDot'); if(dot) dot.style.display = (data && data.length) ? 'block' : 'none'; }catch(e){} }
 window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1240 LOADED - Logic Mattum ❤️');
+console.log('PIXORO CORE v1240 LOADED - Logic Mattum ❤️ CORRECT ADD');
