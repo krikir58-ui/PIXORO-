@@ -4,7 +4,7 @@
 
   try {
     var dbgEl = document.getElementById("searchDebug");
-    if (dbgEl) dbgEl.textContent = "JS Vandhuchu ✅ v1246";
+    if (dbgEl) dbgEl.textContent = "JS Vandhuchu ✅ v1247";
   } catch (e) {}
 
   window.PIXORO = window.PIXORO || {};
