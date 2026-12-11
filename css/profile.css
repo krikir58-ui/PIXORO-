@@ -1,11 +1,8 @@
-/* ===== PIXORO PROFILE.CSS - v1229 - CORRECT SIZE - Perusa Illa Chinna Illa da ===== */
-/* ✅ v1229 FIX - PFP 110px -> 86px da - Ippo Perusa Illa da */
-/* ✅ v1229 FIX - Top Name 21px -> 20px da */
-/* ✅ v1229 FIX - Top Bar 56px -> 54px da - Top Icon 26px -> 24px da */
-/* ✅ v1229 FIX - Stats Number 15px -> 16px da - Label 11px -> 12px da */
-/* ✅ v1229 FIX - Display Name 14px -> 15px da - Bio Clamp 2 -> 3 da - Cut Aagaadhu da */
-/* ✅ v1229 FIX - Button Height 30px -> 32px da - Font 12px -> 13px da */
-/* ✅ v1229 FIX - Tab Icon 20px -> 22px da */
+/* ===== PIXORO PROFILE.CSS - v1230 - SPEED + VERA PLAY STYLE + BLACK BLOCK KILL da ===== */
+/* ✅ v1230 FIX - Grid la Video Illa da - Img Lazy da - Speed da - Late Open Illa da */
+/* ✅ v1230 FIX - Play - Top Chinna ▶ Illa da - Center la Round Button da - Vera Style da */
+/* ✅ v1230 FIX - Black Block Kill da - #111 -> #1a1a1a Placeholder da */
+/* ✅ v1229 - PFP 86px / Top 20px / Stats 16px / Button 32px da - Apdiye da */
 /* ✅ v1228 - #myGrid + .grid Same da */
 /* ✅ v1210 - Pink Line Kill / PFP Ring / Tab White Line Apdiye da */
 html{background:#000}
@@ -234,7 +231,7 @@ body[data-theme="blue"]{background:#000a1a!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
 
-/* ✅ ===== v1229 CORRECT SIZE - KADASIYA IRUKKANUM da - Idhu Win Pannanum da ===== */
+/* ✅ ===== v1230 SPEED + VERA PLAY + BLACK BLOCK KILL - KADASIYA IRUKKANUM da ===== */
 #myGrid, .grid{
   display:grid !important;
   grid-template-columns:repeat(3,1fr) !important;
@@ -246,7 +243,7 @@ body[data-theme="blue"]{background:#000a1a!important}
   width:100% !important;
   aspect-ratio:1/1 !important;
   object-fit:cover !important;
-  background:#000 !important;
+  background:#1a1a1a !important;
   display:block !important;
 }
 .gridItem{
@@ -254,7 +251,7 @@ body[data-theme="blue"]{background:#000a1a!important}
   width:100% !important;
   aspect-ratio:1/1 !important;
   overflow:hidden !important;
-  background:#111 !important;
+  background:#1a1a1a !important;
   border-radius:2px !important;
   cursor:pointer !important;
   border:none !important;
@@ -265,15 +262,33 @@ body[data-theme="blue"]{background:#000a1a!important}
   object-fit:cover !important;
   display:block !important;
   pointer-events:none !important;
+  background:#1a1a1a !important;
+  content-visibility:auto !important;
 }
+/* ✅ Vera Play Style da - Center Round Button da */
 .gridReelBadge{
   position:absolute !important;
-  top:6px !important;
-  right:6px !important;
+  top:50% !important;
+  left:50% !important;
+  right:auto !important;
+  transform:translate(-50%,-50%) !important;
+  width:32px !important;
+  height:32px !important;
+  border-radius:50% !important;
+  background:rgba(0,0,0,.55) !important;
+  display:grid !important;
+  place-items:center !important;
+  z-index:5 !important;
+  border:1px solid rgba(255,255,255,.6) !important;
   color:#fff !important;
   font-size:14px !important;
-  text-shadow:0 1px 4px #000 !important;
-  z-index:5 !important;
+  text-shadow:none !important;
+  line-height:1 !important;
+}
+.gridPlayTri{
+  font-size:12px !important;
+  color:#fff !important;
+  margin-left:2px !important;
   line-height:1 !important;
 }
 .gridReelIcon{ display:none !important; }
