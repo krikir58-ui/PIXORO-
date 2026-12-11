@@ -1,124 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-
 <title>PIXORO Search</title>
-
-<link rel="stylesheet" href="./css/variables.css?v=1310">
-<link rel="stylesheet" href="./css/base.css?v=1310">
-<link rel="stylesheet" href="./css/search.css?v=1310">
-
+<link rel="stylesheet" href="./css/variables.css?v=1311">
+<link rel="stylesheet" href="./css/base.css?v=1311">
+<link rel="stylesheet" href="./css/search.css?v=1311">
+<script>window.PIXORO = window.PIXORO || {};</script>
 <script>
-window.PIXORO = window.PIXORO || {};
-
 try {
   const activeId = localStorage.getItem("pixoro_active_id") || "";
-
-  let pfp = activeId
-    ? localStorage.getItem("pixoro_avatar_" + activeId) || ""
-    : "";
-
-  if (!pfp) {
-    pfp = localStorage.getItem("pixoro_avatar") ||
-          localStorage.getItem("pixoro_pfp") ||
-          localStorage.getItem("my_avatar") || "";
-  }
-
+  let pfp = activeId ? localStorage.getItem("pixoro_avatar_" + activeId) || "" : "";
+  if (!pfp) { pfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || ""; }
   if (pfp) window.MY_PFP = pfp;
-
   const username = localStorage.getItem("pixoro_username") || "";
-
-  if (username) {
-    window.MY_USERNAME = username;
-    window.PIXORO_USERNAME = username;
-    window.ME_RAW = username;
-  }
-
+  if (username) { window.MY_USERNAME = username; window.PIXORO_USERNAME = username; window.ME_RAW = username; }
   if (activeId) window.ME_ID = activeId;
-
-} catch(e) {
-  console.error("PIXORO storage:", e);
-}
+} catch(e) {}
 </script>
+<style>
+/* ✅ Face / Avatar Hide - Grid la Photo / Reels Mattum da */
+.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:3px; }
+.post-card{ position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:#1a1a1a; cursor:pointer; border-radius:6px; }
+.post-card img, .post-card video{ width:100%; height:100%; object-fit:cover; display:block; }
+.post-card .reel-badge{ position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.6); color:#fff; font-size:11px; padding:3px 6px; border-radius:10px; }
+.post-card .cap{ position:absolute; bottom:0; left:0; right:0; padding:20px 6px 6px; background:linear-gradient(transparent, rgba(0,0,0,0.7)); color:#fff; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
 </head>
-
 <body>
+<div class="top"><div class="searchWrap">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="if(window.doSearch) doSearch()">
+</div></div>
 
-<div class="top">
-  <div class="searchWrap">
-    <svg width="20" height="20" viewBox="0 0 24 24"
-      fill="none" stroke="#fff" stroke-width="1.9"
-      stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="8"/>
-      <path d="M21 21l-4.3-4.3"/>
-    </svg>
-
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="Search name or ID... @name"
-      autocomplete="off"
-      autocapitalize="none"
-      spellcheck="false">
-  </div>
-</div>
-
-<div id="searchDebug"
-style="color:#FFD700;text-align:center;padding:10px;background:#111;font-size:13px;">
-Loading PIXORO Search...
-</div>
-
-<div id="results"></div>
-
-<div id="trendingWrap">
-  <div class="grid" id="grid"></div>
-</div>
+<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;background:#111;font-size:13px;">Loading PIXORO Search...</div>
+<div id="results"><div class="grid" id="resultsGrid"></div></div>
+<div id="trendingWrap"><div class="grid" id="grid"></div></div>
 
 <div class="bottom-nav">
-  <a href="./index.html"><span>Home</span></a>
-  <a href="./search.html" class="active"><span>Search</span></a>
-  <a href="./reels.html"><span>Reels</span></a>
-  <a href="./dm.html"><span>DM</span></a>
-  <a href="./profile.html" id="navProfileLink">
-    <span>Profile</span>
-  </a>
+<a href="./index.html"><span>Home</span></a>
+<a href="./search.html" class="active"><span>Search</span></a>
+<a href="./reels.html"><span>Reels</span></a>
+<a href="./dm.html"><span>DM</span></a>
+<a href="./profile.html" id="navProfileLink"><span>Profile</span></a>
 </div>
 
-<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-
-<!-- EXISTING PIXORO FILES -->
 <script src="./js/supabase.js?v=1242"></script>
 <script src="./js/pixoro-core.js?v=1240"></script>
 <script src="./js/avatar.js?v=1240"></script>
 
-<!-- SEARCH ENGINE -->
-<script
-  src="./js/search.js?v=1310"
-  onload="document.getElementById('searchDebug').textContent='Search JS loaded ✅';"
-  onerror="document.getElementById('searchDebug').textContent='ERROR: search.js 404 - FILE PATH CHECK ❌';">
-</script>
-
+<!-- ✅ SEARCH ENGINE - Face Illa - Real Post Mattum - Click Panna Reels Page da -->
 <script>
-(function() {
-  try {
-    const u = window.MY_USERNAME ||
-      localStorage.getItem("pixoro_username") || "";
-
-    const link = document.getElementById("navProfileLink");
-
-    if (link && u) {
-      link.href = "./profile.html?user=" +
-        encodeURIComponent(u);
-    }
-  } catch(e) {
-    console.error(e);
+(function(){
+  window.PIXORO = window.PIXORO || {};
+  var dbg = document.getElementById("searchDebug");
+  function say(t){ if(dbg) dbg.textContent = t; }
+  function getSupa(){
+    try{
+      if(window.PIXORO && window.PIXORO.getSupa) return window.PIXORO.getSupa();
+      if(window.getSupa) return window.getSupa();
+      if(window.supabaseClient) return window.supabaseClient;
+      if(window.supabase) return window.supabase;
+    }catch(e){} return null;
   }
+  // ✅ Post la Irukku Media URL ah Edu da - Face / Avatar Edukkaadha da
+  function getMedia(p){
+    return p.media_url || p.image_url || p.video_url || p.url || p.media || p.image || p.thumbnail || (p.images && p.images[0]) || "";
+  }
+  function isVideo(p, url){
+    if(p.media_type === "video" || p.type === "reel" || p.type === "video") return true;
+    return url && (url.includes(".mp4") || url.includes(".mov") || url.includes(".webm"));
+  }
+  function postCard(p){
+    var url = getMedia(p);
+    if(!url) return null; // ✅ Media Illana - Kaatadha da - Face Kaatadha da
+    var id = p.id || p.post_id || "";
+    var cap = p.caption || p.title || p.username || "";
+    var d = document.createElement("div");
+    d.className = "post-card";
+    if(isVideo(p, url)){
+      d.innerHTML = '<video src="'+url+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶ Reels</span><div class="cap">'+cap+'</div>';
+    } else {
+      d.innerHTML = '<img src="'+url+'" loading="lazy"><div class="cap">'+cap+'</div>';
+    }
+    // ✅ Click Panna - Reels Page ku Pogum da
+    d.onclick = function(){ location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1311"; };
+    return d;
+  }
+  function render(list, gridId){
+    var grid = document.getElementById(gridId);
+    if(!grid) return;
+    grid.innerHTML = "";
+    var count = 0;
+    list.forEach(function(p){ var c = postCard(p); if(c){ grid.appendChild(c); count++; } });
+    return count;
+  }
+  async function fetchPosts(q){
+    var supa = getSupa();
+    if(!supa){ say("Supabase connect aagala ❌"); return []; }
+    // ✅ First - posts table la Thedu da
+    try{
+      var query = supa.from("posts").select("*").order("created_at",{ascending:false}).limit(30);
+      if(q) query = supa.from("posts").select("*").or("caption.ilike.%"+q+"%,username.ilike.%"+q+"%,title.ilike.%"+q+"%").order("created_at",{ascending:false}).limit(30);
+      var res = await query;
+      if(!res.error && res.data && res.data.length) return res.data;
+    }catch(e){}
+    // ✅ posts Illana - reels table la Thedu da
+    try{
+      var r2 = await supa.from("reels").select("*").order("created_at",{ascending:false}).limit(30);
+      if(!r2.error && r2.data) return r2.data;
+    }catch(e){}
+    return [];
+  }
+  async function loadTrending(){
+    say("Trending loading da... ⏳ v1311");
+    var list = await fetchPosts("");
+    var n = render(list, "grid");
+    say("Search loaded ✅ v1311 - " + n + " real posts - Face removed da");
+  }
+  window.doSearch = async function(){
+    var q = (document.getElementById("searchInput").value||"").trim().toLowerCase().replace("@","");
+    var trend = document.getElementById("trendingWrap");
+    var resBox = document.getElementById("results");
+    if(!q){ if(trend) trend.style.display=""; if(resBox) resBox.style.display="none"; return; }
+    if(trend) trend.style.display="none";
+    if(resBox) resBox.style.display="";
+    var list = await fetchPosts(q);
+    var n = render(list, "resultsGrid");
+    say(n + " results da - Click panna Reels page pogum da");
+  };
+  setTimeout(loadTrending, 500);
 })();
 </script>
 
+<script>
+(function(){ try{ const u = window.MY_USERNAME || localStorage.getItem("pixoro_username") || ""; const link = document.getElementById("navProfileLink"); if(link && u) link.href = "./profile.html?user=" + encodeURIComponent(u); }catch(e){} })();
+</script>
 </body>
 </html>
