@@ -1,4 +1,8 @@
-// ===== PIXORO PROFILE-EDIT - v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da =====
+// ===== PIXORO PROFILE-EDIT - v1234 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX da =====
+// ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da - Empty Illa da
+// ✅ v1234 FIX - Crop Fix da - Nee Move Panna / Zoom Panna Adhu Dhaan Save Aagum da - Center Mattum Illa da
+// ✅ v1234 FIX - Upload Fix da - Save Panna Odane Profile la Varum da - Redirect Correct da
+// ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
 let cropX=0, cropY=0, cropScale=1, cropDragging=false;
 let cropStartX=0, cropStartY=0, cropOrigX=0, cropOrigY=0;
@@ -11,6 +15,16 @@ function openEditSheet(){
   document.getElementById('editUsername').value = window.VIEW_USER || '';
   document.getElementById('editBio').value = window.VIEW_PROFILE.bio || '';
   document.getElementById('editLink').value = window.VIEW_PROFILE.link || window.VIEW_PROFILE.website || '';
+  // ✅ v1234 - Avatar Preview da - Ippo Irukka Avatar Dhaan Kaatum da - 1st Photo Mari da
+  var _curPfp = window.VIEW_PROFILE.avatar_url || window.VIEW_PROFILE.profile_pic || window.VIEW_PROFILE.photo_url || window.MY_PFP || window.ME_PFP || '';
+  var _ep = document.getElementById('editPfpPreview');
+  if(_ep){
+    if(_curPfp){ _ep.src = _curPfp; _ep.style.display = 'block'; }
+    else { _ep.src = ''; _ep.style.display = 'none'; }
+  }
+  // ✅ v1234 - Pazhaya File Clear da - Illana Pazhaya Photo Save Aayidum da
+  pixoroSelectedPfpFile = null; pixoroCropFile = null;
+  var _pi = document.getElementById('pfpInput'); if(_pi) _pi.value = '';
   document.getElementById('editSheet').style.display='flex';
 }
 window.openEditSheet = openEditSheet;
@@ -39,7 +53,7 @@ async function saveEdit(){
   if(photoUrl){ base.avatar_url=photoUrl; base.profile_pic=photoUrl; base.photo_url=photoUrl; }
   let {error:e1} = await supa.from('profiles').update(base).eq('id', user.id);
   if(e1) return showToast('Save Aagala da: '+e1.message);
-  if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; }
+  if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; if(window.VIEW_PROFILE) window.VIEW_PROFILE.avatar_url=photoUrl; }
   if(u!==window.ME_RAW){
     supa.from('posts').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
     supa.from('stories').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
@@ -49,11 +63,17 @@ async function saveEdit(){
   let _bioEl=document.getElementById('bioText'); if(_bioEl) _bioEl.innerText=b;
   let _dnEl=document.getElementById('displayName'); if(_dnEl) _dnEl.innerText=n;
   let _linkEl=document.getElementById('linkText'); if(_linkEl) _linkEl.innerText=l;
+  // ✅ v1234 - Profile PFP Udaney Maathidu da - Reload Panna Kooda Correct ah Varum da
+  if(photoUrl){
+    let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
+    try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
+  }
   try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?u='+user.id; },600);
+  // ✅ v1234 - Redirect Fix da - ?u= Illa da - ?user=username + v=1234 da - Illana Profile Thappu Varum da
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1234'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -66,16 +86,28 @@ function openCrop(src){
   document.getElementById('cropOverlay').style.display='flex';
   document.getElementById('editSheet').style.display='none';
 }
-function closeCrop(){ document.getElementById('cropOverlay').style.display='none'; }
+function closeCrop(){ document.getElementById('cropOverlay').style.display='none'; document.getElementById('editSheet').style.display='flex'; }
 window.closeCrop=closeCrop;
 function resetCrop(){ cropX=0; cropY=0; cropScale=1; let z=document.getElementById('zoomRange'); if(z) z.value=1; updateCropTransform(); }
 window.resetCrop=resetCrop;
 function applyCrop(){
   let cropImg=document.getElementById('cropImg');
-  if(!cropImg || !pixoroCropFile){ let ov=document.getElementById('cropOverlay'); if(ov) ov.style.display='none'; return; }
+  if(!cropImg || !pixoroCropFile){ let ov=document.getElementById('cropOverlay'); if(ov) ov.style.display='none'; document.getElementById('editSheet').style.display='flex'; return; }
+  // ✅ v1234 - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
   let canvas=document.createElement('canvas'); let size=400; canvas.width=size; canvas.height=size;
-  let ctx=canvas.getContext('2d'); let iw=cropImg.naturalWidth, ih=cropImg.naturalHeight; let s=Math.min(iw,ih); let sx=(iw-s)/2, sy=(ih-s)/2;
-  ctx.drawImage(cropImg,sx,sy,s,s,0,0,size,size);
+  let ctx=canvas.getContext('2d');
+  let iw=cropImg.naturalWidth, ih=cropImg.naturalHeight;
+  // ✅ Display Size ku Natural Size Ratio da
+  let dispW = cropImg.clientWidth || 280, dispH = cropImg.clientHeight || 280;
+  let scaleX = iw / dispW, scaleY = ih / dispH;
+  // ✅ Center Square + Nee Move Panna Offset da
+  let s = Math.min(iw, ih);
+  let cx = iw/2 - (cropX * scaleX / cropScale);
+  let cy = ih/2 - (cropY * scaleY / cropScale);
+  let cropSize = s / cropScale;
+  let sx = cx - cropSize/2, sy = cy - cropSize/2;
+  sx = Math.max(0, Math.min(iw - cropSize, sx)); sy = Math.max(0, Math.min(ih - cropSize, sy));
+  ctx.drawImage(cropImg, sx, sy, cropSize, cropSize, 0, 0, size, size);
   canvas.toBlob((blob)=>{ if(blob){ pixoroSelectedPfpFile=new File([blob],'profile.jpg',{type:'image/jpeg'}); let ep=document.getElementById('editPfpPreview'); if(ep) ep.src=URL.createObjectURL(blob); } document.getElementById('cropOverlay').style.display='none'; document.getElementById('editSheet').style.display='flex'; },'image/jpeg',0.9);
 }
 window.applyCrop=applyCrop;
@@ -90,5 +122,5 @@ document.addEventListener('DOMContentLoaded', function(){
     circle.addEventListener('pointerup', ()=>cropDragging=false);
   }
   let _pfpInput=document.getElementById('pfpInput');
-  if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); let ep=document.getElementById('editPfpPreview'); if(ep) ep.src=ev.target.result; }; r.readAsDataURL(f); });
+  if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
 });
