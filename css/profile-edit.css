@@ -1,15 +1,19 @@
-/* ===== PIXORO PROFILE-EDIT.CSS - v1106 - EDIT DESIGN MATTUM DA ===== */
+/* ===== PIXORO PROFILE-EDIT.CSS - v1233 - EDIT DESIGN MATTUM DA ===== */
+/* ✅ v1233 FIX - 1st Photo Mari Avatar da - 77px -> 110px Medium da */
+/* ✅ v1233 FIX - Romba Perusa Illa da - Romba Chinnatha Illa da - Correct Medium da */
+/* ✅ v1233 FIX - Change Photo - Border Illa da - Blue Text da - 1st Photo Mari da */
+/* ✅ v1233 FIX - Edit Sheet - Full Neat da - Center da */
 
 /* ✅ Edit Sheet - Full da */
 .editSheet{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:800;display:none;align-items:flex-end;justify-content:center;padding-bottom:60px}
 .editSheet .sheetBox{background:#0a0a0a;width:100%;max-width:100%!important;border-radius:22px 22px 0 0;border:1px solid #333;max-height:calc(90vh - 60px);overflow-y:auto;padding:18px;padding-bottom:30px}
 .editTitle{display:block;text-align:center;font-size:16px;font-weight:900}
 
-/* ✅ Edit PFP - 77px Lock da */
-.editPfpBox{text-align:center;margin:14px}
-.editPfpCircle{width:77px!important;height:77px!important;min-width:77px!important;max-width:77px!important;min-height:77px!important;border-radius:50%!important;overflow:hidden!important;margin:0 auto!important;background:#111!important;position:relative!important}
-.editPfpCircle img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;background:#111!important;display:block!important}
-.changePhotoBtn{margin-top:8px;background:transparent;border:1.2px solid #fff;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
+/* ✅ Edit PFP - 110px Medium Lock da - 1st Photo Mari da */
+.editPfpBox{text-align:center;margin:10px 0 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.editPfpCircle{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;min-height:110px!important;border-radius:50%!important;overflow:hidden!important;margin:0 auto!important;background:#1a1a1a!important;position:relative!important;border:1px solid #333!important;display:grid!important;place-items:center!important}
+.editPfpCircle img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;background:#1a1a1a!important;display:block!important}
+.changePhotoBtn{margin-top:2px;background:transparent!important;border:0!important;color:#0095F6!important;padding:6px 10px!important;border-radius:0!important;cursor:pointer;font-size:14px!important;font-weight:700!important}
 
 /* ✅ Field Box - Name / Username / Bio / Link da */
 .fieldBox{border:1px solid #333!important;border-radius:14px!important;padding:10px 14px 12px!important;margin-top:12px!important;background:#111!important}
