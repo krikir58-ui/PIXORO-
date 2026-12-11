@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>PIXORO Search</title>
-<link rel="stylesheet" href="./css/variables.css?v=1311">
-<link rel="stylesheet" href="./css/base.css?v=1311">
-<link rel="stylesheet" href="./css/search.css?v=1311">
+<link rel="stylesheet" href="./css/variables.css?v=1312">
+<link rel="stylesheet" href="./css/base.css?v=1312">
+<link rel="stylesheet" href="./css/search.css?v=1312">
 <script>window.PIXORO = window.PIXORO || {};</script>
 <script>
 try {
@@ -21,11 +21,17 @@ try {
 </script>
 <style>
 /* ✅ Face / Avatar Hide - Grid la Photo / Reels Mattum da */
-.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:3px; }
-.post-card{ position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:#1a1a1a; cursor:pointer; border-radius:6px; }
-.post-card img, .post-card video{ width:100%; height:100%; object-fit:cover; display:block; }
-.post-card .reel-badge{ position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.6); color:#fff; font-size:11px; padding:3px 6px; border-radius:10px; }
-.post-card .cap{ position:absolute; bottom:0; left:0; right:0; padding:20px 6px 6px; background:linear-gradient(transparent, rgba(0,0,0,0.7)); color:#fff; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:2px; }
+.post-card{ position:relative; width:100%; overflow:hidden; background:#1a1a1a; cursor:pointer; }
+.post-card img, .post-card video{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+/* 📸 PHOTO - Chinna Square Pattern da - 1:1 */
+.post-card.photo{ aspect-ratio:1/1; border-radius:4px; }
+/* 🎬 REELS - Tall Pattern da - 3:4 */
+.post-card.reel{ aspect-ratio:3/4; border-radius:10px; border:1px solid #222; }
+.post-card .reel-badge{ position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.65); color:#fff; font-size:11px; padding:3px 7px; border-radius:10px; pointer-events:none; }
+.post-card .cap{ position:absolute; bottom:0; left:0; right:0; padding:20px 6px 6px; background:linear-gradient(transparent, rgba(0,0,0,0.7)); color:#fff; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; }
+/* ✅ Alert Hide da */
+#searchDebug{ display:none !important; }
 </style>
 </head>
 <body>
@@ -34,8 +40,8 @@ try {
 <input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="if(window.doSearch) doSearch()">
 </div></div>
 
-<div id="searchDebug" style="color:#FFD700;text-align:center;padding:10px;background:#111;font-size:13px;">Loading PIXORO Search...</div>
-<div id="results"><div class="grid" id="resultsGrid"></div></div>
+<!-- ✅ Alert Remove Pannitten da - Div Illa da -->
+<div id="results" style="display:none"><div class="grid" id="resultsGrid"></div></div>
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
 
 <div class="bottom-nav">
@@ -51,12 +57,9 @@ try {
 <script src="./js/pixoro-core.js?v=1240"></script>
 <script src="./js/avatar.js?v=1240"></script>
 
-<!-- ✅ SEARCH ENGINE - Face Illa - Real Post Mattum - Click Panna Reels Page da -->
 <script>
 (function(){
   window.PIXORO = window.PIXORO || {};
-  var dbg = document.getElementById("searchDebug");
-  function say(t){ if(dbg) dbg.textContent = t; }
   function getSupa(){
     try{
       if(window.PIXORO && window.PIXORO.getSupa) return window.PIXORO.getSupa();
@@ -65,7 +68,6 @@ try {
       if(window.supabase) return window.supabase;
     }catch(e){} return null;
   }
-  // ✅ Post la Irukku Media URL ah Edu da - Face / Avatar Edukkaadha da
   function getMedia(p){
     return p.media_url || p.image_url || p.video_url || p.url || p.media || p.image || p.thumbnail || (p.images && p.images[0]) || "";
   }
@@ -75,23 +77,23 @@ try {
   }
   function postCard(p){
     var url = getMedia(p);
-    if(!url) return null; // ✅ Media Illana - Kaatadha da - Face Kaatadha da
+    if(!url) return null;
     var id = p.id || p.post_id || "";
     var cap = p.caption || p.title || p.username || "";
     var d = document.createElement("div");
-    d.className = "post-card";
     if(isVideo(p, url)){
+      d.className = "post-card reel";
       d.innerHTML = '<video src="'+url+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶ Reels</span><div class="cap">'+cap+'</div>';
     } else {
+      d.className = "post-card photo";
       d.innerHTML = '<img src="'+url+'" loading="lazy"><div class="cap">'+cap+'</div>';
     }
-    // ✅ Click Panna - Reels Page ku Pogum da
-    d.onclick = function(){ location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1311"; };
+    d.onclick = function(){ location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1312"; };
     return d;
   }
   function render(list, gridId){
     var grid = document.getElementById(gridId);
-    if(!grid) return;
+    if(!grid) return 0;
     grid.innerHTML = "";
     var count = 0;
     list.forEach(function(p){ var c = postCard(p); if(c){ grid.appendChild(c); count++; } });
@@ -99,15 +101,13 @@ try {
   }
   async function fetchPosts(q){
     var supa = getSupa();
-    if(!supa){ say("Supabase connect aagala ❌"); return []; }
-    // ✅ First - posts table la Thedu da
+    if(!supa) return [];
     try{
       var query = supa.from("posts").select("*").order("created_at",{ascending:false}).limit(30);
       if(q) query = supa.from("posts").select("*").or("caption.ilike.%"+q+"%,username.ilike.%"+q+"%,title.ilike.%"+q+"%").order("created_at",{ascending:false}).limit(30);
       var res = await query;
       if(!res.error && res.data && res.data.length) return res.data;
     }catch(e){}
-    // ✅ posts Illana - reels table la Thedu da
     try{
       var r2 = await supa.from("reels").select("*").order("created_at",{ascending:false}).limit(30);
       if(!r2.error && r2.data) return r2.data;
@@ -115,10 +115,8 @@ try {
     return [];
   }
   async function loadTrending(){
-    say("Trending loading da... ⏳ v1311");
     var list = await fetchPosts("");
-    var n = render(list, "grid");
-    say("Search loaded ✅ v1311 - " + n + " real posts - Face removed da");
+    render(list, "grid");
   }
   window.doSearch = async function(){
     var q = (document.getElementById("searchInput").value||"").trim().toLowerCase().replace("@","");
@@ -128,8 +126,7 @@ try {
     if(trend) trend.style.display="none";
     if(resBox) resBox.style.display="";
     var list = await fetchPosts(q);
-    var n = render(list, "resultsGrid");
-    say(n + " results da - Click panna Reels page pogum da");
+    render(list, "resultsGrid");
   };
   setTimeout(loadTrending, 500);
 })();
