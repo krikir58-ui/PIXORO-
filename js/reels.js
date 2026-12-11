@@ -1,5 +1,6 @@
 // =====================================================
-//   PIXORO REELS V1231 - THANI JS FILE da
+//   PIXORO REELS V1232 - THANI JS FILE da
+//   V1232 FIX - Search la Click Panna Reels Dhaan First Varum da - Vera Reels Pogaadhu da
 //   V1231 FIX - 1 EMAIL 1 ID - Active ID + Gmail da
 //   V1231 FIX - Block Rendum Filter da - Ne Block + Unna Block da
 //   V1231 FIX - Follow Username la da - ID la Illa da
@@ -28,6 +29,22 @@
       if(b) return b;
     }catch(e){}
     return window.ME_ID || '';
+  }
+  // ✅ V1232 CORRECT ADD - Search la Click Panna Reels ah First Kaattu da
+  function getOpenPostId(){
+    try{
+      var u = new URLSearchParams(location.search);
+      var id = u.get("post") || localStorage.getItem("pixoro_open_post") || "";
+      return String(id || "").trim();
+    }catch(e){ return ""; }
+  }
+  function sortToOpenPost(list){
+    var openId = getOpenPostId();
+    if(!openId) return list;
+    var first = list.filter(function(p){ return String(p.id) === openId; });
+    var rest = list.filter(function(p){ return String(p.id) !== openId; });
+    if(first.length) return first.concat(rest);
+    return list;
   }
   function getActiveGmail(){ try{ return String(localStorage.getItem('pixoro_gmail')||'').toLowerCase(); }catch(e){ return ''; } }
   function safeURL(v) {
@@ -81,7 +98,7 @@
   }
   window.closeSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.remove("open", "show"); };
   window.openSheet = function (id) { const el = document.getElementById(id); if (el) el.classList.add("open", "show"); };
-  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u) + "&v=1231"; };
+  window.openFriendProfile = function (u) { if (!u) return; location.href = "profile.html?user=" + encodeURIComponent(u) + "&v=1232"; };
   function playOnlyOne(activeReel){
     document.querySelectorAll(".reel video").forEach(v=>{
       let r = v.closest(".reel");
@@ -97,14 +114,12 @@
     #reelWrap .reel{ scroll-snap-align:start!important; scroll-snap-stop:always!important; height:100dvh!important; min-height:100dvh!important; }
     #reelWrap .reel .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBtn[data-action="like"].liked svg path{fill:#FF3040 !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
     #reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBtn[data-action="like"]:not(.liked) svg path{fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8)) !important}
-    /* ✅ V1231 - CORRECT SIZE da - vBar Width 48px + Gap 16px + Bottom 96px da - Orey Nera da */
     .vBar{position:absolute !important;right:12px !important;bottom:96px !important;width:48px !important;gap:16px !important;z-index:50 !important;pointer-events:auto !important;display:flex !important;flex-direction:column !important;align-items:center !important}
     .vBtn{pointer-events:auto !important;cursor:pointer !important;touch-action:manipulation !important;transform:none !important;width:48px !important;min-width:48px !important;gap:4px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;padding:0 !important;margin:0 !important}
     .vBtn svg{width:28px !important;height:28px !important;fill:none !important;stroke:#fff !important;stroke-width:1.9 !important;stroke-linecap:round !important;stroke-linejoin:round !important;display:block !important;margin:0 auto !important}
     .vBtn span{font-size:12px !important;font-weight:700 !important;width:48px !important;text-align:center !important;line-height:1 !important}
     .vBtn .vIcon{display:flex !important;align-items:center !important;justify-content:center !important;width:28px !important;height:28px !important;transform-origin:center !important;will-change:transform}
     .vBtn .rCount{display:block !important;transform:none !important;font-size:12px !important}
-    /* ✅ V1231 - PIXORO MENU - White 2 Line da - Colour Illa da - Dot Illa da - Correct Medium da */
     .vBtn.tildeBtn{width:48px !important;height:28px !important;display:flex!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;padding:0!important}
     .vBtn.tildeBtn svg{display:none!important}
     .vBtn.tildeBtn span.pixoroLine{display:block !important}
@@ -118,19 +133,16 @@
     .pixoroMenuLine:active{transform:scale(.92)!important}
     .pixoroMenuLine:active .pixoroLine{background:#FF2DCC!important;box-shadow:0 0 12px rgba(255,45,204,.9)!important}
     .vBtn[data-action="share"] svg,.vBtn[data-action="share"] svg path{stroke-linejoin:round !important;stroke-linecap:round !important;paint-order:stroke !important}
-    /* ✅ V1231 FIX - Share / Save Count - Hide Panna Koodaadhu da - Kaatu da */
     .vBtn[data-action="share"] span,.vBtn[data-action="save"] span{display:block !important;visibility:visible !important;opacity:1 !important;width:48px !important;height:auto !important;font-size:12px !important;line-height:1 !important;text-align:center !important;color:#fff !important;font-weight:700 !important}
     .vBtn[data-action="save"].saved svg,.vBtn[data-action="save"].saved svg path{fill:#fff !important;stroke:#fff !important}
     .vBtn[data-action="comments"]{pointer-events:auto !important;cursor:pointer !important;z-index:60 !important}
     .vBtn[data-action="comments"] svg,.vBtn[data-action="comments"] svg path{pointer-events:none !important}
     .audioWrap{margin:0 !important;padding:0 !important;order:10 !important;width:48px !important;display:flex !important;align-items:center !important;justify-content:center !important}
-    /* ✅ V1231 - Audio - 42px Illa da - 38px Correct da */
     .audioDiscInBar{width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;margin-bottom:0 !important;animation:spin 3.5s linear infinite !important}
     .audioDiscInBar::before{display:none !important;content:none !important}
     .audioDiscInBar .pfp-gap{position:absolute !important;inset:4px !important;width:auto !important;height:auto !important;border-radius:50% !important;background:#000 !important;padding:0 !important;display:block !important;box-sizing:border-box !important;overflow:hidden !important}
     .audioDiscInBar .pfp-gap img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important;border:none !important;outline:none !important;box-shadow:none !important;background:transparent !important;display:block !important}
     .centerCtrl{display:none !important}.centerCtrl.show{display:flex !important}.btm{bottom:76px !important}
-    /* ✅ V1231 - PFP - 42px Illa da - 38px Correct da */
     .reel-pfp-wrap{width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;border:none !important;background:transparent !important;outline:none !important;box-shadow:none !important;padding:0 !important;position:relative !important;overflow:visible !important;display:block !important;visibility:visible !important;box-sizing:border-box !important}
     .reel-pfp-wrap.story-ring-none{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
     .reel-pfp-wrap.story-ring-unseen{padding:2px !important;background:var(--pixoro-ring) !important;border:0 !important;box-shadow:0 0 10px rgba(255,45,204,.55) !important}
@@ -204,12 +216,10 @@
   }
   setInterval(syncQueue, 5000);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncQueue(); });
-  // ✅ V1231 - LIKE LIST - Number Thotta Yaru Like Pannanga da
   window.openLikesList = async function(postId){
     let clean = cleanId(postId); if(!clean) return; window._CUR = clean;
     let sheet = document.getElementById("likesSheet"); let list = document.getElementById("likesList"); let sub = document.getElementById("likesSheetSub");
     if(!sheet || !list){
-      // Sheet HTML Illana - Create Pannidu da
       let d = document.createElement("div"); d.id = "likesSheet"; d.className = "sheet";
       d.innerHTML = '<div class="sheetBox" style="max-height:62vh!important"><div class="sheetHandle"></div><div class="pixHead"><b>Likes ❤️</b><p id="likesSheetSub">Yaru Like Pannanga nu Paaru da</p></div><div id="likesList" style="padding:0 16px 20px"></div></div>';
       document.body.appendChild(d); sheet = d; list = document.getElementById("likesList"); sub = document.getElementById("likesSheetSub");
@@ -230,7 +240,6 @@
       }).join('');
     }catch(e){ list.innerHTML = '<p style="text-align:center;color:#999;padding:20px">List Load Aagala da - Try Again da</p>'; }
   };
-  // ✅ V1231 - SHARE / SAVE - Fallback - share.js / save.js Illana Kooda Work Aaganum da
   window.pixoroShareReal = window.pixoroShareReal || async function(id, btn){
     let clean = cleanId(id); let el = btn?.querySelector('[data-share-count]') || document.querySelector('[data-share-count="'+clean+'"]');
     let newC = Number(el?.textContent || 0) + 1; if(el) el.textContent = newC;
@@ -327,7 +336,9 @@
         if(cleanName(p.username).toLowerCase() === "pixoro") return false;
         return true;
       });
-      const videos = cleanPosts.filter(isVideo).filter(p => p.video_url || p.media_url).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      // ✅ V1232 CORRECT ADD - Click Panna Reels First da
+      let videos = cleanPosts.filter(isVideo).filter(p => p.video_url || p.media_url).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      videos = sortToOpenPost(videos);
       if (!videos.length) { wrap.innerHTML = `<div style="color:white;text-align:center;padding-top:40vh">Innum Reels Illa da 😅<br>Post la Video Upload Pannu da</div>`; return; }
       window.PIXORO_REELS_POSTS = videos; window.__pixoroPosts = videos;
       const commentCountMap = {};
@@ -369,15 +380,25 @@
           <div class="vBar">
             <div class="vBtn" data-action="like" data-liked="false"><span class="vIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="rCount" data-like-count="${id}">${Number(post.likes_count) || 0}</span></div>
             <div class="vBtn" data-action="comments"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="${id}">${Number(post.comments_count) || 0}</span></div>
-            <!-- ✅ V1231 - Share / Save - Count Span Irukku da -->
             <div class="vBtn" data-action="share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 15L12 14 3 5z"/><path d="M12 11.5L12 5"/></svg><span class="rCount" data-share-count="${id}">${Number(post.shares_count || post.share_count || 0)}</span></div>
             <div class="vBtn" data-action="save"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="rCount" data-save-count="${id}">${Number(post.saves_count || post.save_count || 0)}</span></div>
-            <!-- ✅ V1231 - MORE - Colour Illa da - Dot Illa da - White 2 Line Mattum da - Correct Medium da -->
             <div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div>
             <div class="audioWrap"><div class="audioDiscInBar"><div class="pfp-gap">${avatar ? `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover">` : letter}</div></div></div>
           </div>
         </div>`;
       }).join("");
+      // ✅ V1232 CORRECT ADD - Click Panna Reels ku Scroll Pannu da
+      setTimeout(function(){
+        var openId = getOpenPostId();
+        if(!openId) return;
+        var el = wrap.querySelector('.reel[data-id="'+openId+'"]');
+        if(el){
+          el.scrollIntoView({ behavior:"auto", block:"start" });
+          window._CUR = openId;
+          playOnlyOne(el);
+          try{ localStorage.removeItem("pixoro_open_post"); }catch(e){}
+        }
+      }, 500);
       try{ if(typeof window.pixoroPaintStoryRings === 'function') window.pixoroPaintStoryRings(); }catch(e){}
       try{
         let ids = videos.map(v=>String(v.id)).filter(isUuid); let likes = getLikes(); let counts = getCounts();
@@ -391,7 +412,6 @@
         if(window.pixoroPaintAllLikes) setTimeout(()=>window.pixoroPaintAllLikes(),100);
         if(window.pixoroSyncLikes) setTimeout(()=>window.pixoroSyncLikes(),150);
       }catch(e){}
-      // ✅ V1231 - Share / Save - Real Count Load Pannu da + Saved State Kaatu da
       try{
         let savedIds = new Set(JSON.parse(localStorage.getItem("pixoro_saved")||"[]").map(String));
         videos.forEach(v=>{
@@ -401,7 +421,6 @@
           if(savedIds.has(id)){ let b = wrap.querySelector('.reel[data-id="'+id+'"] [data-action="save"]'); if(b){ b.classList.add("saved"); let s=b.querySelector("svg"); if(s) s.style.fill="#fff"; let p=b.querySelector("svg path"); if(p) p.style.fill="#fff"; } }
         });
       }catch(e){}
-      // ✅ V1231 - Like Count Thotta - List Varum da
       wrap.querySelectorAll('.vBtn[data-action="like"] .rCount').forEach(cnt=>{
         let go = (e)=>{ if(e){ e.preventDefault(); e.stopPropagation(); } let reel = cnt.closest(".reel"); window.openLikesList(reel?.dataset?.id || ''); };
         cnt.addEventListener("click", go); cnt.addEventListener("touchend", go, {passive:false});
@@ -423,7 +442,6 @@
         wrap.addEventListener("click", e => {
           let btn = e.target.closest("[data-action]"); if (!btn) return; e.stopPropagation();
           if(btn.dataset.action === "like" && window._justDoubleTapped && (Date.now() - window._justDoubleTapped < 600)) return;
-          // ✅ Like Count ah Thotta - Like Aaga Koodaadhu da - List Dhaan Varunum da
           if(e.target.closest(".rCount") && btn.dataset.action === "like"){ window.openLikesList(cleanId(btn.closest(".reel")?.dataset?.id)); return; }
           const reel = btn.closest(".reel"); const id = cleanId(reel?.dataset.id);
           switch (btn.dataset.action) {
