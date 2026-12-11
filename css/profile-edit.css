@@ -1,52 +1,178 @@
-/* ===== PIXORO PROFILE-EDIT.CSS - v1233 - EDIT DESIGN MATTUM DA ===== */
-/* ✅ v1233 FIX - 1st Photo Mari Avatar da - 77px -> 110px Medium da */
-/* ✅ v1233 FIX - Romba Perusa Illa da - Romba Chinnatha Illa da - Correct Medium da */
-/* ✅ v1233 FIX - Change Photo - Border Illa da - Blue Text da - 1st Photo Mari da */
-/* ✅ v1233 FIX - Edit Sheet - Full Neat da - Center da */
+// ===== PIXORO PROFILE-EDIT - v1236 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR da =====
+// ✅ v1236 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
+// ✅ v1235 FIX - Instagram Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
+// ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
+let pixoroSelectedPfpFile=null, pixoroCropFile=null;
+let cropX=0, cropY=0, cropScale=1, cropDragging=false;
+let cropStartX=0, cropStartY=0, cropOrigX=0, cropOrigY=0;
+let cropImgEl=null;
+let pixoroSelectedAvatarUrl=null;
+let pixoroCurrentAvatarTab='boy';
 
-/* ✅ Edit Sheet - Full da */
-.editSheet{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:800;display:none;align-items:flex-end;justify-content:center;padding-bottom:60px}
-.editSheet .sheetBox{background:#0a0a0a;width:100%;max-width:100%!important;border-radius:22px 22px 0 0;border:1px solid #333;max-height:calc(90vh - 60px);overflow-y:auto;padding:18px;padding-bottom:30px}
-.editTitle{display:block;text-align:center;font-size:16px;font-weight:900}
+function openEditSheet(){
+  if(!window.VIEW_PROFILE || String(window.VIEW_PROFILE.id)!==String(window.ME_ID)) return;
+  document.getElementById('editName').value = window.VIEW_PROFILE.name || window.VIEW_PROFILE.full_name || window.VIEW_PROFILE.display_name || '';
+  document.getElementById('editUsername').value = window.VIEW_USER || '';
+  document.getElementById('editBio').value = window.VIEW_PROFILE.bio || '';
+  document.getElementById('editLink').value = window.VIEW_PROFILE.link || window.VIEW_PROFILE.website || '';
+  var _curPfp = window.VIEW_PROFILE.avatar_url || window.VIEW_PROFILE.profile_pic || window.VIEW_PROFILE.photo_url || window.MY_PFP || window.ME_PFP || '';
+  var _ep = document.getElementById('editPfpPreview');
+  if(_ep){
+    if(_curPfp){ _ep.src = _curPfp; _ep.style.display = 'block'; }
+    else { _ep.src = ''; _ep.style.display = 'none'; }
+  }
+  pixoroSelectedPfpFile = null; pixoroCropFile = null; pixoroSelectedAvatarUrl = null;
+  var _pi = document.getElementById('pfpInput'); if(_pi) _pi.value = '';
+  document.getElementById('editSheet').style.display='flex';
+}
+window.openEditSheet = openEditSheet;
 
-/* ✅ Edit PFP - 110px Medium Lock da - 1st Photo Mari da */
-.editPfpBox{text-align:center;margin:10px 0 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.editPfpCircle{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;min-height:110px!important;border-radius:50%!important;overflow:hidden!important;margin:0 auto!important;background:#1a1a1a!important;position:relative!important;border:1px solid #333!important;display:grid!important;place-items:center!important}
-.editPfpCircle img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;background:#1a1a1a!important;display:block!important}
-.changePhotoBtn{margin-top:2px;background:transparent!important;border:0!important;color:#0095F6!important;padding:6px 10px!important;border-radius:0!important;cursor:pointer;font-size:14px!important;font-weight:700!important}
+async function saveEdit(){
+  let supa = (typeof pixoroProfileGetSupa==='function') ? pixoroProfileGetSupa() : null;
+  if(!supa) return alert('Supabase connect aagala da');
+  let {data:{user}} = await supa.auth.getUser();
+  if(!user) return alert('Login pannala da');
+  let n = document.getElementById('editName').value.trim();
+  let u = (typeof cleanUser==='function') ? cleanUser(document.getElementById('editUsername').value.trim()) : document.getElementById('editUsername').value.trim();
+  let b = document.getElementById('editBio').value;
+  let l = document.getElementById('editLink').value.trim();
+  if(!u) return showToast('Username podu da');
+  let photoUrl=null;
+  if(pixoroSelectedAvatarUrl){ photoUrl = pixoroSelectedAvatarUrl; }
+  else if(pixoroSelectedPfpFile){
+    let fileName = user.id+'/'+Date.now()+'_profile.jpg';
+    let {error:upErr} = await supa.storage.from('avatars').upload(fileName, pixoroSelectedPfpFile, {upsert:true, contentType:'image/jpeg'});
+    if(upErr) return alert('Upload fail da: '+upErr.message);
+    let {data} = supa.storage.from('avatars').getPublicUrl(fileName);
+    photoUrl = data.publicUrl;
+  }
+  let base={username:u, bio:b, name:n, full_name:n, display_name:n, link:l, website:l};
+  if(photoUrl){ base.avatar_url=photoUrl; base.profile_pic=photoUrl; base.photo_url=photoUrl; }
+  let {error:e1} = await supa.from('profiles').update(base).eq('id', user.id);
+  if(e1) return showToast('Save Aagala da: '+e1.message);
+  if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; if(window.VIEW_PROFILE) window.VIEW_PROFILE.avatar_url=photoUrl; }
+  if(u!==window.ME_RAW){
+    supa.from('posts').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
+    supa.from('stories').update({username:u}).eq('username', window.ME_RAW).then(()=>{});
+  }
+  if(window.VIEW_PROFILE){ window.VIEW_PROFILE.bio=b; window.VIEW_PROFILE.name=n; window.VIEW_PROFILE.full_name=n; window.VIEW_PROFILE.display_name=n; window.VIEW_PROFILE.username=u; window.VIEW_PROFILE.link=l; window.VIEW_PROFILE.website=l; }
+  let _bioEl=document.getElementById('bioText'); if(_bioEl) _bioEl.innerText=b;
+  let _dnEl=document.getElementById('displayName'); if(_dnEl) _dnEl.innerText=n;
+  let _linkEl=document.getElementById('linkText'); if(_linkEl) _linkEl.innerText=l;
+  if(photoUrl){
+    let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
+    try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
+  }
+  try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
+  showToast('Server la save aayiduchu da ✅');
+  pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
+  document.getElementById('editSheet').style.display='none';
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1236'; },600);
+}
+window.saveEdit = saveEdit;
 
-/* ✅ Field Box - Name / Username / Bio / Link da */
-.fieldBox{border:1px solid #333!important;border-radius:14px!important;padding:10px 14px 12px!important;margin-top:12px!important;background:#111!important}
-.fieldBox span{display:block!important;font-size:12px!important;color:#888!important}
-.fieldBox input,.fieldBox textarea{width:100%!important;background:transparent!important;border:0!important;outline:0!important;color:#fff!important;font-size:16px!important;font-weight:600!important;padding:4px 0 0!important;font-family:sans-serif!important;resize:none!important}
-.fieldBox textarea{line-height:1.4!important}
+function updateCropTransform(){ if(!cropImgEl) return; cropImgEl.style.transform=`translate(-50%,-50%) translate(${cropX}px,${cropY}px) scale(${cropScale})`; }
+function openCrop(src){
+  cropX=0; cropY=0; cropScale=1;
+  let zr=document.getElementById('zoomRange'); if(zr) zr.value=1;
+  cropImgEl=document.getElementById('cropImg');
+  if(cropImgEl){ cropImgEl.src=src; cropImgEl.onload=()=>{ let w=cropImgEl.naturalWidth,h=cropImgEl.naturalHeight; if(w>h){ cropImgEl.style.width='auto'; cropImgEl.style.height='280px'; }else{ cropImgEl.style.width='280px'; cropImgEl.style.height='auto'; } updateCropTransform(); }; }
+  document.getElementById('cropOverlay').style.display='flex';
+  document.getElementById('editSheet').style.display='none';
+}
+function closeCrop(){ document.getElementById('cropOverlay').style.display='none'; document.getElementById('editSheet').style.display='flex'; }
+window.closeCrop=closeCrop;
+function resetCrop(){ cropX=0; cropY=0; cropScale=1; let z=document.getElementById('zoomRange'); if(z) z.value=1; updateCropTransform(); }
+window.resetCrop=resetCrop;
+function applyCrop(){
+  let cropImg=document.getElementById('cropImg');
+  if(!cropImg || !pixoroCropFile){ let ov=document.getElementById('cropOverlay'); if(ov) ov.style.display='none'; document.getElementById('editSheet').style.display='flex'; return; }
+  let canvas=document.createElement('canvas'); let size=400; canvas.width=size; canvas.height=size;
+  let ctx=canvas.getContext('2d');
+  let iw=cropImg.naturalWidth, ih=cropImg.naturalHeight;
+  let dispW = cropImg.clientWidth || 280, dispH = cropImg.clientHeight || 280;
+  let scaleX = iw / dispW, scaleY = ih / dispH;
+  let s = Math.min(iw, ih);
+  let cx = iw/2 - (cropX * scaleX / cropScale);
+  let cy = ih/2 - (cropY * scaleY / cropScale);
+  let cropSize = s / cropScale;
+  let sx = cx - cropSize/2, sy = cy - cropSize/2;
+  sx = Math.max(0, Math.min(iw - cropSize, sx)); sy = Math.max(0, Math.min(ih - cropSize, sy));
+  ctx.drawImage(cropImg, sx, sy, cropSize, cropSize, 0, 0, size, size);
+  canvas.toBlob((blob)=>{ if(blob){ pixoroSelectedPfpFile=new File([blob],'profile.jpg',{type:'image/jpeg'}); pixoroSelectedAvatarUrl=null; let ep=document.getElementById('editPfpPreview'); if(ep) ep.src=URL.createObjectURL(blob); } document.getElementById('cropOverlay').style.display='none'; document.getElementById('editSheet').style.display='flex'; },'image/jpeg',0.9);
+}
+window.applyCrop=applyCrop;
 
-/* ✅ Save / Cancel da */
-.saveBtn{width:100%!important;background:transparent!important;color:#fff!important;padding:12px!important;border-radius:20px!important;font-weight:700!important;margin-top:16px!important;border:1.2px solid #fff!important;cursor:pointer!important;font-size:14px!important}
-.sheetCancelText{text-align:center!important;padding:12px!important;color:#888!important;cursor:pointer!important}
+// ✅ ===== v1236 - INSTAGRAM MARI AVATAR PICKER da - Boy / Girl da - & Bug Illa da =====
+var PIXORO_AVATARS = {
+  boy: [
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Boy1',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Boy2',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Boy3',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Boy4',
+    'https://api.dicebear.com/9.x/personas/png?seed=Boy5',
+    'https://api.dicebear.com/9.x/personas/png?seed=Boy6',
+    'https://api.dicebear.com/9.x/personas/png?seed=Boy7',
+    'https://api.dicebear.com/9.x/personas/png?seed=Boy8'
+  ],
+  girl: [
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Girl1',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Girl2',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Girl3',
+    'https://api.dicebear.com/9.x/adventurer/png?seed=Girl4',
+    'https://api.dicebear.com/9.x/personas/png?seed=Girl5',
+    'https://api.dicebear.com/9.x/personas/png?seed=Girl6',
+    'https://api.dicebear.com/9.x/personas/png?seed=Girl7',
+    'https://api.dicebear.com/9.x/personas/png?seed=Girl8'
+  ]
+};
+function pixoroOpenAvatarPicker(){
+  var sh=document.getElementById('avatarPickerSheet');
+  if(sh){ sh.style.display='flex'; pixoroShowAvatarTab('boy'); return; }
+  var _pi=document.getElementById('pfpInput'); if(_pi) _pi.click();
+}
+window.pixoroOpenAvatarPicker = pixoroOpenAvatarPicker;
+function pixoroShowAvatarTab(tab){
+  pixoroCurrentAvatarTab = tab;
+  var list = document.getElementById('avatarPickerList');
+  if(!list) return;
+  // ✅ v1236 - onclick la URL Poda Koodadhu da - data-idx Mattum da - Adhan & Bug Pogaadhu da
+  list.innerHTML = PIXORO_AVATARS[tab].map(function(url, i){
+    return '<img src="'+url+'" data-idx="'+i+'" class="pixoro-avatar-item" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#1a1a1a;border:1px solid #333;cursor:pointer">';
+  }).join('');
+  // ✅ Click - JS la Dhaan da - HTML la Illa da
+  list.querySelectorAll('.pixoro-avatar-item').forEach(function(img){
+    img.onclick = function(){ pixoroSelectAvatar(PIXORO_AVATARS[pixoroCurrentAvatarTab][Number(img.getAttribute('data-idx'))]); };
+  });
+  var bb=document.getElementById('avatarTabBoy'); var gg=document.getElementById('avatarTabGirl');
+  if(bb) bb.style.borderColor = tab==='boy' ? '#0095F6' : '#fff';
+  if(gg) gg.style.borderColor = tab==='girl' ? '#0095F6' : '#fff';
+}
+window.pixoroShowAvatarTab = pixoroShowAvatarTab;
+function pixoroOpenPhotoPicker(){
+  var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
+  var _pi = document.getElementById('pfpInput'); if(_pi) _pi.click();
+}
+window.pixoroOpenPhotoPicker = pixoroOpenPhotoPicker;
+function pixoroSelectAvatar(url){
+  var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
+  pixoroSelectedAvatarUrl = url; pixoroSelectedPfpFile = null;
+  var ep = document.getElementById('editPfpPreview'); if(ep){ ep.src=url; ep.style.display='block'; }
+  showToast('Avatar Select Pannitiya da - Save Pannidu da ❤️');
+  var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
+}
+window.pixoroSelectAvatar = pixoroSelectAvatar;
 
-/* ✅ Crop Overlay - Full da */
-.cropOverlay{position:fixed!important;inset:0!important;background:#000!important;z-index:2000!important;display:none!important;flex-direction:column!important}
-.cropTop{padding:14px!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
-.cropTop span{cursor:pointer!important;display:flex!important}
-.cropTop span svg{width:20px!important;height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:2!important}
-.cropDone{color:#fff!important;font-weight:900!important;cursor:pointer!important}
-.cropStage{flex:1!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
-.cropCircle{width:280px!important;height:280px!important;border-radius:50%!important;overflow:hidden!important;border:3px solid #fff!important;touch-action:none!important;background:transparent!important;box-shadow:0 0 0 9999px rgba(0,0,0,.7)!important;position:relative!important}
-.cropCircle img{position:absolute!important;left:50%!important;top:50%!important;max-width:none!important;cursor:grab!important;transform:translate(-50%,-50%)!important}
-.cropBottom{padding:18px!important}
-.cropBottom input[type=range]{width:100%!important;accent-color:#fff!important}
-.cropBtns{display:flex!important;gap:8px!important;margin-top:14px!important}
-.cropReset{flex:1!important;background:transparent!important;color:#fff!important;padding:12px!important;border-radius:12px!important;border:1.2px solid #fff!important;cursor:pointer!important}
-.cropSave{flex:2!important;background:transparent!important;color:#fff!important;padding:12px!important;border-radius:20px!important;font-weight:700!important;border:1.2px solid #fff!important;cursor:pointer!important}
-
-/* ✅ Highlight Edit da */
-#hlEditSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.9)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
-.hlEditBox{background:#111!important;width:100%!important;max-width:100%!important;border-radius:22px 22px 0 0!important;padding:18px!important;border:1px solid #333!important}
-.hlEditTitle{text-align:center!important;font-weight:900!important}
-#hlCoverPicker{display:flex!important;gap:10px!important;margin:14px 0!important;overflow-x:auto!important}
-#hlCoverPicker .hlCover{width:62px!important;height:62px!important;border-radius:50%!important;object-fit:cover!important;border:2px solid #333!important;cursor:pointer!important}
-#hlEditName{width:100%!important;background:#222!important;border:1px solid #fff!important;color:#fff!important;padding:12px!important;border-radius:12px!important;outline:none!important}
-.hlDeleteBtn{width:100%!important;background:transparent!important;color:#ff3040!important;border:1.2px solid #ff3040!important;padding:12px!important;border-radius:12px!important;font-weight:800!important;margin-top:8px!important;cursor:pointer!important}
-.hlCancel{text-align:center!important;padding:12px!important;color:#888!important;cursor:pointer!important}
-.whiteBtn{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;padding:10px 14px!important;border-radius:20px!important;font-weight:700!important;height:30px!important;min-width:80px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+document.addEventListener('DOMContentLoaded', function(){
+  let _zr=document.getElementById('zoomRange');
+  if(_zr) _zr.addEventListener('input', e=>{ cropScale=parseFloat(e.target.value); updateCropTransform(); });
+  let circle=document.getElementById('cropCircle');
+  if(circle){
+    circle.addEventListener('pointerdown', e=>{ cropDragging=true; cropStartX=e.clientX; cropStartY=e.clientY; cropOrigX=cropX; cropOrigY=cropY; circle.setPointerCapture(e.pointerId); });
+    circle.addEventListener('pointermove', e=>{ if(!cropDragging) return; cropX=cropOrigX+(e.clientX-cropStartX); cropY=cropOrigY+(e.clientY-cropStartY); cropX=Math.max(-100,Math.min(100,cropX)); cropY=Math.max(-100,Math.min(100,cropY)); updateCropTransform(); });
+    circle.addEventListener('pointerup', ()=>cropDragging=false);
+  }
+  let _pfpInput=document.getElementById('pfpInput');
+  if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
+});
