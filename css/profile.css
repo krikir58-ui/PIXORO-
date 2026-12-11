@@ -1,33 +1,31 @@
-/* ===== PIXORO PROFILE.CSS - v1228 - BLOCK FIX + ARROW FIX + NEAT SETTINGS + NEAT GRID da ===== */
-/* ✅ v1228 FIX - #myGrid + .grid - Rendum Same da - JS ku #myGrid Theva da */
-/* ✅ v1228 FIX - JS la CSS Illa da - Ellam Inga Dhaan da - .gridMedia / .gridReelBadge / .pixoro-sheet-bg da */
-/* ✅ v1228 FIX - Grid Neat da - Square + Gap 2px + Caption Illa da - Reels ku Chinna ▶ Mattum da */
-/* ✅ v1210 - Profile ku Mattum da - Vera Page ah Thodadhu da */
-/* ✅ v1210 - Bottom Nav - Base.css la Mattum da - Inga Illa da */
-/* ✅ v1210 - Pink Line - Full Kill da */
-/* ✅ v1210 - PFP Ring / Tab White Line - Apdiye Irukku da */
-/* ✅ v1210 - Profile PFP 110px - Perusa da - Thaniya da */
-/* ✅ v1210 - Colour - Base.css la Mattum da - Inga var(--pixoro-ring) Dhaan da */
-/* ✅ v1210 - Generic .pfpRing / .pixoro-ring ILLA da - Adhan Orey Size Adichiduchu da */
-/* ✅ v1210 - PIXORO STYLE da - Instagram Illa da - Namma Style da */
+/* ===== PIXORO PROFILE.CSS - v1229 - CORRECT SIZE - Perusa Illa Chinna Illa da ===== */
+/* ✅ v1229 FIX - PFP 110px -> 86px da - Ippo Perusa Illa da */
+/* ✅ v1229 FIX - Top Name 21px -> 20px da */
+/* ✅ v1229 FIX - Top Bar 56px -> 54px da - Top Icon 26px -> 24px da */
+/* ✅ v1229 FIX - Stats Number 15px -> 16px da - Label 11px -> 12px da */
+/* ✅ v1229 FIX - Display Name 14px -> 15px da - Bio Clamp 2 -> 3 da - Cut Aagaadhu da */
+/* ✅ v1229 FIX - Button Height 30px -> 32px da - Font 12px -> 13px da */
+/* ✅ v1229 FIX - Tab Icon 20px -> 22px da */
+/* ✅ v1228 - #myGrid + .grid Same da */
+/* ✅ v1210 - Pink Line Kill / PFP Ring / Tab White Line Apdiye da */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
-.top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:56px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
-.topName{font-size:21px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:visible!important;text-overflow:ellipsis!important;max-width:300px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
+.top{padding:12px 14px;display:flex;justify-content:space-between!important;align-items:center!important;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:#000;z-index:50;height:54px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+.topName{font-size:20px!important;font-weight:900!important;color:#fff;letter-spacing:-.3px;white-space:nowrap!important;overflow:visible!important;text-overflow:ellipsis!important;max-width:300px!important;text-align:left!important;display:flex!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .topName::after{display:none!important;content:none!important}
 #pixoroTopName{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:240px!important;display:inline-block!important}
 #pixoroTopArrow{font-size:13px!important;line-height:1!important;color:#fff!important;display:inline-block!important;flex-shrink:0!important;min-width:12px!important;text-align:center!important;transition:transform .2s!important}
 #pixoroAccountSheet,#pixoroAddSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.6)!important;z-index:9999!important}
 .topRight{display:flex;gap:12px;align-items:center}
-.topIcon{width:26px!important;height:26px!important;border:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
+.topIcon{width:24px!important;height:24px!important;border:0!important;background:transparent!important;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
 .topIcon svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 #idName{display:none!important}
-#displayName{font-size:14px!important;font-weight:700!important;color:#fff!important;line-height:1.3;margin-top:14px!important}
+#displayName{font-size:15px!important;font-weight:700!important;color:#fff!important;line-height:1.3;margin-top:14px!important}
 #bioText{font-size:13px!important;margin-top:4px!important;line-height:1.6!important;white-space:pre-line!important;color:#ccc!important}
 #bioText:empty,#displayName:empty{display:none!important}
 #linkText{font-size:12px!important;color:#fff!important;margin-top:6px!important}
-.profile-pfp-wrap, .pfpBig{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;min-height:110px!important;border-radius:50%!important;position:relative!important;display:block!important;flex-shrink:0!important;overflow:visible!important;padding:3px!important;cursor:pointer;border:none!important;box-shadow:none!important;margin-top:10px!important;filter:none!important;box-sizing:border-box!important}
+.profile-pfp-wrap, .pfpBig{width:86px!important;height:86px!important;min-width:86px!important;max-width:86px!important;min-height:86px!important;border-radius:50%!important;position:relative!important;display:block!important;flex-shrink:0!important;overflow:visible!important;padding:3px!important;cursor:pointer;border:none!important;box-shadow:none!important;margin-top:10px!important;filter:none!important;box-sizing:border-box!important}
 .profile-pfp-wrap::before, .pfpBig::before{display:none!important;content:none!important}
 .profile-pfp-wrap::after, .pfpBig::after{display:none!important;content:none!important}
 .profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
@@ -43,23 +41,23 @@ body{background:#000!important;background-image:none!important;color:#fff;max-wi
 #pfpImg{position:absolute!important;top:0!important;left:0!important;z-index:2!important;display:none}
 #pfpImg[src^="http"],#pfpImg[src^="data:"]{display:block!important}
 .stats{display:flex!important;gap:0!important;flex:1!important;justify-content:space-between!important;width:100%!important;text-align:center}
-.stats b{display:block;font-size:15px!important;font-weight:900!important;line-height:1.2!important;color:#fff!important}
-.stats span{font-size:11px!important;color:#aaa!important;font-weight:600!important;display:block!important;margin-top:1px!important}
+.stats b{display:block;font-size:16px!important;font-weight:900!important;line-height:1.2!important;color:#fff!important}
+.stats span{font-size:12px!important;color:#aaa!important;font-weight:600!important;display:block!important;margin-top:1px!important}
 .stats div{cursor:pointer!important;flex:1!important;text-align:center!important;padding:0 2px!important}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:10px}
 .grid img,.grid video{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
 .gridItem{position:relative;background:#000;overflow:hidden;cursor:pointer}
 .gridReelIcon{position:absolute;right:6px!important;top:6px!important;z-index:5;width:20px!important;height:20px!important;border:0!important;background:transparent!important;display:grid!important;place-items:center!important;box-shadow:none!important}
 .gridReelIcon svg{width:20px!important;height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))!important}
-.btn{border:1.2px solid #fff!important;background:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:12px!important;box-shadow:none!important;height:30px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.btnPrimary{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:12px!important;box-shadow:none!important}
+.btn{border:1.2px solid #fff!important;background:transparent!important;color:#fff!important;padding:8px 0!important;border-radius:20px;width:100%;font-weight:700;font-size:13px!important;box-shadow:none!important;height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.btnPrimary{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;font-weight:700;font-size:13px!important;box-shadow:none!important}
 .btnPrimary.following,.btn.following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
-[data-follow-user]{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;height:30px!important;min-width:80px!important;font-size:14px!important;border-radius:8px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important}
+[data-follow-user]{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;height:32px!important;min-width:80px!important;font-size:14px!important;border-radius:8px!important;padding:0 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important}
 [data-follow-user].following{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important}
 [data-follow-user].following::after{display:none!important}
 .tabs,.tabBar,.tabRow{display:flex!important;border-bottom:1px solid #1a1a1a!important}
 .tab{padding:9px 0!important;flex:1;text-align:center;font-size:0!important;color:#666;border-bottom:1px solid transparent!important;cursor:pointer;background:transparent!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-bottom:-1px!important}
-.tab svg{width:20px!important;height:20px!important;fill:none!important;stroke:#8e8e8e!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
+.tab svg{width:22px!important;height:22px!important;fill:none!important;stroke:#8e8e8e!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;display:block!important}
 .tab svg rect,.tab svg path,.tab svg circle{fill:none!important;stroke:inherit!important}
 .tab.active{color:#fff!important;border-bottom:1px solid #fff!important;background:transparent!important}
 .tab.active svg{stroke:#fff!important;stroke-width:2!important;filter:none!important}
@@ -123,7 +121,7 @@ input[type=range]{width:100%;accent-color:#fff}
 .followRow b small{display:block;color:#888;font-weight:400}
 .followMsgBtn,.followBackBtn{background:transparent;color:#fff;border:1.2px solid #fff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer}
 #hlEditName{width:100%;background:#222;border:1px solid #fff;color:#fff;padding:12px;border-radius:12px;outline:none}
-.whiteBtn{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;padding:10px 14px;border-radius:20px;font-weight:700;height:30px!important;min-width:80px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.whiteBtn{background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;padding:10px 14px;border-radius:20px;font-weight:700;height:32px!important;min-width:80px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 .hlDeleteBtn{width:100%;background:transparent;color:#ff3040;border:1.2px solid #ff3040;padding:12px;border-radius:12px;font-weight:800;margin-top:8px;cursor:pointer}
 .hlCancel{text-align:center;padding:12px;color:#888;cursor:pointer}
 .editTitle{display:block;text-align:center}
@@ -227,7 +225,7 @@ body[data-theme="blue"]{background:#000a1a!important}
 #setNameStyle,.setNameStyle,.setNameGrad{background:none!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:#fff!important;background-clip:border-box!important;color:#fff!important;font-size:21px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
 .bottom-nav a, .bottom-nav a.active{border:none!important;border-bottom:none!important;box-shadow:none!important;text-decoration:none!important}
 .bottom-nav a.active::after,.bottom-nav a.active::before{display:none!important;content:none!important}
-.profile-pfp-wrap, .pfpBig{width:110px!important;height:110px!important;min-width:110px!important;max-width:110px!important;padding:3px!important;box-sizing:border-box!important}
+.profile-pfp-wrap, .pfpBig{width:86px!important;height:86px!important;min-width:86px!important;max-width:86px!important;padding:3px!important;box-sizing:border-box!important}
 .profile-pfp-wrap.story-ring-none, .pfpBig.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
 .profile-pfp-wrap.story-ring-unseen, .pfpBig.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important;box-shadow:0 0 14px rgba(255,45,204,.55)!important}
 .profile-pfp-wrap.story-ring-seen, .pfpBig.story-ring-seen{padding:1.5px!important;background:#333!important;border:0!important;box-shadow:none!important}
@@ -236,10 +234,7 @@ body[data-theme="blue"]{background:#000a1a!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
 
-/* ✅ ===== v1228 NEAT ADD - KADASIYA IRUKKANUM da - Idhu Win Pannanum da ===== */
-/* ✅ JS la CSS Illa da - Ellam Inga Dhaan da */
-
-/* ✅ #myGrid + .grid - Rendum Same da - JS #myGrid nu Thedudhu da */
+/* ✅ ===== v1229 CORRECT SIZE - KADASIYA IRUKKANUM da - Idhu Win Pannanum da ===== */
 #myGrid, .grid{
   display:grid !important;
   grid-template-columns:repeat(3,1fr) !important;
@@ -254,7 +249,6 @@ body[data-theme="blue"]{background:#000a1a!important}
   background:#000 !important;
   display:block !important;
 }
-/* ✅ Grid Item - Square da */
 .gridItem{
   position:relative !important;
   width:100% !important;
@@ -265,7 +259,6 @@ body[data-theme="blue"]{background:#000a1a!important}
   cursor:pointer !important;
   border:none !important;
 }
-/* ✅ JS Class - .gridMedia da */
 .gridMedia{
   width:100% !important;
   height:100% !important;
@@ -273,7 +266,6 @@ body[data-theme="blue"]{background:#000a1a!important}
   display:block !important;
   pointer-events:none !important;
 }
-/* ✅ Reels ku - Chinna ▶ Mattum da - Periya Icon Illa da */
 .gridReelBadge{
   position:absolute !important;
   top:6px !important;
@@ -284,7 +276,6 @@ body[data-theme="blue"]{background:#000a1a!important}
   z-index:5 !important;
   line-height:1 !important;
 }
-/* ✅ Periya Reel Icon - Hide da */
 .gridReelIcon{ display:none !important; }
 .pixoro-grid-empty{
   grid-column:1/4 !important;
@@ -292,14 +283,12 @@ body[data-theme="blue"]{background:#000a1a!important}
   padding:40px !important;
   color:#666 !important;
 }
-/* ✅ Bio - 2 Line ku Mela Poga Koodadhu da - v1210 ah Break Panna Koodadhu da - Clamp Mattum Add da */
 #bioText{
   display:-webkit-box !important;
-  -webkit-line-clamp:2 !important;
+  -webkit-line-clamp:3 !important;
   -webkit-box-orient:vertical !important;
   overflow:hidden !important;
 }
-/* ✅ JS Account Sheet Class da - Inline Style Illa da */
 .pixoro-sheet-bg{
   display:none;
   position:fixed;
@@ -341,5 +330,4 @@ body[data-theme="blue"]{background:#000a1a!important}
 .pixoro-empty{ color:#888; text-align:center; padding:14px; }
 .pixoro-menu-cancel{ border:0; color:#888; }
 .pixoro-seen-img{ filter:brightness(.75) !important; }
-/* ✅ Debug Hide - Kadasiya da */
 #debugBox{ display:none !important; }
