@@ -1,10 +1,9 @@
-/* ===== PIXORO PROFILE.CSS - v1230 - SPEED + VERA PLAY STYLE + BLACK BLOCK KILL da ===== */
-/* ✅ v1230 FIX - Grid la Video Illa da - Img Lazy da - Speed da - Late Open Illa da */
-/* ✅ v1230 FIX - Play - Top Chinna ▶ Illa da - Center la Round Button da - Vera Style da */
-/* ✅ v1230 FIX - Black Block Kill da - #111 -> #1a1a1a Placeholder da */
-/* ✅ v1229 - PFP 86px / Top 20px / Stats 16px / Button 32px da - Apdiye da */
+/* ===== PIXORO PROFILE.CSS - v1231 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY + BLOCK KILL da ===== */
+/* ✅ v1231 FIX - Center Round Play - Full Kill da - 2nd Photo Mari Top Right Chinna da */
+/* ✅ v1231 FIX - Play - 20px / Rounded 6px / Border 1.5px da - 2nd Photo Mari da */
+/* ✅ v1231 FIX - Block Kill da - Video First Frame Varum da - JS la Video Tag da */
+/* ✅ v1230 - PFP 86px / Top 20px / Stats 16px / Button 32px da - Apdiye da */
 /* ✅ v1228 - #myGrid + .grid Same da */
-/* ✅ v1210 - Pink Line Kill / PFP Ring / Tab White Line Apdiye da */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -231,7 +230,7 @@ body[data-theme="blue"]{background:#000a1a!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
 
-/* ✅ ===== v1230 SPEED + VERA PLAY + BLACK BLOCK KILL - KADASIYA IRUKKANUM da ===== */
+/* ✅ ===== v1231 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY - KADASIYA IRUKKANUM da ===== */
 #myGrid, .grid{
   display:grid !important;
   grid-template-columns:repeat(3,1fr) !important;
@@ -265,30 +264,30 @@ body[data-theme="blue"]{background:#000a1a!important}
   background:#1a1a1a !important;
   content-visibility:auto !important;
 }
-/* ✅ Vera Play Style da - Center Round Button da */
+/* ✅ 2nd Photo Mari da - Top Right Chinna Play da - Center Illa da */
 .gridReelBadge{
   position:absolute !important;
-  top:50% !important;
-  left:50% !important;
-  right:auto !important;
-  transform:translate(-50%,-50%) !important;
-  width:32px !important;
-  height:32px !important;
-  border-radius:50% !important;
-  background:rgba(0,0,0,.55) !important;
+  top:6px !important;
+  left:auto !important;
+  right:6px !important;
+  transform:none !important;
+  width:20px !important;
+  height:20px !important;
+  border-radius:6px !important;
+  background:rgba(0,0,0,.45) !important;
+  border:1.5px solid rgba(255,255,255,.9) !important;
   display:grid !important;
   place-items:center !important;
   z-index:5 !important;
-  border:1px solid rgba(255,255,255,.6) !important;
   color:#fff !important;
   font-size:14px !important;
   text-shadow:none !important;
   line-height:1 !important;
 }
 .gridPlayTri{
-  font-size:12px !important;
+  font-size:8px !important;
   color:#fff !important;
-  margin-left:2px !important;
+  margin-left:1px !important;
   line-height:1 !important;
 }
 .gridReelIcon{ display:none !important; }
