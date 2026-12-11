@@ -1,7 +1,9 @@
-// ===== PIXORO PROFILE-EDIT - v1235 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR da =====
-// ✅ v1235 FIX - Instagram Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
-// ✅ v1235 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
-// ✅ v1235 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
+// ===== PIXORO PROFILE-EDIT - v1238 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
+// ✅ v1238 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ✅ v1238 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1238 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
+// ✅ v1238 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
+// ✅ v1238 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
@@ -44,7 +46,7 @@ async function saveEdit(){
   let l = document.getElementById('editLink').value.trim();
   if(!u) return showToast('Username podu da');
   let photoUrl=null;
-  // ✅ v1235 - Avatar Select Pannirundha - Upload Vendaam da - Avatar URL Dhaan Save Aagum da
+  // ✅ v1238 - Avatar Select Pannirundha - Upload Vendaam da - Avatar URL Dhaan Save Aagum da
   if(pixoroSelectedAvatarUrl){ photoUrl = pixoroSelectedAvatarUrl; }
   else if(pixoroSelectedPfpFile){
     let fileName = user.id+'/'+Date.now()+'_profile.jpg';
@@ -72,13 +74,15 @@ async function saveEdit(){
   if(photoUrl){
     let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
     try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
+    // ✅ v1238 - Flip ku - Front Avatar Set Pannu da
+    if(typeof window.pixoroSetAvatarFlipImages==='function') window.pixoroSetAvatarFlipImages(photoUrl, photoUrl);
   }
   try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  // ✅ v1235 - Redirect Fix da - ?user=username + v=1235 da
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1235'; },600);
+  // ✅ v1238 - Redirect Fix da - ?user=username + v=1238 da
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1238'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -117,7 +121,7 @@ function applyCrop(){
 }
 window.applyCrop=applyCrop;
 
-// ✅ ===== v1235 - INSTAGRAM MARI AVATAR PICKER da - Boy / Girl da =====
+// ✅ ===== v1238 - PIXORO MARI AVATAR PICKER da - Boy / Girl da =====
 var PIXORO_AVATARS = {
   boy: [
     'https://api.dicebear.com/9.x/adventurer/png?seed=Boy1&backgroundColor=transparent',
@@ -165,7 +169,7 @@ function pixoroOpenPhotoPicker(){
 window.pixoroOpenPhotoPicker = pixoroOpenPhotoPicker;
 function pixoroSelectAvatar(url){
   var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
-  // ✅ v1235 - Preview la Kaamikkum da - Save Button Press Panna Dhaan Profile la Varum da
+  // ✅ v1238 - Preview la Kaamikkum da - Save Button Press Panna Dhaan Profile la Varum da
   pixoroSelectedAvatarUrl = url; pixoroSelectedPfpFile = null;
   var ep = document.getElementById('editPfpPreview'); if(ep){ ep.src=url; ep.style.display='block'; }
   showToast('Avatar Select Pannitiya da - Save Pannidu da ❤️');
