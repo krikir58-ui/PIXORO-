@@ -1,6 +1,7 @@
-// ===== PIXORO PROFILE-EDIT - v1236 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR da =====
+// ===== PIXORO PROFILE-EDIT - v1239 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR da =====
+// ✅ v1239 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
 // ✅ v1236 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
-// ✅ v1235 FIX - Instagram Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1235 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
@@ -68,7 +69,7 @@ async function saveEdit(){
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1236'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1239'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -104,7 +105,7 @@ function applyCrop(){
 }
 window.applyCrop=applyCrop;
 
-// ✅ ===== v1236 - INSTAGRAM MARI AVATAR PICKER da - Boy / Girl da - & Bug Illa da =====
+// ✅ ===== v1239 - PIXORO MARI AVATAR PICKER da - Boy / Girl da - & Bug Illa da =====
 var PIXORO_AVATARS = {
   boy: [
     'https://api.dicebear.com/9.x/adventurer/png?seed=Boy1',
