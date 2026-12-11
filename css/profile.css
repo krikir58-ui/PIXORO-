@@ -1,4 +1,6 @@
-/* ===== PIXORO PROFILE.CSS - v1231 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY + BLOCK KILL da ===== */
+/* ===== PIXORO PROFILE.CSS - v1232 - FLICKER KILL + 2ND PHOTO MARI TOP RIGHT CHINNA PLAY da ===== */
+/* ✅ v1232 FIX - FLICKER KILL da - Grid Height Fix da - Vandhu Poyidhu Varaadhu da */
+/* ✅ v1232 FIX - #myGrid min-height 120px da - .gridItem min-height 110px da - Maraiaadhu da */
 /* ✅ v1231 FIX - Center Round Play - Full Kill da - 2nd Photo Mari Top Right Chinna da */
 /* ✅ v1231 FIX - Play - 20px / Rounded 6px / Border 1.5px da - 2nd Photo Mari da */
 /* ✅ v1231 FIX - Block Kill da - Video First Frame Varum da - JS la Video Tag da */
@@ -230,13 +232,14 @@ body[data-theme="blue"]{background:#000a1a!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
 
-/* ✅ ===== v1231 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY - KADASIYA IRUKKANUM da ===== */
+/* ✅ ===== v1232 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY + FLICKER KILL - KADASIYA IRUKKANUM da ===== */
 #myGrid, .grid{
   display:grid !important;
   grid-template-columns:repeat(3,1fr) !important;
   gap:2px !important;
   padding:2px !important;
   margin-top:10px !important;
+  min-height:120px !important;
 }
 #myGrid img, #myGrid video, .grid img, .grid video{
   width:100% !important;
@@ -249,6 +252,7 @@ body[data-theme="blue"]{background:#000a1a!important}
   position:relative !important;
   width:100% !important;
   aspect-ratio:1/1 !important;
+  min-height:110px !important;
   overflow:hidden !important;
   background:#1a1a1a !important;
   border-radius:2px !important;
@@ -258,6 +262,7 @@ body[data-theme="blue"]{background:#000a1a!important}
 .gridMedia{
   width:100% !important;
   height:100% !important;
+  min-height:110px !important;
   object-fit:cover !important;
   display:block !important;
   pointer-events:none !important;
