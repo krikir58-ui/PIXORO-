@@ -1,98 +1,97 @@
-// ===== PIXORO AVATAR EDITOR - v1273 - THANIIYA FILE da =====
-// ✅ v1273 - Animation 3D da - Breathe + Blink + Wave da
-// ✅ v1273 - Hair Thotta Colour Maaradhu da - Style Thani / Colour Thani da
-// ✅ v1273 - Hair Nariya da - Puff / Ponytail / Bun / Braid / Curly da
-// ✅ v1273 - Box Name Illa da - Box Mattum da - Photo Mattum da - Nariya Box da
-// ✅ v1273 - Kai Full da - Rendu Kaiyum Full ah da
-// ✅ v1273 - Real Aalu Mari da - Save Panna Photo Pinnadi Avatar da
+// ===== PIXORO AVATAR EDITOR - v1274 - THANIIYA FILE da =====
+// ✅ v1274 - Animation 3D da - Breathe + Blink + Wave + Hi da - Real Aalu Mari Aadum da
+// ✅ v1274 - Hi - Real Aalu Mari Kai Thooki Hi Sollum da - Mouth Aadum da - Bubble Theriyum da
+// ✅ v1274 - Colour Option FULL Remove da - pixoroColorDot Remove da - Colour Dot Illa da
+// ✅ v1274 - Ellathukum Thaniya Box + Photo da - Photo Paathaave Theriyanum da
+// ✅ v1274 - Nariya Option da - Hair 10 / Face 8 / Shirt 10 / Pant 8 / Shoes 6 / Pose 4 da
+// ✅ v1274 - Boys / Girls Maaranum da - Ellam Save Aagum da
 
-window.pixoroFull = { enabled:true, gender:'boy', skin:'#E8B88A', hairStyle:'short', hairColor:'#1A1A1A', lips:'smile', shirt:'tee', shirtColor:'#0095F6', pants:'pant', pantsColor:'#222222', shoes:'#FFFFFF', bg:'#2B3FE0' };
+window.pixoroFull = { enabled:true, gender:'girl', skin:'#F1C27D', hairStyle:'puff', hairColor:'#3A2415', lips:'smile', pose:'hi', shirtStyle:'dress', shirtColor:'#0095F6', pantsStyle:'skirt', pantsColor:'#F1C27D', shoes:'#111111', bg:'#00C853' };
 window.pixoroSetGender = function(g){
   window.pixoroFull.gender=g;
-  if(g==='boy'){ window.pixoroFull.hairStyle='short'; window.pixoroFull.shirt='tee'; window.pixoroFull.shirtColor='#0095F6'; window.pixoroFull.pants='pant'; }
-  if(g==='girl'){ window.pixoroFull.hairStyle='puff'; window.pixoroFull.shirt='dress'; window.pixoroFull.shirtColor='#FF8FAB'; window.pixoroFull.pants='skirt'; }
-  window.pixoroRenderFullAvatar();
+  if(g==='boy'){ window.pixoroFull.hairStyle='short'; window.pixoroFull.hairColor='#1A1A1A'; window.pixoroFull.shirtStyle='tee'; window.pixoroFull.shirtColor='#0095F6'; window.pixoroFull.pantsStyle='pant'; window.pixoroFull.pantsColor='#222222'; window.pixoroFull.skin='#E8B88A'; }
+  if(g==='girl'){ window.pixoroFull.hairStyle='puff'; window.pixoroFull.hairColor='#3A2415'; window.pixoroFull.shirtStyle='dress'; window.pixoroFull.shirtColor='#0095F6'; window.pixoroFull.pantsStyle='skirt'; window.pixoroFull.pantsColor='#F1C27D'; window.pixoroFull.skin='#F1C27D'; }
+  window.pixoroRenderFullAvatar(); window.pixoroSaveLocal();
 };
-// ✅ Hair Style Thani da - Colour Maaradhu da
-window.pixoroSetHairStyle = function(s){ window.pixoroFull.hairStyle=s; window.pixoroRenderFullAvatar(); };
-// ✅ Hair Colour Thani da - Style Maaradhu da
-window.pixoroSetHairColor = function(c){ window.pixoroFull.hairColor=c; window.pixoroRenderFullAvatar(); };
-window.pixoroSetFull = function(k,v){ window.pixoroFull[k]=v; window.pixoroRenderFullAvatar(); };
+window.pixoroSetHairStyle = function(s){ window.pixoroFull.hairStyle=s; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
+// ✅ Hair Colour - Colour Dot Illa da - Photo Box dhaan da - Style Maaradhu da
+window.pixoroSetHairColor = function(c){ window.pixoroFull.hairColor=c; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
+window.pixoroSetFull = function(k,v){ window.pixoroFull[k]=v; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
+window.pixoroSetPose = function(p){ window.pixoroFull.pose=p; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
+window.pixoroSaveLocal = function(){ try{ localStorage.setItem('pixoro_full_v1274', JSON.stringify(window.pixoroFull)); localStorage.setItem('pixoro_avatar_behind_photo','1'); }catch(e){} };
 
-// ✅ Real Aalu SVG - Kai Full da - Animation Group da
+// ✅ Original Aalu Mari SVG - Real Proportion da - Neck / Ear / Nose Shade da
 window.pixoroGetHumanAvatar = function(a){
   a=a||window.pixoroFull; var H=a.hairColor;
   var hairs={
-    short:'<path d="M68 32 C68 8 92 2 112 4 C136 6 150 22 148 46 C146 50 142 44 140 34 C132 18 108 16 94 20 C80 24 70 34 68 46 Z" fill="'+H+'"/>',
-    long:'<path d="M66 20 C60 0 92 -2 112 2 C136 6 152 22 150 60 L150 130 C150 135 142 135 142 125 L142 55 C142 30 130 18 112 18 C92 18 78 30 78 55 L78 130 C78 135 70 135 70 125 Z" fill="'+H+'"/>',
-    puff:'<ellipse cx="110" cy="8" rx="34" ry="16" fill="'+H+'"/><path d="M66 28 C66 8 92 2 112 4 C136 6 150 22 148 50 C146 54 142 48 140 38 C132 20 108 18 94 22 C80 26 68 36 66 50 Z" fill="'+H+'"/><path d="M66 40 L66 110 C66 115 72 115 72 105 L72 40 Z" fill="'+H+'"/><path d="M150 40 L150 110 C150 115 144 115 144 105 L144 40 Z" fill="'+H+'"/>',
-    ponytail:'<path d="M66 28 C66 8 92 2 112 4 C136 6 150 22 148 50 C146 54 142 48 140 38 C132 20 108 18 94 22 C80 26 68 36 66 50 Z" fill="'+H+'"/><path d="M148 30 C158 40 162 70 158 105 C156 115 148 115 148 105 C148 80 146 50 142 35 Z" fill="'+H+'"/>',
-    bun:'<circle cx="110" cy="2" r="16" fill="'+H+'"/><path d="M66 28 C66 8 92 2 112 4 C136 6 150 22 148 50 C146 54 142 48 140 38 C132 20 108 18 94 22 C80 26 68 36 66 50 Z" fill="'+H+'"/>',
-    braid:'<path d="M66 28 C66 8 92 2 112 4 C136 6 150 22 148 50 C146 54 142 48 140 38 C132 20 108 18 94 22 C80 26 68 36 66 50 Z" fill="'+H+'"/><path d="M70 60 L64 90 L72 95 L66 120 L76 125 L70 150 L80 155 L74 180 L86 185 L82 210 C82 215 90 215 90 210 L92 150 L88 120 L94 90 L90 60 Z" fill="'+H+'"/>',
-    side:'<path d="M68 28 C68 8 92 2 112 4 C136 6 150 22 148 50 C146 54 140 48 138 38 C130 20 106 18 92 22 C78 26 68 36 66 50 Z" fill="'+H+'"/><path d="M140 40 L150 90 C152 100 144 100 142 90 L136 40 Z" fill="'+H+'"/>',
-    curly:'<circle cx="78" cy="20" r="12" fill="'+H+'"/><circle cx="96" cy="10" r="14" fill="'+H+'"/><circle cx="118" cy="8" r="14" fill="'+H+'"/><circle cx="138" cy="18" r="12" fill="'+H+'"/><circle cx="146" cy="36" r="10" fill="'+H+'"/><path d="M68 30 C68 12 92 6 112 8 C134 10 150 24 148 48 C146 52 142 46 140 36 C132 20 108 18 94 22 C80 26 68 36 66 48 Z" fill="'+H+'"/>'
+    short:'<path d="M68 30 C68 6 92 0 112 2 C136 4 150 20 148 44 C146 48 142 42 140 32 C132 16 108 14 94 18 C80 22 70 32 68 44 Z" fill="'+H+'"/>',
+    long:'<path d="M64 18 C58 -2 90 -4 112 0 C136 4 154 20 152 58 L152 132 C152 137 144 137 144 127 L144 56 C144 30 130 18 112 18 C92 18 78 30 78 56 L78 132 C78 137 70 137 70 127 Z" fill="'+H+'"/>',
+    puff:'<ellipse cx="110" cy="6" rx="36" ry="17" fill="'+H+'"/><path d="M66 26 C66 6 92 0 112 2 C136 4 150 20 148 48 C146 52 142 46 140 36 C132 18 108 16 94 20 C80 24 68 34 66 48 Z" fill="'+H+'"/><path d="M66 38 L66 110 C66 115 72 115 72 105 L72 38 Z" fill="'+H+'"/><path d="M150 38 L150 110 C150 115 144 115 144 105 L144 38 Z" fill="'+H+'"/>',
+    ponytail:'<path d="M66 26 C66 6 92 0 112 2 C136 4 150 20 148 48 C146 52 142 46 140 36 C132 18 108 16 94 20 C80 24 68 34 66 48 Z" fill="'+H+'"/><path d="M148 28 C158 38 162 68 158 104 C156 114 148 114 148 104 C148 78 146 48 142 33 Z" fill="'+H+'"/>',
+    bun:'<circle cx="110" cy="0" r="17" fill="'+H+'"/><path d="M66 26 C66 6 92 0 112 2 C136 4 150 20 148 48 C146 52 142 46 140 36 C132 18 108 16 94 20 C80 24 68 34 66 48 Z" fill="'+H+'"/>',
+    braid:'<path d="M66 26 C66 6 92 0 112 2 C136 4 150 20 148 48 C146 52 142 46 140 36 C132 18 108 16 94 20 C80 24 68 34 66 48 Z" fill="'+H+'"/><path d="M70 58 L64 88 L72 93 L66 118 L76 123 L70 148 L80 153 L74 178 L86 183 L82 208 C82 213 90 213 90 208 L92 148 L88 118 L94 88 L90 58 Z" fill="'+H+'"/>',
+    side:'<path d="M68 26 C68 6 92 0 112 2 C136 4 150 20 148 48 C146 52 140 46 138 36 C130 18 106 16 92 20 C78 24 68 34 66 48 Z" fill="'+H+'"/><path d="M140 38 L150 88 C152 98 144 98 142 88 L136 38 Z" fill="'+H+'"/>',
+    curly:'<circle cx="78" cy="18" r="12" fill="'+H+'"/><circle cx="96" cy="8" r="14" fill="'+H+'"/><circle cx="118" cy="6" r="14" fill="'+H+'"/><circle cx="138" cy="16" r="12" fill="'+H+'"/><circle cx="146" cy="34" r="10" fill="'+H+'"/><path d="M68 28 C68 10 92 4 112 6 C134 8 150 22 148 46 C146 50 142 44 140 34 C132 18 108 16 94 20 C80 24 68 34 66 46 Z" fill="'+H+'"/>',
+    buzz:'<path d="M72 26 C72 10 92 4 112 6 C132 8 146 20 144 40 C138 22 108 18 92 22 C80 26 72 34 72 44 Z" fill="'+H+'"/>',
+    twoBun:'<circle cx="72" cy="4" r="13" fill="'+H+'"/><circle cx="148" cy="4" r="13" fill="'+H+'"/><path d="M66 26 C66 6 92 0 112 2 C136 4 150 20 148 48 C146 52 142 46 140 36 C132 18 108 16 94 20 C80 24 68 34 66 48 Z" fill="'+H+'"/>'
   };
   var hair=hairs[a.hairStyle]||hairs.short;
-  var legs=a.gender==='girl' ? '<path d="M98 250 L100 320 L108 320 L110 250 Z" fill="'+a.skin+'"/><path d="M112 250 L114 320 L122 320 L124 250 Z" fill="'+a.skin+'"/>' : '<path d="M98 250 L96 330 L110 330 L112 250 Z" fill="'+a.pantsColor+'"/><path d="M110 250 L124 250 L126 330 L114 330 Z" fill="'+a.pantsColor+'"/>';
-  var shirt=a.shirt==='dress' ? '<path d="M70 128 C70 108 90 100 110 100 C130 100 150 108 150 128 L154 250 L66 250 Z" fill="'+a.shirtColor+'"/>' : '<path d="M70 128 C70 108 90 100 110 100 C130 100 150 108 150 128 L150 250 L70 250 Z" fill="'+a.shirtColor+'"/>';
-  var lips=a.lips==='lipstick' ? '<path d="M96 74 Q110 86 124 74 Q110 78 96 74 Z" fill="#E91E63"/>' : a.lips==='line' ? '<path d="M98 74 L122 74" stroke="#8A3A3A" stroke-width="2" stroke-linecap="round"/>' : '<path d="M96 74 Q110 84 124 74" stroke="#8A3A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-  return '<svg viewBox="0 0 220 360" width="100%" height="100%" style="background:transparent;display:block"><g class="pixoro-anim-body">'
+  var isGirl=a.gender==='girl';
+  var legs=isGirl ? '<path d="M98 248 L100 320 L108 320 L110 248 Z" fill="'+a.skin+'"/><path d="M112 248 L114 320 L122 320 L124 248 Z" fill="'+a.skin+'"/>' : '<path d="M98 248 L96 330 L110 330 L112 248 Z" fill="'+a.pantsColor+'"/><path d="M110 248 L124 248 L126 330 L114 330 Z" fill="'+a.pantsColor+'"/>';
+  var shirt=a.shirtStyle==='dress' ? '<path d="M70 126 C70 106 90 98 110 98 C130 98 150 106 150 126 L154 248 L66 248 Z" fill="'+a.shirtColor+'"/>' : a.shirtStyle==='hoodie' ? '<path d="M68 126 C68 106 90 98 110 98 C130 98 152 106 152 126 L152 248 L68 248 Z" fill="'+a.shirtColor+'"/><path d="M92 98 Q110 118 128 98" stroke="#000" stroke-opacity="0.15" stroke-width="3" fill="none"/>' : '<path d="M70 126 C70 106 90 98 110 98 C130 98 150 106 150 126 L150 248 L70 248 Z" fill="'+a.shirtColor+'"/>';
+  var pose=a.pose||'hi';
+  var rightArm = pose==='hi' ? '<g class="pixoro-arm-hi"><path d="M150 122 C160 100 168 84 174 70 L182 74 L166 122 L156 126 Z" fill="'+a.skin+'"/><circle cx="178" cy="66" r="9" fill="'+a.skin+'"/><path d="M172 56 L170 44 M178 52 L178 40 M184 56 L188 46" stroke="'+a.skin+'" stroke-width="4" stroke-linecap="round"/></g>' : pose==='wave' ? '<g class="pixoro-arm-hi"><path d="M150 122 C162 102 170 86 176 72 L184 76 L164 122 L154 126 Z" fill="'+a.skin+'"/><circle cx="180" cy="68" r="9" fill="'+a.skin+'"/></g>' : '<path d="M150 122 C160 140 164 160 162 175 L154 176 L146 148 L140 124 Z" fill="'+a.skin+'"/><circle cx="158" cy="182" r="9" fill="'+a.skin+'"/>';
+  var hiBubble = pose==='hi' ? '<g class="pixoro-hi-bubble"><rect x="148" y="8" width="56" height="24" rx="12" fill="#fff"/><text x="176" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#111">Hi 👋</text><path d="M158 32 L152 42 L162 33 Z" fill="#fff"/></g>' : pose==='wave' ? '<g class="pixoro-hi-bubble"><rect x="142" y="8" width="68" height="24" rx="12" fill="#fff"/><text x="176" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#111">Hello 👋</text></g>' : '';
+  var lips = pose==='hi' ? '<g class="pixoro-mouth"><path d="M96 74 Q110 86 124 74 Q110 78 96 74 Z" fill="#B03A3A"/></g>' : a.lips==='lipstick' ? '<path d="M96 74 Q110 86 124 74 Q110 78 96 74 Z" fill="#E91E63"/>' : '<path d="M96 74 Q110 84 124 74" stroke="#8A3A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 220 360" width="100%" height="100%" style="background:transparent;display:block"><g class="pixoro-anim-body pixoro-pose-'+pose+'">'
     + legs + '<ellipse cx="101" cy="338" rx="14" ry="7" fill="'+a.shoes+'"/><ellipse cx="123" cy="338" rx="14" ry="7" fill="'+a.shoes+'"/>'
-    + shirt + '<rect x="100" y="86" width="20" height="20" rx="8" fill="'+a.skin+'"/>'
-    // ✅ Kai Full da - Rendu Kaiyum Full ah - Pathi Illa da
+    + shirt + '<rect x="100" y="84" width="20" height="20" rx="8" fill="'+a.skin+'"/>'
     + '<path d="M70 122 C60 140 56 160 58 175 L66 176 L74 148 L80 124 Z" fill="'+a.skin+'"/><circle cx="62" cy="182" r="9" fill="'+a.skin+'"/>'
-    + '<path d="M150 122 C160 140 164 160 162 175 L154 176 L146 148 L140 124 Z" fill="'+a.skin+'"/><circle cx="158" cy="182" r="9" fill="'+a.skin+'"/>'
+    + rightArm
     + '<ellipse cx="68" cy="52" rx="7" ry="10" fill="'+a.skin+'"/><ellipse cx="152" cy="52" rx="7" ry="10" fill="'+a.skin+'"/>'
-    + '<ellipse cx="110" cy="52" rx="42" ry="44" fill="'+a.skin+'"/><ellipse cx="110" cy="60" rx="36" ry="34" fill="'+a.skin+'" opacity="0.3"/>'
+    + '<ellipse cx="110" cy="52" rx="42" ry="44" fill="'+a.skin+'"/><ellipse cx="110" cy="62" rx="34" ry="30" fill="#000" opacity="0.04"/>'
     + hair
-    + '<g class="pixoro-anim-eyes"><ellipse cx="94" cy="52" rx="4" ry="5" fill="#111"/><ellipse cx="126" cy="52" rx="4" ry="5" fill="#111"/><circle cx="95" cy="50" r="1.2" fill="#fff"/><circle cx="127" cy="50" r="1.2" fill="#fff"/></g>'
-    + '<path d="M84 40 Q94 34 104 40" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M116 40 Q126 34 136 40" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<g class="pixoro-anim-eyes"><ellipse cx="94" cy="52" rx="4.2" ry="5.2" fill="#111"/><ellipse cx="126" cy="52" rx="4.2" ry="5.2" fill="#111"/><circle cx="95" cy="50" r="1.4" fill="#fff"/><circle cx="127" cy="50" r="1.4" fill="#fff"/></g>'
+    + '<path d="M84 40 Q94 34 104 40" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M116 40 Q126 34 136 40" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
     + '<path d="M110 52 L106 64 Q110 68 114 64" stroke="#C88A5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
     + lips
-    + '<ellipse cx="86" cy="66" rx="6" ry="3" fill="#FF8FAB" opacity="0.5"/><ellipse cx="134" cy="66" rx="6" ry="3" fill="#FF8FAB" opacity="0.5"/>'
-    + '</g></svg>';
+    + '<ellipse cx="86" cy="66" rx="6" ry="3" fill="#FF8FAB" opacity="0.55"/><ellipse cx="134" cy="66" rx="6" ry="3" fill="#FF8FAB" opacity="0.55"/>'
+    + hiBubble + '</g></svg>';
 };
 window.pixoroGetFullBodyAvatar=window.pixoroGetHumanAvatar;
 window.pixoroRenderFullAvatar=function(){
   var p=document.getElementById('pixoroFullPreview'); if(p) p.innerHTML=window.pixoroGetHumanAvatar();
   var b=document.querySelector('.pixoro-flip-back'); if(b) b.innerHTML='';
-  try{ localStorage.setItem('pixoro_full_v1273', JSON.stringify(window.pixoroFull)); }catch(e){}
 };
-// ✅ Box - Name Illa da - Photo Mattum da - Nariya Box da
-window.pixoroBox=function(preview,onclick){
-  return '<div class="pixoro-mini-box" onclick="'+onclick+'"><div class="pixoro-mini-box-top">'+preview+'</div></div>';
-};
-window.pixoroMiniAvatar=function(override){
-  var tmp=Object.assign({},window.pixoroFull,override||{}); return '<div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center">'+window.pixoroGetHumanAvatar(tmp)+'</div>';
-};
-window.pixoroColorDot=function(color,onclick){
-  return '<div class="pixoro-mini-box" onclick="'+onclick+'"><div style="width:100%;height:100%;background:'+color+'"></div></div>';
+// ✅ Box - Colour Illa da - Photo Mattum da - Photo Paathaave Theriyanum da - ColourDot Illa da
+window.pixoroBox=function(override,onclick){
+  var tmp=Object.assign({},window.pixoroFull,override||{});
+  return '<div class="pixoro-mini-box" onclick="'+onclick+'"><div class="pixoro-mini-box-top"><div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center">'+window.pixoroGetHumanAvatar(tmp)+'</div></div></div>';
 };
 window.pixoroShowEditorTab=function(tab){
   document.querySelectorAll('.pixoro-tab').forEach(function(b){ b.classList.remove('active'); });
   var btns=document.querySelectorAll('.pixoro-tab');
-  var idx={style:0,hair:1,makeup:2,face:3,body:4,closet:5,bg:6}[tab]; if(btns[idx]) btns[idx].classList.add('active');
+  var idx={style:0,hair:1,makeup:2,face:3,body:4,closet:5,pose:6,bg:7}[tab]; if(btns[idx]) btns[idx].classList.add('active');
   var c=document.getElementById('pixoroEditorContent'); if(!c) return;
-  var row=function(html){ return '<div style="display:flex;gap:10px;overflow-x:auto;padding:4px 0">'+html+'</div>'; };
-  if(tab==='style') c.innerHTML=row(window.pixoroBox(window.pixoroMiniAvatar({gender:'boy'}),"pixoroSetGender('boy')")+window.pixoroBox(window.pixoroMiniAvatar({gender:'girl'}),"pixoroSetGender('girl')"));
-  if(tab==='hair') c.innerHTML='<div style="font-size:12px;color:#aaa;margin-bottom:6px">Style</div>'+row(['short','long','puff','ponytail','bun','braid','side','curly'].map(function(s){ return window.pixoroBox(window.pixoroMiniAvatar({hairStyle:s}),"pixoroSetHairStyle('"+s+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin:8px 0 6px">Colour - Style Maaradhu da</div>'+row(['#1A1A1A','#3A2415','#5C3A00','#FFD700','#FF6B6B','#0095F6','#FF8FAB','#888888'].map(function(col){ return window.pixoroColorDot(col,"pixoroSetHairColor('"+col+"')"); }).join(''));
-  if(tab==='face') c.innerHTML=row(['#F1C27D','#E8B88A','#C68642','#8D5524','#FFDAB9','#A0522D'].map(function(s){ return window.pixoroBox(window.pixoroMiniAvatar({skin:s}),"pixoroSetFull('skin','"+s+"')"); }).join(''));
-  if(tab==='makeup') c.innerHTML=row([window.pixoroBox(window.pixoroMiniAvatar({lips:'smile'}),"pixoroSetFull('lips','smile')"), window.pixoroBox(window.pixoroMiniAvatar({lips:'lipstick'}),"pixoroSetFull('lips','lipstick')"), window.pixoroBox(window.pixoroMiniAvatar({lips:'line'}),"pixoroSetFull('lips','line')")]);
-  if(tab==='body') c.innerHTML=row([window.pixoroBox(window.pixoroMiniAvatar({pants:'slim'}),"pixoroSetFull('pants','slim')"), window.pixoroBox(window.pixoroMiniAvatar({pants:'pant'}),"pixoroSetFull('pants','pant')"), window.pixoroBox(window.pixoroMiniAvatar({pants:'skirt'}),"pixoroSetFull('pants','skirt')")]);
-  if(tab==='closet') c.innerHTML='<div style="font-size:12px;color:#aaa;margin-bottom:6px">Shirt</div>'+row(['#0095F6','#FF8FAB','#FFFFFF','#111111','#FFD700','#00C853','#FF6B00','#8E24AA'].map(function(col){ return window.pixoroBox(window.pixoroMiniAvatar({shirtColor:col}),"pixoroSetFull('shirtColor','"+col+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin:8px 0 6px">Pant / Shoes</div>'+row(['#222222','#111111','#0095F6','#FF8FAB','#FFFFFF','#5C3A00'].map(function(col){ return window.pixoroBox(window.pixoroMiniAvatar({pantsColor:col}),"pixoroSetFull('pantsColor','"+col+"')"); }).join(''))+row(['#FFFFFF','#111111','#FF5252','#0095F6'].map(function(col){ return window.pixoroBox(window.pixoroMiniAvatar({shoes:col}),"pixoroSetFull('shoes','"+col+"')"); }).join(''));
-  if(tab==='bg') c.innerHTML=row(['#2B3FE0','#FF8FAB','#00C853','#FFD700','#8E24AA','#111111','#FF6B00','#0095F6'].map(function(col){ return window.pixoroColorDot(col,"pixoroSetFull('bg','"+col+"');document.getElementById('pixoroBgBox').style.background='"+col+"'"); }).join(''));
+  var grid=function(html){ return '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0">'+html+'</div>'; };
+  if(tab==='style') c.innerHTML=grid(window.pixoroBox({gender:'boy'},"pixoroSetGender('boy')")+window.pixoroBox({gender:'girl'},"pixoroSetGender('girl')"));
+  if(tab==='hair') c.innerHTML='<div style="font-size:12px;color:#aaa">Hair Style - Photo Paaru da</div>'+grid(['short','long','puff','ponytail','bun','braid','side','curly','buzz','twoBun'].map(function(s){ return window.pixoroBox({hairStyle:s},"pixoroSetHairStyle('"+s+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Hair Photo - Colour Dot Illa da - Photo dhaan da</div>'+grid(['#1A1A1A','#3A2415','#5C3A00','#FFD700','#FF6B6B','#0095F6','#FF8FAB','#888888'].map(function(col){ return window.pixoroBox({hairColor:col},"pixoroSetHairColor('"+col+"')"); }).join(''));
+  if(tab==='face') c.innerHTML=grid(['#F1C27D','#E8B88A','#C68642','#8D5524','#FFDAB9','#A0522D','#FFE0BD','#6B4226'].map(function(s){ return window.pixoroBox({skin:s},"pixoroSetFull('skin','"+s+"')"); }).join(''));
+  if(tab==='makeup') c.innerHTML=grid([window.pixoroBox({lips:'smile'},"pixoroSetFull('lips','smile')"), window.pixoroBox({lips:'lipstick'},"pixoroSetFull('lips','lipstick')"), window.pixoroBox({lips:'line'},"pixoroSetFull('lips','line')"), window.pixoroBox({lips:'smile',skin:'#FFC0CB'},"pixoroSetFull('skin','#FFC0CB')")]);
+  if(tab==='body') c.innerHTML=grid([window.pixoroBox({pantsStyle:'slim'},"pixoroSetFull('pantsStyle','slim')"), window.pixoroBox({pantsStyle:'pant'},"pixoroSetFull('pantsStyle','pant')"), window.pixoroBox({pantsStyle:'skirt'},"pixoroSetFull('pantsStyle','skirt')"), window.pixoroBox({gender:'boy'},"pixoroSetGender('boy')"), window.pixoroBox({gender:'girl'},"pixoroSetGender('girl')")]);
+  if(tab==='closet') c.innerHTML='<div style="font-size:12px;color:#aaa">Shirt - Photo Paaru da</div>'+grid(['#0095F6','#FF8FAB','#FFFFFF','#111111','#FFD700','#00C853','#FF6B00','#8E24AA','#FF5252','#00BCD4'].map(function(col){ return window.pixoroBox({shirtColor:col},"pixoroSetFull('shirtColor','"+col+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Pant - Photo Paaru da</div>'+grid(['#222222','#111111','#0095F6','#FF8FAB','#FFFFFF','#5C3A00','#FFD700','#00C853'].map(function(col){ return window.pixoroBox({pantsColor:col},"pixoroSetFull('pantsColor','"+col+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Shoes - Photo Paaru da</div>'+grid(['#FFFFFF','#111111','#FF5252','#0095F6','#FFD700','#FF8FAB'].map(function(col){ return window.pixoroBox({shoes:col},"pixoroSetFull('shoes','"+col+"')"); }).join(''));
+  if(tab==='pose') c.innerHTML=grid([window.pixoroBox({pose:'hi'},"pixoroSetPose('hi')"), window.pixoroBox({pose:'wave'},"pixoroSetPose('wave')"), window.pixoroBox({pose:'stand'},"pixoroSetPose('stand')"), window.pixoroBox({pose:'dance'},"pixoroSetPose('dance')")]);
+  if(tab==='bg') c.innerHTML=grid(['#00C853','#2B3FE0','#FF8FAB','#FFD700','#8E24AA','#111111','#FF6B00','#0095F6'].map(function(col){ return window.pixoroBox({bg:col},"pixoroSetFull('bg','"+col+"');document.getElementById('pixoroBgBox').style.background='"+col+"'"); }).join(''));
 };
-// ✅ Save Panna - Photo Pinnadi Avatar Varum da
 window.pixoroSaveAvatarEditor=function(){
-  window.pixoroRenderFullAvatar();
-  try{ localStorage.setItem('pixoro_avatar_behind_photo','1'); localStorage.setItem('pixoro_full_v1273', JSON.stringify(window.pixoroFull)); }catch(e){}
+  window.pixoroSaveLocal(); window.pixoroRenderFullAvatar();
+  try{ localStorage.setItem('pixoro_full_v1274', JSON.stringify(window.pixoroFull)); }catch(e){}
   location.href='profile.html';
 };
 window.pixoroProfilePfpClick=function(){ var w=document.getElementById('profilePfpWrap'); if(w) w.classList.toggle('pixoro-fullscreen'); };
-window.pixoroFlipAvatar=function(){};
-window.pixoroPopOut=function(){};
+window.pixoroFlipAvatar=function(){}; window.pixoroPopOut=function(){};
 document.addEventListener('DOMContentLoaded',function(){
-  try{ var v=localStorage.getItem('pixoro_full_v1273')||localStorage.getItem('pixoro_full_v1272'); if(v) window.pixoroFull=JSON.parse(v); }catch(e){}
-  var bg=document.getElementById('pixoroBgBox'); if(bg) bg.style.background=window.pixoroFull.bg||'#2B3FE0';
+  try{ var v=localStorage.getItem('pixoro_full_v1274')||localStorage.getItem('pixoro_full_v1273'); if(v) window.pixoroFull=JSON.parse(v); }catch(e){}
+  var bg=document.getElementById('pixoroBgBox'); if(bg) bg.style.background=window.pixoroFull.bg||'#00C853';
   window.pixoroShowEditorTab('style'); window.pixoroRenderFullAvatar();
 });
