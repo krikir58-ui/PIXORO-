@@ -1,11 +1,10 @@
-// ===== PIXORO PROFILE-EDIT - v1269 - CLEAN da - BIO EMPTY + NO FORCE + SERVER SYNC + POP-OUT da =====
-// ✅ v1269 FIX - Edit Profile la Adjust Option ILLA da - Clean da
-// ✅ v1269 FIX - Avatar Editor - THANIIYA FILE da - avatar-editor.html da
-// ✅ v1269 FIX - Edit Profile la - Name / Username / Bio / Link / Save Mattum da
-// ✅ v1269 FIX - REAL POP-OUT da - Circle la Irundhu Veliya Varum da - Hi Sollum da - Chinnatha Poirum da
-// ✅ v1269 FIX - MANUAL FLIP ONLY da - Kaiya Thotta Mattum Thirupum da
-// ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
-// ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
+// ===== PIXORO PROFILE-EDIT - v1272 - CLEAN da =====
+// ✅ v1272 FIX - HAT Remove da - Butterfly Remove da - Hi / Cute / Love Name Remove da
+// ✅ v1272 FIX - Auto Flip Illa da - Pop-Out Illa da - Nitta Nikkum da - MANUAL Mattum da
+// ✅ v1272 FIX - Boy na Boy Mari - Girl na Girl Mari da - Hair / Body / Shirt Thani da
+// ✅ v1272 FIX - Avatar Editor - THANIIYA FILE da - avatar-editor.html da
+// ✅ v1272 FIX - Edit Profile la - Name / Username / Bio / Link / Save Mattum da
+// ✅ v1272 FIX - Ella Page la Photo - Thotta Mattum Full Aagum da
 
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
 let cropX=0, cropY=0, cropScale=1, cropDragging=false;
@@ -14,40 +13,46 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroMyPhotoUrl='';
 
-// ✅ Avatar Data - Display ku Mattum da - Edit Panna Thaniya Page da
-window.pixoroFull = { enabled:true, gender:'boy', pose:'hi', skin:'#F1C27D', hairColor:'#111', shirt:'#E8F4FF', pants:'#E8E8E8', faceWidth:50, cheek:50, jaw:50 };
+// ✅ Avatar Data - Display ku Mattum da - Edit Panna Thaniya Page da - v1272 da
+window.pixoroFull = { enabled:true, gender:'boy', skin:'#E8B88A', hair:'short', hairColor:'#1A1A1A', shirt:'tee', shirtColor:'#0095F6', pants:'pant', pantsColor:'#222222' };
+
+// ✅ Real Manushan SVG - Boy / Girl Thani da - Nitta Nikkum da - HAT / Butterfly / Hi Illa da
 window.pixoroGetFullBodyAvatar = function(){
-  var a = window.pixoroFull;
-  var isGirl = a.gender==='girl';
-  var hairH = isGirl ? '18px' : '12px';
-  var poseText = a.pose==='hi' ? 'Hi 👋' : a.pose==='cute' ? 'Cute 🥰' : 'Love ❤️';
-  return '<div class="pixoro-full-avatar '+(isGirl?'pixoro-girl':'pixoro-boy')+'"><div class="pixoro-full-shadow"></div><div class="pixoro-full-body"><div class="pixoro-full-hat">HAT</div><div class="pixoro-full-head" style="background:'+a.skin+'"><div class="pixoro-full-hair" style="background:'+a.hairColor+';height:'+hairH+'"></div><div class="pixoro-full-eyes"><span class="pixoro-eye"></span><span class="pixoro-eye"></span></div><div class="pixoro-full-smile"></div></div><div class="pixoro-full-shirt" style="background:'+a.shirt+'"><span>🦋</span></div><div class="pixoro-full-arms"><span class="pixoro-full-arm" style="background:'+a.skin+'"></span><span class="pixoro-full-arm pixoro-full-wave" style="background:'+a.skin+'">👋</span></div><div class="pixoro-full-pants" style="background:'+a.pants+'"><span></span><span></span></div><div class="pixoro-full-shoes"><span></span><span></span></div></div><div class="pixoro-full-hi">'+poseText+'</div></div>';
+  var a = window.pixoroFull; var isGirl = a.gender==='girl';
+  var hair = isGirl ? 'M66 55 C60 10 90 0 110 2 C135 4 152 20 150 55 L142 55 C142 30 130 18 110 18 C90 18 78 30 78 55 Z M66 55 L66 120 C66 125 72 125 72 110 L72 55 Z M150 55 L150 120 C150 125 144 125 144 110 L144 55 Z' : 'M70 30 C70 10 90 4 110 6 C132 8 148 22 146 44 C144 48 140 42 138 32 C130 18 108 16 94 20 C80 24 72 32 70 44 Z';
+  var legs = isGirl ? '<path d="M96 250 L98 320 L106 320 L108 250 Z" fill="'+a.skin+'"/><path d="M112 250 L114 320 L122 320 L124 250 Z" fill="'+a.skin+'"/>' : '<path d="M96 250 L94 330 L108 330 L110 250 Z" fill="'+a.pantsColor+'"/><path d="M110 250 L124 250 L126 330 L112 330 Z" fill="'+a.pantsColor+'"/>';
+  var body = '<path d="M72 128 C72 108 90 100 110 100 C130 100 148 108 148 128 L148 250 L72 250 Z" fill="'+a.shirtColor+'"/>';
+  return '<svg viewBox="0 0 220 360" width="100%" height="100%" style="background:transparent;display:block">'
+    + legs + '<ellipse cx="100" cy="338" rx="14" ry="7" fill="#fff"/><ellipse cx="122" cy="338" rx="14" ry="7" fill="#fff"/>'
+    + body + '<rect x="100" y="86" width="20" height="20" rx="8" fill="'+a.skin+'"/>'
+    + '<path d="M72 118 L60 162 L70 166 L80 124 Z" fill="'+a.skin+'"/><circle cx="64" cy="170" r="8" fill="'+a.skin+'"/>'
+    + '<path d="M148 118 L140 162 L150 166 L160 124 Z" fill="'+a.skin+'"/><circle cx="156" cy="170" r="8" fill="'+a.skin+'"/>'
+    + '<ellipse cx="110" cy="52" rx="42" ry="44" fill="'+a.skin+'"/><path d="'+hair+'" fill="'+a.hairColor+'"/>'
+    + '<ellipse cx="94" cy="52" rx="4" ry="5" fill="#111"/><ellipse cx="126" cy="52" rx="4" ry="5" fill="#111"/>'
+    + '<path d="M84 40 Q94 34 104 40" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M116 40 Q126 34 136 40" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M110 52 L106 64 Q110 68 114 64" stroke="#C88A5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    + '<path d="M96 74 Q110 84 124 74" stroke="#8A3A3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 };
+window.pixoroGetHumanAvatar = window.pixoroGetFullBodyAvatar;
 window.pixoroRenderFullAvatar = function(){
   var back = document.querySelector('.pixoro-flip-back');
-  if(back) back.innerHTML = window.pixoroGetFullBodyAvatar();
+  if(back) back.innerHTML = ''; // ✅ Back la Onnum Illa da - Flip Illa da
+  var front = document.getElementById('pixoroFullPreview');
+  if(front) front.innerHTML = window.pixoroGetFullBodyAvatar();
 };
 window.pixoroLoadFullAvatar = function(){
-  try{ var v = localStorage.getItem('pixoro_full_v1269') || localStorage.getItem('pixoro_full_v1268') || localStorage.getItem('pixoro_full_v1266'); if(v) window.pixoroFull = JSON.parse(v); }catch(e){}
+  try{ var v = localStorage.getItem('pixoro_full_v1272') || localStorage.getItem('pixoro_full_v1271') || localStorage.getItem('pixoro_full_v1270'); if(v) window.pixoroFull = JSON.parse(v); }catch(e){}
   window.pixoroRenderFullAvatar();
 };
-window.pixoroPopOut = function(){
-  var wrap = document.getElementById('profilePfpWrap');
-  if(!wrap) return;
-  wrap.classList.remove('pixoro-popout');
-  void wrap.offsetWidth;
-  wrap.classList.add('pixoro-popout');
-  setTimeout(function(){ wrap.classList.remove('pixoro-popout'); }, 2500);
-};
+// ✅ Pop-Out Remove da - Cute Pop Illa da
+window.pixoroPopOut = function(){ /* Remove da - Pop-Out Illa da */ };
 window.pixoroAvatarFlipped = false;
-window.pixoroFlipAvatar = function(){
-  if(!window.pixoroFull.enabled) return;
-  var wrap = document.getElementById('profilePfpWrap');
-  if(!wrap) return;
-  window.pixoroAvatarFlipped = !window.pixoroAvatarFlipped;
-  if(window.pixoroAvatarFlipped){ wrap.classList.add('pixoro-flipped'); setTimeout(function(){ window.pixoroPopOut(); }, 400); }
-  else wrap.classList.remove('pixoro-flipped');
+// ✅ MANUAL ONLY da - Kaiya Thotta Mattum Full Aagum da - Auto Illa da
+window.pixoroProfilePfpClick = function(){
+  var wrap = document.getElementById('profilePfpWrap'); if(!wrap) return;
+  wrap.classList.toggle('pixoro-fullscreen');
 };
+window.pixoroFlipAvatar = function(){ /* Auto Flip Remove da - Manual Mattum da */ };
 window.pixoroSetAvatarFlipImages = function(frontUrl){
   var front = document.getElementById('pfpImg');
   if(front && frontUrl){ front.src = frontUrl; window.pixoroMyPhotoUrl = frontUrl; }
@@ -108,7 +113,7 @@ async function saveEdit(){
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1269'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1272'; },600);
 }
 window.saveEdit=saveEdit;
 
@@ -168,5 +173,5 @@ document.addEventListener('DOMContentLoaded', function(){
   let _pfpInput=document.getElementById('pfpInput');
   if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
   setTimeout(function(){ var f=document.getElementById('pfpImg'); if(f && f.src) window.pixoroSetAvatarFlipImages(f.src); else window.pixoroLoadFullAvatar(); }, 800);
-  setTimeout(function(){ window.pixoroFlipAvatar(); setTimeout(function(){ window.pixoroPopOut(); }, 500); }, 1200);
+  // ✅ Auto Flip / Pop-Out - Full Remove da - Inga Onnum Illa da - Nitta Nikkum da
 });
