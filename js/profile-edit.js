@@ -1,12 +1,12 @@
-// ===== PIXORO PROFILE-EDIT - v1260 - BIO EMPTY + NO FORCE + SERVER SYNC + SONDHA SYSTEM da =====
-// ✅ v1260 FIX - DiceBear / Atomic Avatar - Full Remove da
-// ✅ v1260 FIX - Hi Text - Full Remove da
-// ✅ v1260 FIX - Front = Namba Photo da - Back = Namba Photo Cartoon da
-// ✅ v1260 FIX - Kaiya Thotta - Flip Aagum da - Auto 5 Sec ku Thirupum da
-// ✅ v1260 FIX - Edit la Avatar Thotta - Back Circle Maaru da - Nikkum da - Asaiyum da
-// ✅ v1260 FIX - Nariya Features da - Pose / BG / Expression da
-// ✅ v1260 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
-// ✅ v1260 FIX - Avatar Click Fix da - & URL Bug Kill da
+// ===== PIXORO PROFILE-EDIT - v1265 - BIO EMPTY + NO FORCE + SERVER SYNC + PIXORO SECRET 3D da =====
+// ✅ v1265 FIX - PIXORO SECRET da - 3D Uyiroda Nitta da
+// ✅ v1265 FIX - Back la Photo Illa da - 3D Avatar Mattum da
+// ✅ v1265 FIX - DiceBear / Atomic Avatar - Full Remove da
+// ✅ v1265 FIX - Hi Text - Illa da - Pose Text Mattum da - Hi na Hi da - Cute na Cute da
+// ✅ v1265 FIX - Front = Namba Photo da - Back = 3D Avatar da
+// ✅ v1265 FIX - Kaiya Thotta - Flip Aagum da - Auto 5 Sec ku Thirupum da
+// ✅ v1265 FIX - Edit la Avatar Thotta - Back Circle Maaru da - Nikkum da - Asaiyum da
+// ✅ v1265 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
@@ -18,67 +18,54 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroCurrentAvatarTab='photo';
 
-// ===== v1260 - SONDHA AVATAR SYSTEM - Namba Photo la Irundhu Dhaan da =====
-window.pixoroMyAvatar = { pose:'wave', expression:'smile', bg:'#1a1a1a', filter:'cartoon' };
+// ===== v1265 - PIXORO SECRET - 3D Avatar - Photo Illa da =====
+window.pixoroSecret = { skin:'#F1C27D', hair:'#111', shirt:'#0095F6', pants:'#111', pose:'hi' };
+window.pixoroMyAvatar = window.pixoroSecret;
 window.pixoroCustomAvatarUrl = null;
 window.pixoroMyPhotoUrl = '';
 
-// ✅ Namba Photo la Irundhu - Cartoon Avatar Create Pannu da - DiceBear Illa da
-window.pixoroCreateMyAvatarFromPhoto = function(photoUrl){
-  if(!photoUrl) photoUrl = window.pixoroMyPhotoUrl || document.getElementById('pfpImg')?.src;
-  if(!photoUrl) return;
-  window.pixoroMyPhotoUrl = photoUrl;
-  var img = new Image(); img.crossOrigin = 'anonymous';
-  img.onload = function(){
-    var c = document.createElement('canvas'); c.width=400; c.height=400;
-    var ctx = c.getContext('2d');
-    ctx.save();
-    ctx.beginPath(); ctx.arc(200,200,200,0,Math.PI*2); ctx.clip();
-    ctx.filter = 'contrast(1.25) saturate(1.6) brightness(1.05)';
-    var s = Math.min(img.width, img.height);
-    ctx.drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, 400, 400);
-    ctx.restore();
-    var url = c.toDataURL('image/png');
-    window.pixoroCustomAvatarUrl = url;
-    var back = document.getElementById('pixoroAvatarBackImg');
-    if(back){ back.src = url; back.style.display='block'; }
-    try{ localStorage.setItem('pixoro_my_avatar_' + window.ME_ID, url); }catch(e){}
-    try{ localStorage.setItem('pixoro_my_photo_' + window.ME_ID, photoUrl); }catch(e){}
-    window.pixoroApplyAvatarPose();
-    if(typeof showToast==='function') showToast('Un Sondha Avatar Ready da ❤️');
-  };
-  img.onerror = function(){
-    // ✅ Photo Load Aagalana - Apdiye Photo va Back la Podu da - Atomic Podadha da
-    var back = document.getElementById('pixoroAvatarBackImg');
-    if(back){ back.src = photoUrl; back.style.display='block'; }
-    window.pixoroApplyAvatarPose();
-  };
-  img.src = photoUrl;
+window.pixoroGet3DAvatar = function(){
+  var s = window.pixoroSecret;
+  var face = s.pose==='cute' ? '🥰' : s.pose==='love' ? '😍' : s.pose==='wink' ? '😉' : s.pose==='cool' ? '😎' : s.pose==='dance' ? '😎' : '😊';
+  var poseText = s.pose==='hi' ? 'Hi' : s.pose==='cute' ? 'Cute' : s.pose==='love' ? 'Love' : s.pose==='dance' ? 'Dance' : s.pose==='wink' ? 'Heyy' : 'Cool';
+  var poseEmoji = s.pose==='hi' ? '👋' : s.pose==='cute' ? '💖' : s.pose==='love' ? '❤️' : s.pose==='dance' ? '💃' : s.pose==='wink' ? '✨' : '😎';
+  return '<div class="pixoro-3d-avatar">'
+    + '<div class="pixoro-3d-shadow"></div>'
+    + '<div class="pixoro-3d-body">'
+    + '<div class="pixoro-3d-head" style="background:'+s.skin+'">'
+    + '<div class="pixoro-3d-hair" style="background:'+s.hair+'"></div>'
+    + '<div class="pixoro-3d-eyes"><span class="pixoro-eye"></span><span class="pixoro-eye"></span></div>'
+    + '<div class="pixoro-3d-smile"></div>'
+    + '</div>'
+    + '<div class="pixoro-3d-shirt" style="background:'+s.shirt+'"><div class="pixoro-3d-face-emoji">'+face+'</div></div>'
+    + '<div class="pixoro-3d-arms"><span class="pixoro-3d-arm pixoro-3d-arm-left" style="background:'+s.skin+'"></span><span class="pixoro-3d-arm pixoro-3d-arm-right pixoro-3d-wave" style="background:'+s.skin+'">'+poseEmoji+'</span></div>'
+    + '<div class="pixoro-3d-legs"><span style="background:'+s.pants+'"></span><span style="background:'+s.pants+'"></span></div>'
+    + '<div class="pixoro-3d-shoes"><span></span><span></span></div>'
+    + '</div>'
+    + '<div class="pixoro-3d-pose-text">'+poseText+'</div>'
+    + '</div>';
 };
-window.pixoroApplyAvatarPose = function(){
-  var back = document.getElementById('pixoroAvatarBackImg');
+window.pixoroRenderSecretAvatar = function(){
+  var back = document.querySelector('.pixoro-flip-back');
   if(!back) return;
-  var p = window.pixoroMyAvatar.pose;
-  back.classList.remove('pixoro-pose-wave','pixoro-pose-stand','pixoro-pose-dance','pixoro-pose-wink');
-  back.classList.add('pixoro-avatar-anim');
-  if(p==='wave') back.classList.add('pixoro-pose-wave');
-  if(p==='stand') back.classList.add('pixoro-pose-stand');
-  if(p==='dance') back.classList.add('pixoro-pose-dance');
-  if(p==='wink') back.classList.add('pixoro-pose-wink');
-  var backDiv = back.parentElement;
-  if(backDiv) backDiv.style.background = window.pixoroMyAvatar.bg;
+  back.innerHTML = window.pixoroGet3DAvatar();
+  try{ localStorage.setItem('pixoro_secret_v1265', JSON.stringify(window.pixoroSecret)); }catch(e){}
 };
+// ✅ Old Name ku Kooda - Same Function da - Pazhaya Code Odaiyaadhu da
+window.pixoroCreateMyAvatarFromPhoto = function(){ window.pixoroRenderSecretAvatar(); };
+window.pixoroApplyAvatarPose = function(){ window.pixoroRenderSecretAvatar(); };
 window.pixoroLoadMyAvatar = function(){
-  try{
-    var saved = localStorage.getItem('pixoro_my_avatar_' + window.ME_ID);
-    var photo = localStorage.getItem('pixoro_my_photo_' + window.ME_ID);
-    if(photo) window.pixoroMyPhotoUrl = photo;
-    if(saved){ window.pixoroCustomAvatarUrl = saved; var back=document.getElementById('pixoroAvatarBackImg'); if(back) back.src=saved; window.pixoroApplyAvatarPose(); return saved; }
-  }catch(e){}
-  return null;
+  try{ var v = localStorage.getItem('pixoro_secret_v1265'); if(v) window.pixoroSecret = JSON.parse(v); }catch(e){}
+  window.pixoroRenderSecretAvatar();
+  return 'pixoro-secret';
 };
+window.pixoroLoadSecretAvatar = window.pixoroLoadMyAvatar;
+window.pixoroSetSecretPose = function(pose){ window.pixoroSecret.pose = pose; window.pixoroRenderSecretAvatar(); };
+window.pixoroSetSecretSkin = function(c){ window.pixoroSecret.skin = c; window.pixoroRenderSecretAvatar(); };
+window.pixoroSetSecretShirt = function(c){ window.pixoroSecret.shirt = c; window.pixoroRenderSecretAvatar(); };
+window.pixoroSetSecretHair = function(c){ window.pixoroSecret.hair = c; window.pixoroRenderSecretAvatar(); };
 
-// ===== v1260 - FLIP - Kaiya Thotta Thirupum da =====
+// ===== v1265 - FLIP - Kaiya Thotta Thirupum da =====
 window.pixoroAvatarFlipped = false;
 window.pixoroFlipAvatar = function(){
   var wrap = document.getElementById('profilePfpWrap');
@@ -89,12 +76,8 @@ window.pixoroFlipAvatar = function(){
 };
 window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   var front = document.getElementById('pfpImg');
-  var back = document.getElementById('pixoroAvatarBackImg');
   if(front && frontUrl){ front.src = frontUrl; window.pixoroMyPhotoUrl = frontUrl; }
-  if(!back) return;
-  var saved = window.pixoroLoadMyAvatar();
-  if(saved) return;
-  if(frontUrl) window.pixoroCreateMyAvatarFromPhoto(frontUrl);
+  window.pixoroLoadMyAvatar();
 };
 
 function openEditSheet(){
@@ -134,10 +117,10 @@ async function saveEdit(){
   }
   let base={username:u, bio:b, name:n, full_name:n, display_name:n, link:l, website:l};
   if(photoUrl){ base.avatar_url=photoUrl; base.profile_pic=photoUrl; base.photo_url=photoUrl; }
-  if(window.pixoroCustomAvatarUrl) base.avatar_back_url=window.pixoroCustomAvatarUrl;
+  base.avatar_back_url = 'pixoro-secret:' + JSON.stringify(window.pixoroSecret);
   let {error:e1}=await supa.from('profiles').update(base).eq('id', user.id);
   if(e1) return showToast('Save Aagala da: '+e1.message);
-  if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; if(window.VIEW_PROFILE) window.VIEW_PROFILE.avatar_url=photoUrl; window.pixoroCreateMyAvatarFromPhoto(photoUrl); }
+  if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; if(window.VIEW_PROFILE) window.VIEW_PROFILE.avatar_url=photoUrl; window.pixoroRenderSecretAvatar(); }
   if(u!==window.ME_RAW){ supa.from('posts').update({username:u}).eq('username', window.ME_RAW).then(()=>{}); supa.from('stories').update({username:u}).eq('username', window.ME_RAW).then(()=>{}); }
   if(window.VIEW_PROFILE){ window.VIEW_PROFILE.bio=b; window.VIEW_PROFILE.name=n; window.VIEW_PROFILE.full_name=n; window.VIEW_PROFILE.display_name=n; window.VIEW_PROFILE.username=u; window.VIEW_PROFILE.link=l; window.VIEW_PROFILE.website=l; }
   let _bioEl=document.getElementById('bioText'); if(_bioEl) _bioEl.innerText=b;
@@ -148,7 +131,7 @@ async function saveEdit(){
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1260'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1265'; },600);
 }
 window.saveEdit=saveEdit;
 
@@ -184,7 +167,7 @@ function applyCrop(){
 }
 window.applyCrop=applyCrop;
 
-// ✅ v1260 - Avatar Picker - Photo / Sondha Avatar - DiceBear Illa da
+// ✅ v1265 - Avatar Picker - Photo / Secret Avatar da - Photo va Back la Podadha da
 function pixoroOpenAvatarPicker(){
   var sh=document.getElementById('avatarPickerSheet');
   if(sh){ sh.style.display='flex'; pixoroShowAvatarTab('photo'); return; }
@@ -201,14 +184,14 @@ function pixoroShowAvatarTab(tab){
     list.innerHTML='<img src="'+photo+'" class="pixoro-avatar-item pixoro-avatar-photo" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#1a1a1a;border:2px solid #0095F6;cursor:pointer">';
     list.querySelector('img').onclick=function(){ pixoroSelectAvatar(photo); };
   } else {
-    var styles=['wave','stand','dance','wink'];
-    list.innerHTML=styles.map(function(st){ return '<div data-style="'+st+'" class="pixoro-avatar-item" style="width:100%;aspect-ratio:1/1;border-radius:50%;background:#1a1a1a;border:1px solid #333;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden"><img src="'+photo+'" style="width:100%;height:100%;object-fit:cover"></div>'; }).join('');
+    var styles=['hi','cute','love','dance','wink','cool'];
+    list.innerHTML=styles.map(function(st){ var old = window.pixoroSecret.pose; window.pixoroSecret.pose = st; var html = window.pixoroGet3DAvatar(); window.pixoroSecret.pose = old; return '<div data-style="'+st+'" class="pixoro-avatar-item" style="width:100%;aspect-ratio:1/1;border-radius:50%;background:#1a1a1a;border:1px solid #333;cursor:pointer;overflow:hidden">'+html+'</div>'; }).join('');
     list.querySelectorAll('.pixoro-avatar-item').forEach(function(el){
       el.onclick=function(){
-        window.pixoroMyAvatar.pose=el.getAttribute('data-style');
-        window.pixoroCreateMyAvatarFromPhoto(photo);
+        window.pixoroSetSecretPose(el.getAttribute('data-style'));
         var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
         var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
+        if(typeof showToast==='function') showToast('Avatar Maathitiya da ❤️ - Back la 3D Avatar Dhaan Varum da');
       };
     });
   }
@@ -222,9 +205,9 @@ window.pixoroOpenPhotoPicker=pixoroOpenPhotoPicker;
 function pixoroSelectAvatar(url){
   var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
   pixoroSelectedAvatarUrl=url; pixoroSelectedPfpFile=null;
-  window.pixoroCreateMyAvatarFromPhoto(url);
+  window.pixoroRenderSecretAvatar();
   var ep=document.getElementById('editPfpPreview'); if(ep){ ep.src=url; ep.style.display='block'; }
-  showToast('Avatar Select Pannitiya da - Save Pannidu da ❤️');
+  showToast('Photo Select Pannitiya da - Save Pannidu da ❤️');
   var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
 }
 window.pixoroSelectAvatar=pixoroSelectAvatar;
@@ -240,7 +223,6 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   let _pfpInput=document.getElementById('pfpInput');
   if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
-  setTimeout(function(){ var f=document.getElementById('pfpImg'); if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null); }, 800);
-  // ✅ Kaiya Thotta - Flip da - Auto 5 Sec ku Thirupum da
+  setTimeout(function(){ var f=document.getElementById('pfpImg'); if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null); else window.pixoroLoadMyAvatar(); }, 800);
   setInterval(function(){ window.pixoroFlipAvatar(); }, 5000);
 });
