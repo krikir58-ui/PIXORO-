@@ -1,19 +1,16 @@
-// ===== PIXORO PROFILE-EDIT - v1256 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP + GIPHY da =====
-// ✅ v1256 FIX - Giphy Animation da - Back la GIF Varum da - Asaiyum da
-// ✅ v1256 FIX - Key - Ne Kudutha Key Dhaan da - Local la Mattum Podu da
-// ✅ v1256 FIX - Flip Back la - Front Photo Illa da - Animation Avatar Dhaan da
-// ✅ v1256 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
-// ✅ v1256 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
-// ✅ v1256 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
-// ✅ v1256 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
-// ✅ v1256 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
-// ✅ v1256 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
+// ===== PIXORO PROFILE-EDIT - v1259 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP + SONDHA AVATAR da =====
+// ✅ v1259 FIX - Giphy Thookiten da - Key Vendaam da
+// ✅ v1259 FIX - Instagram Mari da - Auto Flip da - 4 Sec ku Thanaave Thirupum da
+// ✅ v1259 FIX - Sondha Avatar Create Pannalam da - Save Aagum da
+// ✅ v1259 FIX - Flip Back la - Front Photo Illa da - Sondha Avatar Dhaan da
+// ✅ v1259 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ✅ v1259 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
+// ✅ v1259 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1259 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
+// ✅ v1259 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
-
-// ✅ v1256 - Giphy Key - Ne Kudutha Key ah - Inga Mattum Podu da - Chat la Thirumba Podadha da
-const PIXORO_GIPHY_KEY = "JJ3TmefJhVx2mzFhk07L8rLUGgS5khf8";
 
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
 let cropX=0, cropY=0, cropScale=1, cropDragging=false;
@@ -22,7 +19,30 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroCurrentAvatarTab='boy';
 
-// ===== v1256 - FLIP + GIPHY - Idhe File la Dhaan da =====
+// ===== v1259 - SONDHA AVATAR - Idhe File la Dhaan da =====
+window.pixoroMyAvatar = { gender:'boy', hair:'short', skin:'light', dress:'blue' };
+window.pixoroCustomAvatarUrl = null;
+
+window.pixoroCreateMyAvatar = function(){
+  var a = window.pixoroMyAvatar;
+  var seed = (window.VIEW_USER || window.ME_RAW || 'Pixoro') + '-' + a.gender + '-' + a.hair + '-' + a.skin + '-' + a.dress;
+  var url = 'https://api.dicebear.com/9.x/adventurer/png?seed=' + encodeURIComponent(seed) + '&backgroundColor=transparent';
+  window.pixoroCustomAvatarUrl = url;
+  var back = document.getElementById('pixoroAvatarBackImg');
+  if(back) back.src = url;
+  try{ localStorage.setItem('pixoro_my_avatar_' + window.ME_ID, url); }catch(e){}
+  if(typeof showToast==='function') showToast('Un Sondha Avatar Ready da ❤️');
+  return url;
+};
+window.pixoroLoadMyAvatar = function(){
+  try{
+    var saved = localStorage.getItem('pixoro_my_avatar_' + window.ME_ID);
+    if(saved){ window.pixoroCustomAvatarUrl = saved; var back = document.getElementById('pixoroAvatarBackImg'); if(back) back.src = saved; return saved; }
+  }catch(e){}
+  return null;
+};
+
+// ===== v1259 - FLIP - Instagram Mari Auto Flip da =====
 window.pixoroAvatarFlipped = false;
 window.pixoroFlipAvatar = function(){
   var wrap = document.getElementById('profilePfpWrap');
@@ -31,32 +51,17 @@ window.pixoroFlipAvatar = function(){
   if(window.pixoroAvatarFlipped) wrap.classList.add('pixoro-flipped');
   else wrap.classList.remove('pixoro-flipped');
 };
-// ✅ v1256 - Giphy la - Animation GIF Yedukkanum da
-window.pixoroLoadGiphyAvatar = async function(){
-  var video = document.getElementById('pixoroAvatarBackVideo');
-  var backImg = document.getElementById('pixoroAvatarBackImg');
-  if(!PIXORO_GIPHY_KEY || PIXORO_GIPHY_KEY.indexOf('NE_KUDUTHA') !== -1) return;
-  try{
-    var q = 'waving avatar';
-    var res = await fetch('https://api.giphy.com/v1/gifs/search?api_key=' + PIXORO_GIPHY_KEY + '&q=' + encodeURIComponent(q) + '&limit=8&rating=g');
-    var json = await res.json();
-    if(!json.data || !json.data.length) return;
-    var gifUrl = json.data[0].images.original.url;
-    if(video){ video.src = gifUrl; video.style.display = 'block'; }
-    if(backImg){ backImg.style.display = 'none'; }
-  }catch(e){ console.log('Giphy fail da', e); }
-};
+// ✅ v1259 - Back la - Sondha Avatar Dhaan da - Giphy Illa da
 window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   var front = document.getElementById('pfpImg');
   var back = document.getElementById('pixoroAvatarBackImg');
   if(front && frontUrl) front.src = frontUrl;
   if(!back) return;
+  var saved = window.pixoroLoadMyAvatar();
+  if(saved) return;
+  if(backUrl && backUrl !== frontUrl && backUrl.indexOf('dicebear') !== -1){ back.src = backUrl; return; }
   var userName = (window.VIEW_USER || window.ME_RAW || 'Pixoro');
-  var animUrl = 'https://api.dicebear.com/9.x/adventurer/png?seed=' + encodeURIComponent(userName + '-anim') + '&backgroundColor=transparent';
-  if(backUrl && backUrl !== frontUrl && backUrl.indexOf('dicebear') !== -1) back.src = backUrl;
-  else back.src = animUrl;
-  // ✅ Giphy Irundha - GIF ah Podu da - DiceBear ah Hide Pannu da
-  window.pixoroLoadGiphyAvatar();
+  back.src = 'https://api.dicebear.com/9.x/adventurer/png?seed=' + encodeURIComponent(userName + '-anim') + '&backgroundColor=transparent';
 };
 
 function openEditSheet(){
@@ -98,6 +103,8 @@ async function saveEdit(){
   }
   let base={username:u, bio:b, name:n, full_name:n, display_name:n, link:l, website:l};
   if(photoUrl){ base.avatar_url=photoUrl; base.profile_pic=photoUrl; base.photo_url=photoUrl; }
+  // ✅ v1259 - Sondha Avatar ah Kooda Save Pannu da - Aduthu Vandhalum Varum da
+  if(window.pixoroCustomAvatarUrl) base.avatar_back_url = window.pixoroCustomAvatarUrl;
   let {error:e1} = await supa.from('profiles').update(base).eq('id', user.id);
   if(e1) return showToast('Save Aagala da: '+e1.message);
   if(photoUrl){ window.MY_PFP=photoUrl; window.ME_PFP=photoUrl; if(window.VIEW_PROFILE) window.VIEW_PROFILE.avatar_url=photoUrl; }
@@ -118,7 +125,7 @@ async function saveEdit(){
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1256'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1259'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -205,6 +212,9 @@ window.pixoroOpenPhotoPicker = pixoroOpenPhotoPicker;
 function pixoroSelectAvatar(url){
   var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
   pixoroSelectedAvatarUrl = url; pixoroSelectedPfpFile = null;
+  // ✅ Sondha Avatar ah - Back ku Kooda Vaichidu da
+  window.pixoroCustomAvatarUrl = url;
+  try{ localStorage.setItem('pixoro_my_avatar_' + window.ME_ID, url); }catch(e){}
   var ep = document.getElementById('editPfpPreview'); if(ep){ ep.src=url; ep.style.display='block'; }
   showToast('Avatar Select Pannitiya da - Save Pannidu da ❤️');
   var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
@@ -226,4 +236,6 @@ document.addEventListener('DOMContentLoaded', function(){
     var f = document.getElementById('pfpImg');
     if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null);
   }, 800);
+  // ✅ v1259 - Instagram Mari - Auto Flip - 4 Sec ku Thirupum da
+  setInterval(function(){ window.pixoroFlipAvatar(); }, 4000);
 });
