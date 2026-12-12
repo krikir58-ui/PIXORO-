@@ -1,11 +1,12 @@
-// ===== PIXORO PROFILE-EDIT - v1243 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
-// ✅ v1243 FIX - Flip Function - Idhe File la Dhaan da - Vera File Vendaam da
-// ✅ v1243 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
-// ✅ v1243 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
-// ✅ v1243 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
-// ✅ v1243 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
-// ✅ v1243 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
-// ✅ v1243 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
+// ===== PIXORO PROFILE-EDIT - v1252 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
+// ✅ v1252 FIX - Flip Back la - Front Photo Illa da - Animation Avatar Dhaan da
+// ✅ v1252 FIX - profile.js ah Overwrite Panna Koodadhu da - Same Logic Dhaan da
+// ✅ v1252 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ✅ v1252 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
+// ✅ v1252 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1252 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
+// ✅ v1252 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
+// ✅ v1252 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
@@ -16,7 +17,7 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroCurrentAvatarTab='boy';
 
-// ===== v1243 - FLIP - Idhe File la Dhaan da =====
+// ===== v1252 - FLIP - Idhe File la Dhaan da =====
 window.pixoroAvatarFlipped = false;
 window.pixoroFlipAvatar = function(){
   var wrap = document.getElementById('profilePfpWrap');
@@ -25,12 +26,17 @@ window.pixoroFlipAvatar = function(){
   if(window.pixoroAvatarFlipped) wrap.classList.add('pixoro-flipped');
   else wrap.classList.remove('pixoro-flipped');
 };
+// ✅ v1252 - Back la - Front Photo Podadha da - Animation Avatar Podu da
 window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   var front = document.getElementById('pfpImg');
   var back = document.getElementById('pixoroAvatarBackImg');
   if(front && frontUrl) front.src = frontUrl;
-  if(back && backUrl) back.src = backUrl;
-  else if(back && frontUrl) back.src = frontUrl;
+  if(!back) return;
+  var userName = (window.VIEW_USER || window.ME_RAW || 'Pixoro');
+  var animUrl = 'https://api.dicebear.com/9.x/adventurer/png?seed=' + encodeURIComponent(userName + '-anim') + '&backgroundColor=transparent';
+  // BackUrl - Front Kooda Same Illana Mattum Podu da - Illana Animation Podu da
+  if(backUrl && backUrl !== frontUrl && backUrl.indexOf('dicebear') !== -1) back.src = backUrl;
+  else back.src = animUrl;
 };
 
 function openEditSheet(){
@@ -86,13 +92,14 @@ async function saveEdit(){
   if(photoUrl){
     let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
     try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
-    window.pixoroSetAvatarFlipImages(photoUrl, photoUrl);
+    // ✅ v1252 - Back la - null Anupu da - Animation Auto Varum da
+    window.pixoroSetAvatarFlipImages(photoUrl, null);
   }
   try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1243'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1252'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -196,9 +203,9 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   let _pfpInput=document.getElementById('pfpInput');
   if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
-  // ✅ v1243 - Profile Load Aana Odane - Back Photo Set Pannu da
+  // ✅ v1252 - Profile Load Aana Odane - Back la Animation Podu da - Front Photo Podadha da
   setTimeout(function(){
     var f = document.getElementById('pfpImg');
-    if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, f.src);
+    if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null);
   }, 800);
 });
