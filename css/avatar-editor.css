@@ -1,0 +1,97 @@
+/* ===== PIXORO AVATAR EDITOR - v1269 - THANIIYA FILE da ===== */
+/* ✅ Style / Hair / Makeup / Face / Body / Closet - Inga Mattum da */
+/* ✅ Edit Profile la Illa da */
+
+body{
+  background:#0a0a0a !important;
+  color:#fff !important;
+  margin:0 !important;
+  font-family:system-ui, -apple-system, sans-serif !important;
+}
+#pixoroFullPreview{
+  height:100% !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+#pixoroFullPreview .pixoro-full-avatar{
+  width:200px !important;
+  height:280px !important;
+}
+#pixoroFullPreview .pixoro-full-body{
+  transform:scale(2.2) !important;
+  transform-origin:50% 100% !important;
+}
+.pixoro-full-avatar{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+}
+.pixoro-full-shadow{
+  position:absolute !important;
+  bottom:3px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:40px !important;
+  height:5px !important;
+  background:rgba(0,0,0,.45) !important;
+  border-radius:50% !important;
+  animation:pixoroShadow 3s ease-in-out infinite !important;
+}
+.pixoro-full-body{
+  width:56px !important;
+  height:82px !important;
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
+  transform-origin:50% 100% !important;
+}
+.pixoro-full-hat{
+  font-size:6px !important;
+  font-weight:800 !important;
+  color:#5C3A00 !important;
+  background:#E8D9A0 !important;
+  padding:2px 6px !important;
+  border-radius:10px 10px 2px 2px !important;
+  margin-bottom:-4px !important;
+  z-index:4 !important;
+}
+.pixoro-full-head{
+  height:32px !important;
+  border-radius:50% !important;
+  position:relative !important;
+  z-index:3 !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.3) !important;
+}
+.pixoro-full-hair{
+  position:absolute !important;
+  top:-2px !important;
+  left:0 !important;
+  right:0 !important;
+  height:12px !important;
+  border-radius:50% 50% 40% 40% !important;
+}
+.pixoro-girl .pixoro-full-hair{
+  height:18px !important;
+}
+.pixoro-boy .pixoro-full-hair{
+  height:12px !important;
+}
+.pixoro-full-eyes{
+  position:absolute !important;
+  top:14px !important;
+  left:0 !important;
+  right:0 !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:8px !important;
+}
+.pixoro-eye{
+  width:4px !important;
+ 
