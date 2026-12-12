@@ -1,15 +1,20 @@
-// ===== PIXORO PROFILE-EDIT - v1252 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
-// ✅ v1252 FIX - Flip Back la - Front Photo Illa da - Animation Avatar Dhaan da
-// ✅ v1252 FIX - profile.js ah Overwrite Panna Koodadhu da - Same Logic Dhaan da
-// ✅ v1252 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
-// ✅ v1252 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
-// ✅ v1252 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
-// ✅ v1252 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
-// ✅ v1252 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
-// ✅ v1252 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
+// ===== PIXORO PROFILE-EDIT - v1256 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP + GIPHY da =====
+// ✅ v1256 FIX - Giphy Animation da - Back la GIF Varum da - Asaiyum da
+// ✅ v1256 FIX - Key - Ne Kudutha Key Dhaan da - Local la Mattum Podu da
+// ✅ v1256 FIX - Flip Back la - Front Photo Illa da - Animation Avatar Dhaan da
+// ✅ v1256 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ✅ v1256 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
+// ✅ v1256 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1256 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
+// ✅ v1256 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
+// ✅ v1256 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
+
+// ✅ v1256 - Giphy Key - Ne Kudutha Key ah - Inga Mattum Podu da - Chat la Thirumba Podadha da
+const PIXORO_GIPHY_KEY = "JJ3TmefJhVx2mzFhk07L8rLUGgS5khf8";
+
 let pixoroSelectedPfpFile=null, pixoroCropFile=null;
 let cropX=0, cropY=0, cropScale=1, cropDragging=false;
 let cropStartX=0, cropStartY=0, cropOrigX=0, cropOrigY=0;
@@ -17,7 +22,7 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroCurrentAvatarTab='boy';
 
-// ===== v1252 - FLIP - Idhe File la Dhaan da =====
+// ===== v1256 - FLIP + GIPHY - Idhe File la Dhaan da =====
 window.pixoroAvatarFlipped = false;
 window.pixoroFlipAvatar = function(){
   var wrap = document.getElementById('profilePfpWrap');
@@ -26,7 +31,21 @@ window.pixoroFlipAvatar = function(){
   if(window.pixoroAvatarFlipped) wrap.classList.add('pixoro-flipped');
   else wrap.classList.remove('pixoro-flipped');
 };
-// ✅ v1252 - Back la - Front Photo Podadha da - Animation Avatar Podu da
+// ✅ v1256 - Giphy la - Animation GIF Yedukkanum da
+window.pixoroLoadGiphyAvatar = async function(){
+  var video = document.getElementById('pixoroAvatarBackVideo');
+  var backImg = document.getElementById('pixoroAvatarBackImg');
+  if(!PIXORO_GIPHY_KEY || PIXORO_GIPHY_KEY.indexOf('NE_KUDUTHA') !== -1) return;
+  try{
+    var q = 'waving avatar';
+    var res = await fetch('https://api.giphy.com/v1/gifs/search?api_key=' + PIXORO_GIPHY_KEY + '&q=' + encodeURIComponent(q) + '&limit=8&rating=g');
+    var json = await res.json();
+    if(!json.data || !json.data.length) return;
+    var gifUrl = json.data[0].images.original.url;
+    if(video){ video.src = gifUrl; video.style.display = 'block'; }
+    if(backImg){ backImg.style.display = 'none'; }
+  }catch(e){ console.log('Giphy fail da', e); }
+};
 window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   var front = document.getElementById('pfpImg');
   var back = document.getElementById('pixoroAvatarBackImg');
@@ -34,9 +53,10 @@ window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   if(!back) return;
   var userName = (window.VIEW_USER || window.ME_RAW || 'Pixoro');
   var animUrl = 'https://api.dicebear.com/9.x/adventurer/png?seed=' + encodeURIComponent(userName + '-anim') + '&backgroundColor=transparent';
-  // BackUrl - Front Kooda Same Illana Mattum Podu da - Illana Animation Podu da
   if(backUrl && backUrl !== frontUrl && backUrl.indexOf('dicebear') !== -1) back.src = backUrl;
   else back.src = animUrl;
+  // ✅ Giphy Irundha - GIF ah Podu da - DiceBear ah Hide Pannu da
+  window.pixoroLoadGiphyAvatar();
 };
 
 function openEditSheet(){
@@ -92,14 +112,13 @@ async function saveEdit(){
   if(photoUrl){
     let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
     try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
-    // ✅ v1252 - Back la - null Anupu da - Animation Auto Varum da
     window.pixoroSetAvatarFlipImages(photoUrl, null);
   }
   try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1252'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1256'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -203,7 +222,6 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   let _pfpInput=document.getElementById('pfpInput');
   if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
-  // ✅ v1252 - Profile Load Aana Odane - Back la Animation Podu da - Front Photo Podadha da
   setTimeout(function(){
     var f = document.getElementById('pfpImg');
     if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null);
