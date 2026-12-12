@@ -1,5 +1,5 @@
-/* ===== PIXORO PROFILE-EDIT - v1239 - CSS Mattum da - JS Illa da ===== */
-/* ✅ v1239 FIX - Edit Sheet + Avatar Picker + Crop - Pixoro Style da */
+/* ===== PIXORO PROFILE-EDIT - v1242 - CSS Mattum da - JS Illa da ===== */
+/* ✅ v1242 FIX - Edit Sheet + Avatar Picker + Crop + Flip - Pixoro Style da */
 
 #editSheet{
   display:none;
@@ -93,4 +93,56 @@
   left:50%;
   top:50%;
   max-width:none;
+}
+
+/* ===== v1242 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
+.pixoro-flip-wrap{
+  width:110px;
+  height:110px;
+  margin:0 auto;
+  perspective:800px;
+  cursor:pointer;
+}
+.pixoro-flip-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .7s ease;
+}
+.pixoro-flip-wrap.pixoro-flipped .pixoro-flip-inner{
+  transform:rotateY(180deg);
+}
+.pixoro-flip-front, .pixoro-flip-back{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  overflow:hidden;
+  backface-visibility:hidden;
+  border:3px solid #0095F6;
+  background:#1a1a1a;
+}
+.pixoro-flip-front img, .pixoro-flip-back img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.pixoro-flip-back{
+  transform:rotateY(180deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045);
+}
+.pixoro-flip-back-text{
+  position:absolute;
+  bottom:8px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  text-shadow:0 1px 4px #000;
 }
