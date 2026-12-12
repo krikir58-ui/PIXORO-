@@ -1,5 +1,6 @@
-/* ===== PIXORO PROFILE.CSS - v1232 - FLICKER KILL + 2ND PHOTO MARI TOP RIGHT CHINNA PLAY da ===== */
-/* ✅ v1232 FIX - FLICKER KILL da - Grid Height Fix da - Vandhu Poyidhu Varaadhu da */
+/* ===== PIXORO PROFILE.CSS - v1249 - FLICKER KILL + FLIP da ===== */
+/* ✅ v1249 FIX - FLIP ADD PANNITEN da - Photo Click Panna Thirupum da */
+/* ✅ v1249 FIX - FLICKER KILL da - Grid Height Fix da - Vandhu Poyidhu Varaadhu da */
 /* ✅ v1232 FIX - #myGrid min-height 120px da - .gridItem min-height 110px da - Maraiaadhu da */
 /* ✅ v1231 FIX - Center Round Play - Full Kill da - 2nd Photo Mari Top Right Chinna da */
 /* ✅ v1231 FIX - Play - 20px / Rounded 6px / Border 1.5px da - 2nd Photo Mari da */
@@ -231,8 +232,6 @@ body[data-theme="blue"]{background:#000a1a!important}
 .profile-pfp-wrap .pfp-gap, .profile-pfp-wrap .pfpInner, .pfpBigInner{background:#000!important;padding:2px!important;box-sizing:border-box!important}
 .profile-pfp-wrap.story-ring-none .pfp-gap, .profile-pfp-wrap.story-ring-none .pfpInner{padding:0!important}
 .profile-pfp-wrap img, .pfpBigInner img{border:1px solid #000!important;box-sizing:border-box!important}
-
-/* ✅ ===== v1232 - 2ND PHOTO MARI TOP RIGHT CHINNA PLAY + FLICKER KILL - KADASIYA IRUKKANUM da ===== */
 #myGrid, .grid{
   display:grid !important;
   grid-template-columns:repeat(3,1fr) !important;
@@ -269,7 +268,6 @@ body[data-theme="blue"]{background:#000a1a!important}
   background:#1a1a1a !important;
   content-visibility:auto !important;
 }
-/* ✅ 2nd Photo Mari da - Top Right Chinna Play da - Center Illa da */
 .gridReelBadge{
   position:absolute !important;
   top:6px !important;
@@ -350,3 +348,77 @@ body[data-theme="blue"]{background:#000a1a!important}
 .pixoro-menu-cancel{ border:0; color:#888; }
 .pixoro-seen-img{ filter:brightness(.75) !important; }
 #debugBox{ display:none !important; }
+
+/* ✅ ===== v1249 - FLIP - KADASIYA IRUKKANUM da - Mela Irukka CSS ah Override Pannum da ===== */
+.pixoro-flip-wrap{
+  perspective:800px !important;
+  overflow:visible !important;
+  cursor:pointer !important;
+}
+.pixoro-flip-wrap .pixoro-flip-inner{
+  position:relative !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  padding:0 !important;
+  background:transparent !important;
+  transform-style:preserve-3d !important;
+  transition:transform .7s ease !important;
+  border-radius:50% !important;
+  overflow:visible !important;
+  display:block !important;
+}
+.pixoro-flip-wrap.pixoro-flipped .pixoro-flip-inner{
+  transform:rotateY(180deg) !important;
+}
+.pixoro-flip-front, .pixoro-flip-back{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  background:#000 !important;
+  backface-visibility:hidden !important;
+  -webkit-backface-visibility:hidden !important;
+  display:block !important;
+}
+.pixoro-flip-front img, .pixoro-flip-back img{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  border-radius:50% !important;
+  border:1px solid #000 !important;
+  display:block !important;
+}
+.pixoro-flip-front .pfpLetter{
+  position:absolute !important;
+  inset:0 !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.pixoro-flip-back{
+  transform:rotateY(180deg) !important;
+  background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.pixoro-flip-back-text{
+  position:absolute !important;
+  bottom:8px !important;
+  left:0 !important;
+  right:0 !important;
+  text-align:center !important;
+  color:#fff !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  text-shadow:0 1px 4px #000 !important;
+  z-index:5 !important;
+}
+#pixoroAvatarBackImg{
+  display:block !important;
+}
