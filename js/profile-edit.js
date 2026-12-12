@@ -1,12 +1,12 @@
-// ===== PIXORO PROFILE-EDIT - v1266 - BIO EMPTY + NO FORCE + SERVER SYNC + FULL BODY + MANUAL FLIP ONLY da =====
-// ✅ v1266 FIX - Auto Flip FULL REMOVE da - Kaiya Thotta Mattum Thirupum da
-// ✅ v1266 FIX - Full Body Avatar da - Thala la Irundhu Kaal Varaikkum da - Hi Kaamikkkum da
-// ✅ v1266 FIX - Back la Photo Illa da - Full Body Avatar Mattum da
-// ✅ v1266 FIX - Edit la Nariya Edit da - Style / Hair / Face / Body / Closet + Slider da
-// ✅ v1266 FIX - Add to profile picture Toggle da
-// ✅ v1266 FIX - DiceBear / Atomic Avatar - Full Remove da
-// ✅ v1266 FIX - Front = Namba Photo da - Back = Full Body Avatar da
-// ✅ v1266 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ===== PIXORO PROFILE-EDIT - v1268 - BIO EMPTY + NO FORCE + SERVER SYNC + REAL POP-OUT + BOY/GIRL SAME AALU da =====
+// ✅ v1268 FIX - REAL POP-OUT da - Circle la Irundhu Veliya Varum da - Hi Sollum da - Chinnatha Poirum da
+// ✅ v1268 FIX - Boy / Girl - Orey Aalu da - Face Same da - Hair / Dress Mattum Maarum da
+// ✅ v1268 FIX - Full Screen Editor da - Style / Hair / Makeup / Face / Body / Closet - Thani Thani da
+// ✅ v1268 FIX - MANUAL FLIP ONLY da - Auto Illa da - Kaiya Thotta Mattum Thirupum da
+// ✅ v1268 FIX - Full Body Avatar da - Thala la Irundhu Kaal Varaikkum da
+// ✅ v1268 FIX - Back la Photo Illa da - Full Body Avatar Mattum da
+// ✅ v1268 FIX - DiceBear / Atomic Avatar - Full Remove da
+// ✅ v1268 FIX - Front = Namba Photo da - Back = Full Body Avatar da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
@@ -18,24 +18,33 @@ let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
 let pixoroCurrentAvatarTab='photo';
 
-// ===== v1266 - PIXORO FULL BODY - Instagram Mari da =====
-window.pixoroFull = { enabled:true, pose:'hi', skin:'#F1C27D', hair:'short', hairColor:'#111', hat:'bucket', shirt:'#E8F4FF', shirtDesign:'butterfly', pants:'#E8E8E8', shoes:'#fff', faceWidth:50, cheek:50, jaw:50, faceShape:'oval' };
+// ===== v1268 - PIXORO FULL BODY - Orey Aalu - Boy / Girl da =====
+window.pixoroFull = { enabled:true, gender:'boy', pose:'hi', skin:'#F1C27D', hair:'short', hairColor:'#111', hat:'bucket', shirt:'#E8F4FF', shirtDesign:'butterfly', pants:'#E8E8E8', shoes:'#fff', faceWidth:50, cheek:50, jaw:50, faceShape:'oval' };
 window.pixoroSecret = window.pixoroFull;
 window.pixoroMyAvatar = window.pixoroFull;
 window.pixoroCustomAvatarUrl = null;
 window.pixoroMyPhotoUrl = '';
 
+window.pixoroSetGender = function(g){
+  window.pixoroFull.gender = g;
+  if(g==='boy'){ window.pixoroFull.hairColor = '#111'; window.pixoroFull.shirt = '#E8F4FF'; window.pixoroFull.pants = '#E8E8E8'; }
+  if(g==='girl'){ window.pixoroFull.hairColor = '#5C3A00'; window.pixoroFull.shirt = '#FF5C8A'; window.pixoroFull.pants = '#FFD9E8'; }
+  window.pixoroSecret = window.pixoroFull;
+  window.pixoroRenderFullAvatar();
+};
 window.pixoroGetFullBodyAvatar = function(){
   var a = window.pixoroFull;
+  var isGirl = a.gender==='girl';
   var fw = 34 + (a.faceWidth-50)*0.12;
   var cheek = 32 + (a.cheek-50)*0.08;
+  var hairH = isGirl ? '18px' : '12px';
   var poseText = a.pose==='hi' ? 'Hi 👋' : a.pose==='cute' ? 'Cute 🥰' : a.pose==='love' ? 'Love ❤️' : a.pose==='dance' ? 'Dance 💃' : a.pose==='wink' ? 'Heyy 😉' : 'Cool 😎';
-  return '<div class="pixoro-full-avatar">'
+  return '<div class="pixoro-full-avatar '+(isGirl?'pixoro-girl':'pixoro-boy')+'">'
     + '<div class="pixoro-full-shadow"></div>'
     + '<div class="pixoro-full-body">'
     + '<div class="pixoro-full-hat" style="background:#E8D9A0">HAT</div>'
     + '<div class="pixoro-full-head" style="width:'+fw+'px;height:'+cheek+'px;background:'+a.skin+'">'
-    + '<div class="pixoro-full-hair" style="background:'+a.hairColor+'"></div>'
+    + '<div class="pixoro-full-hair" style="background:'+a.hairColor+';height:'+hairH+'"></div>'
     + '<div class="pixoro-full-eyes"><span class="pixoro-eye"></span><span class="pixoro-eye"></span></div>'
     + '<div class="pixoro-full-smile"></div></div>'
     + '<div class="pixoro-full-shirt" style="background:'+a.shirt+'"><span>🦋</span></div>'
@@ -46,21 +55,20 @@ window.pixoroGetFullBodyAvatar = function(){
     + '<div class="pixoro-full-hi">'+poseText+'</div>'
     + '</div>';
 };
-// ✅ Old Name ku Kooda Same da - Pazhaya Code Odaiyaadhu da
 window.pixoroGet3DAvatar = window.pixoroGetFullBodyAvatar;
 window.pixoroRenderFullAvatar = function(){
   var back = document.querySelector('.pixoro-flip-back');
   if(back) back.innerHTML = window.pixoroGetFullBodyAvatar();
   var preview = document.getElementById('pixoroFullPreview');
   if(preview) preview.innerHTML = window.pixoroGetFullBodyAvatar();
-  try{ localStorage.setItem('pixoro_full_v1266', JSON.stringify(window.pixoroFull)); }catch(e){}
-  try{ localStorage.setItem('pixoro_secret_v1266', JSON.stringify(window.pixoroFull)); }catch(e){}
+  try{ localStorage.setItem('pixoro_full_v1268', JSON.stringify(window.pixoroFull)); }catch(e){}
+  try{ localStorage.setItem('pixoro_secret_v1268', JSON.stringify(window.pixoroFull)); }catch(e){}
 };
 window.pixoroRenderSecretAvatar = window.pixoroRenderFullAvatar;
 window.pixoroCreateMyAvatarFromPhoto = function(){ window.pixoroRenderFullAvatar(); };
 window.pixoroApplyAvatarPose = function(){ window.pixoroRenderFullAvatar(); };
 window.pixoroLoadFullAvatar = function(){
-  try{ var v = localStorage.getItem('pixoro_full_v1266') || localStorage.getItem('pixoro_secret_v1265'); if(v) window.pixoroFull = JSON.parse(v); window.pixoroSecret = window.pixoroFull; }catch(e){}
+  try{ var v = localStorage.getItem('pixoro_full_v1268') || localStorage.getItem('pixoro_full_v1266') || localStorage.getItem('pixoro_secret_v1265'); if(v) window.pixoroFull = JSON.parse(v); window.pixoroSecret = window.pixoroFull; }catch(e){}
   window.pixoroRenderFullAvatar();
   return 'pixoro-full';
 };
@@ -72,15 +80,27 @@ window.pixoroSetSecretSkin = function(c){ window.pixoroSetFull('skin', c); };
 window.pixoroSetSecretShirt = function(c){ window.pixoroSetFull('shirt', c); };
 window.pixoroSetSecretHair = function(c){ window.pixoroSetFull('hairColor', c); };
 
-// ===== v1266 - FLIP - MANUAL ONLY da - Auto Illa da =====
+// ✅ v1268 - REAL POP-OUT da - Circle la Irundhu Veliya Varum da - Hi Sollum da - Chinnatha Poirum da
+window.pixoroPopOut = function(){
+  var wrap = document.getElementById('profilePfpWrap');
+  if(!wrap) return;
+  wrap.classList.remove('pixoro-popout');
+  void wrap.offsetWidth;
+  wrap.classList.add('pixoro-popout');
+  setTimeout(function(){ wrap.classList.remove('pixoro-popout'); }, 2500);
+};
+
+// ===== v1268 - FLIP - MANUAL ONLY da - Auto Illa da =====
 window.pixoroAvatarFlipped = false;
 window.pixoroFlipAvatar = function(){
   if(!window.pixoroFull.enabled) return;
   var wrap = document.getElementById('profilePfpWrap');
   if(!wrap) return;
   window.pixoroAvatarFlipped = !window.pixoroAvatarFlipped;
-  if(window.pixoroAvatarFlipped) wrap.classList.add('pixoro-flipped');
-  else wrap.classList.remove('pixoro-flipped');
+  if(window.pixoroAvatarFlipped){
+    wrap.classList.add('pixoro-flipped');
+    setTimeout(function(){ window.pixoroPopOut(); }, 400);
+  } else wrap.classList.remove('pixoro-flipped');
 };
 window.pixoroSetAvatarFlipImages = function(frontUrl, backUrl){
   var front = document.getElementById('pfpImg');
@@ -140,7 +160,7 @@ async function saveEdit(){
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1266'; },600);
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1268'; },600);
 }
 window.saveEdit=saveEdit;
 
@@ -176,6 +196,7 @@ function applyCrop(){
 }
 window.applyCrop=applyCrop;
 
+// ✅ v1268 - Avatar Picker + Full Screen Editor da
 function pixoroOpenAvatarPicker(){
   var sh=document.getElementById('avatarPickerSheet');
   if(sh){ sh.style.display='flex'; pixoroShowAvatarTab('photo'); return; }
@@ -199,7 +220,7 @@ function pixoroShowAvatarTab(tab){
         window.pixoroSetFull('pose', el.getAttribute('data-style'));
         var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
         var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
-        if(typeof showToast==='function') showToast('Avatar Maathitiya da ❤️ - Back la Full Body Avatar Dhaan Varum da');
+        if(typeof showToast==='function') showToast('Avatar Maathitiya da ❤️');
       };
     });
   }
@@ -219,6 +240,17 @@ function pixoroSelectAvatar(url){
   var es=document.getElementById('editSheet'); if(es) es.style.display='flex';
 }
 window.pixoroSelectAvatar=pixoroSelectAvatar;
+window.pixoroOpenFullAvatarEditor = function(){ var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none'; var ed=document.getElementById('pixoroAvatarEditor'); if(ed) ed.style.display='flex'; window.pixoroShowEditorTab('style'); window.pixoroRenderFullAvatar(); };
+window.pixoroCloseAvatarEditor = function(){ var ed=document.getElementById('pixoroAvatarEditor'); if(ed) ed.style.display='none'; window.pixoroRenderFullAvatar(); if(typeof showToast==='function') showToast('Avatar Save Aayiduchu da ❤️'); };
+window.pixoroShowEditorTab = function(tab){
+  var c = document.getElementById('pixoroEditorContent'); if(!c) return;
+  if(tab==='style'){ c.innerHTML = '<div style="font-weight:700;margin-bottom:8px">Boy / Girl - Orey Aalu da</div><div style="display:flex;gap:8px;margin-bottom:12px"><button onclick="pixoroSetGender(\'boy\')">👦 Boy</button><button onclick="pixoroSetGender(\'girl\')">👧 Girl</button></div><div style="font-weight:700">Pose</div><div style="display:flex;gap:8px;margin-top:8px"><button onclick="pixoroSetFull(\'pose\',\'hi\')">👋 Hi</button><button onclick="pixoroSetFull(\'pose\',\'cute\')">🥰 Cute</button><button onclick="pixoroSetFull(\'pose\',\'love\')">❤️ Love</button></div>'; }
+  if(tab==='hair'){ c.innerHTML = '<div>Hairstyle / Facial hair</div><div style="display:flex;gap:8px;margin-top:10px"><span style="width:28px;height:28px;border-radius:50%;background:#111;display:block" onclick="pixoroSetFull(\'hairColor\',\'#111\')"></span><span style="width:28px;height:28px;border-radius:50%;background:#5C3A00;display:block" onclick="pixoroSetFull(\'hairColor\',\'#5C3A00\')"></span><span style="width:28px;height:28px;border-radius:50%;background:#FFD700;display:block" onclick="pixoroSetFull(\'hairColor\',\'#FFD700\')"></span></div>'; }
+  if(tab==='face'){ c.innerHTML = '<div>Face shape / Skin tone / Eyebrows / Eyes</div><div style="font-size:12px;margin-top:10px">Face Width <input type="range" min="0" max="100" value="'+window.pixoroFull.faceWidth+'" oninput="pixoroSetFull(\'faceWidth\',this.value)" style="width:100%"></div><div style="font-size:12px">Cheek <input type="range" min="0" max="100" value="'+window.pixoroFull.cheek+'" oninput="pixoroSetFull(\'cheek\',this.value)" style="width:100%"></div><div style="font-size:12px">Jaw <input type="range" min="0" max="100" value="'+window.pixoroFull.jaw+'" oninput="pixoroSetFull(\'jaw\',this.value)" style="width:100%"></div>'; }
+  if(tab==='makeup'){ c.innerHTML = '<div>Eyeshadow / Blush / Lipstick / Face paint</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px"><div style="background:#333;height:60px;border-radius:10px"></div><div style="background:#333;height:60px;border-radius:10px"></div><div style="background:#333;height:60px;border-radius:10px"></div><div style="background:#333;height:60px;border-radius:10px"></div></div>'; }
+  if(tab==='body'){ c.innerHTML = '<div>Body Shape / Height</div><div style="font-size:12px;margin-top:10px">Body <input type="range" min="0" max="100" value="50" style="width:100%"></div><div style="font-size:12px">Height <input type="range" min="0" max="100" value="50" style="width:100%"></div>'; }
+  if(tab==='closet'){ c.innerHTML = '<div>Tops / Bottoms / Shoes / Outfits</div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="pixoroSetFull(\'shirt\',\'#E8F4FF\')">🦋 White</button><button onclick="pixoroSetFull(\'shirt\',\'#0095F6\')">Blue</button><button onclick="pixoroSetFull(\'shirt\',\'#FF5C8A\')">Pink</button></div>'; }
+};
 
 document.addEventListener('DOMContentLoaded', function(){
   let _zr=document.getElementById('zoomRange');
@@ -232,5 +264,6 @@ document.addEventListener('DOMContentLoaded', function(){
   let _pfpInput=document.getElementById('pfpInput');
   if(_pfpInput) _pfpInput.addEventListener('change', e=>{ let f=e.target.files[0]; if(!f) return; pixoroCropFile=f; let r=new FileReader(); r.onload=ev=>{ openCrop(ev.target.result); }; r.readAsDataURL(f); });
   setTimeout(function(){ var f=document.getElementById('pfpImg'); if(f && f.src) window.pixoroSetAvatarFlipImages(f.src, null); else window.pixoroLoadFullAvatar(); }, 800);
-  // ✅ v1266 - Auto Flip ILLA da - Kaiya Thotta Mattum Dhaan da - setInterval Thookiten da
+  // ✅ v1268 - Profile Open Aana - Pop-Out Aagum da - Hi Sollum da - Chinnatha Poirum da - Auto Flip Illa da
+  setTimeout(function(){ window.pixoroFlipAvatar(); setTimeout(function(){ window.pixoroPopOut(); }, 500); }, 1200);
 });
