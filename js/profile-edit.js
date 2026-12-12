@@ -1,9 +1,10 @@
-// ===== PIXORO PROFILE-EDIT - v1238 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
-// ✅ v1238 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
-// ✅ v1238 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
-// ✅ v1238 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
-// ✅ v1238 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
-// ✅ v1238 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
+// ===== PIXORO PROFILE-EDIT - v1240 - BIO EMPTY + NO FORCE + SERVER SYNC + AVATAR FIX + BOY/GIRL AVATAR + FLIP da =====
+// ✅ v1240 FIX - Adha Peyar Illa da - Pixoro Peyar Mattum Dhaan da
+// ✅ v1240 FIX - Avatar Click Fix da - & URL Bug Kill da - data-idx la Vachachu da
+// ✅ v1240 FIX - Pixoro Mari da - Edit picture or avatar - Boy / Girl Avatar Picker da
+// ✅ v1240 FIX - Boy Click Panna - 8 Boy Avatar da - Girl Click Panna - 8 Girl Avatar da
+// ✅ v1240 FIX - Avatar Select Panna - Preview la Kaatum da - Save Panna Dhaan Profile la Varum da
+// ✅ v1240 FIX - Avatar Flip da - Front Avatar / Back Animation da - Thirupuna Suthum da
 // ✅ v1234 FIX - 1st Photo Mari da - Edit Open Panna - Ippo Irukka Avatar Dhaan Kaatum da
 // ✅ v1234 FIX - Crop Fix da - Nee Move / Zoom Panna Adhu Dhaan Save Aagum da
 // ✅ v1131 - BIO EMPTY + NO FORCE + SERVER SYNC da - Apdiye da
@@ -12,6 +13,7 @@ let cropX=0, cropY=0, cropScale=1, cropDragging=false;
 let cropStartX=0, cropStartY=0, cropOrigX=0, cropOrigY=0;
 let cropImgEl=null;
 let pixoroSelectedAvatarUrl=null;
+let pixoroCurrentAvatarTab='boy';
 
 function openEditSheet(){
   if(!window.VIEW_PROFILE || String(window.VIEW_PROFILE.id)!==String(window.ME_ID)) return;
@@ -46,7 +48,7 @@ async function saveEdit(){
   let l = document.getElementById('editLink').value.trim();
   if(!u) return showToast('Username podu da');
   let photoUrl=null;
-  // ✅ v1238 - Avatar Select Pannirundha - Upload Vendaam da - Avatar URL Dhaan Save Aagum da
+  // ✅ v1240 - Avatar Select Pannirundha - Upload Vendaam da - Avatar URL Dhaan Save Aagum da
   if(pixoroSelectedAvatarUrl){ photoUrl = pixoroSelectedAvatarUrl; }
   else if(pixoroSelectedPfpFile){
     let fileName = user.id+'/'+Date.now()+'_profile.jpg';
@@ -74,15 +76,15 @@ async function saveEdit(){
   if(photoUrl){
     let _pfpEl=document.getElementById('pfpImg'); if(_pfpEl){ _pfpEl.src=photoUrl; _pfpEl.style.display='block'; }
     try{ localStorage.setItem('pixoro_avatar_'+user.id, photoUrl); }catch(e){}
-    // ✅ v1238 - Flip ku - Front Avatar Set Pannu da
+    // ✅ v1240 - Flip ku - Front Avatar Set Pannu da
     if(typeof window.pixoroSetAvatarFlipImages==='function') window.pixoroSetAvatarFlipImages(photoUrl, photoUrl);
   }
   try{ localStorage.removeItem('pixoro_bio'); }catch(e){}
   showToast('Server la save aayiduchu da ✅');
   pixoroSelectedPfpFile=null; pixoroCropFile=null; pixoroSelectedAvatarUrl=null;
   document.getElementById('editSheet').style.display='none';
-  // ✅ v1238 - Redirect Fix da - ?user=username + v=1238 da
-  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1238'; },600);
+  // ✅ v1240 - Redirect Fix da - ?user=username + v=1240 da
+  setTimeout(()=>{ location.href='profile.html?user='+encodeURIComponent(u)+'&v=1240'; },600);
 }
 window.saveEdit = saveEdit;
 
@@ -121,7 +123,7 @@ function applyCrop(){
 }
 window.applyCrop=applyCrop;
 
-// ✅ ===== v1238 - PIXORO MARI AVATAR PICKER da - Boy / Girl da =====
+// ✅ ===== v1240 - PIXORO MARI AVATAR PICKER da - Boy / Girl da - & Bug Illa da =====
 var PIXORO_AVATARS = {
   boy: [
     'https://api.dicebear.com/9.x/adventurer/png?seed=Boy1&backgroundColor=transparent',
@@ -152,11 +154,17 @@ function pixoroOpenAvatarPicker(){
 }
 window.pixoroOpenAvatarPicker = pixoroOpenAvatarPicker;
 function pixoroShowAvatarTab(tab){
+  pixoroCurrentAvatarTab = tab;
   var list = document.getElementById('avatarPickerList');
   if(!list) return;
-  list.innerHTML = PIXORO_AVATARS[tab].map(function(url){
-    return '<img src="'+url+'" onclick="pixoroSelectAvatar(\''+url+'\')" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#1a1a1a;border:1px solid #333;cursor:pointer">';
+  // ✅ v1240 - onclick la URL Poda Koodadhu da - data-idx Mattum da - Adhan & Bug Pogaadhu da
+  list.innerHTML = PIXORO_AVATARS[tab].map(function(url, i){
+    return '<img src="'+url+'" data-idx="'+i+'" class="pixoro-avatar-item" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#1a1a1a;border:1px solid #333;cursor:pointer">';
   }).join('');
+  // ✅ Click - JS la Dhaan da - HTML la Illa da
+  list.querySelectorAll('.pixoro-avatar-item').forEach(function(img){
+    img.onclick = function(){ pixoroSelectAvatar(PIXORO_AVATARS[pixoroCurrentAvatarTab][Number(img.getAttribute('data-idx'))]); };
+  });
   var bb=document.getElementById('avatarTabBoy'); var gg=document.getElementById('avatarTabGirl');
   if(bb) bb.style.borderColor = tab==='boy' ? '#0095F6' : '#fff';
   if(gg) gg.style.borderColor = tab==='girl' ? '#0095F6' : '#fff';
@@ -169,7 +177,7 @@ function pixoroOpenPhotoPicker(){
 window.pixoroOpenPhotoPicker = pixoroOpenPhotoPicker;
 function pixoroSelectAvatar(url){
   var sh=document.getElementById('avatarPickerSheet'); if(sh) sh.style.display='none';
-  // ✅ v1238 - Preview la Kaamikkum da - Save Button Press Panna Dhaan Profile la Varum da
+  // ✅ v1240 - Preview la Kaamikkum da - Save Button Press Panna Dhaan Profile la Varum da
   pixoroSelectedAvatarUrl = url; pixoroSelectedPfpFile = null;
   var ep = document.getElementById('editPfpPreview'); if(ep){ ep.src=url; ep.style.display='block'; }
   showToast('Avatar Select Pannitiya da - Save Pannidu da ❤️');
