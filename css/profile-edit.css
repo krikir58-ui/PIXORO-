@@ -1,11 +1,11 @@
-/* ===== PIXORO PROFILE-EDIT - v1260 - CSS Mattum da - JS Illa da ===== */
-/* ✅ v1260 FIX - DiceBear / Atomic Avatar - Full Remove da */
-/* ✅ v1260 FIX - Hi Text - Full Remove da */
-/* ✅ v1260 FIX - Front = Namba Photo da - Back = Namba Photo Cartoon da */
-/* ✅ v1260 FIX - Kaiya Thotta - Flip Aagum da */
-/* ✅ v1260 FIX - Back Avatar - Nikkum da - Asaiyum da - Animation Venum da */
-/* ✅ v1260 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
-/* ✅ v1260 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
+/* ===== PIXORO PROFILE-EDIT - v1265 - CSS Mattum da - JS Illa da ===== */
+/* ✅ v1265 FIX - PIXORO SECRET da - 3D Uyiroda Nitta da */
+/* ✅ v1265 FIX - Back la Photo Illa da - 3D Avatar Mattum da */
+/* ✅ v1265 FIX - DiceBear / Atomic Avatar - Full Remove da */
+/* ✅ v1265 FIX - Hi Text - Full Remove da - Pose Text Mattum da */
+/* ✅ v1265 FIX - Kaiya Thotta - Flip Aagum da */
+/* ✅ v1265 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
+/* ✅ v1265 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
 
 #editSheet{
   display:none;
@@ -46,7 +46,7 @@
   outline:none;
 }
 
-/* ✅ v1260 - Sondha Avatar System - Nariya Features da */
+/* ✅ v1265 - Pixoro Secret Builder - Edit Page la da */
 .pixoro-my-avatar-box{
   margin-top:14px;
   background:#1a1a1a;
@@ -141,7 +141,7 @@
   max-width:none;
 }
 
-/* ===== v1260 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
+/* ===== v1265 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
 .pixoro-flip-wrap{
   width:86px !important;
   height:86px !important;
@@ -180,7 +180,7 @@
   outline:none !important;
   background:#1a1a1a !important;
 }
-.pixoro-flip-front img, .pixoro-flip-back img{
+.pixoro-flip-front img{
   width:100% !important;
   height:100% !important;
   object-fit:cover !important;
@@ -190,22 +190,163 @@
 .pixoro-flip-back{
   transform:rotateY(180deg) !important;
   display:flex !important;
-  align-items:center !important;
+  align-items:flex-end !important;
   justify-content:center !important;
-  background:#1a1a1a !important;
+  background:linear-gradient(180deg,#3a3a3a 0%, #1a1a1a 70%) !important;
 }
-/* ✅ v1260 - Hi Text - Full Remove da - Type Vara Koodadhu da */
+/* ✅ v1265 - Hi Text - Full Remove da */
 .pixoro-flip-back-text{
   display:none !important;
 }
 #pixoroAvatarBackImg{
-  display:block !important;
+  display:none !important;
 }
 #pixoroAvatarBackVideo{
   display:none !important;
 }
 
-/* ✅ v1260 - Avatar Animation da - Nikkum da - Asaiyum da */
+/* ✅ v1265 - PIXORO SECRET - 3D Avatar - Nitta Nikkum da - Uyiroda da */
+.pixoro-3d-avatar{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+}
+.pixoro-3d-shadow{
+  position:absolute !important;
+  bottom:4px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:42px !important;
+  height:6px !important;
+  background:rgba(0,0,0,.5) !important;
+  border-radius:50% !important;
+  animation:pixoroShadow 3s ease-in-out infinite !important;
+}
+.pixoro-3d-body{
+  width:52px !important;
+  height:78px !important;
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
+  transform-origin:50% 100% !important;
+}
+.pixoro-3d-head{
+  width:34px !important;
+  height:32px !important;
+  border-radius:50% !important;
+  position:relative !important;
+  z-index:3 !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.3) !important;
+}
+.pixoro-3d-hair{
+  position:absolute !important;
+  top:-3px !important;
+  left:0 !important;
+  right:0 !important;
+  height:14px !important;
+  border-radius:50% 50% 40% 40% !important;
+}
+.pixoro-3d-eyes{
+  position:absolute !important;
+  top:14px !important;
+  left:0 !important;
+  right:0 !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:8px !important;
+}
+.pixoro-eye{
+  width:4px !important;
+  height:4px !important;
+  background:#111 !important;
+  border-radius:50% !important;
+  display:block !important;
+  animation:pixoroBlink 3.5s infinite !important;
+}
+.pixoro-3d-smile{
+  position:absolute !important;
+  bottom:5px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:10px !important;
+  height:5px !important;
+  border-bottom:2px solid #111 !important;
+  border-radius:0 0 10px 10px !important;
+}
+.pixoro-3d-shirt{
+  width:40px !important;
+  height:24px !important;
+  border-radius:8px 8px 4px 4px !important;
+  margin-top:-2px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  z-index:2 !important;
+  box-shadow:0 2px 4px rgba(0,0,0,.25) !important;
+}
+.pixoro-3d-face-emoji{
+  font-size:11px !important;
+}
+.pixoro-3d-arms{
+  position:absolute !important;
+  top:36px !important;
+  left:0 !important;
+  right:0 !important;
+  display:flex !important;
+  justify-content:space-between !important;
+  z-index:1 !important;
+}
+.pixoro-3d-arm{
+  width:7px !important;
+  height:18px !important;
+  border-radius:10px !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  font-size:9px !important;
+}
+.pixoro-3d-wave{
+  animation:pixoroHandWave 1.3s ease-in-out infinite !important;
+  transform-origin:50% 0 !important;
+}
+.pixoro-3d-legs{
+  display:flex !important;
+  gap:6px !important;
+  margin-top:1px !important;
+}
+.pixoro-3d-legs span{
+  width:8px !important;
+  height:12px !important;
+  border-radius:0 0 4px 4px !important;
+  display:block !important;
+}
+.pixoro-3d-shoes{
+  display:flex !important;
+  gap:6px !important;
+}
+.pixoro-3d-shoes span{
+  width:11px !important;
+  height:4px !important;
+  background:#fff !important;
+  border-radius:4px !important;
+  display:block !important;
+}
+.pixoro-3d-pose-text{
+  position:absolute !important;
+  bottom:2px !important;
+  right:4px !important;
+  font-size:8px !important;
+  font-weight:800 !important;
+  color:#fff !important;
+  text-shadow:0 1px 3px #000 !important;
+}
+
+/* ✅ v1265 - Old Pose Classes - Backup da */
 .pixoro-avatar-anim{
   transform-origin:50% 90% !important;
 }
@@ -221,6 +362,7 @@
 .pixoro-pose-wink{
   animation:pixoroWink 2.5s ease-in-out infinite !important;
 }
+
 @keyframes pixoroWave{
   0%,100%{ transform:rotate(0deg) scale(1); }
   25%{ transform:rotate(-4deg) scale(1.03); }
@@ -238,4 +380,21 @@
 @keyframes pixoroWink{
   0%,100%{ transform:scale(1); }
   50%{ transform:scale(1.04) rotate(1deg); }
+}
+@keyframes pixoroBreathe{
+  0%,100%{ transform:translateY(0) scale(1,1); }
+  50%{ transform:translateY(-1.5px) scale(1.01,1.03); }
+}
+@keyframes pixoroBlink{
+  0%,92%,100%{ transform:scaleY(1); }
+  94%{ transform:scaleY(0.1); }
+  96%{ transform:scaleY(1); }
+}
+@keyframes pixoroHandWave{
+  0%,100%{ transform:rotate(0deg); }
+  50%{ transform:rotate(28deg); }
+}
+@keyframes pixoroShadow{
+  0%,100%{ transform:translateX(-50%) scale(1); opacity:.5; }
+  50%{ transform:translateX(-50%) scale(1.08); opacity:.35; }
 }
