@@ -1,10 +1,11 @@
-/* ===== PIXORO AVATAR EDITOR - v1270 - THANIIYA FILE da - REAL MANUSHAN da ===== */
-/* ✅ v1270 FIX - Robot Mari Illa da - Real Manushan Mari da - SVG da */
-/* ✅ v1270 FIX - HAT Text Remove da - Butterfly Emoji Remove da - Kai Emoji Remove da */
-/* ✅ v1270 FIX - Hi / Cute / Love Name Remove da - Image Remove da */
-/* ✅ v1270 FIX - Background Remove da - Transparent da - Outline Remove da - Shadow Remove da */
-/* ✅ v1270 FIX - Style / Hair / Makeup / Face / Body / Closet - Inga Mattum da */
-/* ✅ v1270 FIX - Edit Profile la Illa da */
+/* ===== PIXORO AVATAR EDITOR - v1271 - THANIIYA FILE da - 1st PHOTO MARI da ===== */
+/* ✅ v1271 FIX - White Box Illa da - Box Remove da - Outline SVG Mari da */
+/* ✅ v1271 FIX - Correct Size da - Perusa Illa da - Chinnadha Illa da - 180px da - Naduvula Nikkum da */
+/* ✅ v1271 FIX - Colour Adjust Kezha Varaadhu da - Dot Mattum da */
+/* ✅ v1271 FIX - Robot Illa da - Real Manushan da - SVG da */
+/* ✅ v1271 FIX - HAT / Butterfly / Hi Name - Illa da */
+/* ✅ v1271 FIX - Background - 1st Photo Mari Blue Gradient da - White Box Illa da */
+/* ✅ v1271 FIX - Ella Page la Photo - Thotta Full Aagum da */
 
 body{
   background:#0a0a0a !important;
@@ -12,8 +13,10 @@ body{
   margin:0 !important;
   font-family:system-ui, -apple-system, sans-serif !important;
 }
+/* ✅ Preview - 1st Photo Mari - 55vh da - Blue Gradient da - Box Illa da */
 #pixoroFullPreview{
-  height:100% !important;
+  height:92% !important;
+  width:180px !important;
   display:flex !important;
   align-items:flex-end !important;
   justify-content:center !important;
@@ -33,8 +36,8 @@ body{
   height:100% !important;
 }
 #pixoroFullPreview .pixoro-full-avatar{
-  width:200px !important;
-  height:280px !important;
+  width:180px !important;
+  height:100% !important;
   background:transparent !important;
   outline:none !important;
   border:none !important;
@@ -47,6 +50,42 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+}
+
+/* ✅ Tabs - 1st Photo Mari - Box Illa da - Text Mattum da */
+.pixoro-tab{
+  background:transparent !important;
+  color:#fff !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  padding:4px 2px !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+}
+.pixoro-tab.active{
+  border-bottom:2px solid #fff !important;
+}
+/* ✅ Option - White Box Illa da - Dot / Card Mattum da */
+.pixoro-opt{
+  background:#1e1e1e !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  border-radius:12px !important;
+  cursor:pointer !important;
+}
+.pixoro-dot{
+  width:28px !important;
+  height:28px !important;
+  border-radius:50% !important;
+  display:inline-block !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  cursor:pointer !important;
 }
 
 /* ✅ Real Manushan - Face / Body - Thani Thaniya da - Nitta Nikkum da */
@@ -79,7 +118,6 @@ body{
   animation:pixoroBreathe 3s ease-in-out infinite !important;
   transform-origin:50% 100% !important;
 }
-/* ✅ HAT - Remove da */
 .pixoro-full-hat{
   display:none !important;
 }
@@ -152,7 +190,6 @@ body{
   outline:none !important;
   border:none !important;
 }
-/* ✅ Hi / Cute / Love Name - Remove da - Image - Remove da */
 .pixoro-full-hi{
   display:none !important;
 }
@@ -160,7 +197,7 @@ body{
   display:none !important;
 }
 
-/* ✅ Old Robot Classes - Backup da - Background / Outline Illa da */
+/* ✅ Old Robot Classes - Background / Outline Illa da */
 .pixoro-3d-avatar, .pixoro-3d-body, .pixoro-3d-head, .pixoro-3d-shirt, .pixoro-3d-arms, .pixoro-3d-legs, .pixoro-3d-shoes{
   background:transparent !important;
   outline:none !important;
@@ -209,6 +246,23 @@ body{
 }
 .pixoro-pose-wink{
   animation:pixoroWink 2.5s ease-in-out infinite !important;
+}
+
+/* ✅ Ella Page la Photo - Thotta Full Aagum da */
+.pixoro-flip-wrap.pixoro-fullscreen{
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  z-index:9999 !important;
+  background:#0a0a0a !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.pixoro-flip-wrap.pixoro-fullscreen .pixoro-flip-inner{
+  width:220px !important;
+  height:340px !important;
 }
 
 @keyframes pixoroWave{
