@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avatar Editor - Pixoro</title>
-<link rel="stylesheet" href="css/avatar-editor.css?v=1270">
+<link rel="stylesheet" href="css/avatar-editor.css?v=1271">
 </head><body style="background:#0a0a0a;color:#fff;margin:0">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px">
-<span onclick="history.back()" style="font-size:20px;cursor:pointer">←</span><b>Avatar Editor</b>
+<span onclick="history.back()" style="font-size:22px;cursor:pointer">✕</span>
+<div style="display:flex;gap:8px;align-items:center"><span style="background:#222;padding:6px 10px;border-radius:20px;font-size:12px">✓</span><span style="background:#222;width:30px;height:30px;border-radius:50%;display:block;overflow:hidden"><span id="pixoroMiniHead"></span></span></div>
 <button onclick="pixoroSaveAvatarEditor()" style="background:#0095F6;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:800">Save</button>
 </div>
-<!-- ✅ v1270 - Full Screen - Nitta Nikkum da - Background Illa da - Transparent da -->
-<div style="height:340px;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;outline:none;border:none">
-<div id="pixoroFullPreview" style="height:100%;display:flex;align-items:flex-end;background:transparent;outline:none;border:none"></div>
+<!-- ✅ v1271 - 1st Photo Mari - Correct Size da - 55vh da - Blue Gradient da - White Box Illa da -->
+<div style="height:55vh;background:linear-gradient(180deg,#2B3FE0,#1A2FD1 60%,#0A0A0A);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+<div id="pixoroFullPreview" style="height:92%;width:180px;display:flex;align-items:flex-end;justify-content:center"></div>
 </div>
-<!-- ✅ Tabs - Thani Thani da - Style / Hair / Makeup / Face / Body / Closet da -->
-<div style="display:flex;gap:16px;overflow-x:auto;padding:14px;white-space:nowrap">
-<button onclick="pixoroShowEditorTab('style')">Style</button>
-<button onclick="pixoroShowEditorTab('hair')">Hair</button>
-<button onclick="pixoroShowEditorTab('makeup')">Makeup</button>
-<button onclick="pixoroShowEditorTab('face')">Face</button>
-<button onclick="pixoroShowEditorTab('body')">Body</button>
-<button onclick="pixoroShowEditorTab('closet')">Closet</button>
+<!-- ✅ Tabs - Thani Thani da - Box Illa da - Text Mattum da -->
+<div style="display:flex;gap:22px;overflow-x:auto;padding:14px 14px 4px;white-space:nowrap">
+<button onclick="pixoroShowEditorTab('style')" class="pixoro-tab active">Style</button>
+<button onclick="pixoroShowEditorTab('hair')" class="pixoro-tab">Hair</button>
+<button onclick="pixoroShowEditorTab('makeup')" class="pixoro-tab">Makeup</button>
+<button onclick="pixoroShowEditorTab('face')" class="pixoro-tab">Face</button>
+<button onclick="pixoroShowEditorTab('body')" class="pixoro-tab">Body</button>
+<button onclick="pixoroShowEditorTab('closet')" class="pixoro-tab">Closet</button>
 </div>
-<div id="pixoroEditorContent" style="padding:0 14px 30px"></div>
-<script src="js/avatar-editor.js?v=1270"></script>
+<div id="pixoroEditorContent" style="padding:10px 14px 30px"></div>
+<script src="js/avatar-editor.js?v=1271"></script>
 </body></html>
