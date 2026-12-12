@@ -1,6 +1,10 @@
-/* ===== PIXORO AVATAR EDITOR - v1269 - THANIIYA FILE da ===== */
-/* ✅ Style / Hair / Makeup / Face / Body / Closet - Inga Mattum da */
-/* ✅ Edit Profile la Illa da */
+/* ===== PIXORO AVATAR EDITOR - v1270 - THANIIYA FILE da - REAL MANUSHAN da ===== */
+/* ✅ v1270 FIX - Robot Mari Illa da - Real Manushan Mari da - SVG da */
+/* ✅ v1270 FIX - HAT Text Remove da - Butterfly Emoji Remove da - Kai Emoji Remove da */
+/* ✅ v1270 FIX - Hi / Cute / Love Name Remove da - Image Remove da */
+/* ✅ v1270 FIX - Background Remove da - Transparent da - Outline Remove da - Shadow Remove da */
+/* ✅ v1270 FIX - Style / Hair / Makeup / Face / Body / Closet - Inga Mattum da */
+/* ✅ v1270 FIX - Edit Profile la Illa da */
 
 body{
   background:#0a0a0a !important;
@@ -14,15 +18,38 @@ body{
   align-items:flex-end !important;
   justify-content:center !important;
   overflow:hidden !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+#pixoroFullPreview svg{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
 }
 #pixoroFullPreview .pixoro-full-avatar{
   width:200px !important;
   height:280px !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
 }
 #pixoroFullPreview .pixoro-full-body{
-  transform:scale(2.2) !important;
+  transform:scale(1) !important;
   transform-origin:50% 100% !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
 }
+
+/* ✅ Real Manushan - Face / Body - Thani Thaniya da - Nitta Nikkum da */
 .pixoro-full-avatar{
   width:100% !important;
   height:100% !important;
@@ -30,68 +57,196 @@ body{
   display:flex !important;
   align-items:flex-end !important;
   justify-content:center !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
 }
 .pixoro-full-shadow{
-  position:absolute !important;
-  bottom:3px !important;
-  left:50% !important;
-  transform:translateX(-50%) !important;
-  width:40px !important;
-  height:5px !important;
-  background:rgba(0,0,0,.45) !important;
-  border-radius:50% !important;
-  animation:pixoroShadow 3s ease-in-out infinite !important;
+  display:none !important;
 }
 .pixoro-full-body{
-  width:56px !important;
-  height:82px !important;
+  width:100% !important;
+  height:100% !important;
   position:relative !important;
   display:flex !important;
   flex-direction:column !important;
   align-items:center !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
   animation:pixoroBreathe 3s ease-in-out infinite !important;
   transform-origin:50% 100% !important;
 }
+/* ✅ HAT - Remove da */
 .pixoro-full-hat{
-  font-size:6px !important;
-  font-weight:800 !important;
-  color:#5C3A00 !important;
-  background:#E8D9A0 !important;
-  padding:2px 6px !important;
-  border-radius:10px 10px 2px 2px !important;
-  margin-bottom:-4px !important;
-  z-index:4 !important;
+  display:none !important;
 }
 .pixoro-full-head{
-  height:32px !important;
-  border-radius:50% !important;
-  position:relative !important;
-  z-index:3 !important;
-  box-shadow:0 2px 6px rgba(0,0,0,.3) !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
 }
 .pixoro-full-hair{
-  position:absolute !important;
-  top:-2px !important;
-  left:0 !important;
-  right:0 !important;
-  height:12px !important;
-  border-radius:50% 50% 40% 40% !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
 }
 .pixoro-girl .pixoro-full-hair{
-  height:18px !important;
+  background:transparent !important;
 }
 .pixoro-boy .pixoro-full-hair{
-  height:12px !important;
+  background:transparent !important;
 }
 .pixoro-full-eyes{
-  position:absolute !important;
-  top:14px !important;
-  left:0 !important;
-  right:0 !important;
-  display:flex !important;
-  justify-content:center !important;
-  gap:8px !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
 }
 .pixoro-eye{
-  width:4px !important;
- 
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-smile{
+  display:none !important;
+}
+.pixoro-full-shirt{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.pixoro-full-arms{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-arm{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-wave{
+  background:transparent !important;
+}
+.pixoro-full-pants{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-pants span{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-shoes{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+.pixoro-full-shoes span{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+}
+/* ✅ Hi / Cute / Love Name - Remove da - Image - Remove da */
+.pixoro-full-hi{
+  display:none !important;
+}
+.pixoro-3d-pose-text{
+  display:none !important;
+}
+
+/* ✅ Old Robot Classes - Backup da - Background / Outline Illa da */
+.pixoro-3d-avatar, .pixoro-3d-body, .pixoro-3d-head, .pixoro-3d-shirt, .pixoro-3d-arms, .pixoro-3d-legs, .pixoro-3d-shoes{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.pixoro-3d-shadow{
+  display:none !important;
+}
+.pixoro-3d-hair{
+  background:transparent !important;
+}
+.pixoro-3d-eyes{
+  background:transparent !important;
+}
+.pixoro-3d-smile{
+  display:none !important;
+}
+.pixoro-3d-face-emoji{
+  display:none !important;
+}
+.pixoro-3d-arm{
+  background:transparent !important;
+}
+.pixoro-3d-wave{
+  background:transparent !important;
+}
+.pixoro-3d-legs span{
+  background:transparent !important;
+}
+.pixoro-3d-shoes span{
+  background:transparent !important;
+}
+.pixoro-avatar-anim{
+  transform-origin:50% 90% !important;
+  background:transparent !important;
+}
+.pixoro-pose-wave{
+  animation:pixoroWave 2.2s ease-in-out infinite !important;
+}
+.pixoro-pose-stand{
+  animation:pixoroStand 3s ease-in-out infinite !important;
+}
+.pixoro-pose-dance{
+  animation:pixoroDance 1.2s ease-in-out infinite !important;
+}
+.pixoro-pose-wink{
+  animation:pixoroWink 2.5s ease-in-out infinite !important;
+}
+
+@keyframes pixoroWave{
+  0%,100%{ transform:rotate(0deg) scale(1); }
+  25%{ transform:rotate(-4deg) scale(1.03); }
+  50%{ transform:rotate(4deg) scale(1.03); }
+  75%{ transform:rotate(-2deg) scale(1.02); }
+}
+@keyframes pixoroStand{
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-3px) scale(1.02); }
+}
+@keyframes pixoroDance{
+  0%,100%{ transform:rotate(-3deg) translateY(0); }
+  50%{ transform:rotate(3deg) translateY(-4px); }
+}
+@keyframes pixoroWink{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.04) rotate(1deg); }
+}
+@keyframes pixoroBreathe{
+  0%,100%{ transform:translateY(0) scale(1,1); }
+  50%{ transform:translateY(-1.5px) scale(1.01,1.03); }
+}
+@keyframes pixoroBlink{
+  0%,92%,100%{ transform:scaleY(1); }
+  94%{ transform:scaleY(0.1); }
+  96%{ transform:scaleY(1); }
+}
+@keyframes pixoroHandWave{
+  0%,100%{ transform:rotate(0deg); }
+  50%{ transform:rotate(28deg); }
+}
+@keyframes pixoroShadow{
+  0%,100%{ transform:translateX(-50%) scale(1); opacity:0; }
+  50%{ transform:translateX(-50%) scale(1.08); opacity:0; }
+}
+@keyframes pixoroHiPop{
+  0%,100%{ transform:scale(1); opacity:0; }
+  50%{ transform:scale(1.1); opacity:0; }
+}
