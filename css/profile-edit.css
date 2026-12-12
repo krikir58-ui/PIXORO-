@@ -1,11 +1,11 @@
-/* ===== PIXORO PROFILE-EDIT - v1265 - CSS Mattum da - JS Illa da ===== */
-/* ✅ v1265 FIX - PIXORO SECRET da - 3D Uyiroda Nitta da */
-/* ✅ v1265 FIX - Back la Photo Illa da - 3D Avatar Mattum da */
-/* ✅ v1265 FIX - DiceBear / Atomic Avatar - Full Remove da */
-/* ✅ v1265 FIX - Hi Text - Full Remove da - Pose Text Mattum da */
-/* ✅ v1265 FIX - Kaiya Thotta - Flip Aagum da */
-/* ✅ v1265 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
-/* ✅ v1265 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
+/* ===== PIXORO PROFILE-EDIT - v1266 - CSS Mattum da - JS Illa da ===== */
+/* ✅ v1266 FIX - FULL BODY da - Thala la Irundhu Kaal Varaikkum da - Hi Kaamikkkum da */
+/* ✅ v1266 FIX - MANUAL FLIP ONLY da - Auto Flip FULL REMOVE da - Kaiya Thotta Mattum Thirupum da */
+/* ✅ v1266 FIX - Back la Photo Illa da - Full Body Avatar Mattum da */
+/* ✅ v1266 FIX - Edit la Nariya Edit da - Style / Hair / Face / Body / Closet + Slider da */
+/* ✅ v1266 FIX - DiceBear / Atomic Avatar - Full Remove da */
+/* ✅ v1266 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
+/* ✅ v1266 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
 
 #editSheet{
   display:none;
@@ -46,7 +46,7 @@
   outline:none;
 }
 
-/* ✅ v1265 - Pixoro Secret Builder - Edit Page la da */
+/* ✅ v1266 - Pixoro Secret Builder - Edit Page la da - Full Body Editor da */
 .pixoro-my-avatar-box{
   margin-top:14px;
   background:#1a1a1a;
@@ -85,6 +85,26 @@
   cursor:pointer;
 }
 .pixoro-my-avatar-btn:active{ opacity:.8; }
+
+/* ✅ v1266 - Full Body Preview - Edit la Kaatum da */
+#pixoroFullPreview{
+  height:140px !important;
+  background:linear-gradient(180deg,#4A90E2,#1a1a1a) !important;
+  border-radius:12px !important;
+  margin:10px 0 !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+#pixoroFullPreview .pixoro-full-avatar{
+  width:120px !important;
+  height:140px !important;
+}
+#pixoroFullPreview .pixoro-full-body{
+  transform:scale(1.35) !important;
+  transform-origin:50% 100% !important;
+}
 
 #avatarPickerSheet{
   display:none;
@@ -141,7 +161,7 @@
   max-width:none;
 }
 
-/* ===== v1265 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
+/* ===== v1266 - PIXORO FLIP - Kaiya Thotta Mattum Thirupum da - Auto Illa da ===== */
 .pixoro-flip-wrap{
   width:86px !important;
   height:86px !important;
@@ -192,9 +212,8 @@
   display:flex !important;
   align-items:flex-end !important;
   justify-content:center !important;
-  background:linear-gradient(180deg,#3a3a3a 0%, #1a1a1a 70%) !important;
+  background:linear-gradient(180deg,#4A90E2 0%, #1a1a1a 80%) !important;
 }
-/* ✅ v1265 - Hi Text - Full Remove da */
 .pixoro-flip-back-text{
   display:none !important;
 }
@@ -205,7 +224,159 @@
   display:none !important;
 }
 
-/* ✅ v1265 - PIXORO SECRET - 3D Avatar - Nitta Nikkum da - Uyiroda da */
+/* ✅ v1266 - FULL BODY AVATAR - Nitta Nikkum da - Hi Kaamikkkum da - Real Mari da */
+.pixoro-full-avatar{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+}
+.pixoro-full-shadow{
+  position:absolute !important;
+  bottom:3px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:40px !important;
+  height:5px !important;
+  background:rgba(0,0,0,.45) !important;
+  border-radius:50% !important;
+  animation:pixoroShadow 3s ease-in-out infinite !important;
+}
+.pixoro-full-body{
+  width:56px !important;
+  height:82px !important;
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
+  transform-origin:50% 100% !important;
+}
+.pixoro-full-hat{
+  font-size:6px !important;
+  font-weight:800 !important;
+  color:#5C3A00 !important;
+  background:#E8D9A0 !important;
+  padding:2px 6px !important;
+  border-radius:10px 10px 2px 2px !important;
+  margin-bottom:-4px !important;
+  z-index:4 !important;
+}
+.pixoro-full-head{
+  height:32px !important;
+  border-radius:50% !important;
+  position:relative !important;
+  z-index:3 !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.3) !important;
+}
+.pixoro-full-hair{
+  position:absolute !important;
+  top:-2px !important;
+  left:0 !important;
+  right:0 !important;
+  height:12px !important;
+  border-radius:50% 50% 40% 40% !important;
+}
+.pixoro-full-eyes{
+  position:absolute !important;
+  top:14px !important;
+  left:0 !important;
+  right:0 !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:8px !important;
+}
+.pixoro-eye{
+  width:4px !important;
+  height:4px !important;
+  background:#111 !important;
+  border-radius:50% !important;
+  display:block !important;
+  animation:pixoroBlink 3.5s infinite !important;
+}
+.pixoro-full-smile{
+  position:absolute !important;
+  bottom:5px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:10px !important;
+  height:5px !important;
+  border-bottom:2px solid #111 !important;
+  border-radius:0 0 10px 10px !important;
+}
+.pixoro-full-shirt{
+  width:42px !important;
+  height:24px !important;
+  border-radius:8px !important;
+  margin-top:-2px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  z-index:2 !important;
+  font-size:12px !important;
+  box-shadow:0 2px 4px rgba(0,0,0,.25) !important;
+}
+.pixoro-full-arms{
+  position:absolute !important;
+  top:38px !important;
+  left:2px !important;
+  right:2px !important;
+  display:flex !important;
+  justify-content:space-between !important;
+  z-index:1 !important;
+}
+.pixoro-full-arm{
+  width:7px !important;
+  height:18px !important;
+  border-radius:10px !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  font-size:9px !important;
+}
+.pixoro-full-wave{
+  animation:pixoroHandWave 1.3s ease-in-out infinite !important;
+  transform-origin:50% 0 !important;
+}
+.pixoro-full-pants{
+  display:flex !important;
+  gap:5px !important;
+  margin-top:1px !important;
+}
+.pixoro-full-pants span{
+  width:9px !important;
+  height:14px !important;
+  border-radius:0 0 4px 4px !important;
+  display:block !important;
+  background:#E8E8E8 !important;
+}
+.pixoro-full-shoes{
+  display:flex !important;
+  gap:5px !important;
+}
+.pixoro-full-shoes span{
+  width:12px !important;
+  height:4px !important;
+  background:#fff !important;
+  border-radius:4px !important;
+  display:block !important;
+}
+.pixoro-full-hi{
+  position:absolute !important;
+  top:6px !important;
+  right:4px !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  color:#fff !important;
+  background:rgba(0,0,0,.4) !important;
+  padding:2px 5px !important;
+  border-radius:10px !important;
+  animation:pixoroHiPop 1.8s ease-in-out infinite !important;
+}
+
+/* ✅ v1266 - Old 3D Classes - Backup da - Odaiyaadhu da */
 .pixoro-3d-avatar{
   width:100% !important;
   height:100% !important;
@@ -259,14 +430,6 @@
   display:flex !important;
   justify-content:center !important;
   gap:8px !important;
-}
-.pixoro-eye{
-  width:4px !important;
-  height:4px !important;
-  background:#111 !important;
-  border-radius:50% !important;
-  display:block !important;
-  animation:pixoroBlink 3.5s infinite !important;
 }
 .pixoro-3d-smile{
   position:absolute !important;
@@ -345,8 +508,6 @@
   color:#fff !important;
   text-shadow:0 1px 3px #000 !important;
 }
-
-/* ✅ v1265 - Old Pose Classes - Backup da */
 .pixoro-avatar-anim{
   transform-origin:50% 90% !important;
 }
@@ -397,4 +558,8 @@
 @keyframes pixoroShadow{
   0%,100%{ transform:translateX(-50%) scale(1); opacity:.5; }
   50%{ transform:translateX(-50%) scale(1.08); opacity:.35; }
+}
+@keyframes pixoroHiPop{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.1); }
 }
