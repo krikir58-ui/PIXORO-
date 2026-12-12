@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1250">
-<link rel="stylesheet" href="css/base.css?v=1250">
-<link rel="stylesheet" href="css/profile.css?v=1250">
-<link rel="stylesheet" href="css/profile-edit.css?v=1250">
-<link rel="stylesheet" href="css/settings.css?v=1250">
+<link rel="stylesheet" href="css/variables.css?v=1265">
+<link rel="stylesheet" href="css/base.css?v=1265">
+<link rel="stylesheet" href="css/profile.css?v=1265">
+<link rel="stylesheet" href="css/profile-edit.css?v=1265">
+<link rel="stylesheet" href="css/settings.css?v=1265">
 </head><body>
 <div class="top"><b class="topName" id="topUsername"></b><div class="topRight">
 <span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
 <span class="topIcon" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div></div>
 <div style="padding:15px">
 <div style="display:flex;gap:10px;align-items:center">
-<!-- ✅ v1250 - FLIP - Oru Line Mattum Maathirukken da - Vera Edhuvum Maathala da -->
-<div id="profilePfpWrap" class="pfpBig profile-pfp-wrap story-ring-none pixoro-flip-wrap" data-story-user-id="" onclick="pixoroProfilePfpClick()"><div class="pfpBigInner pfp-gap pixoro-flip-inner"><div class="pixoro-flip-front"><img id="pfpImg" style="display:none" onerror="pfpErr(this,'')"><div class="avaLetterHome pfpLetter" id="pfpLetter">P</div></div><div class="pixoro-flip-back"><img id="pixoroAvatarBackImg" alt="Animation"><div class="pixoro-flip-back-text">Hi da 👋</div></div></div></div>
+<!-- ✅ v1265 - FLIP - Back la Photo Illa da - Hi Illa da - 3D Avatar Mattum da -->
+<div id="profilePfpWrap" class="pfpBig profile-pfp-wrap story-ring-none pixoro-flip-wrap" data-story-user-id="" onclick="pixoroProfilePfpClick()"><div class="pfpBigInner pfp-gap pixoro-flip-inner"><div class="pixoro-flip-front"><img id="pfpImg" style="display:none" onerror="pfpErr(this,'')"><div class="avaLetterHome pfpLetter" id="pfpLetter">P</div></div><div class="pixoro-flip-back"></div></div></div>
 <div class="stats" style="flex:1;display:flex;gap:0;justify-content:space-between;width:100%">
 <div onclick="pixoroOpenFollowList('posts')" style="flex:1;text-align:center"><b id="postCount" style="font-size:15px;font-weight:900">-</b><span style="font-size:11px;font-weight:600">Posts</span></div>
 <div onclick="pixoroOpenFollowList('followers')" style="flex:1;text-align:center"><b id="followerCount" style="font-size:15px;font-weight:900">-</b><span style="font-size:11px;font-weight:600">Followers</span></div>
@@ -54,7 +54,7 @@
 <div class="setRow" onclick="openSubSheet('s5')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Chat & Messages</b><small>Seen • Online</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="openSubSheet('s6')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5L12 2z"/></svg><div><b>Advanced</b><small>Hidden Words • Spam</small></div></div><span style="color:#666">›</span></div>
 <div class="setSec">HELP</div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1250 • Pixoro</small></div></div><span style="color:#666">›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.3-1 1-1 1.7"/><circle cx="12" cy="17" r="0.5"/></svg><div><b>Help & About</b><small>v1265 • Pixoro</small></div></div><span style="color:#666">›</span></div>
 <div class="setRow" onclick="doPixoroLogout()"><div class="setRowLeft"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div></div><span style="color:#666">›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin:10px 0">Back</button>
 </div></div>
@@ -104,35 +104,53 @@
 <div class="inRow"><div><b>Screenshot Privacy</b><small>Screenshot block</small><span class="pixHint" style="display:block;font-size:11px;color:#888;margin-top:3px"></span></div><label class="pixSwitch"><input type="checkbox" data-skey="screenshot" onchange="toggleMiniSwitch(this,'screenshot')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Blocked Accounts</b></div><div style="margin-top:12px;font-size:12px;color:#888">Blocked list - Unblock panna mudiyum</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1250<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px;align-items:center"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Help & About</b></div><div style="margin-top:12px;font-size:13px">Pixoro - v1265<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox"><b class="editTitle">Edit Profile</b>
 <div class="editPfpBox"><div class="editPfpCircle"><img id="editPfpPreview"></div><br><button onclick="pixoroOpenAvatarPicker()" class="changePhotoBtn">Edit picture or avatar</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
 <div class="fieldBox"><span>Name</span><input id="editName"></div><div class="fieldBox"><span>Username</span><input id="editUsername"></div><div class="fieldBox"><span>Bio</span><textarea id="editBio" rows="2"></textarea></div><div class="fieldBox"><span>Link</span><input id="editLink"></div>
+<!-- ✅ v1265 - PIXORO SECRET BUILDER - Correct ah Add Panniten da -->
+<div class="pixoro-my-avatar-box">
+<div class="pixoro-my-avatar-title">🔥 Pixoro Secret - En Avatar - 3D Uyiroda</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">
+<button onclick="pixoroSetSecretPose('hi')" class="whiteBtn">👋 Hi</button>
+<button onclick="pixoroSetSecretPose('cute')" class="whiteBtn">🥰 Cute</button>
+<button onclick="pixoroSetSecretPose('love')" class="whiteBtn">❤️ Love</button>
+<button onclick="pixoroSetSecretPose('dance')" class="whiteBtn">💃 Dance</button>
+<button onclick="pixoroSetSecretPose('wink')" class="whiteBtn">😉 Wink</button>
+<button onclick="pixoroSetSecretPose('cool')" class="whiteBtn">😎 Cool</button>
+</div>
+<div class="pixoro-my-avatar-row">
+<select onchange="pixoroSetSecretSkin(this.value)"><option value="#F1C27D">Light Skin</option><option value="#C68642">Brown Skin</option><option value="#8D5524">Dark Skin</option></select>
+<select onchange="pixoroSetSecretShirt(this.value)"><option value="#0095F6">Blue Dress</option><option value="#FF5C8A">Pink Dress</option><option value="#111">Black Dress</option></select>
+<select onchange="pixoroSetSecretHair(this.value)"><option value="#111">Black Hair</option><option value="#5C3A00">Brown Hair</option><option value="#FFD700">Blonde Hair</option></select>
+</div>
+<div style="font-size:11px;color:#999">Hi Vacha Hi Varum da - Cute Vacha Cute Varum da - Back la Photo Varaadhu da ❤️</div>
+</div>
 <button onclick="saveEdit()" class="saveBtn">Save - Server Sync</button><div onclick="document.getElementById('editSheet').style.display='none'" class="sheetCancelText">Cancel</div></div></div>
 <div id="avatarPickerSheet" class="editSheet" style="display:none"><div class="sheetBox"><b class="editTitle">Choose Avatar</b>
-<div style="display:flex;gap:8px;margin:14px 0"><button onclick="pixoroShowAvatarTab('boy')" id="avatarTabBoy" class="whiteBtn" style="flex:1">👦 Boy</button><button onclick="pixoroShowAvatarTab('girl')" id="avatarTabGirl" class="whiteBtn" style="flex:1">👧 Girl</button><button onclick="pixoroOpenPhotoPicker()" class="whiteBtn" style="flex:1">📷 Photo</button></div>
+<div style="display:flex;gap:8px;margin:14px 0"><button onclick="pixoroShowAvatarTab('photo')" id="avatarTabBoy" class="whiteBtn" style="flex:1">📷 Photo</button><button onclick="pixoroShowAvatarTab('avatar')" id="avatarTabGirl" class="whiteBtn" style="flex:1">✨ 3D Avatar</button><button onclick="pixoroOpenPhotoPicker()" class="whiteBtn" style="flex:1">📷 Upload</button></div>
 <div id="avatarPickerList" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
 <div onclick="document.getElementById('avatarPickerSheet').style.display='none'" class="sheetCancelText">Cancel</div></div></div>
 <div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropReset">Reset</button><button onclick="applyCrop()" class="cropSave">Crop & Save</button></div></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
-<a href="./search.html?v=1250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>DM</span></a>
-<a href="./profile.html?v=1250" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
+<a href="./index.html?v=1265"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
+<a href="./search.html?v=1265"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1265"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><path d="M10 8.5 L15.5 12 L10 15.5 Z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1265"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>DM</span></a>
+<a href="./profile.html?v=1265" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1250"></script>
-<script src="js/pixoro-core.js?v=1250"></script>
-<script src="js/profile-settings.js?v=1250"></script>
-<script src="js/profile-sync.js?v=1250"></script>
-<script src="js/profile.js?v=1250"></script>
-<script src="js/avatar.js?v=1250"></script>
-<script src="js/profile-edit.js?v=1250"></script>
-<script src="js/story.js?v=1250"></script>
-<script src="js/story-viewer.js?v=1250"></script>
-<script src="js/story-edit.js?v=1250"></script>
-<script src="js/story-viewers.js?v=1250"></script>
-<script src="js/profile-inline.js?v=1250"></script>
+<script src="js/supabase.js?v=1265"></script>
+<script src="js/pixoro-core.js?v=1265"></script>
+<script src="js/profile-settings.js?v=1265"></script>
+<script src="js/profile-sync.js?v=1265"></script>
+<script src="js/profile.js?v=1265"></script>
+<script src="js/avatar.js?v=1265"></script>
+<script src="js/profile-edit.js?v=1265"></script>
+<script src="js/story.js?v=1265"></script>
+<script src="js/story-viewer.js?v=1265"></script>
+<script src="js/story-edit.js?v=1265"></script>
+<script src="js/story-viewers.js?v=1265"></script>
+<script src="js/profile-inline.js?v=1265"></script>
 </body></html>
