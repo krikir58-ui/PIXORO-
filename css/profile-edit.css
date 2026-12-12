@@ -1,11 +1,12 @@
-/* ===== PIXORO PROFILE-EDIT - v1266 - CSS Mattum da - JS Illa da ===== */
-/* ✅ v1266 FIX - FULL BODY da - Thala la Irundhu Kaal Varaikkum da - Hi Kaamikkkum da */
-/* ✅ v1266 FIX - MANUAL FLIP ONLY da - Auto Flip FULL REMOVE da - Kaiya Thotta Mattum Thirupum da */
-/* ✅ v1266 FIX - Back la Photo Illa da - Full Body Avatar Mattum da */
-/* ✅ v1266 FIX - Edit la Nariya Edit da - Style / Hair / Face / Body / Closet + Slider da */
-/* ✅ v1266 FIX - DiceBear / Atomic Avatar - Full Remove da */
-/* ✅ v1266 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
-/* ✅ v1266 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
+/* ===== PIXORO PROFILE-EDIT - v1268 - CSS Mattum da - JS Illa da ===== */
+/* ✅ v1268 FIX - REAL POP-OUT da - Circle la Irundhu Veliya Varum da - Hi Sollum da - Chinnatha Poirum da */
+/* ✅ v1268 FIX - Boy / Girl - Orey Aalu da - Face Same da - Hair / Dress Mattum Maarum da */
+/* ✅ v1268 FIX - Full Screen Editor da - Nitta Nikkum da - Style / Hair / Makeup / Face / Body / Closet da */
+/* ✅ v1268 FIX - MANUAL FLIP ONLY da - Auto Illa da - Kaiya Thotta Mattum Thirupum da */
+/* ✅ v1268 FIX - FULL BODY da - Thala la Irundhu Kaal Varaikkum da */
+/* ✅ v1268 FIX - DiceBear / Atomic Avatar - Full Remove da */
+/* ✅ v1268 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
+/* ✅ v1268 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
 
 #editSheet{
   display:none;
@@ -46,7 +47,6 @@
   outline:none;
 }
 
-/* ✅ v1266 - Pixoro Secret Builder - Edit Page la da - Full Body Editor da */
 .pixoro-my-avatar-box{
   margin-top:14px;
   background:#1a1a1a;
@@ -86,7 +86,10 @@
 }
 .pixoro-my-avatar-btn:active{ opacity:.8; }
 
-/* ✅ v1266 - Full Body Preview - Edit la Kaatum da */
+/* ✅ v1268 - Full Screen Editor - Preview da - Nitta Nikkum da */
+#pixoroAvatarEditor{
+  background:#0a0a0a !important;
+}
 #pixoroFullPreview{
   height:140px !important;
   background:linear-gradient(180deg,#4A90E2,#1a1a1a) !important;
@@ -105,6 +108,20 @@
   transform:scale(1.35) !important;
   transform-origin:50% 100% !important;
 }
+/* ✅ Full Screen Editor la - Preview Perusa da */
+#pixoroAvatarEditor #pixoroFullPreview{
+  height:100% !important;
+  background:transparent !important;
+  border-radius:0 !important;
+  margin:0 !important;
+}
+#pixoroAvatarEditor #pixoroFullPreview .pixoro-full-avatar{
+  width:200px !important;
+  height:280px !important;
+}
+#pixoroAvatarEditor #pixoroFullPreview .pixoro-full-body{
+  transform:scale(2.2) !important;
+}
 
 #avatarPickerSheet{
   display:none;
@@ -114,6 +131,20 @@
   z-index:10000;
   align-items:flex-end;
   justify-content:center;
+}
+/* ✅ v1268 - Choose Avatar Button - Odaiyaadhu da - 1 Line da */
+#avatarPickerSheet .whiteBtn{
+  flex:1 !important;
+  min-width:0 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  font-size:12px !important;
+  padding:10px 4px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:4px !important;
 }
 
 #avatarPickerList{
@@ -161,7 +192,7 @@
   max-width:none;
 }
 
-/* ===== v1266 - PIXORO FLIP - Kaiya Thotta Mattum Thirupum da - Auto Illa da ===== */
+/* ===== v1268 - PIXORO FLIP - MANUAL ONLY da - Kaiya Thotta Mattum Thirupum da ===== */
 .pixoro-flip-wrap{
   width:86px !important;
   height:86px !important;
@@ -175,6 +206,7 @@
   border:none !important;
   box-shadow:none !important;
   outline:none !important;
+  overflow:visible !important;
 }
 .pixoro-flip-inner{
   width:100% !important;
@@ -213,6 +245,7 @@
   align-items:flex-end !important;
   justify-content:center !important;
   background:linear-gradient(180deg,#4A90E2 0%, #1a1a1a 80%) !important;
+  overflow:visible !important;
 }
 .pixoro-flip-back-text{
   display:none !important;
@@ -224,7 +257,40 @@
   display:none !important;
 }
 
-/* ✅ v1266 - FULL BODY AVATAR - Nitta Nikkum da - Hi Kaamikkkum da - Real Mari da */
+/* ✅ v1268 - REAL POP-OUT da - Circle la Irundhu Veliya Varum da - Hi Sollum da - Chinnatha Poirum da */
+.pixoro-flip-wrap.pixoro-popout{
+  z-index:99 !important;
+}
+.pixoro-flip-wrap.pixoro-popout .pixoro-flip-inner{
+  animation:pixoroPopOutAnim 2.5s ease-in-out !important;
+}
+.pixoro-flip-wrap.pixoro-popout .pixoro-flip-back{
+  overflow:visible !important;
+  border-radius:50% !important;
+}
+.pixoro-flip-wrap.pixoro-popout .pixoro-full-avatar{
+  animation:pixoroAvatarGrow 2.5s ease-in-out !important;
+}
+.pixoro-flip-wrap.pixoro-popout .pixoro-full-hi{
+  animation:pixoroHiBig 2.5s ease-in-out !important;
+  font-size:16px !important;
+}
+@keyframes pixoroPopOutAnim{
+  0%{ transform:scale(1) rotateY(180deg); }
+  30%{ transform:scale(1.9) rotateY(180deg) translateY(-18px); }
+  60%{ transform:scale(1.9) rotateY(180deg) translateY(-18px); }
+  100%{ transform:scale(1) rotateY(180deg); }
+}
+@keyframes pixoroAvatarGrow{
+  0%,100%{ transform:scale(1); }
+  30%,60%{ transform:scale(1.15); }
+}
+@keyframes pixoroHiBig{
+  0%,100%{ transform:scale(1); opacity:1; }
+  30%,60%{ transform:scale(1.4) translateY(-6px); opacity:1; }
+}
+
+/* ✅ v1268 - FULL BODY AVATAR - Nitta Nikkum da - Hi Kaamikkkum da - Real Mari da */
 .pixoro-full-avatar{
   width:100% !important;
   height:100% !important;
@@ -278,6 +344,13 @@
   right:0 !important;
   height:12px !important;
   border-radius:50% 50% 40% 40% !important;
+}
+/* ✅ Boy / Girl - Orey Aalu da - Girl Hair Perusa da - Boy Hair Chinnadha da */
+.pixoro-girl .pixoro-full-hair{
+  height:18px !important;
+}
+.pixoro-boy .pixoro-full-hair{
+  height:12px !important;
 }
 .pixoro-full-eyes{
   position:absolute !important;
@@ -376,7 +449,7 @@
   animation:pixoroHiPop 1.8s ease-in-out infinite !important;
 }
 
-/* ✅ v1266 - Old 3D Classes - Backup da - Odaiyaadhu da */
+/* ✅ v1268 - Old 3D Classes - Backup da - Odaiyaadhu da */
 .pixoro-3d-avatar{
   width:100% !important;
   height:100% !important;
