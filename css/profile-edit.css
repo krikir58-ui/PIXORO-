@@ -1,10 +1,11 @@
-/* ===== PIXORO PROFILE-EDIT - v1259 - CSS Mattum da - JS Illa da ===== */
-/* ✅ v1259 FIX - Giphy Illa da - Key Vendaam da */
-/* ✅ v1259 FIX - Sondha Avatar da - Back la Sondha Avatar Varum da */
-/* ✅ v1259 FIX - Instagram Mari da - Auto Flip da - 4 Sec ku Thirupum da */
-/* ✅ v1259 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
-/* ✅ v1259 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
-/* ✅ v1259 FIX - Back la Animation Avatar Varum da */
+/* ===== PIXORO PROFILE-EDIT - v1260 - CSS Mattum da - JS Illa da ===== */
+/* ✅ v1260 FIX - DiceBear / Atomic Avatar - Full Remove da */
+/* ✅ v1260 FIX - Hi Text - Full Remove da */
+/* ✅ v1260 FIX - Front = Namba Photo da - Back = Namba Photo Cartoon da */
+/* ✅ v1260 FIX - Kaiya Thotta - Flip Aagum da */
+/* ✅ v1260 FIX - Back Avatar - Nikkum da - Asaiyum da - Animation Venum da */
+/* ✅ v1260 FIX - Blue Border Full Remove da - 3px Blue Dhaan Problem da */
+/* ✅ v1260 FIX - Flip Size 86px da - profile.css Kooda Match Aaganum da */
 
 #editSheet{
   display:none;
@@ -45,7 +46,7 @@
   outline:none;
 }
 
-/* ✅ v1259 - Sondha Avatar Create - Button + Select da */
+/* ✅ v1260 - Sondha Avatar System - Nariya Features da */
 .pixoro-my-avatar-box{
   margin-top:14px;
   background:#1a1a1a;
@@ -140,7 +141,7 @@
   max-width:none;
 }
 
-/* ===== v1259 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
+/* ===== v1260 - PIXORO FLIP - Photo Thiruppa - Idhu Dhaan Mukkiyam da ===== */
 .pixoro-flip-wrap{
   width:86px !important;
   height:86px !important;
@@ -186,7 +187,6 @@
   display:block !important;
   border:none !important;
 }
-/* ✅ v1259 - Back la - Sondha Avatar da - Gradient Vendaam da - Avatar Dhaan Theriyanum da */
 .pixoro-flip-back{
   transform:rotateY(180deg) !important;
   display:flex !important;
@@ -194,22 +194,48 @@
   justify-content:center !important;
   background:#1a1a1a !important;
 }
+/* ✅ v1260 - Hi Text - Full Remove da - Type Vara Koodadhu da */
 .pixoro-flip-back-text{
-  position:absolute !important;
-  bottom:8px !important;
-  left:0 !important;
-  right:0 !important;
-  text-align:center !important;
-  color:#fff !important;
-  font-size:13px !important;
-  font-weight:700 !important;
-  text-shadow:0 1px 4px #000 !important;
-  z-index:5 !important;
+  display:none !important;
 }
 #pixoroAvatarBackImg{
   display:block !important;
 }
-/* ✅ v1259 - Video / Giphy - Vendaam da - Hide Pannidu da */
 #pixoroAvatarBackVideo{
   display:none !important;
+}
+
+/* ✅ v1260 - Avatar Animation da - Nikkum da - Asaiyum da */
+.pixoro-avatar-anim{
+  transform-origin:50% 90% !important;
+}
+.pixoro-pose-wave{
+  animation:pixoroWave 2.2s ease-in-out infinite !important;
+}
+.pixoro-pose-stand{
+  animation:pixoroStand 3s ease-in-out infinite !important;
+}
+.pixoro-pose-dance{
+  animation:pixoroDance 1.2s ease-in-out infinite !important;
+}
+.pixoro-pose-wink{
+  animation:pixoroWink 2.5s ease-in-out infinite !important;
+}
+@keyframes pixoroWave{
+  0%,100%{ transform:rotate(0deg) scale(1); }
+  25%{ transform:rotate(-4deg) scale(1.03); }
+  50%{ transform:rotate(4deg) scale(1.03); }
+  75%{ transform:rotate(-2deg) scale(1.02); }
+}
+@keyframes pixoroStand{
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-3px) scale(1.02); }
+}
+@keyframes pixoroDance{
+  0%,100%{ transform:rotate(-3deg) translateY(0); }
+  50%{ transform:rotate(3deg) translateY(-4px); }
+}
+@keyframes pixoroWink{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.04) rotate(1deg); }
 }
