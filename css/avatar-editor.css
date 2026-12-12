@@ -1,10 +1,13 @@
-/* ===== PIXORO AVATAR EDITOR - v1272 - THANIIYA FILE da ===== */
-/* ✅ v1272 FIX - Veliya Auto Flip Illa da - Nitta Nikkum da - Animation OFF da */
-/* ✅ v1272 FIX - Cute / Hi / Pink Box / Name - Ellam Remove da */
-/* ✅ v1272 FIX - Ulla - Ellathukum Colour Illa da - Ovvonnum Thaniya Kutti Box + Photo da */
-/* ✅ v1272 FIX - Boy na Boy Mari - Girl na Girl Mari da - Hair / Body / Shirt Thani da */
-/* ✅ v1272 FIX - White Box Illa da - Correct Size da - 180px da - Naduvula Nikkum da */
-/* ✅ v1272 FIX - Photo va Thotta - Andha Option Mattum Thaniya Varum da */
+/* ===== PIXORO AVATAR EDITOR - v1273 - THANIIYA FILE da ===== */
+/* ✅ v1273 FIX - Animation Venum da - 3D Breathe + Blink + Wave da - Aadum da */
+/* ✅ v1273 FIX - Hair Thotta Colour Maaradhu da - Style Thani / Colour Thani da */
+/* ✅ v1273 FIX - Hair Nariya da - Puff / Ponytail / Bun / Braid / Curly da */
+/* ✅ v1273 FIX - Box la Name Illa da - Label Remove da - Box Mattum da - Photo Mattum da */
+/* ✅ v1273 FIX - Kai Pathi Illa da - Full Kai da - Rendu Kaiyum Full ah da */
+/* ✅ v1273 FIX - Real Aalu Mari da - Shade + 3D Depth da */
+/* ✅ v1273 FIX - Features Nariya da - BG / Shoes / Lips / Eyes / Brows da */
+/* ✅ v1273 FIX - Save Panna Photo Pinnadi Avatar Varum da - Photo Munnadi da */
+/* ✅ v1273 FIX - White Box Illa da - Correct Size da - 180px da - Naduvula Nikkum da */
 
 body{
   background:#0a0a0a !important;
@@ -12,7 +15,7 @@ body{
   margin:0 !important;
   font-family:system-ui, -apple-system, sans-serif !important;
 }
-/* ✅ Preview - 55vh da - Blue Gradient da - Box Illa da - Nitta da */
+/* ✅ Preview - 55vh da - BG Colour Maarum da - Box Illa da */
 #pixoroFullPreview{
   height:92% !important;
   width:180px !important;
@@ -24,8 +27,6 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
-  transform:none !important;
 }
 #pixoroFullPreview svg{
   background:transparent !important;
@@ -35,7 +36,6 @@ body{
   display:block !important;
   width:100% !important;
   height:100% !important;
-  animation:none !important;
 }
 #pixoroFullPreview .pixoro-full-avatar{
   width:180px !important;
@@ -44,7 +44,6 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
 }
 #pixoroFullPreview .pixoro-full-body{
   transform:scale(1) !important;
@@ -53,7 +52,6 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
 }
 
 /* ✅ Tabs - Box Illa da - Text Mattum da */
@@ -73,7 +71,7 @@ body{
   border-bottom:2px solid #fff !important;
 }
 
-/* ✅ Kutti Box - Photo voda - Kezha Thaniya Varum da - White Box Illa da */
+/* ✅ Kutti Box - Photo Mattum da - Name Illa da - Nariya Box da */
 .pixoro-opt{
   background:#1e1e1e !important;
   border:none !important;
@@ -105,8 +103,9 @@ body{
   outline:none !important;
   box-shadow:none !important;
 }
+/* ✅ Mini Box Full Photo da - 68px Illa da - 96px Full da - Photo Perusa Theriyum da */
 .pixoro-mini-box-top{
-  height:68px !important;
+  height:100% !important;
   display:flex !important;
   align-items:flex-end !important;
   justify-content:center !important;
@@ -114,19 +113,17 @@ body{
   background:transparent !important;
 }
 .pixoro-mini-box-top svg{
-  width:36px !important;
-  height:60px !important;
+  width:100% !important;
+  height:100% !important;
   display:block !important;
   background:transparent !important;
 }
+/* ✅ Box la Name Illa da - Label Full Remove da */
 .pixoro-mini-box-label{
-  font-size:11px !important;
-  text-align:center !important;
-  padding:4px !important;
-  color:#fff !important;
+  display:none !important;
 }
 
-/* ✅ Real Manushan - Nitta Nikkum da - Aadadhu da */
+/* ✅ Real Manushan - 3D Animation da - Breathe + Blink da - Nitta Nikkadhu da */
 .pixoro-full-avatar{
   width:100% !important;
   height:100% !important;
@@ -138,7 +135,6 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
 }
 .pixoro-full-shadow{
   display:none !important;
@@ -154,8 +150,8 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
   transform-origin:50% 100% !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
 }
 .pixoro-full-hat{
   display:none !important;
@@ -181,6 +177,7 @@ body{
   background:transparent !important;
   outline:none !important;
   border:none !important;
+  animation:pixoroBlink 4s ease-in-out infinite !important;
 }
 .pixoro-eye{
   background:transparent !important;
@@ -201,13 +198,18 @@ body{
   outline:none !important;
   border:none !important;
 }
+/* ✅ Kai Full da - Rendu Kaiyum Full ah - Pathi Illa da */
 .pixoro-full-arm{
   background:transparent !important;
   outline:none !important;
   border:none !important;
+  width:100% !important;
+  opacity:1 !important;
 }
 .pixoro-full-wave{
   background:transparent !important;
+  animation:pixoroHandWave 2.5s ease-in-out infinite !important;
+  transform-origin:50% 0% !important;
 }
 .pixoro-full-pants{
   background:transparent !important;
@@ -243,7 +245,6 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:none !important;
 }
 .pixoro-3d-shadow{
   display:none !important;
@@ -275,23 +276,32 @@ body{
 .pixoro-avatar-anim{
   transform-origin:50% 90% !important;
   background:transparent !important;
-  animation:none !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
 }
-/* ✅ Veliya Auto Flip / Wave / Dance - Ellam OFF da - Nitta da */
+/* ✅ Animation - 3D da - Wave / Breathe / Blink Mattum da - Flip Illa da */
 .pixoro-pose-wave{
-  animation:none !important;
+  animation:pixoroHandWave 2.5s ease-in-out infinite !important;
 }
 .pixoro-pose-stand{
-  animation:none !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
 }
 .pixoro-pose-dance{
-  animation:none !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
 }
 .pixoro-pose-wink{
-  animation:none !important;
+  animation:pixoroBlink 4s ease-in-out infinite !important;
+}
+/* ✅ Animation Group - JS la Varum da */
+.pixoro-anim-body{
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
+  transform-origin:50% 100% !important;
+}
+.pixoro-anim-eyes{
+  animation:pixoroBlink 4s ease-in-out infinite !important;
+  transform-origin:50% 50% !important;
 }
 
-/* ✅ Profile - Veliya Photo - Auto Thirumbadhu da - Nitta da */
+/* ✅ Profile - Veliya Photo - Auto Thirumbadhu da - Nitta da - Flip Illa da */
 .pixoro-flip-wrap{
   animation:none !important;
   transform:none !important;
@@ -306,6 +316,30 @@ body{
 }
 #profilePfpWrap svg{
   animation:none !important;
+}
+/* ✅ Save Panna - Photo Pinnadi Avatar da - Photo Munnadi da */
+#profilePfpWrap{
+  position:relative !important;
+  overflow:hidden !important;
+}
+.pixoro-behind-avatar{
+  position:absolute !important;
+  inset:0 !important;
+  opacity:0.35 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+}
+.pixoro-behind-avatar svg{
+  width:100% !important;
+  height:100% !important;
+}
+#profilePfpWrap .pixoro-flip-front{
+  position:relative !important;
+  z-index:2 !important;
+}
+#profilePfpWrap #pfpImg{
+  position:relative !important;
+  z-index:2 !important;
 }
 
 /* ✅ Ella Page la Photo - Thotta Mattum Full Aagum da - Auto Illa da */
@@ -345,7 +379,7 @@ body{
 }
 @keyframes pixoroBreathe{
   0%,100%{ transform:translateY(0) scale(1,1); }
-  50%{ transform:translateY(-1.5px) scale(1.01,1.03); }
+  50%{ transform:translateY(-2px) scale(1.01,1.02); }
 }
 @keyframes pixoroBlink{
   0%,92%,100%{ transform:scaleY(1); }
@@ -354,7 +388,7 @@ body{
 }
 @keyframes pixoroHandWave{
   0%,100%{ transform:rotate(0deg); }
-  50%{ transform:rotate(28deg); }
+  50%{ transform:rotate(18deg); }
 }
 @keyframes pixoroShadow{
   0%,100%{ transform:translateX(-50%) scale(1); opacity:0; }
