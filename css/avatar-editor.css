@@ -1,11 +1,10 @@
-/* ===== PIXORO AVATAR EDITOR - v1271 - THANIIYA FILE da - 1st PHOTO MARI da ===== */
-/* ✅ v1271 FIX - White Box Illa da - Box Remove da - Outline SVG Mari da */
-/* ✅ v1271 FIX - Correct Size da - Perusa Illa da - Chinnadha Illa da - 180px da - Naduvula Nikkum da */
-/* ✅ v1271 FIX - Colour Adjust Kezha Varaadhu da - Dot Mattum da */
-/* ✅ v1271 FIX - Robot Illa da - Real Manushan da - SVG da */
-/* ✅ v1271 FIX - HAT / Butterfly / Hi Name - Illa da */
-/* ✅ v1271 FIX - Background - 1st Photo Mari Blue Gradient da - White Box Illa da */
-/* ✅ v1271 FIX - Ella Page la Photo - Thotta Full Aagum da */
+/* ===== PIXORO AVATAR EDITOR - v1272 - THANIIYA FILE da ===== */
+/* ✅ v1272 FIX - Veliya Auto Flip Illa da - Nitta Nikkum da - Animation OFF da */
+/* ✅ v1272 FIX - Cute / Hi / Pink Box / Name - Ellam Remove da */
+/* ✅ v1272 FIX - Ulla - Ellathukum Colour Illa da - Ovvonnum Thaniya Kutti Box + Photo da */
+/* ✅ v1272 FIX - Boy na Boy Mari - Girl na Girl Mari da - Hair / Body / Shirt Thani da */
+/* ✅ v1272 FIX - White Box Illa da - Correct Size da - 180px da - Naduvula Nikkum da */
+/* ✅ v1272 FIX - Photo va Thotta - Andha Option Mattum Thaniya Varum da */
 
 body{
   background:#0a0a0a !important;
@@ -13,7 +12,7 @@ body{
   margin:0 !important;
   font-family:system-ui, -apple-system, sans-serif !important;
 }
-/* ✅ Preview - 1st Photo Mari - 55vh da - Blue Gradient da - Box Illa da */
+/* ✅ Preview - 55vh da - Blue Gradient da - Box Illa da - Nitta da */
 #pixoroFullPreview{
   height:92% !important;
   width:180px !important;
@@ -25,6 +24,8 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+  animation:none !important;
+  transform:none !important;
 }
 #pixoroFullPreview svg{
   background:transparent !important;
@@ -34,6 +35,7 @@ body{
   display:block !important;
   width:100% !important;
   height:100% !important;
+  animation:none !important;
 }
 #pixoroFullPreview .pixoro-full-avatar{
   width:180px !important;
@@ -42,6 +44,7 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+  animation:none !important;
 }
 #pixoroFullPreview .pixoro-full-body{
   transform:scale(1) !important;
@@ -50,9 +53,10 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+  animation:none !important;
 }
 
-/* ✅ Tabs - 1st Photo Mari - Box Illa da - Text Mattum da */
+/* ✅ Tabs - Box Illa da - Text Mattum da */
 .pixoro-tab{
   background:transparent !important;
   color:#fff !important;
@@ -68,7 +72,8 @@ body{
 .pixoro-tab.active{
   border-bottom:2px solid #fff !important;
 }
-/* ✅ Option - White Box Illa da - Dot / Card Mattum da */
+
+/* ✅ Kutti Box - Photo voda - Kezha Thaniya Varum da - White Box Illa da */
 .pixoro-opt{
   background:#1e1e1e !important;
   border:none !important;
@@ -76,6 +81,7 @@ body{
   box-shadow:none !important;
   border-radius:12px !important;
   cursor:pointer !important;
+  overflow:hidden !important;
 }
 .pixoro-dot{
   width:28px !important;
@@ -87,8 +93,40 @@ body{
   box-shadow:none !important;
   cursor:pointer !important;
 }
+.pixoro-mini-box{
+  width:72px !important;
+  height:96px !important;
+  background:#1e1e1e !important;
+  border-radius:12px !important;
+  overflow:hidden !important;
+  cursor:pointer !important;
+  flex-shrink:0 !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+.pixoro-mini-box-top{
+  height:68px !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:transparent !important;
+}
+.pixoro-mini-box-top svg{
+  width:36px !important;
+  height:60px !important;
+  display:block !important;
+  background:transparent !important;
+}
+.pixoro-mini-box-label{
+  font-size:11px !important;
+  text-align:center !important;
+  padding:4px !important;
+  color:#fff !important;
+}
 
-/* ✅ Real Manushan - Face / Body - Thani Thaniya da - Nitta Nikkum da */
+/* ✅ Real Manushan - Nitta Nikkum da - Aadadhu da */
 .pixoro-full-avatar{
   width:100% !important;
   height:100% !important;
@@ -100,6 +138,7 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+  animation:none !important;
 }
 .pixoro-full-shadow{
   display:none !important;
@@ -115,7 +154,7 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
-  animation:pixoroBreathe 3s ease-in-out infinite !important;
+  animation:none !important;
   transform-origin:50% 100% !important;
 }
 .pixoro-full-hat{
@@ -190,6 +229,7 @@ body{
   outline:none !important;
   border:none !important;
 }
+/* ✅ Cute / Hi / Pink / Name - Ellam Remove da */
 .pixoro-full-hi{
   display:none !important;
 }
@@ -203,6 +243,7 @@ body{
   outline:none !important;
   border:none !important;
   box-shadow:none !important;
+  animation:none !important;
 }
 .pixoro-3d-shadow{
   display:none !important;
@@ -234,21 +275,40 @@ body{
 .pixoro-avatar-anim{
   transform-origin:50% 90% !important;
   background:transparent !important;
+  animation:none !important;
 }
+/* ✅ Veliya Auto Flip / Wave / Dance - Ellam OFF da - Nitta da */
 .pixoro-pose-wave{
-  animation:pixoroWave 2.2s ease-in-out infinite !important;
+  animation:none !important;
 }
 .pixoro-pose-stand{
-  animation:pixoroStand 3s ease-in-out infinite !important;
+  animation:none !important;
 }
 .pixoro-pose-dance{
-  animation:pixoroDance 1.2s ease-in-out infinite !important;
+  animation:none !important;
 }
 .pixoro-pose-wink{
-  animation:pixoroWink 2.5s ease-in-out infinite !important;
+  animation:none !important;
 }
 
-/* ✅ Ella Page la Photo - Thotta Full Aagum da */
+/* ✅ Profile - Veliya Photo - Auto Thirumbadhu da - Nitta da */
+.pixoro-flip-wrap{
+  animation:none !important;
+  transform:none !important;
+}
+.pixoro-flip-inner{
+  animation:none !important;
+  transform:none !important;
+}
+.pixoro-flip-back{
+  display:none !important;
+  background:transparent !important;
+}
+#profilePfpWrap svg{
+  animation:none !important;
+}
+
+/* ✅ Ella Page la Photo - Thotta Mattum Full Aagum da - Auto Illa da */
 .pixoro-flip-wrap.pixoro-fullscreen{
   position:fixed !important;
   inset:0 !important;
