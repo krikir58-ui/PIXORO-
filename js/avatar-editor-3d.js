@@ -38,7 +38,7 @@ if (viewer) {
     if (prev) prev.style.setProperty('display','none','important');
   }
   function loadAvatar(){
-    const url = 'https://krikir58-ui.github.io/PIXORO-/michelle.glb';
+    const url = 'https://threejs.org/examples/models/gltf/Michelle.glb';
     const key = 'girl';
     if (key === lastGender) return; lastGender = key;
     hide2D();
