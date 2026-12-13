@@ -1,28 +1,79 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avatar Editor - Pixoro</title>
-<link rel="stylesheet" href="css/avatar-editor.css?v=1274">
-</head><body style="background:#0a0a0a;color:#fff;margin:0">
+<link rel="stylesheet" href="css/avatar-editor.css?v=1278">
+</head>
+<body style="background:#0a0a0a;color:#fff;margin:0;font-family:system-ui,sans-serif">
+
 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px">
-<span onclick="history.back()" style="font-size:22px;cursor:pointer">✕</span>
-<div style="display:flex;gap:8px;align-items:center"><span style="background:#222;padding:6px 10px;border-radius:20px;font-size:12px">✓</span><span style="background:#222;width:30px;height:30px;border-radius:50%;display:block;overflow:hidden"><span id="pixoroMiniHead"></span></span></div>
-<button onclick="pixoroSaveAvatarEditor()" style="background:#0095F6;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:800">Save</button>
+  <span onclick="history.back()" style="font-size:22px;cursor:pointer">✕</span>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span style="background:#222;padding:6px 10px;border-radius:20px;font-size:12px">✓</span>
+    <span style="background:#FF8FAB;width:34px;height:34px;border-radius:50%;display:block;overflow:hidden;border:2px solid #333">
+      <span id="pixoroMiniHead" style="display:block;width:100%;height:100%"></span>
+    </span>
+  </div>
+  <button onclick="pixoroSaveAvatarEditor()" style="background:#0095F6;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:800;cursor:pointer">Save</button>
 </div>
-<!-- ✅ v1274 - Animation 3D da - BG Colour Maarum da - White Box Illa da - Correct Size da - 180px da - Original Aalu Mari da -->
-<div id="pixoroBgBox" style="height:55vh;background:#00C853;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
-<div id="pixoroFullPreview" style="height:92%;width:180px;display:flex;align-items:flex-end;justify-content:center"></div>
+
+<!-- ✅ v1278 - 3D Viewer da - Height 460px da - Body Full Theriyum da - Green Screen Illa da -->
+<div id="pixoro3dEditor" style="width:100%;background:#08080c;color:#fff;padding:14px;border-radius:20px;box-sizing:border-box">
+  <div id="pixoro3dViewer" style="width:100%;height:460px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 35%,#353546,#111118 65%,#050507);touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center">
+    <div id="pixoroBgBox" style="height:100%;width:100%;background:#FF8FAB;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+      <div id="pixoroFullPreview" style="height:92%;width:220px;display:flex;align-items:flex-end;justify-content:center"></div>
+    </div>
+  </div>
+
+  <div class="pixoro3d-controls" style="display:flex;gap:9px;justify-content:center;margin:14px 0;flex-wrap:wrap">
+    <button onclick="pixoroSetPose('stand')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Stand</button>
+    <button onclick="pixoroSetPose('hi')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Hi 👋</button>
+    <button onclick="pixoroSetPose('wave')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Wave</button>
+    <button onclick="pixoroSetPose('dance')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Dance</button>
+  </div>
+
+  <div id="pixoro3dStatus" style="color:#aaa;font-size:12px;text-align:center;margin-top:6px">Avatar Ready da</div>
 </div>
-<!-- ✅ Tabs - Thani Thani da - Box Illa da - Text Mattum da - Pose + BG Pudhu da -->
+
+<!-- Tabs -->
 <div style="display:flex;gap:22px;overflow-x:auto;padding:14px 14px 4px;white-space:nowrap">
-<button onclick="pixoroShowEditorTab('style')" class="pixoro-tab active">Style</button>
-<button onclick="pixoroShowEditorTab('hair')" class="pixoro-tab">Hair</button>
-<button onclick="pixoroShowEditorTab('makeup')" class="pixoro-tab">Makeup</button>
-<button onclick="pixoroShowEditorTab('face')" class="pixoro-tab">Face</button>
-<button onclick="pixoroShowEditorTab('body')" class="pixoro-tab">Body</button>
-<button onclick="pixoroShowEditorTab('closet')" class="pixoro-tab">Closet</button>
-<button onclick="pixoroShowEditorTab('pose')" class="pixoro-tab">Pose</button>
-<button onclick="pixoroShowEditorTab('bg')" class="pixoro-tab">BG</button>
+  <button onclick="pixoroShowEditorTab('style')" class="pixoro-tab active">Style</button>
+  <button onclick="pixoroShowEditorTab('hair')" class="pixoro-tab">Hair</button>
+  <button onclick="pixoroShowEditorTab('makeup')" class="pixoro-tab">Makeup</button>
+  <button onclick="pixoroShowEditorTab('face')" class="pixoro-tab">Face</button>
+  <button onclick="pixoroShowEditorTab('body')" class="pixoro-tab">Body</button>
+  <button onclick="pixoroShowEditorTab('closet')" class="pixoro-tab">Closet</button>
+  <button onclick="pixoroShowEditorTab('pose')" class="pixoro-tab">Pose</button>
+  <button onclick="pixoroShowEditorTab('bg')" class="pixoro-tab">BG</button>
 </div>
+
 <div id="pixoroEditorContent" style="padding:10px 14px 30px"></div>
-<script src="js/avatar-editor.js?v=1274"></script>
-</body></html>
+
+<div id="editTwoPhotos" style="padding:10px 0"></div>
+
+<input type="color" id="pixoroHairColor" value="#3A2415" style="display:none">
+<input type="color" id="pixoroSkinColor" value="#F1C27D" style="display:none">
+<input type="color" id="pixoroShirtColor" value="#FFFFFF" style="display:none">
+<input type="color" id="pixoroPantsColor" value="#FF8FAB" style="display:none">
+
+<script src="js/avatar-editor.js?v=1278"></script>
+<script src="js/avatar-editor-3d.js?v=1278"></script>
+
+<script>
+// ✅ v1278 - Mini Head la Face Zoom da - Mela Circle la Theriyanum da
+function pixoroRenderMiniHead(){
+  var el=document.getElementById('pixoroMiniHead'); if(!el) return;
+  if(typeof window.pixoroGetHumanAvatar==='function'){
+    el.innerHTML = window.pixoroGetHumanAvatar(window.pixoroFull,false,'face');
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(pixoroRenderMiniHead, 300);
+  setInterval(pixoroRenderMiniHead, 2000);
+});
+</script>
+
+</body>
+</html>
