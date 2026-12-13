@@ -38,14 +38,14 @@ if (viewer) {
     if (prev) prev.style.setProperty('display','none','important');
   }
   function loadAvatar(){
-    const url = 'https://threejs.org/examples/models/gltf/Michelle.glb';
-    const key = 'girl';
+    const url = 'https://krikir58-ui.github.io/PIXORO-/Xbot.glb';
+    const key = 'boy';
     if (key === lastGender) return; lastGender = key;
     hide2D();
     if (current) { scene.remove(current); current = null; }
     new GLTFLoader().load(url, (gltf)=>{
       current = gltf.scene;
-      current.rotation.y = 0;
+      current.rotation.y = Math.PI;
       const box1 = new THREE.Box3().setFromObject(current);
       const size1 = box1.getSize(new THREE.Vector3());
       const s = 1.8 / (size1.y || 1);
@@ -59,9 +59,6 @@ if (viewer) {
       current.position.y += 0.9;
       scene.add(current);
       hide2D();
-      if (gltf.animations && gltf.animations.length) {
-        mixer = new THREE.AnimationMixer(current);
-      }
       const st = document.getElementById('pixoro3dStatus');
       if (st) st.innerText = 'Real 3D Avatar Ready da 🔥';
     }, undefined, (e)=>{
@@ -76,7 +73,6 @@ if (viewer) {
   (function loop(){
     requestAnimationFrame(loop);
     hide2D();
-    if (mixer) mixer.update(clock.getDelta());
     controls.update(); renderer.render(scene, camera);
   })();
   window.Pixoro3D = { rotate:(d)=>{ camera.position.x += d*0.5; camera.lookAt(0,0.9,0); } };
