@@ -1,27 +1,46 @@
-// ===== PIXORO AVATAR EDITOR - v1275 - THANIIYA FILE da =====
-// ✅ v1275 - Veliya Circle - Hi OFF da - Pose Stand da - Size 84px da
-// ✅ v1275 - Ulla Editor la Mattum Hi ON da - Kai Thooki Hi Sollum da
-// ✅ v1275 - Ulla Edit Sheet la 2 Photo da - Photo + Full Avatar da
-// ✅ v1275 - Colour Option FULL Remove da - Photo Box dhaan da
-// ✅ v1275 - Ellam Save Aagum da - Boys / Girls Maaranum da
+// ===== PIXORO AVATAR EDITOR - v1276 - THANIIYA FILE da =====
+// ✅ v1276 - Body Full da - Kaalu Perusa da - Shirt Box Illa da - Real Shirt da
+// ✅ v1276 - Hi Oru Time Mattum da - 1.8 Sec Apuram Kai Keela da - Bubble OFF da
+// ✅ v1276 - Colour Maathuna Marubadiyum Oru Time Hi da
+// ✅ v1276 - Face Tab na Face Zoom da - Hair na Thala Zoom da - Closet na Body Zoom da
+// ✅ v1276 - Veliya Circle Hi OFF da - Ulla Editor la Mattum Hi da
 
-window.pixoroFull = { enabled:true, gender:'girl', skin:'#F1C27D', hairStyle:'puff', hairColor:'#3A2415', lips:'smile', pose:'hi', shirtStyle:'dress', shirtColor:'#0095F6', pantsStyle:'skirt', pantsColor:'#F1C27D', shoes:'#111111', bg:'#00C853' };
+window.pixoroFull = { enabled:true, gender:'girl', skin:'#F1C27D', hairStyle:'puff', hairColor:'#3A2415', lips:'smile', pose:'stand', shirtStyle:'dress', shirtColor:'#FFFFFF', pantsStyle:'skirt', pantsColor:'#F1C27D', shoes:'#111111', bg:'#FF8FAB' };
+window._pixoroHiPlayed = false;
+window._pixoroHiTimer = null;
+window._pixoroCurrentZoom = 'full';
+
+window.pixoroPlayHiOnce = function(){
+  if(window._pixoroHiPlayed) return;
+  window._pixoroHiPlayed = true;
+  window.pixoroFull.pose = 'hi';
+  window.pixoroRenderFullAvatar();
+  clearTimeout(window._pixoroHiTimer);
+  window._pixoroHiTimer = setTimeout(function(){
+    if(window.pixoroFull.pose==='hi'){ window.pixoroFull.pose='stand'; window.pixoroRenderFullAvatar(); }
+  }, 1800);
+};
+window.pixoroAfterChangeHi = function(){ window._pixoroHiPlayed=false; window.pixoroPlayHiOnce(); };
+
 window.pixoroSetGender = function(g){
   window.pixoroFull.gender=g;
-  if(g==='boy'){ window.pixoroFull.hairStyle='short'; window.pixoroFull.hairColor='#1A1A1A'; window.pixoroFull.shirtStyle='tee'; window.pixoroFull.shirtColor='#0095F6'; window.pixoroFull.pantsStyle='pant'; window.pixoroFull.pantsColor='#222222'; window.pixoroFull.skin='#E8B88A'; }
-  if(g==='girl'){ window.pixoroFull.hairStyle='puff'; window.pixoroFull.hairColor='#3A2415'; window.pixoroFull.shirtStyle='dress'; window.pixoroFull.shirtColor='#0095F6'; window.pixoroFull.pantsStyle='skirt'; window.pixoroFull.pantsColor='#F1C27D'; window.pixoroFull.skin='#F1C27D'; }
-  window.pixoroRenderFullAvatar(); window.pixoroSaveLocal();
+  if(g==='boy'){ window.pixoroFull.hairStyle='short'; window.pixoroFull.hairColor='#1A1A1A'; window.pixoroFull.shirtStyle='tee'; window.pixoroFull.shirtColor='#FFFFFF'; window.pixoroFull.pantsStyle='pant'; window.pixoroFull.pantsColor='#222222'; window.pixoroFull.skin='#E8B88A'; }
+  if(g==='girl'){ window.pixoroFull.hairStyle='puff'; window.pixoroFull.hairColor='#3A2415'; window.pixoroFull.shirtStyle='dress'; window.pixoroFull.shirtColor='#FFFFFF'; window.pixoroFull.pantsStyle='skirt'; window.pixoroFull.pantsColor='#F1C27D'; window.pixoroFull.skin='#F1C27D'; }
+  window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); window.pixoroAfterChangeHi();
 };
-window.pixoroSetHairStyle = function(s){ window.pixoroFull.hairStyle=s; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
-window.pixoroSetHairColor = function(c){ window.pixoroFull.hairColor=c; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
-window.pixoroSetFull = function(k,v){ window.pixoroFull[k]=v; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
-window.pixoroSetPose = function(p){ window.pixoroFull.pose=p; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); };
-window.pixoroSaveLocal = function(){ try{ localStorage.setItem('pixoro_full_v1275', JSON.stringify(window.pixoroFull)); localStorage.setItem('pixoro_avatar_behind_photo','1'); }catch(e){} };
+window.pixoroSetHairStyle = function(s){ window.pixoroFull.hairStyle=s; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); window.pixoroAfterChangeHi(); };
+window.pixoroSetHairColor = function(c){ window.pixoroFull.hairColor=c; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); window.pixoroAfterChangeHi(); };
+window.pixoroSetFull = function(k,v){ window.pixoroFull[k]=v; window.pixoroRenderFullAvatar(); window.pixoroSaveLocal(); window.pixoroAfterChangeHi(); };
+window.pixoroSetPose = function(p){
+  window.pixoroFull.pose=p;
+  if(p==='hi'){ window._pixoroHiPlayed=false; window.pixoroPlayHiOnce(); }
+  else window.pixoroRenderFullAvatar();
+  window.pixoroSaveLocal();
+};
+window.pixoroSaveLocal = function(){ try{ localStorage.setItem('pixoro_full_v1276', JSON.stringify(window.pixoroFull)); localStorage.setItem('pixoro_avatar_behind_photo','1'); }catch(e){} };
 
-// ✅ v1275 - 2nd Param outside da - true na Veliya da - Hi OFF da - Stand da
-window.pixoroGetHumanAvatar = function(a, outside){
+window.pixoroGetHumanAvatar = function(a, outside, zoomMode){
   a = Object.assign({}, a||window.pixoroFull);
-  // ✅ Veliya Circle / Behind Photo / Edit Sheet 2nd Photo - Hi OFF da
   if(outside) a.pose='stand';
   var H=a.hairColor;
   var hairs={
@@ -38,20 +57,37 @@ window.pixoroGetHumanAvatar = function(a, outside){
   };
   var hair=hairs[a.hairStyle]||hairs.short;
   var isGirl=a.gender==='girl';
-  var legs=isGirl ? '<path d="M98 248 L100 320 L108 320 L110 248 Z" fill="'+a.skin+'"/><path d="M112 248 L114 320 L122 320 L124 248 Z" fill="'+a.skin+'"/>' : '<path d="M98 248 L96 330 L110 330 L112 248 Z" fill="'+a.pantsColor+'"/><path d="M110 248 L124 248 L126 330 L114 330 Z" fill="'+a.pantsColor+'"/>';
-  var shirt=a.shirtStyle==='dress' ? '<path d="M70 126 C70 106 90 98 110 98 C130 98 150 106 150 126 L154 248 L66 248 Z" fill="'+a.shirtColor+'"/>' : a.shirtStyle==='hoodie' ? '<path d="M68 126 C68 106 90 98 110 98 C130 98 152 106 152 126 L152 248 L68 248 Z" fill="'+a.shirtColor+'"/><path d="M92 98 Q110 118 128 98" stroke="#000" stroke-opacity="0.15" stroke-width="3" fill="none"/>' : '<path d="M70 126 C70 106 90 98 110 98 C130 98 150 106 150 126 L150 248 L70 248 Z" fill="'+a.shirtColor+'"/>';
+  // ✅ Kaalu Full Perusa da - 210 to 318 da - Pazhaya 248 Illa da
+  var legs=isGirl
+    ? '<path d="M96 210 L98 318 L108 318 L110 210 Z" fill="'+a.skin+'"/><path d="M112 210 L114 318 L124 318 L126 210 Z" fill="'+a.skin+'"/>'
+    : '<path d="M96 210 L94 330 L110 330 L112 210 Z" fill="'+a.pantsColor+'"/><path d="M110 210 L124 210 L126 330 L112 330 Z" fill="'+a.pantsColor+'"/>';
+  // ✅ Real Shirt da - Box Illa da - Sleeve + Waist Taper da
+  var shirt;
+  if(a.shirtStyle==='dress'){
+    shirt='<path d="M74 108 C78 100 92 94 110 94 C128 94 142 100 146 108 L150 124 L144 126 L146 210 L74 210 L76 126 L70 124 Z" fill="'+a.shirtColor+'"/><path d="M74 210 L146 210 L154 248 L66 248 Z" fill="'+a.shirtColor+'"/>';
+  } else if(a.shirtStyle==='hoodie'){
+    shirt='<path d="M72 108 C76 98 92 92 110 92 C128 92 144 98 148 108 L152 130 L144 134 L146 214 L74 214 L76 134 L68 130 Z" fill="'+a.shirtColor+'"/><path d="M92 94 Q110 114 128 94 L124 104 Q110 116 96 104 Z" fill="#000" opacity="0.12"/>';
+  } else {
+    shirt='<path d="M72 108 C76 98 92 92 110 92 C128 92 144 98 148 108 L156 128 L146 134 L148 214 L72 214 L74 134 L64 128 Z" fill="'+a.shirtColor+'"/><path d="M72 214 L148 214 L148 222 L72 222 Z" fill="#000" opacity="0.08"/>';
+  }
   var pose=a.pose||'stand';
-  // ✅ Veliya - Hi Arm Illa da - Normal Arm da
-  var rightArm = (!outside && pose==='hi') ? '<g class="pixoro-arm-hi"><path d="M150 122 C160 100 168 84 174 70 L182 74 L166 122 L156 126 Z" fill="'+a.skin+'"/><circle cx="178" cy="66" r="9" fill="'+a.skin+'"/><path d="M172 56 L170 44 M178 52 L178 40 M184 56 L188 46" stroke="'+a.skin+'" stroke-width="4" stroke-linecap="round"/></g>' : (!outside && pose==='wave') ? '<g class="pixoro-arm-hi"><path d="M150 122 C162 102 170 86 176 72 L184 76 L164 122 L154 126 Z" fill="'+a.skin+'"/><circle cx="180" cy="68" r="9" fill="'+a.skin+'"/></g>' : '<path d="M150 122 C160 140 164 160 162 175 L154 176 L146 148 L140 124 Z" fill="'+a.skin+'"/><circle cx="158" cy="182" r="9" fill="'+a.skin+'"/>';
-  var hiBubble = (!outside && pose==='hi') ? '<g class="pixoro-hi-bubble"><rect x="148" y="8" width="56" height="24" rx="12" fill="#fff"/><text x="176" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#111">Hi 👋</text><path d="M158 32 L152 42 L162 33 Z" fill="#fff"/></g>' : (!outside && pose==='wave') ? '<g class="pixoro-hi-bubble"><rect x="142" y="8" width="68" height="24" rx="12" fill="#fff"/><text x="176" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#111">Hello 👋</text></g>' : '';
+  var rightArm = (!outside && pose==='hi')
+    ? '<g class="pixoro-arm-hi"><path d="M148 118 C158 98 166 82 172 68 L180 72 L164 118 L154 122 Z" fill="'+a.skin+'"/><circle cx="176" cy="64" r="9" fill="'+a.skin+'"/><path d="M170 54 L168 42 M176 50 L176 38 M182 54 L186 44" stroke="'+a.skin+'" stroke-width="4" stroke-linecap="round"/></g>'
+    : '<path d="M148 118 C158 136 162 156 160 172 L152 173 L144 146 L140 122 Z" fill="'+a.skin+'"/><circle cx="156" cy="179" r="9" fill="'+a.skin+'"/>';
+  var hiBubble = (!outside && pose==='hi') ? '<g class="pixoro-hi-bubble"><rect x="148" y="6" width="52" height="22" rx="11" fill="#fff"/><text x="174" y="21" text-anchor="middle" font-size="12" font-weight="800" fill="#111">Hi 👋</text></g>' : '';
   var lips = (!outside && pose==='hi') ? '<g class="pixoro-mouth"><path d="M96 74 Q110 86 124 74 Q110 78 96 74 Z" fill="#B03A3A"/></g>' : a.lips==='lipstick' ? '<path d="M96 74 Q110 86 124 74 Q110 78 96 74 Z" fill="#E91E63"/>' : '<path d="M96 74 Q110 84 124 74" stroke="#8A3A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-  return '<svg viewBox="0 0 220 360" width="100%" height="100%" style="background:transparent;display:block"><g class="'+(outside?'':'pixoro-anim-body')+' pixoro-pose-'+pose+'">'
-    + legs + '<ellipse cx="101" cy="338" rx="14" ry="7" fill="'+a.shoes+'"/><ellipse cx="123" cy="338" rx="14" ry="7" fill="'+a.shoes+'"/>'
-    + shirt + '<rect x="100" y="84" width="20" height="20" rx="8" fill="'+a.skin+'"/>'
-    + '<path d="M70 122 C60 140 56 160 58 175 L66 176 L74 148 L80 124 Z" fill="'+a.skin+'"/><circle cx="62" cy="182" r="9" fill="'+a.skin+'"/>'
+  var vb='0 0 220 360';
+  if(zoomMode==='face') vb='55 -5 110 110';
+  if(zoomMode==='hair') vb='45 -10 130 130';
+  if(zoomMode==='body') vb='50 80 120 180';
+  if(zoomMode==='closet') vb='50 85 120 160';
+  return '<svg viewBox="'+vb+'" width="100%" height="100%" style="background:transparent;display:block" preserveAspectRatio="xMidYMid meet"><g class="'+(outside?'':'pixoro-anim-body')+' pixoro-pose-'+pose+'">'
+    + legs + '<ellipse cx="101" cy="336" rx="15" ry="7" fill="'+a.shoes+'"/><ellipse cx="123" cy="336" rx="15" ry="7" fill="'+a.shoes+'"/>'
+    + shirt + '<rect x="100" y="82" width="20" height="18" rx="8" fill="'+a.skin+'"/>'
+    + '<path d="M72 118 C62 136 58 156 60 172 L68 173 L76 146 L80 122 Z" fill="'+a.skin+'"/><circle cx="64" cy="179" r="9" fill="'+a.skin+'"/>'
     + rightArm
     + '<ellipse cx="68" cy="52" rx="7" ry="10" fill="'+a.skin+'"/><ellipse cx="152" cy="52" rx="7" ry="10" fill="'+a.skin+'"/>'
-    + '<ellipse cx="110" cy="52" rx="42" ry="44" fill="'+a.skin+'"/><ellipse cx="110" cy="62" rx="34" ry="30" fill="#000" opacity="0.04"/>'
+    + '<ellipse cx="110" cy="52" rx="42" ry="44" fill="'+a.skin+'"/>'
     + hair
     + '<g class="'+(outside?'':'pixoro-anim-eyes')+'"><ellipse cx="94" cy="52" rx="4.2" ry="5.2" fill="#111"/><ellipse cx="126" cy="52" rx="4.2" ry="5.2" fill="#111"/><circle cx="95" cy="50" r="1.4" fill="#fff"/><circle cx="127" cy="50" r="1.4" fill="#fff"/></g>'
     + '<path d="M84 40 Q94 34 104 40" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M116 40 Q126 34 136 40" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
@@ -62,12 +98,12 @@ window.pixoroGetHumanAvatar = function(a, outside){
 };
 window.pixoroGetFullBodyAvatar=window.pixoroGetHumanAvatar;
 window.pixoroRenderFullAvatar=function(){
-  var p=document.getElementById('pixoroFullPreview'); if(p) p.innerHTML=window.pixoroGetHumanAvatar(window.pixoroFull,false);
+  var p=document.getElementById('pixoroFullPreview');
+  if(p) p.innerHTML=window.pixoroGetHumanAvatar(window.pixoroFull,false,window._pixoroCurrentZoom||'full');
   var b=document.querySelector('.pixoro-flip-back'); if(b) b.innerHTML='';
   window.pixoroShowBehindAvatar();
   window.pixoroRenderEditTwoPhotos();
 };
-// ✅ v1275 - Veliya Circle Pinnadi - Hi OFF da - Size 84px da
 window.pixoroShowBehindAvatar=function(){
   var wrap=document.getElementById('profilePfpWrap'); if(!wrap) return;
   if(localStorage.getItem('pixoro_avatar_behind_photo')!=='1') return;
@@ -75,12 +111,10 @@ window.pixoroShowBehindAvatar=function(){
   var old=wrap.querySelector('.pixoro-behind-avatar'); if(old) old.remove();
   var back=document.createElement('div'); back.className='pixoro-behind-avatar';
   back.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;background:'+(window.pixoroFull.bg||'#2B3FE0');
-  back.innerHTML=window.pixoroGetHumanAvatar(window.pixoroFull,true);
+  back.innerHTML=window.pixoroGetHumanAvatar(window.pixoroFull,true,'full');
   wrap.prepend(back);
-  var f=wrap.querySelector('.pixoro-flip-front'); if(f){ f.style.position='relative'; f.style.zIndex='2'; f.style.width='100%'; f.style.height='100%'; f.style.borderRadius='50%'; f.style.overflow='hidden'; }
   var img=document.getElementById('pfpImg'); if(img){ img.style.position='relative'; img.style.zIndex='2'; img.style.width='100%'; img.style.height='100%'; img.style.objectFit='cover'; img.style.borderRadius='50%'; }
 };
-// ✅ v1275 - Ulla Edit Sheet la 2 Photo da - Photo + Full Avatar da
 window.pixoroRenderEditTwoPhotos=function(){
   var wrap=document.getElementById('editTwoPhotos'); if(!wrap) return;
   var photo=window.pixoroMyPhotoUrl||window.MY_PFP||window.ME_PFP||(window.VIEW_PROFILE&&(window.VIEW_PROFILE.avatar_url||window.VIEW_PROFILE.profile_pic))||'';
@@ -88,42 +122,47 @@ window.pixoroRenderEditTwoPhotos=function(){
     +'<div onclick="pixoroOpenPhotoPicker()" class="pixoro-edit-photo-box" style="width:84px;height:84px;border-radius:50%;overflow:hidden;background:#222;cursor:pointer;border:2px solid #333;flex-shrink:0">'
     +(photo?'<img src="'+photo+'" style="width:100%;height:100%;object-fit:cover;display:block">':'<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#888;font-size:11px;text-align:center">Photo<br>Poduu</div>')
     +'</div>'
-    +'<div onclick="pixoroGoAvatarEditor()" class="pixoro-edit-avatar-box" style="width:92px;height:130px;border-radius:14px;overflow:hidden;background:'+(window.pixoroFull.bg||'#00C853')+';cursor:pointer;border:2px solid #333;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center">'
-    +window.pixoroGetHumanAvatar(window.pixoroFull,true)
+    +'<div onclick="pixoroGoAvatarEditor()" class="pixoro-edit-avatar-box" style="width:92px;height:130px;border-radius:14px;overflow:hidden;background:'+(window.pixoroFull.bg||'#FF8FAB')+';cursor:pointer;border:2px solid #333;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center">'
+    +window.pixoroGetHumanAvatar(window.pixoroFull,true,'full')
     +'</div></div>'
     +'<div style="display:flex;gap:16px;justify-content:center;margin-top:6px">'
     +'<div style="width:84px;text-align:center;font-size:11px;color:#aaa">Photo</div>'
     +'<div style="width:92px;text-align:center;font-size:11px;color:#aaa">Avatar Edit</div></div>';
 };
-window.pixoroBox=function(override,onclick){
+window.pixoroBox=function(override,onclick,zoomMode){
   var tmp=Object.assign({},window.pixoroFull,override||{});
   var outside = !(override&&override.pose);
-  return '<div class="pixoro-mini-box" onclick="'+onclick+'"><div class="pixoro-mini-box-top"><div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center">'+window.pixoroGetHumanAvatar(tmp,outside)+'</div></div></div>';
+  return '<div class="pixoro-mini-box" onclick="'+onclick+'"><div class="pixoro-mini-box-top"><div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center">'+window.pixoroGetHumanAvatar(tmp,outside,zoomMode||'full')+'</div></div></div>';
 };
 window.pixoroShowEditorTab=function(tab){
   document.querySelectorAll('.pixoro-tab').forEach(function(b){ b.classList.remove('active'); });
   var btns=document.querySelectorAll('.pixoro-tab');
   var idx={style:0,hair:1,makeup:2,face:3,body:4,closet:5,pose:6,bg:7}[tab]; if(btns[idx]) btns[idx].classList.add('active');
+  var zoomMap={style:'full',hair:'hair',makeup:'face',face:'face',body:'body',closet:'closet',pose:'full',bg:'full'};
+  window._pixoroCurrentZoom = zoomMap[tab]||'full';
+  window.pixoroRenderFullAvatar();
   var c=document.getElementById('pixoroEditorContent'); if(!c) return;
   var grid=function(html){ return '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0">'+html+'</div>'; };
-  if(tab==='style') c.innerHTML=grid(window.pixoroBox({gender:'boy'},"pixoroSetGender('boy')")+window.pixoroBox({gender:'girl'},"pixoroSetGender('girl')"));
-  if(tab==='hair') c.innerHTML='<div style="font-size:12px;color:#aaa">Hair Style - Photo Paaru da</div>'+grid(['short','long','puff','ponytail','bun','braid','side','curly','buzz','twoBun'].map(function(s){ return window.pixoroBox({hairStyle:s},"pixoroSetHairStyle('"+s+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Hair Photo - Colour Dot Illa da - Photo dhaan da</div>'+grid(['#1A1A1A','#3A2415','#5C3A00','#FFD700','#FF6B6B','#0095F6','#FF8FAB','#888888'].map(function(col){ return window.pixoroBox({hairColor:col},"pixoroSetHairColor('"+col+"')"); }).join(''));
-  if(tab==='face') c.innerHTML=grid(['#F1C27D','#E8B88A','#C68642','#8D5524','#FFDAB9','#A0522D','#FFE0BD','#6B4226'].map(function(s){ return window.pixoroBox({skin:s},"pixoroSetFull('skin','"+s+"')"); }).join(''));
-  if(tab==='makeup') c.innerHTML=grid([window.pixoroBox({lips:'smile'},"pixoroSetFull('lips','smile')"), window.pixoroBox({lips:'lipstick'},"pixoroSetFull('lips','lipstick')"), window.pixoroBox({lips:'line'},"pixoroSetFull('lips','line')"), window.pixoroBox({lips:'smile',skin:'#FFC0CB'},"pixoroSetFull('skin','#FFC0CB')")]);
-  if(tab==='body') c.innerHTML=grid([window.pixoroBox({pantsStyle:'slim'},"pixoroSetFull('pantsStyle','slim')"), window.pixoroBox({pantsStyle:'pant'},"pixoroSetFull('pantsStyle','pant')"), window.pixoroBox({pantsStyle:'skirt'},"pixoroSetFull('pantsStyle','skirt')"), window.pixoroBox({gender:'boy'},"pixoroSetGender('boy')"), window.pixoroBox({gender:'girl'},"pixoroSetGender('girl')")]);
-  if(tab==='closet') c.innerHTML='<div style="font-size:12px;color:#aaa">Shirt - Photo Paaru da</div>'+grid(['#0095F6','#FF8FAB','#FFFFFF','#111111','#FFD700','#00C853','#FF6B00','#8E24AA','#FF5252','#00BCD4'].map(function(col){ return window.pixoroBox({shirtColor:col},"pixoroSetFull('shirtColor','"+col+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Pant - Photo Paaru da</div>'+grid(['#222222','#111111','#0095F6','#FF8FAB','#FFFFFF','#5C3A00','#FFD700','#00C853'].map(function(col){ return window.pixoroBox({pantsColor:col},"pixoroSetFull('pantsColor','"+col+"')"); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Shoes - Photo Paaru da</div>'+grid(['#FFFFFF','#111111','#FF5252','#0095F6','#FFD700','#FF8FAB'].map(function(col){ return window.pixoroBox({shoes:col},"pixoroSetFull('shoes','"+col+"')"); }).join(''));
-  if(tab==='pose') c.innerHTML=grid([window.pixoroBox({pose:'hi'},"pixoroSetPose('hi')"), window.pixoroBox({pose:'wave'},"pixoroSetPose('wave')"), window.pixoroBox({pose:'stand'},"pixoroSetPose('stand')"), window.pixoroBox({pose:'dance'},"pixoroSetPose('dance')")]);
-  if(tab==='bg') c.innerHTML=grid(['#00C853','#2B3FE0','#FF8FAB','#FFD700','#8E24AA','#111111','#FF6B00','#0095F6'].map(function(col){ return window.pixoroBox({bg:col},"pixoroSetFull('bg','"+col+"');document.getElementById('pixoroBgBox').style.background='"+col+"'"); }).join(''));
+  if(tab==='style') c.innerHTML=grid(window.pixoroBox({gender:'boy'},"pixoroSetGender('boy')",'full')+window.pixoroBox({gender:'girl'},"pixoroSetGender('girl')",'full'));
+  if(tab==='hair') c.innerHTML='<div style="font-size:12px;color:#aaa">Hair Style - Thala Zoom da</div>'+grid(['short','long','puff','ponytail','bun','braid','side','curly','buzz','twoBun'].map(function(s){ return window.pixoroBox({hairStyle:s},"pixoroSetHairStyle('"+s+"')",'hair'); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Hair Photo - Colour Dot Illa da</div>'+grid(['#1A1A1A','#3A2415','#5C3A00','#FFD700','#FF6B6B','#0095F6','#FF8FAB','#888888'].map(function(col){ return window.pixoroBox({hairColor:col},"pixoroSetHairColor('"+col+"')",'hair'); }).join(''));
+  if(tab==='face') c.innerHTML='<div style="font-size:12px;color:#aaa">Face - Zoom da</div>'+grid(['#F1C27D','#E8B88A','#C68642','#8D5524','#FFDAB9','#A0522D','#FFE0BD','#6B4226'].map(function(s){ return window.pixoroBox({skin:s},"pixoroSetFull('skin','"+s+"')",'face'); }).join(''));
+  if(tab==='makeup') c.innerHTML=grid([window.pixoroBox({lips:'smile'},"pixoroSetFull('lips','smile')",'face'), window.pixoroBox({lips:'lipstick'},"pixoroSetFull('lips','lipstick')",'face'), window.pixoroBox({lips:'line'},"pixoroSetFull('lips','line')",'face')]);
+  if(tab==='body') c.innerHTML=grid([window.pixoroBox({pantsStyle:'slim'},"pixoroSetFull('pantsStyle','slim')",'body'), window.pixoroBox({pantsStyle:'pant'},"pixoroSetFull('pantsStyle','pant')",'body'), window.pixoroBox({pantsStyle:'skirt'},"pixoroSetFull('pantsStyle','skirt')",'body')]);
+  if(tab==='closet') c.innerHTML='<div style="font-size:12px;color:#aaa">Shirt - Body Zoom da</div>'+grid(['#0095F6','#FF8FAB','#FFFFFF','#111111','#FFD700','#00C853','#FF6B00','#8E24AA','#FF5252','#00BCD4'].map(function(col){ return window.pixoroBox({shirtColor:col},"pixoroSetFull('shirtColor','"+col+"')",'closet'); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Pant - Body Zoom da</div>'+grid(['#222222','#111111','#0095F6','#FF8FAB','#FFFFFF','#5C3A00','#FFD700','#00C853'].map(function(col){ return window.pixoroBox({pantsColor:col},"pixoroSetFull('pantsColor','"+col+"')",'closet'); }).join(''))+'<div style="font-size:12px;color:#aaa;margin-top:8px">Shoes - Photo Paaru da</div>'+grid(['#FFFFFF','#111111','#FF5252','#0095F6','#FFD700','#FF8FAB'].map(function(col){ return window.pixoroBox({shoes:col},"pixoroSetFull('shoes','"+col+"')",'body'); }).join(''));
+  if(tab==='pose') c.innerHTML=grid([window.pixoroBox({pose:'hi'},"pixoroSetPose('hi')",'full'), window.pixoroBox({pose:'wave'},"pixoroSetPose('wave')",'full'), window.pixoroBox({pose:'stand'},"pixoroSetPose('stand')",'full'), window.pixoroBox({pose:'dance'},"pixoroSetPose('dance')",'full')]);
+  if(tab==='bg') c.innerHTML=grid(['#00C853','#2B3FE0','#FF8FAB','#FFD700','#8E24AA','#111111','#FF6B00','#0095F6'].map(function(col){ return window.pixoroBox({bg:col},"pixoroSetFull('bg','"+col+"');document.getElementById('pixoroBgBox').style.background='"+col+"'",'full'); }).join(''));
 };
 window.pixoroSaveAvatarEditor=function(){
   window.pixoroSaveLocal(); window.pixoroRenderFullAvatar();
-  try{ localStorage.setItem('pixoro_full_v1275', JSON.stringify(window.pixoroFull)); }catch(e){}
   location.href='profile.html';
 };
 window.pixoroProfilePfpClick=function(){ var w=document.getElementById('profilePfpWrap'); if(w) w.classList.toggle('pixoro-fullscreen'); };
 window.pixoroFlipAvatar=function(){}; window.pixoroPopOut=function(){};
 document.addEventListener('DOMContentLoaded',function(){
-  try{ var v=localStorage.getItem('pixoro_full_v1275')||localStorage.getItem('pixoro_full_v1274'); if(v) window.pixoroFull=JSON.parse(v); }catch(e){}
-  var bg=document.getElementById('pixoroBgBox'); if(bg) bg.style.background=window.pixoroFull.bg||'#00C853';
-  window.pixoroShowEditorTab('style'); window.pixoroRenderFullAvatar();
+  try{ var v=localStorage.getItem('pixoro_full_v1276')||localStorage.getItem('pixoro_full_v1275')||localStorage.getItem('pixoro_full_v1274'); if(v) window.pixoroFull=JSON.parse(v); }catch(e){}
+  window.pixoroFull.pose='stand';
+  var bg=document.getElementById('pixoroBgBox'); if(bg) bg.style.background=window.pixoroFull.bg||'#FF8FAB';
+  window.pixoroShowEditorTab('style');
+  window.pixoroRenderFullAvatar();
+  setTimeout(function(){ window.pixoroPlayHiOnce(); }, 400);
 });
