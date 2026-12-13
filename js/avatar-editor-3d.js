@@ -12,7 +12,7 @@ if (viewer) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 1.0, 4.2);
+  camera.position.set(0, 1.0, 6.5);
   const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   canvasBox.appendChild(renderer.domElement);
@@ -24,7 +24,7 @@ if (viewer) {
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0,0.9,0); controls.enablePan = false;
-  controls.minDistance = 2; controls.maxDistance = 8;
+  controls.minDistance = 2; controls.maxDistance = 10;
 
   function resize(){
     const w = canvasBox.clientWidth || 300, h = canvasBox.clientHeight || 400;
@@ -38,14 +38,14 @@ if (viewer) {
     if (prev) prev.style.setProperty('display','none','important');
   }
   function loadAvatar(){
-    const url = 'https://krikir58-ui.github.io/PIXORO-/Xbot.glb';
-    const key = 'boy';
+    const url = 'https://krikir58-ui.github.io/PIXORO-/michelle.glb';
+    const key = 'girl';
     if (key === lastGender) return; lastGender = key;
     hide2D();
     if (current) { scene.remove(current); current = null; }
     new GLTFLoader().load(url, (gltf)=>{
       current = gltf.scene;
-      current.rotation.y = Math.PI;
+      current.rotation.y = 0;
       const box1 = new THREE.Box3().setFromObject(current);
       const size1 = box1.getSize(new THREE.Vector3());
       const s = 1.8 / (size1.y || 1);
@@ -55,12 +55,12 @@ if (viewer) {
       const center = box.getCenter(new THREE.Vector3());
       current.position.x -= center.x;
       current.position.z -= center.z;
-      current.position.y -= box.min.y;
+      current.position.y -= center.y;
+      current.position.y += 0.9;
       scene.add(current);
       hide2D();
       if (gltf.animations && gltf.animations.length) {
         mixer = new THREE.AnimationMixer(current);
-        mixer.clipAction(gltf.animations[0]).play();
       }
       const st = document.getElementById('pixoro3dStatus');
       if (st) st.innerText = 'Real 3D Avatar Ready da 🔥';
