@@ -1,28 +1,300 @@
-/* PIXORO REALISTIC 3D AVATAR - V1 - v1278 */
-#pixoro3dEditor{width:100%;background:#08080c;color:#fff;padding:14px;border-radius:20px;box-sizing:border-box;font-family:system-ui,sans-serif}
-#pixoro3dViewer{width:100%;height:460px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 35%,#353546,#111118 65%,#050507);touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center}
-#pixoro3dViewer canvas{display:block;width:100%;height:100%}
-#pixoroFullPreview{width:230px !important;height:430px !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;overflow:hidden !important;background:transparent !important}
-#pixoroFullPreview svg{width:100% !important;height:100% !important;display:block !important}
-.pixoro3d-title{font-size:19px;font-weight:800;margin:5px 0 14px}
-.pixoro3d-controls{display:flex;gap:9px;justify-content:center;margin:14px 0;flex-wrap:wrap}
-#pixoro3dEditor button{border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}
-#pixoro3dEditor button:active{transform:scale(.96)}
-.pixoro3d-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.pixoro3d-option{background:#171720;padding:12px;border-radius:13px}
-.pixoro3d-option label{display:block;font-size:13px;color:#bbb;margin-bottom:9px}
-.pixoro3d-option input[type=color]{width:100%;height:35px;border:0;background:transparent;cursor:pointer}
-.pixoro3d-save{width:100%;margin-top:15px;background:#ff2d75 !important;border:0 !important;padding:15px !important}
-.pixoro3d-status{color:#aaa;font-size:12px;text-align:center;margin-top:10px}
-@media(max-width:380px){#pixoro3dViewer{height:390px}#pixoroFullPreview{height:360px !important}}
-/* Hi - Oru Time Mattum da */
-.pixoro-arm-hi{animation:pixoroHandWave .6s ease-in-out 3 !important;transform-origin:148px 118px !important}
-.pixoro-hi-bubble{animation:pixoroHiPopOnce 1.8s ease-in-out forwards !important}
-.pixoro-anim-body{animation:pixoroBreathe 3s ease-in-out infinite !important;transform-origin:50% 100% !important}
-.pixoro-anim-eyes{animation:pixoroBlink 4s ease-in-out infinite !important}
-@keyframes pixoroHandWave{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
-@keyframes pixoroHiPopOnce{0%{transform:scale(.6);opacity:0}15%{transform:scale(1.08);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:0}}
-@keyframes pixoroBreathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2px) scale(1.01,1.02)}}
-@keyframes pixoroBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}96%{transform:scaleY(1)}}
-@keyframes pixoroDance{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4px)}}
-.pixoro-pose-dance .pixoro-anim-body{animation:pixoroDance 1s ease-in-out infinite !important}
+/* ===== PIXORO AVATAR EDITOR - v1276 - THANIIYA FILE da ===== */
+/* ✅ v1276 - Body Full da - Kaalu Full Theriyum da - Preview Perusa da */
+/* ✅ v1276 - Hi Oru Time Mattum da - 1.8 Sec Apuram OFF da - Kai Keela da */
+/* ✅ v1276 - Face Tab na Face Zoom da - Hair na Thala Zoom da */
+/* ✅ v1276 - Veliya Circle 84px da - Hi OFF da - Animation OFF da */
+/* ✅ v1276 - Ulla Edit Sheet la 2 Photo da */
+
+body{
+  background:#0a0a0a !important;
+  color:#fff !important;
+  margin:0 !important;
+  font-family:system-ui, -apple-system, sans-serif !important;
+}
+/* ✅ Preview - Body Full Theriyanum da - Height Perusa da */
+#pixoroFullPreview{
+  height:340px !important;
+  min-height:340px !important;
+  width:220px !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  margin:0 auto !important;
+}
+#pixoroFullPreview svg{
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+}
+#pixoroFullPreview .pixoro-full-avatar{
+  width:220px !important;
+  height:100% !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+#pixoroFullPreview .pixoro-full-body{
+  transform:scale(1) !important;
+  transform-origin:50% 100% !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.pixoro-tab{
+  background:transparent !important;
+  color:#fff !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  padding:4px 2px !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+}
+.pixoro-tab.active{
+  border-bottom:2px solid #fff !important;
+}
+.pixoro-opt{
+  background:#1e1e1e !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  border-radius:12px !important;
+  cursor:pointer !important;
+  overflow:hidden !important;
+}
+.pixoro-dot, .pixoro-color-dot, .pixoro-color-box{
+  display:none !important;
+}
+/* ✅ Mini Box - Face Zoom na Perusa da - Full Body Illa da */
+.pixoro-mini-box{
+  width:72px !important;
+  height:96px !important;
+  background:#1e1e1e !important;
+  border-radius:12px !important;
+  overflow:hidden !important;
+  cursor:pointer !important;
+  flex-shrink:0 !important;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+}
+.pixoro-mini-box-top{
+  height:100% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:transparent !important;
+}
+.pixoro-mini-box-top svg{
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+  background:transparent !important;
+}
+.pixoro-mini-box-label{ display:none !important; }
+
+.pixoro-full-avatar{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.pixoro-full-shadow{ display:none !important; }
+.pixoro-full-body{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  background:transparent !important;
+  outline:none !important;
+  border:none !important;
+  box-shadow:none !important;
+  transform-origin:50% 100% !important;
+  animation:pixoroBreathe 3s ease-in-out infinite !important;
+}
+.pixoro-full-hat{ display:none !important; }
+.pixoro-full-head{ background:transparent !important; outline:none !important; border:none !important; box-shadow:none !important; }
+.pixoro-full-hair{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-girl .pixoro-full-hair{ background:transparent !important; }
+.pixoro-boy .pixoro-full-hair{ background:transparent !important; }
+.pixoro-full-eyes{ background:transparent !important; outline:none !important; border:none !important; animation:pixoroBlink 4s ease-in-out infinite !important; }
+.pixoro-eye{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-smile{ display:none !important; }
+.pixoro-full-shirt{ background:transparent !important; outline:none !important; border:none !important; box-shadow:none !important; }
+.pixoro-full-arms{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-arm{ background:transparent !important; outline:none !important; border:none !important; width:100% !important; opacity:1 !important; }
+.pixoro-full-wave{ background:transparent !important; animation:pixoroHandWave 0.6s ease-in-out 3 !important; transform-origin:50% 0% !important; }
+.pixoro-full-pants{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-pants span{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-shoes{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-shoes span{ background:transparent !important; outline:none !important; border:none !important; }
+.pixoro-full-hi{ display:none !important; }
+.pixoro-3d-pose-text{ display:none !important; }
+.pixoro-3d-avatar, .pixoro-3d-body, .pixoro-3d-head, .pixoro-3d-shirt, .pixoro-3d-arms, .pixoro-3d-legs, .pixoro-3d-shoes{
+  background:transparent !important; outline:none !important; border:none !important; box-shadow:none !important;
+}
+.pixoro-3d-shadow{ display:none !important; }
+.pixoro-3d-hair{ background:transparent !important; }
+.pixoro-3d-eyes{ background:transparent !important; }
+.pixoro-3d-smile{ display:none !important; }
+.pixoro-3d-face-emoji{ display:none !important; }
+.pixoro-3d-arm{ background:transparent !important; }
+.pixoro-3d-wave{ background:transparent !important; }
+.pixoro-3d-legs span{ background:transparent !important; }
+.pixoro-3d-shoes span{ background:transparent !important; }
+.pixoro-avatar-anim{ transform-origin:50% 90% !important; background:transparent !important; animation:pixoroBreathe 3s ease-in-out infinite !important; }
+.pixoro-pose-wave{ animation:pixoroHandWave 0.6s ease-in-out 3 !important; }
+.pixoro-pose-stand{ animation:pixoroBreathe 3s ease-in-out infinite !important; }
+.pixoro-pose-dance{ animation:pixoroDance 1s ease-in-out infinite !important; }
+.pixoro-pose-hi{ animation:pixoroBreathe 3s ease-in-out infinite !important; }
+.pixoro-pose-wink{ animation:pixoroBlink 4s ease-in-out infinite !important; }
+.pixoro-anim-body{ animation:pixoroBreathe 3s ease-in-out infinite !important; transform-origin:50% 100% !important; }
+.pixoro-anim-eyes{ animation:pixoroBlink 4s ease-in-out infinite !important; transform-origin:50% 50% !important; }
+/* ✅ Hi - Oru Time Mattum da - 3 Thadava Aadum da - Apuram Stop da */
+.pixoro-arm-hi{
+  animation:pixoroHandWave 0.6s ease-in-out 3 !important;
+  transform-origin:148px 118px !important;
+}
+.pixoro-mouth{
+  animation:pixoroMouth 0.6s ease-in-out 3 !important;
+  transform-origin:110px 76px !important;
+}
+.pixoro-hi-bubble{
+  animation:pixoroHiPopOnce 1.8s ease-in-out forwards !important;
+  transform-origin:174px 16px !important;
+  opacity:1 !important;
+}
+.pixoro-pose-dance .pixoro-anim-body{ animation:pixoroDance 1s ease-in-out infinite !important; }
+
+#editTwoPhotos{ display:block !important; padding:10px 0 !important; }
+#editTwoPhotos .pixoro-edit-photo-box{
+  width:84px !important; height:84px !important; border-radius:50% !important; overflow:hidden !important;
+  background:#222 !important; cursor:pointer !important; border:2px solid #333 !important; flex-shrink:0 !important;
+}
+#editTwoPhotos .pixoro-edit-photo-box img{ width:100% !important; height:100% !important; object-fit:cover !important; display:block !important; }
+#editTwoPhotos .pixoro-edit-avatar-box{
+  width:92px !important; height:130px !important; border-radius:14px !important; overflow:hidden !important;
+  background:#1e1e1e !important; cursor:pointer !important; border:2px solid #333 !important; flex-shrink:0 !important;
+  display:flex !important; align-items:flex-end !important; justify-content:center !important;
+}
+#editTwoPhotos .pixoro-edit-avatar-box svg{ width:100% !important; height:100% !important; display:block !important; }
+
+.pixoro-flip-wrap{ transform:none !important; }
+.pixoro-flip-inner{ transform:none !important; }
+.pixoro-flip-back{ display:none !important; background:transparent !important; }
+#profilePfpWrap{
+  width:84px !important; height:84px !important; min-width:84px !important; min-height:84px !important;
+  border-radius:50% !important; position:relative !important; overflow:hidden !important; flex-shrink:0 !important; background:#222 !important;
+}
+#profilePfpWrap #pfpImg{
+  width:100% !important; height:100% !important; object-fit:cover !important; border-radius:50% !important;
+  position:relative !important; z-index:2 !important; display:block !important;
+}
+.pixoro-behind-avatar{
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  opacity:1 !important; z-index:0 !important; pointer-events:none !important;
+  display:flex !important; align-items:flex-end !important; justify-content:center !important;
+}
+.pixoro-behind-avatar svg{ width:100% !important; height:100% !important; display:block !important; }
+#profilePfpWrap .pixoro-flip-front{
+  position:relative !important; z-index:2 !important; width:100% !important; height:100% !important;
+  border-radius:50% !important; overflow:hidden !important;
+}
+#profilePfpWrap .pixoro-hi-bubble,
+#profilePfpWrap .pixoro-arm-hi,
+#profilePfpWrap .pixoro-mouth,
+.pixoro-behind-avatar .pixoro-hi-bubble,
+.pixoro-behind-avatar .pixoro-arm-hi{
+  display:none !important; animation:none !important;
+}
+#profilePfpWrap .pixoro-anim-body,
+#profilePfpWrap .pixoro-anim-eyes,
+.pixoro-behind-avatar .pixoro-anim-body,
+.pixoro-behind-avatar .pixoro-anim-eyes{ animation:none !important; }
+
+/* ✅ Ulla Editor la Mattum Hi - Oru Time da */
+#pixoroFullPreview .pixoro-hi-bubble{ display:block !important; }
+#pixoroFullPreview .pixoro-arm-hi{ animation:pixoroHandWave 0.6s ease-in-out 3 !important; }
+#editTwoPhotos .pixoro-hi-bubble{ display:none !important; }
+#editTwoPhotos .pixoro-arm-hi{ animation:none !important; }
+
+.pixoro-flip-wrap.pixoro-fullscreen{
+  position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important;
+  z-index:9999 !important; background:#0a0a0a !important; display:flex !important;
+  align-items:center !important; justify-content:center !important;
+}
+.pixoro-flip-wrap.pixoro-fullscreen .pixoro-flip-inner{ width:220px !important; height:340px !important; }
+
+@keyframes pixoroWave{
+  0%,100%{ transform:rotate(0deg) scale(1); }
+  25%{ transform:rotate(-4deg) scale(1.03); }
+  50%{ transform:rotate(4deg) scale(1.03); }
+  75%{ transform:rotate(-2deg) scale(1.02); }
+}
+@keyframes pixoroStand{
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-3px) scale(1.02); }
+}
+@keyframes pixoroDance{
+  0%,100%{ transform:rotate(-3deg) translateY(0); }
+  50%{ transform:rotate(3deg) translateY(-4px); }
+}
+@keyframes pixoroWink{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.04) rotate(1deg); }
+}
+@keyframes pixoroBreathe{
+  0%,100%{ transform:translateY(0) scale(1,1); }
+  50%{ transform:translateY(-2px) scale(1.01,1.02); }
+}
+@keyframes pixoroBlink{
+  0%,92%,100%{ transform:scaleY(1); }
+  94%{ transform:scaleY(0.1); }
+  96%{ transform:scaleY(1); }
+}
+@keyframes pixoroHandWave{
+  0%,100%{ transform:rotate(0deg); }
+  50%{ transform:rotate(18deg); }
+}
+@keyframes pixoroShadow{
+  0%,100%{ transform:translateX(-50%) scale(1); opacity:0; }
+  50%{ transform:translateX(-50%) scale(1.08); opacity:0; }
+}
+/* ✅ Hi Bubble - Oru Time Pop da - Apuram Fade OFF da */
+@keyframes pixoroHiPopOnce{
+  0%{ transform:scale(0.6); opacity:0; }
+  15%{ transform:scale(1.08); opacity:1; }
+  30%{ transform:scale(1); opacity:1; }
+  80%{ transform:scale(1); opacity:1; }
+  100%{ transform:scale(0.8); opacity:0; }
+}
+@keyframes pixoroHiPop{
+  0%,100%{ transform:scale(1); opacity:1; }
+  50%{ transform:scale(1.08); opacity:1; }
+}
+@keyframes pixoroMouth{
+  0%,100%{ transform:scale(1,1); }
+  50%{ transform:scale(1.1,1.25); }
+}
