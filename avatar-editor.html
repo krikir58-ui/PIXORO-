@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avatar Editor - Pixoro</title>
-<link rel="stylesheet" href="css/avatar-editor.css?v=1278">
+<link rel="stylesheet" href="css/avatar-editor.css?v=1279">
 </head>
 <body style="background:#0a0a0a;color:#fff;margin:0;font-family:system-ui,sans-serif">
 
@@ -19,7 +19,6 @@
   <button onclick="pixoroSaveAvatarEditor()" style="background:#0095F6;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:800;cursor:pointer">Save</button>
 </div>
 
-<!-- ✅ v1278 - 3D Viewer da - Height 460px da - Body Full Theriyum da - Green Screen Illa da -->
 <div id="pixoro3dEditor" style="width:100%;background:#08080c;color:#fff;padding:14px;border-radius:20px;box-sizing:border-box">
   <div id="pixoro3dViewer" style="width:100%;height:460px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 35%,#353546,#111118 65%,#050507);touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center">
     <div id="pixoroBgBox" style="height:100%;width:100%;background:#FF8FAB;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
@@ -37,7 +36,6 @@
   <div id="pixoro3dStatus" style="color:#aaa;font-size:12px;text-align:center;margin-top:6px">Avatar Ready da</div>
 </div>
 
-<!-- Tabs -->
 <div style="display:flex;gap:22px;overflow-x:auto;padding:14px 14px 4px;white-space:nowrap">
   <button onclick="pixoroShowEditorTab('style')" class="pixoro-tab active">Style</button>
   <button onclick="pixoroShowEditorTab('hair')" class="pixoro-tab">Hair</button>
@@ -50,7 +48,6 @@
 </div>
 
 <div id="pixoroEditorContent" style="padding:10px 14px 30px"></div>
-
 <div id="editTwoPhotos" style="padding:10px 0"></div>
 
 <input type="color" id="pixoroHairColor" value="#3A2415" style="display:none">
@@ -58,21 +55,29 @@
 <input type="color" id="pixoroShirtColor" value="#FFFFFF" style="display:none">
 <input type="color" id="pixoroPantsColor" value="#FF8FAB" style="display:none">
 
-<script src="js/avatar-editor.js?v=1278"></script>
-<script src="js/avatar-editor-3d.js?v=1278"></script>
+<script src="js/avatar-editor.js?v=1279"></script>
+<script src="js/avatar-editor-3d.js?v=1279"></script>
 
 <script>
-// ✅ v1278 - Mini Head la Face Zoom da - Mela Circle la Theriyanum da
+// ✅ v1279 - Mini Head - Oru Thadava Mattum da - setInterval Illa da - Flicker Illa da
 function pixoroRenderMiniHead(){
   var el=document.getElementById('pixoroMiniHead'); if(!el) return;
-  if(typeof window.pixoroGetHumanAvatar==='function'){
+  if(typeof window.pixoroGetHumanAvatar==='function' && window.pixoroFull){
     el.innerHTML = window.pixoroGetHumanAvatar(window.pixoroFull,false,'face');
   }
 }
-document.addEventListener('DOMContentLoaded', function(){
+window.addEventListener('load', function(){
   setTimeout(pixoroRenderMiniHead, 300);
-  setInterval(pixoroRenderMiniHead, 2000);
+  setTimeout(pixoroRenderMiniHead, 1000);
 });
+// Tab Maathuna Mini Head um Maaranum da
+var _oldShowTab = window.pixoroShowEditorTab;
+if(_oldShowTab){
+  window.pixoroShowEditorTab = function(tab){
+    _oldShowTab(tab);
+    setTimeout(pixoroRenderMiniHead, 100);
+  };
+}
 </script>
 
 </body>
