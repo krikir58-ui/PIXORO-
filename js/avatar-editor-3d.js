@@ -34,7 +34,7 @@ if (viewer) {
   let current = null, mixer = null, lastGender = '';
   function loadAvatar(){
     const isGirl = window.pixoroFull && window.pixoroFull.gender === 'girl';
-    const url = isGirl ? 'assets/michelle.glb' : 'assets/Xbot.glb';
+    const url = isGirl ? 'michelle.glb' : 'Xbot.glb';
     const key = isGirl ? 'girl' : 'boy';
     if (key === lastGender) return; lastGender = key;
     if (current) { scene.remove(current); current = null; }
@@ -55,7 +55,7 @@ if (viewer) {
       if (st) st.innerText = 'Real 3D Avatar Ready da 🔥';
     }, undefined, (e)=>{
       const st = document.getElementById('pixoro3dStatus');
-      if (st) st.innerText = 'GLB Load Aagala da - assets/Xbot.glb Irukka nu Paaru da';
+      if (st) st.innerText = 'GLB Load Aagala da - Xbot.glb Irukka nu Paaru da';
       console.log(e);
     });
   }
