@@ -1,108 +1,28 @@
-
-/* PIXORO REALISTIC 3D AVATAR - V1 */
-
-#pixoro3dEditor {
-  width:100%;
-  background:#08080c;
-  color:#fff;
-  padding:14px;
-  border-radius:20px;
-  box-sizing:border-box;
-  font-family:system-ui,sans-serif;
-}
-
-#pixoro3dViewer {
-  width:100%;
-  height:460px;
-  position:relative;
-  overflow:hidden;
-  border-radius:18px;
-  background:radial-gradient(
-    circle at 50% 35%,
-    #353546,
-    #111118 65%,
-    #050507
-  );
-  touch-action:pan-y;
-}
-
-#pixoro3dViewer canvas {
-  display:block;
-  width:100%;
-  height:100%;
-}
-
-.pixoro3d-title {
-  font-size:19px;
-  font-weight:800;
-  margin:5px 0 14px;
-}
-
-.pixoro3d-controls {
-  display:flex;
-  gap:9px;
-  justify-content:center;
-  margin:14px 0;
-}
-
-#pixoro3dEditor button {
-  border:1px solid #333;
-  background:#20202b;
-  color:white;
-  padding:11px 15px;
-  border-radius:12px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-#pixoro3dEditor button:active {
-  transform:scale(.96);
-}
-
-.pixoro3d-options {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:15px;
-}
-
-.pixoro3d-option {
-  background:#171720;
-  padding:12px;
-  border-radius:13px;
-}
-
-.pixoro3d-option label {
-  display:block;
-  font-size:13px;
-  color:#bbb;
-  margin-bottom:9px;
-}
-
-.pixoro3d-option input[type=color] {
-  width:100%;
-  height:35px;
-  border:0;
-  background:transparent;
-}
-
-.pixoro3d-save {
-  width:100%;
-  margin-top:15px;
-  background:#ff2d75 !important;
-  border:0 !important;
-  padding:15px !important;
-}
-
-.pixoro3d-status {
-  color:#aaa;
-  font-size:12px;
-  text-align:center;
-  margin-top:10px;
-}
-
-@media(max-width:380px) {
-  #pixoro3dViewer {
-    height:390px;
-  }
-}
+/* PIXORO REALISTIC 3D AVATAR - V1 - v1278 */
+#pixoro3dEditor{width:100%;background:#08080c;color:#fff;padding:14px;border-radius:20px;box-sizing:border-box;font-family:system-ui,sans-serif}
+#pixoro3dViewer{width:100%;height:460px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 35%,#353546,#111118 65%,#050507);touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center}
+#pixoro3dViewer canvas{display:block;width:100%;height:100%}
+#pixoroFullPreview{width:230px !important;height:430px !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;overflow:hidden !important;background:transparent !important}
+#pixoroFullPreview svg{width:100% !important;height:100% !important;display:block !important}
+.pixoro3d-title{font-size:19px;font-weight:800;margin:5px 0 14px}
+.pixoro3d-controls{display:flex;gap:9px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+#pixoro3dEditor button{border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}
+#pixoro3dEditor button:active{transform:scale(.96)}
+.pixoro3d-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.pixoro3d-option{background:#171720;padding:12px;border-radius:13px}
+.pixoro3d-option label{display:block;font-size:13px;color:#bbb;margin-bottom:9px}
+.pixoro3d-option input[type=color]{width:100%;height:35px;border:0;background:transparent;cursor:pointer}
+.pixoro3d-save{width:100%;margin-top:15px;background:#ff2d75 !important;border:0 !important;padding:15px !important}
+.pixoro3d-status{color:#aaa;font-size:12px;text-align:center;margin-top:10px}
+@media(max-width:380px){#pixoro3dViewer{height:390px}#pixoroFullPreview{height:360px !important}}
+/* Hi - Oru Time Mattum da */
+.pixoro-arm-hi{animation:pixoroHandWave .6s ease-in-out 3 !important;transform-origin:148px 118px !important}
+.pixoro-hi-bubble{animation:pixoroHiPopOnce 1.8s ease-in-out forwards !important}
+.pixoro-anim-body{animation:pixoroBreathe 3s ease-in-out infinite !important;transform-origin:50% 100% !important}
+.pixoro-anim-eyes{animation:pixoroBlink 4s ease-in-out infinite !important}
+@keyframes pixoroHandWave{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes pixoroHiPopOnce{0%{transform:scale(.6);opacity:0}15%{transform:scale(1.08);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:0}}
+@keyframes pixoroBreathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2px) scale(1.01,1.02)}}
+@keyframes pixoroBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}96%{transform:scaleY(1)}}
+@keyframes pixoroDance{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4px)}}
+.pixoro-pose-dance .pixoro-anim-body{animation:pixoroDance 1s ease-in-out infinite !important}
