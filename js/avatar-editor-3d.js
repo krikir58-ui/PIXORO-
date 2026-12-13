@@ -34,9 +34,13 @@ if (viewer) {
   let bones={}, pose='stand', t=0;
 
   function findBones(root){ root.traverse(o=>{ if(o.isBone) bones[o.name.toLowerCase()]=o; }); }
+  function getBone(want){ return Object.values(bones).find(b=>b.name.toLowerCase().includes(want)); }
   function setArm(side,x,y,z){
-    const a=bones['mixamorig'+side+'arm']||bones[side.toLowerCase()+'arm']; if(a) a.rotation.set(x,y,z);
-    const f=bones['mixamorig'+side+'forearm']||bones[side.toLowerCase()+'forearm']; if(f) f.rotation.set(x*0.3,y,z);
+    const s=side.toLowerCase();
+    const a=getBone(s+'uparm')||getBone(s+'arm');
+    if(a) a.rotation.set(x,y,z);
+    const f=getBone(s+'forearm')||getBone(s+'lowarm');
+    if(f) f.rotation.set(x*0.3,y,z);
   }
   window.pixoroSetPose=function(p){ pose=p; if(p==='hi'||p==='wave') say('Hi da'); else if(p==='bye') say('Bye da'); else if(p==='dance') say('Dance da'); else if(p==='walk') say('Walk da'); else say('Ready da'); };
 
