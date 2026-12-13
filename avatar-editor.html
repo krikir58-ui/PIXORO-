@@ -1,52 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avatar Editor - Pixoro</title>
-<link rel="stylesheet" href="css/avatar-editor.css?v=1280">
+<link rel="stylesheet" href="css/avatar-editor.css?v=1283">
 </head>
-<body style="background:#0a0a0a;color:#fff;margin:0;font-family:system-ui,sans-serif">
+<body>
 
-<!-- Mela: Back Undo Redo MiniHead Save da -->
-<div style="display:flex;justify-content:space-between;align-items:center;padding:12px">
-  <span onclick="history.back()" style="font-size:22px;cursor:pointer">✕</span>
-  <div style="display:flex;gap:8px;align-items:center">
-    <button onclick="pixoroUndo()" style="background:#222;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer">↩ Undo</button>
-    <button onclick="pixoroRedo()" style="background:#222;color:#fff;border:0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer">Redo ↪</button>
-    <span style="background:#FF8FAB;width:34px;height:34px;border-radius:50%;display:block;overflow:hidden;border:2px solid #333"><span id="pixoroMiniHead" style="display:block;width:100%;height:100%"></span></span>
+<div class="pixoro-topbar">
+  <span onclick="history.back()" class="pixoro-back">✕</span>
+  <div class="pixoro-top-actions">
+    <button onclick="pixoroUndo()">↩ Undo</button>
+    <button onclick="pixoroRedo()">Redo ↪</button>
+    <span class="pixoro-mini-head-wrap"><span id="pixoroMiniHead"></span></span>
   </div>
-  <button onclick="pixoroSaveAvatarEditor()" style="background:#0095F6;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:800;cursor:pointer">Save</button>
+  <button onclick="pixoroSaveAvatarEditor()" class="pixoro-save-btn">Save</button>
 </div>
 
-<!-- Naduvila: Periya Studio Viewer da -->
-<div id="pixoro3dEditor" style="width:100%;background:#08080c;color:#fff;padding:0 14px 14px;border-radius:20px;box-sizing:border-box">
-  <div id="pixoro3dViewer" style="width:100%;height:460px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#FFC0D6,#FF8FAB);touch-action:pan-y;display:flex;align-items:flex-end;justify-content:center">
-    <div id="pixoroBgBox" style="height:100%;width:100%;background:linear-gradient(180deg,#FFC0D6,#FF8FAB);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
-      <div id="pixoroFullPreview" style="height:92%;width:220px;display:flex;align-items:flex-end;justify-content:center"></div>
+<div id="pixoro3dEditor">
+  <div id="pixoro3dViewer">
+    <div id="pixoroBgBox">
+      <div id="pixoroFullPreview"></div>
     </div>
-    <div style="position:absolute;bottom:10px;right:10px;display:flex;gap:6px;z-index:5">
-      <button onclick="pixoroRotateCamera(-1)" style="background:rgba(0,0,0,.65);color:#fff;border:0;padding:9px 11px;border-radius:50%;cursor:pointer;font-weight:800">↺</button>
-      <button onclick="pixoroRotateCamera(1)" style="background:rgba(0,0,0,.65);color:#fff;border:0;padding:9px 11px;border-radius:50%;cursor:pointer;font-weight:800">↻</button>
-      <button onclick="pixoroZoomCamera(1)" style="background:rgba(0,0,0,.65);color:#fff;border:0;padding:9px 11px;border-radius:50%;cursor:pointer;font-weight:800">+</button>
-      <button onclick="pixoroZoomCamera(-1)" style="background:rgba(0,0,0,.65);color:#fff;border:0;padding:9px 11px;border-radius:50%;cursor:pointer;font-weight:800">-</button>
+    <div class="pixoro-viewer-btns">
+      <button onclick="pixoroRotateCamera(-1)">↺</button>
+      <button onclick="pixoroRotateCamera(1)">↻</button>
+      <button onclick="pixoroZoomCamera(1)">+</button>
+      <button onclick="pixoroZoomCamera(-1)">-</button>
     </div>
   </div>
 
-  <div class="pixoro3d-controls" style="display:flex;gap:9px;justify-content:center;margin:14px 0;flex-wrap:wrap">
-    <button onclick="pixoroSetPose('stand')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Stand</button>
-    <button onclick="pixoroSetPose('hi')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Hi 👋</button>
-    <button onclick="pixoroSetPose('wave')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Wave</button>
-    <button onclick="pixoroSetPose('walk')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Walk</button>
-    <button onclick="pixoroSetPose('sit')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Sit</button>
-    <button onclick="pixoroSetPose('dance')" style="border:1px solid #333;background:#20202b;color:white;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer">Dance</button>
+  <div class="pixoro3d-controls">
+    <button onclick="pixoroSetPose('stand')">Stand</button>
+    <button onclick="pixoroSetPose('hi')">Hi 👋</button>
+    <button onclick="pixoroSetPose('wave')">Wave</button>
+    <button onclick="pixoroSetPose('walk')">Walk</button>
+    <button onclick="pixoroSetPose('sit')">Sit</button>
+    <button onclick="pixoroSetPose('dance')">Dance</button>
   </div>
 
-  <div id="pixoro3dStatus" style="color:#aaa;font-size:12px;text-align:center;margin-top:6px">Avatar Ready da</div>
+  <div id="pixoro3dStatus">Avatar Ready da</div>
 </div>
 
-<!-- Keela Tabs: Body Hair Makeup Face Clothing Accessories Animations Background da -->
-<div style="display:flex;gap:22px;overflow-x:auto;padding:14px 14px 4px;white-space:nowrap">
+<div class="pixoro-tabs">
   <button onclick="pixoroShowEditorTab('style')" class="pixoro-tab active">Body</button>
   <button onclick="pixoroShowEditorTab('hair')" class="pixoro-tab">Hair</button>
   <button onclick="pixoroShowEditorTab('makeup')" class="pixoro-tab">Makeup</button>
@@ -57,30 +54,19 @@
   <button onclick="pixoroShowEditorTab('bg')" class="pixoro-tab">Background</button>
 </div>
 
-<div id="pixoroEditorContent" style="padding:10px 14px 30px"></div>
-<div id="editTwoPhotos" style="padding:10px 0"></div>
+<div id="pixoroEditorContent"></div>
+<div id="editTwoPhotos"></div>
 
 <input type="color" id="pixoroHairColor" value="#3A2415" style="display:none">
 <input type="color" id="pixoroSkinColor" value="#F1C27D" style="display:none">
 <input type="color" id="pixoroShirtColor" value="#FFFFFF" style="display:none">
 <input type="color" id="pixoroPantsColor" value="#FF8FAB" style="display:none">
 
-<script src="js/avatar-editor.js?v=1280"></script>
-<script src="js/avatar-editor-3d.js?v=1280"></script>
-
-<script>
-// ✅ v1280 - Mini Head Oru Thadava Mattum da - Flicker Illa da
-function pixoroRenderMiniHead(){
-  var el=document.getElementById('pixoroMiniHead'); if(!el) return;
-  if(typeof window.pixoroGetHumanAvatar==='function' && window.pixoroFull){
-    el.innerHTML = window.pixoroGetHumanAvatar(window.pixoroFull,true,'face');
-  }
-}
-window.addEventListener('load', function(){
-  setTimeout(pixoroRenderMiniHead, 300);
-  setTimeout(pixoroRenderMiniHead, 1000);
-});
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
+<script src="js/avatar-editor.js?v=1283"></script>
+<script type="module" src="js/avatar-editor-3d.js?v=1284"></script>
 
 </body>
 </html>
