@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avatar Editor - Pixoro</title>
-<link rel="stylesheet" href="css/avatar-editor.css?v=1294">
+<link rel="stylesheet" href="css/avatar-editor.css?v=1302">
 </head>
 <body>
 
@@ -30,17 +30,6 @@
       <button onclick="pixoroZoomCamera(-1)">-</button>
     </div>
   </div>
-
-  <div class="pixoro3d-controls">
-    <button onclick="pixoroSetPose('stand')">Stand</button>
-    <button onclick="pixoroSetPose('hi')">Hi 👋</button>
-    <button onclick="pixoroSetPose('wave')">Wave</button>
-    <button onclick="pixoroSetPose('walk')">Walk</button>
-    <button onclick="pixoroSetPose('sit')">Sit</button>
-    <button onclick="pixoroSetPose('dance')">Dance</button>
-  </div>
-
-  <div id="pixoro3dStatus">Avatar Ready da</div>
 </div>
 
 <div class="pixoro-tabs">
@@ -62,11 +51,7 @@
 <input type="color" id="pixoroShirtColor" value="#FFFFFF" style="display:none">
 <input type="color" id="pixoroPantsColor" value="#FF8FAB" style="display:none">
 
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
-</script>
-<script src="js/avatar-editor.js?v=1294"></script>
-<script type="module" src="js/avatar-editor-3d.js?v=1295"></script>
+<script src="js/avatar-editor.js?v=1302"></script>
 
 </body>
 </html>
