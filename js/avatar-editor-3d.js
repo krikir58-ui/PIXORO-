@@ -33,13 +33,19 @@ if (viewer) {
   resize(); addEventListener('resize', resize);
 
   let current = null, mixer = null, lastGender = '';
+  function hide2D(){
+    const prev = document.getElementById('pixoroFullPreview');
+    if (prev) prev.style.setProperty('display','none','important');
+  }
   function loadAvatar(){
     const url = 'https://krikir58-ui.github.io/PIXORO-/Xbot.glb';
     const key = 'boy';
     if (key === lastGender) return; lastGender = key;
+    hide2D();
     if (current) { scene.remove(current); current = null; }
     new GLTFLoader().load(url, (gltf)=>{
       current = gltf.scene;
+      current.rotation.y = Math.PI;
       const box1 = new THREE.Box3().setFromObject(current);
       const size1 = box1.getSize(new THREE.Vector3());
       const s = 1.8 / (size1.y || 1);
@@ -51,8 +57,7 @@ if (viewer) {
       current.position.z -= center.z;
       current.position.y -= box.min.y;
       scene.add(current);
-      const prev = document.getElementById('pixoroFullPreview');
-      if (prev) prev.style.display = 'none';
+      hide2D();
       if (gltf.animations && gltf.animations.length) {
         mixer = new THREE.AnimationMixer(current);
         mixer.clipAction(gltf.animations[0]).play();
@@ -65,11 +70,12 @@ if (viewer) {
       console.log(e);
     });
   }
-  loadAvatar(); setInterval(loadAvatar, 800);
+  loadAvatar(); setInterval(loadAvatar, 800); setInterval(hide2D, 300);
 
   const clock = new THREE.Clock();
   (function loop(){
     requestAnimationFrame(loop);
+    hide2D();
     if (mixer) mixer.update(clock.getDelta());
     controls.update(); renderer.render(scene, camera);
   })();
