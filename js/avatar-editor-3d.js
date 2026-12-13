@@ -33,9 +33,8 @@ if (viewer) {
 
   let current = null, mixer = null, lastGender = '';
   function loadAvatar(){
-    const isGirl = window.pixoroFull && window.pixoroFull.gender === 'girl';
-    const url = isGirl ? 'https://krikir58-ui.github.io/PIXORO-/michelle.glb' : 'https://krikir58-ui.github.io/PIXORO-/Xbot.glb';
-    const key = isGirl ? 'girl' : 'boy';
+    const url = 'https://krikir58-ui.github.io/PIXORO-/Xbot.glb';
+    const key = 'boy';
     if (key === lastGender) return; lastGender = key;
     if (current) { scene.remove(current); current = null; }
     new GLTFLoader().load(url, (gltf)=>{
