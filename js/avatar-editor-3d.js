@@ -6,8 +6,15 @@ if (viewer) {
   viewer.style.position = 'relative';
   const box = document.createElement('div');
   box.id = 'pixoro3dCanvasBox';
-  box.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:5;';
+  box.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:none;cursor:grab;';
   viewer.appendChild(box);
+
+  const bubble=document.createElement('div');
+  bubble.style.cssText='position:absolute;top:70px;left:50%;transform:translateX(-50%);background:white;color:black;padding:8px 18px;border-radius:20px;font-weight:bold;z-index:20;display:none;font-size:18px;';
+  viewer.appendChild(bubble);
+  function say(txt){ bubble.innerText=txt; bubble.style.display='block'; try{ speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(txt)); }catch(e){} setTimeout(()=>bubble.style.display='none',2000); }
+  function hideBottom(){ document.querySelectorAll('#pixoroTabs,.pixoro-tabs,#pixoroBottomBar,.pixoro-bottom,#pixoroThumbs').forEach(e=>e.style.display='none'); const p=document.getElementById('pixoroFullPreview'); if(p) p.style.setProperty('display','none','important'); }
+  hideBottom(); setInterval(hideBottom,300);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -23,31 +30,30 @@ if (viewer) {
   function resize(){ const w=box.clientWidth||300,h=box.clientHeight||400; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
   resize(); addEventListener('resize', resize);
 
-  function hide2D(){ const p=document.getElementById('pixoroFullPreview'); if(p) p.style.setProperty('display','none','important'); }
-  hide2D(); setInterval(hide2D,300);
-
   let group=new THREE.Group(); scene.add(group);
   let bones={}, pose='stand', t=0;
 
   function findBones(root){ root.traverse(o=>{ if(o.isBone) bones[o.name.toLowerCase()]=o; }); }
   function setArm(side,x,y,z){
-    const a=bones['mixamorig'+side+'arm']||bones[side.toLowerCase()+'arm'];
-    if(a) a.rotation.set(x,y,z);
-    const f=bones['mixamorig'+side+'forearm']||bones[side.toLowerCase()+'forearm'];
-    if(f) f.rotation.set(x*0.3,y,z);
+    const a=bones['mixamorig'+side+'arm']||bones[side.toLowerCase()+'arm']; if(a) a.rotation.set(x,y,z);
+    const f=bones['mixamorig'+side+'forearm']||bones[side.toLowerCase()+'forearm']; if(f) f.rotation.set(x*0.3,y,z);
   }
-  window.pixoroSetPose=function(p){ pose=p; const st=document.getElementById('pixoro3dStatus'); if(st) st.innerText='Pose: '+p+' da 🔥'; };
+  window.pixoroSetPose=function(p){ pose=p; if(p==='hi'||p==='wave') say('Hi da'); else if(p==='bye') say('Bye da'); else if(p==='dance') say('Dance da'); else if(p==='walk') say('Walk da'); else say('Ready da'); };
+
+  let dragging=false,lastX=0,lastY=0,moved=0;
+  box.addEventListener('pointerdown',e=>{ dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-lastX, dy=e.clientY-lastY; moved+=Math.abs(dx)+Math.abs(dy); group.rotation.y+=dx*0.01; camera.position.y=Math.max(0.3,Math.min(2,camera.position.y+dy*0.005)); camera.lookAt(0,1,0); lastX=e.clientX; lastY=e.clientY; });
+  box.addEventListener('pointerup',()=>{ dragging=false; if(moved<5) window.pixoroSetPose('hi'); });
 
   new GLTFLoader().load('https://threejs.org/examples/models/gltf/Michelle.glb', (g)=>{
     const m=g.scene; m.position.set(0,0,0); group.add(m); group.rotation.y=Math.PI/2;
-    findBones(m); hide2D();
-    const st=document.getElementById('pixoro3dStatus'); if(st) st.innerText='Real 3D Avatar Ready da 🔥';
+    findBones(m);
   }, undefined, (e)=>{ console.log(e); });
 
   const clock=new THREE.Clock();
   (function loop(){
     requestAnimationFrame(loop); t+=clock.getDelta();
-    if(pose==='hi'||pose==='wave'){ setArm('Right',-2.4+Math.sin(t*6)*0.4,0,-0.4); setArm('Left',0,0,1.35); group.rotation.z=0; }
+    if(pose==='hi'||pose==='wave'||pose==='bye'){ setArm('Right',-2.4+Math.sin(t*6)*0.4,0,-0.4); setArm('Left',0,0,1.35); group.rotation.z=0; }
     else if(pose==='dance'){ setArm('Right',Math.sin(t*4)*0.8-0.8,0,-1.2+Math.cos(t*4)*0.5); setArm('Left',Math.cos(t*4)*0.8-0.8,0,1.2+Math.sin(t*4)*0.5); group.rotation.z=Math.sin(t*4)*0.08; }
     else if(pose==='walk'){ setArm('Right',Math.sin(t*5)*0.6,0,-0.2); setArm('Left',-Math.sin(t*5)*0.6,0,0.2); group.rotation.z=0; }
     else { setArm('Right',0,0,-1.35); setArm('Left',0,0,1.35); group.rotation.z=0; }
