@@ -593,3 +593,12 @@ line-height:1 !important;
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn:active{
 transform:scale(.92) !important;
 }
+
+/* ===== PIXORO DOUBLE TAP FIX - pazhaya center heart-a maraikka (kadaisila irukkanum) ===== */
+.reel-float-heart,
+.pixoro-big-heart,
+.heartBurst{
+display:none !important;
+visibility:hidden !important;
+opacity:0 !important;
+}
