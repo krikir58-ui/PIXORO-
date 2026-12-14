@@ -1,4 +1,3 @@
-/* ===== PIXORO REELS.CSS - v1279 - CORRECTED da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hidden}
@@ -59,13 +58,14 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reelsTop b{color:#fff!important;font-size:17px!important;font-weight:700!important}
 .reelsTop b span{color:#FF4D8D!important}
 .topRight{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;pointer-events:auto;padding-right:0!important;margin-right:0!important}
-.topRight .topPlus,.topRight .bellWhite,.topRight .volBtn{display:none!important;width:0!important;height:0!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.topRight .topPlus,.topRight .bellWhite{display:none!important;width:0!important;height:0!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.topRight .volBtn{display:flex!important;width:28px!important;height:28px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;padding:0!important;margin-right:0!important;cursor:pointer!important}
 .volBtn,.searchTopBtn{background:transparent!important;border:none!important;width:28px!important;height:28px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:18px;position:relative}
 .volBtn svg,.searchTopBtn svg{width:20px!important;height:20px!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important}
 .hashtag{color:#FF4D8D!important;font-weight:700!important;cursor:pointer!important}
-.centerCtrl{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none!important}
-.centerCtrl.show{display:none!important}
-.centerIcon svg{width:28px!important;height:28px!important;fill:#fff!important}
+.centerCtrl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:flex!important;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.2s;z-index:30;pointer-events:none}
+.centerCtrl.show{opacity:1!important;visibility:visible!important}
+.centerIcon svg{width:30px!important;height:30px!important;fill:#fff!important;display:block!important}
 .heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 .heartBurst svg{display:none!important}
 .heartBurst.show{display:none!important}
@@ -151,4 +151,4 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn span,.reelWrap .reel .vBar .vBtn.pixoro-share-btn span{display:block !important;visibility:visible !important;opacity:1 !important;width:48px !important;font-size:12px !important;font-weight:700 !important;color:#fff !important;text-align:center !important;line-height:1 !important}
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn:active{transform:scale(.92) !important}
 .reel-float-heart,.pixoro-big-heart,.heartBurst{display:none !important;visibility:hidden !important;opacity:0 !important;width:0 !important;height:0 !important}
-.px-heart{display:block !important;visibility:visible !important;opacity:1 !important}
+.px-heart{display:block !important;visibility:visible !important;opacity:1 !important;width:90px !important;height:90px !important;margin:-45px 0 0 -45px !important}
