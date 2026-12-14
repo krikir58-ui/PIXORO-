@@ -647,12 +647,23 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     return r;
   }
 
+  let lastHeartAt=0;
   function showHeart(reel,x,y){
-    if(!document.getElementById('pxHeartCss')){
+    let now=Date.now();
+    if(now-lastHeartAt<450) return;   // oru double tap-ku oru heart mattum
+    lastHeartAt=now;
+
+    // munnadi irukkura ella heart-um remove (2 heart varaama irukka)
+    document.querySelectorAll('.px-heart,.reel-float-heart').forEach(function(n){n.remove();});
+
+    let old=document.getElementById('pxHeartCss');
+    if(old) old.remove();
+    if(!document.getElementById('pxHeartCss2')){
       let st=document.createElement('style');
-      st.id='pxHeartCss';
-      st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .9s ease-out forwards}'
-      +'@keyframes pxHeart{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
+      st.id='pxHeartCss2';
+      st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .8s ease-out forwards}'
+      +'.px-heart svg{width:100%;height:100%;display:block;overflow:visible}'
+      +'@keyframes pxHeart{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.1);opacity:1}35%{transform:scale(1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}';
       document.head.appendChild(st);
     }
     if(getComputedStyle(reel).position==='static') reel.style.position='relative';
@@ -661,9 +672,9 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     h.className='px-heart';
     h.style.left=(x-rect.left)+'px';
     h.style.top=(y-rect.top)+'px';
-    h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
+    h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z" fill="#FF3040" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
     reel.appendChild(h);
-    setTimeout(()=>h.remove(),950);
+    setTimeout(function(){h.remove();},850);
   }
 
   // 1) Double tap detect (2nd tap down)
