@@ -1,4 +1,4 @@
-// ===== PIXORO REELS - v1281 - DOUBLE TAP HEART ANIMATION =====
+// ===== PIXORO REELS - v1280 - CORRECTED da =====
 (function(){
 "use strict";
 let loading=false;
@@ -136,7 +136,7 @@ window.openSheet=function(id){
 };
 window.openFriendProfile=function(u){
   if(!u) return;
-  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1281';
+  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1280';
 };
 
 function playOnlyOne(active){
@@ -338,27 +338,6 @@ window.likeReel=function(id,el,e){
   pushQueue({type:'like',post_id:clean,liked:liked,t:Date.now()});
   syncQueue();
 };
-
-// ===== NEW: Double tap heart animation (tap pannina idathula) =====
-function showReelHeart(item,e){
-  if(!document.getElementById('pixoroHeartCss')){
-    let st=document.createElement('style');
-    st.id='pixoroHeartCss';
-    st.textContent='.heart-pop{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:50;animation:heartPop .9s ease-out forwards;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}'
-    +'@keyframes heartPop{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
-    document.head.appendChild(st);
-  }
-  let t=(e.changedTouches&&e.changedTouches[0])||e;
-  let rect=item.getBoundingClientRect();
-  if(getComputedStyle(item).position==='static') item.style.position='relative';
-  let h=document.createElement('div');
-  h.className='heart-pop';
-  h.style.left=(t.clientX-rect.left)+'px';
-  h.style.top=(t.clientY-rect.top)+'px';
-  h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
-  item.appendChild(h);
-  h.addEventListener('animationend',()=>h.remove());
-}
 
 window.likeOnlyReel=function(id,el){
   if(!el) return;
@@ -595,34 +574,10 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
       });
     },{threshold:0.6});
 
+    // NOTE: double tap / single tap handling keela irukkura
+    // "PIXORO DOUBLE TAP" block-la irukku (capture phase)
     wrap.querySelectorAll('.reel').forEach(item=>{
       reelObserver.observe(item);
-      let video=item.querySelector('video');
-      let lastTap=0;
-      let timer=null;
-      item.addEventListener('touchend',e=>{
-        if(e.target.closest('.vBar')) return;
-        if(e.target.closest('.followBtnPerusa')) return;
-        let now=Date.now();
-        if(now-lastTap<320){
-          clearTimeout(timer);
-          lastTap=0;
-          e.preventDefault();
-          // NEW: heart animation tap pannina idathula
-          showReelHeart(item,e);
-          let likeBtn=item.querySelector('[data-action="like"]');
-          if(likeBtn) window.likeOnlyReel(item.dataset.id,likeBtn);
-          if(video&&video.paused) video.play().catch(()=>{});
-        }else{
-          lastTap=now;
-          clearTimeout(timer);
-          timer=setTimeout(()=>{
-            if(!video) return;
-            if(video.paused) video.play().catch(()=>{});
-            else video.pause();
-          },330);
-        }
-      },{passive:false});
     });
 
     if(!wrap.dataset.bound){
@@ -672,6 +627,62 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     loading=false;
   }
 }
+
+// ===== PIXORO DOUBLE TAP (capture phase) =====
+// Double tap pannina idathula heart animation + like (unlike aagaathu)
+// Single tap -> play / pause
+(function(){
+  if(window._pxTapBound) return;
+  window._pxTapBound=true;
+  let last=0,lx=0,ly=0,timer=null;
+
+  document.addEventListener('touchend',function(e){
+    let reel=e.target.closest&&e.target.closest('.reel');
+    if(!reel) return;
+    if(e.target.closest('.vBar,.btm,button,a,[data-profile]')) return;
+
+    let t=e.changedTouches[0];
+    let now=Date.now();
+    let video=reel.querySelector('video');
+
+    if(now-last<320&&Math.abs(t.clientX-lx)<70&&Math.abs(t.clientY-ly)<70){
+      // DOUBLE TAP
+      last=0;
+      clearTimeout(timer);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      let rect=reel.getBoundingClientRect();
+      if(!document.getElementById('pxHeartCss')){
+        let st=document.createElement('style');
+        st.id='pxHeartCss';
+        st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .9s ease-out forwards}'
+        +'@keyframes pxHeart{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
+        document.head.appendChild(st);
+      }
+      if(getComputedStyle(reel).position==='static') reel.style.position='relative';
+      let h=document.createElement('div');
+      h.className='px-heart';
+      h.style.left=(t.clientX-rect.left)+'px';
+      h.style.top=(t.clientY-rect.top)+'px';
+      h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
+      reel.appendChild(h);
+      setTimeout(()=>h.remove(),950);
+
+      let likeBtn=reel.querySelector('[data-action="like"]');
+      if(likeBtn) window.likeOnlyReel(reel.dataset.id,likeBtn);
+    }else{
+      // SINGLE TAP -> play / pause
+      last=now;lx=t.clientX;ly=t.clientY;
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        if(!video) return;
+        if(video.paused) video.play().catch(()=>{});
+        else video.pause();
+      },330);
+    }
+  },{capture:true,passive:false});
+})();
 
 window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>{loadReels();});
