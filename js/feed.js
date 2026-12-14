@@ -1,4 +1,4 @@
-// ===== PIXORO FEED - v1281 - CORRECTED da =====
+// ===== PIXORO FEED - v1282 - CORRECTED da =====
 (function(){
 "use strict";
 let loading=false;
@@ -167,7 +167,7 @@ async function syncMyAvatar(myId){
 window.pixoroSyncMyAvatar=syncMyAvatar;
 
 function showEmpty(feed){
-  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1281\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
+  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1282\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
 }
 
 async function loadPixoroFeed(isMore){
@@ -255,8 +255,8 @@ async function loadPixoroFeed(isMore){
     }
     window.profileMap=Object.assign(window.profileMap||{},profileMap);
 
-    // ✅ Nera Neat White Outline Share da - Valaiya Illa da
-    let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+    // ✅ Instagram 2026 Thick Madichu Valaiya V Share da
+    let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
     let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
     let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
     let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
@@ -357,7 +357,7 @@ async function loadPixoroFeed(isMore){
     feed.querySelectorAll('[data-profile-owner]').forEach(el=>{
       el.addEventListener('click',()=>{
         let uname=el.dataset.profileUsername||el.dataset.profileOwner||'';
-        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1281';
+        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1282';
       });
     });
 
