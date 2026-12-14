@@ -628,60 +628,89 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
   }
 }
 
-// ===== PIXORO DOUBLE TAP (capture phase) =====
-// Double tap pannina idathula heart animation + like (unlike aagaathu)
+// ===== PIXORO DOUBLE TAP (window capture - pazhaya code-a override pannum) =====
+// Double tap -> tap pannina idathula heart + like (unlike aagaathu)
 // Single tap -> play / pause
 (function(){
   if(window._pxTapBound) return;
   window._pxTapBound=true;
-  let last=0,lx=0,ly=0,timer=null;
 
-  document.addEventListener('touchend',function(e){
-    let reel=e.target.closest&&e.target.closest('.reel');
+  let lastDown=0,lx=0,ly=0,sx=0,sy=0,timer=null,blockUntil=0;
+  const SKIP='.vBar,.btm,button,a,[data-profile],.sheet';
+
+  function inReel(e){
+    let t=e.target;
+    if(!t||!t.closest) return null;
+    let r=t.closest('.reel');
+    if(!r) return null;
+    if(t.closest(SKIP)) return null;
+    return r;
+  }
+
+  function showHeart(reel,x,y){
+    if(!document.getElementById('pxHeartCss')){
+      let st=document.createElement('style');
+      st.id='pxHeartCss';
+      st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .9s ease-out forwards}'
+      +'@keyframes pxHeart{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
+      document.head.appendChild(st);
+    }
+    if(getComputedStyle(reel).position==='static') reel.style.position='relative';
+    let rect=reel.getBoundingClientRect();
+    let h=document.createElement('div');
+    h.className='px-heart';
+    h.style.left=(x-rect.left)+'px';
+    h.style.top=(y-rect.top)+'px';
+    h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
+    reel.appendChild(h);
+    setTimeout(()=>h.remove(),950);
+  }
+
+  // 1) Double tap detect (2nd tap down)
+  window.addEventListener('pointerdown',function(e){
+    let reel=inReel(e);
     if(!reel) return;
-    if(e.target.closest('.vBar,.btm,button,a,[data-profile]')) return;
-
-    let t=e.changedTouches[0];
+    if(e.pointerType==='mouse'&&e.button!==0) return;
     let now=Date.now();
-    let video=reel.querySelector('video');
+    sx=e.clientX;sy=e.clientY;
 
-    if(now-last<320&&Math.abs(t.clientX-lx)<70&&Math.abs(t.clientY-ly)<70){
-      // DOUBLE TAP
-      last=0;
+    if(now-lastDown<320&&Math.abs(e.clientX-lx)<70&&Math.abs(e.clientY-ly)<70){
+      lastDown=0;
       clearTimeout(timer);
-      e.preventDefault();
+      blockUntil=now+600;
       e.stopImmediatePropagation();
-
-      let rect=reel.getBoundingClientRect();
-      if(!document.getElementById('pxHeartCss')){
-        let st=document.createElement('style');
-        st.id='pxHeartCss';
-        st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .9s ease-out forwards}'
-        +'@keyframes pxHeart{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
-        document.head.appendChild(st);
-      }
-      if(getComputedStyle(reel).position==='static') reel.style.position='relative';
-      let h=document.createElement('div');
-      h.className='px-heart';
-      h.style.left=(t.clientX-rect.left)+'px';
-      h.style.top=(t.clientY-rect.top)+'px';
-      h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
-      reel.appendChild(h);
-      setTimeout(()=>h.remove(),950);
-
+      showHeart(reel,e.clientX,e.clientY);
       let likeBtn=reel.querySelector('[data-action="like"]');
       if(likeBtn) window.likeOnlyReel(reel.dataset.id,likeBtn);
     }else{
-      // SINGLE TAP -> play / pause
-      last=now;lx=t.clientX;ly=t.clientY;
-      clearTimeout(timer);
-      timer=setTimeout(()=>{
-        if(!video) return;
-        if(video.paused) video.play().catch(()=>{});
-        else video.pause();
-      },330);
+      lastDown=now;lx=e.clientX;ly=e.clientY;
     }
-  },{capture:true,passive:false});
+  },true);
+
+  // 2) Double tap gesture-la vera ethuvum (pazhaya code) run aagaama block
+  ['touchstart','touchend','pointerup','mousedown','mouseup','click','dblclick'].forEach(function(type){
+    window.addEventListener(type,function(e){
+      if(Date.now()<blockUntil&&inReel(e)){
+        e.stopImmediatePropagation();
+        if(e.cancelable&&type!=='touchstart') e.preventDefault();
+      }
+    },{capture:true,passive:false});
+  });
+
+  // 3) Single tap -> play / pause
+  window.addEventListener('pointerup',function(e){
+    if(Date.now()<blockUntil) return;
+    let reel=inReel(e);
+    if(!reel) return;
+    if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10) return;
+    let video=reel.querySelector('video');
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(!video) return;
+      if(video.paused) video.play().catch(()=>{});
+      else video.pause();
+    },330);
+  },true);
 })();
 
 window.loadPixoroReels=loadReels;
