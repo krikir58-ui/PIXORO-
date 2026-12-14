@@ -1,4 +1,4 @@
-// ===== PIXORO SHARE - THANI FILE DA - v1280 =====
+// ===== PIXORO SHARE - THANI FILE DA - v1282 =====
 function showToast(m){
   let t=document.getElementById('toast');
   if(!t){
@@ -17,7 +17,7 @@ window.showToast=showToast;
 function pixoroShareBtn(id,count){
   var c=(count===undefined||count===null)?0:count;
   var clean=String(id||'').replace(/^reel-/,'');
-  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 Q5 4.5 5 7 Q4.2 12 9.3 19.2 Q10.8 20 11.8 18 L19 7 Q20 4.5 17 4.5 Z"/><path d="M7 13.2 L14.2 9.8"/></svg>';
+  var icon='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
   return '<button class="pixoro-share-btn" onclick="sharePost(\''+clean+'\',this)">'+icon+'<span data-share-count="'+clean+'">'+c+'</span></button>';
 }
 window.pixoroShareBtn=pixoroShareBtn;
