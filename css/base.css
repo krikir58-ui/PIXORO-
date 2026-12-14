@@ -1,29 +1,20 @@
-/* ===== PIXORO BASE - v1214 - ELLA PAGE KUM PODHU da ===== */
-/* ✅ Base = Colour + Top / Bottom Nav Mattum da */
-/* ✅ Colour = :root la Mattum da - Inga Maathina Ella Page Ring layum Marum da */
-/* ❌ Base la Size ILLA da - .pfpRing / .sRing / .profile-pfp-wrap Size Inga Illa da */
-/* ✅ Size = Page File la Dhaan da - feed.css / profile.css / dm.css la da */
-/* ✅ v1214 - Pink Line - Full Kill da - White / Grey Mattum da */
-/* ✅ v1214 - Core.js la CSS Illa da - Logic Mattum da */
-/* ✅ v1214 - PIXORO STYLE da - Instagram Illa da - Namma Style da */
-/* ✅ v1214 FIX - Home Colour Fix da - Unseen Override Kadaisila da */
+/* ===== PIXORO BASE - v1278 - ELLA PAGE KUM PODHU da ===== */
+/* Base = Colour + Top / Bottom Nav + Share Button da */
+/* Size = Page File la Dhaan da */
 
 :root{
   --pixoro-ring:linear-gradient(111deg,#FF3040 0%,#FF8A00 35%,#FF2DCC 70%,#7A00FF 100%);
   --pixoro-ring-soft:linear-gradient(111deg,#FF3040,#FF8A00,#FF2DCC,#7A00FF);
   --pixoro-ring-seen:#333;
 }
-
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:var(--bg);scroll-behavior:auto}
 body{background:var(--bg)!important;color:var(--white);max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
 
-/* ✅ Top Bar - Ella Page kum Onnu da - PINK LINE ILLA da */
 .top{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;z-index:50;border-bottom:1px solid #222!important;height:var(--top-height);width:100%!important;max-width:100%!important;box-sizing:border-box}
 .top > div{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important}
 .top *, .top b, .top a, .logo, .logo *{text-decoration:none!important;border-bottom:none!important;box-shadow:none!important}
 
-/* ✅ Bottom Nav - PINK LINE ILLA da - White + Grey Mattum da */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:100%!important;margin:0 auto;width:100%;height:var(--nav-height);background:var(--bg);border-top:1px solid #222!important;display:flex;justify-content:space-around;align-items:center;z-index:100}
 .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none!important;color:#999;flex:1;background:transparent!important;border:none!important;border-bottom:none!important;box-shadow:none!important}
 .bottom-nav a svg{width:var(--nav-icon);height:var(--nav-icon);fill:none;stroke:#999;stroke-width:1.8}
@@ -36,19 +27,12 @@ body{background:var(--bg)!important;color:var(--white);max-width:100%!important;
 .bottom-nav a.active span{color:#fff!important;font-weight:800}
 .bottom-nav a img.navPfp{width:28px!important;height:28px!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%;object-fit:cover;border:1px solid #fff;background:var(--bg-soft)}
 
-/* ✅ Heart Box - Ella Page layum Remove da */
 .centerCtrl, .centerCtrl.show, .heartPop, .heart-pop, .doubleHeart, .likePop, .like-pop, .centerHeart, .heartBox, .heart-box{display:none!important;visibility:hidden!important;opacity:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .centerCtrl *{display:none!important}
 video{-webkit-touch-callout:none!important}
-
-/* ✅ Vera Engayum Pink Line Vandha - Idhu Remove Pannidum da */
 .top::after,.top::before,.bottom-nav::after,.bottom-nav::before{display:none!important;content:none!important}
 a, u{text-decoration:none!important}
 
-/* ✅ v1214 - Ring ku - Colour Mattum da - Size Inga Illa da */
-/* ✅ Colour Maathanum na - :root la Mattum Maathu da - Ella Page um Marum da */
-/* ✅ Size - Feed.css / Profile.css la - Thanithaniya da - Orey Size Illa da */
-/* ✅ CORRECT: Story Ring Class Illa na - Colour Kudakka Koodaadhu da - Clean ah Irukkanum da */
 .pfpRing:not(.story-ring-none):not(.story-ring-seen):not(.story-ring-unseen),
 .profile-pfp-wrap:not(.story-ring-none):not(.story-ring-seen):not(.story-ring-unseen),
 .pixoro-ring:not(.story-ring-none):not(.story-ring-seen):not(.story-ring-unseen),
@@ -63,43 +47,29 @@ a, u{text-decoration:none!important}
 .pfpRing::before, .profile-pfp-wrap::before, .pixoro-ring::before, .sRing::before, .sAddWrap::before, .reel-pfp-wrap::before, .followRowRing::before{
   display:none!important;content:none!important;
 }
-/* ✅ Ulla Karuppu Gap - Colour Mattum da - Size Inga Illa da */
 .pfpRing .pfp-gap, .pfpRing .pfpInner, .profile-pfp-wrap .pfp-gap, .profile-pfp-wrap .pfpInner,
 .pixoro-ring .pfp-gap, .sRing .sRingInner, .sRing .pfpInner, .sAddWrap .pfp-gap, .sAddWrap .sAddImg,
 .reel-pfp-wrap .pfp-gap, .followRowRing .pfp-gap{
   background:#000!important;border-radius:50%!important;overflow:hidden!important;
   border:0!important;box-shadow:none!important;box-sizing:border-box!important;
 }
-/* ✅ Photo - Circle Shape Mattum da - Size Illa da */
 .pfpRing img, .profile-pfp-wrap img, .pixoro-ring img, .sRing img, .sAddWrap img, .reel-pfp-wrap img, .followRowRing img{
   border-radius:50%!important;object-fit:cover!important;object-position:center!important;
   display:block!important;background:#000!important;box-sizing:border-box!important;
 }
-/* ✅ Letter - Circle Shape Mattum da - Size Illa da */
 .pfpRing .pfpLetter, .pfpRing .feedPfpLetter, .sRing .sLetter, .sRing .sLetter2, .sRing .avaLetterHome, .followRowRing .followLetter{
   border-radius:50%!important;display:grid!important;place-items:center!important;
   background:var(--pixoro-ring-soft)!important;color:#fff!important;font-weight:900!important;
   box-sizing:border-box!important;
 }
 
-/* =================================================== */
-/* 🔒 STORY RING - LOCKED - v1214 - PIXORO STYLE - DO NOT CHANGE */
-/* ✅ Base = Colour Mattum da - Size / Padding Inga Illa da */
-/* ✅ Size / Padding = feed.css / profile.css la Dhaan da */
-/* ✅ PIXORO STYLE da - Instagram Illa da - Namma Style da */
-/* ✅ STEP 1 - Story Illa = Ring Illa - Photo Mattum + White + da */
-/* ✅ STEP 2 - Story Potta + Paakala = Pixoro Fire Ring + Glow da */
-/* ✅ STEP 3 - Story Paathutta = Grey Thin Ring + Dark Photo da */
-/* ✅ Rule: 24h Mudinja = Thirumba STEP 1 da */
-/* ❌ Idha Maatha Koodaadhu da - Maathina Ella Page Ring um Kettu Poayidum da */
-/* =================================================== */
+/* 🔒 STORY RING - LOCKED - DO NOT CHANGE */
 .story-ring-none{
   background:transparent!important;
   border-radius:50%!important;
   border:none!important;
   box-shadow:none!important;box-sizing:border-box!important;
 }
-/* ✅ My Story + Button - White Dhaan da - Blue Illa da - Pixoro da */
 .story-ring-none .sAddPlus, .sAddWrap.story-ring-none .sAddPlus{
   display:grid!important;background:#fff!important;color:#000!important;
   border:2px solid #000!important;box-shadow:none!important;
@@ -116,12 +86,10 @@ a, u{text-decoration:none!important}
   border:0!important;box-shadow:none!important;box-sizing:border-box!important;
 }
 .story-ring-seen .sAddPlus{ display:none!important; }
-/* ✅ Paathutta - Photo Konjam Dark da - Paathutta nu Theriyanum da */
 .story-ring-seen img{ filter:brightness(.75)!important; }
 .story-ring-none::before, .story-ring-unseen::before, .story-ring-seen::before{
   display:none!important;content:none!important;
 }
-/* ✅ CORRECT: .sRing + .story-ring Serndha - Story Ring Dhaan Win Pannanum da - 2 Class Specificity da */
 .sRing.story-ring-none, .pfpRing.story-ring-none, .profile-pfp-wrap.story-ring-none, .pixoro-ring.story-ring-none, .sAddWrap.story-ring-none, .reel-pfp-wrap.story-ring-none, .followRowRing.story-ring-none{
   background:transparent!important;border:none!important;box-shadow:none!important;
 }
@@ -134,24 +102,17 @@ a, u{text-decoration:none!important}
 .sRing.story-ring-seen img, .pfpRing.story-ring-seen img, .profile-pfp-wrap.story-ring-seen img, .pixoro-ring.story-ring-seen img, .reel-pfp-wrap.story-ring-seen img, .followRowRing.story-ring-seen img{
   filter:brightness(.75)!important;
 }
-/* ✅ Story Ring Ulla Karuppu Gap - Colour Mattum da - Size Inga Illa da */
 .story-ring-none .pfp-gap, .story-ring-unseen .pfp-gap, .story-ring-seen .pfp-gap,
 .story-ring-none .pfpInner, .story-ring-unseen .pfpInner, .story-ring-seen .pfpInner{
   background:#000!important;border-radius:50%!important;overflow:hidden!important;
   border:0!important;box-shadow:none!important;box-sizing:border-box!important;
 }
-/* ✅ Story Ring Photo - Circle Shape Mattum da - Size Inga Illa da */
 .story-ring-none img, .story-ring-unseen img, .story-ring-seen img{
   border-radius:50%!important;object-fit:cover!important;object-position:center!important;
   display:block!important;background:#000!important;box-sizing:border-box!important;
 }
 /* 🔒 STORY RING LOCK END */
 
-/* =================================================== */
-/* ✅ v1214 - HOME COLOUR FIX - Kadaisila Dhaan da - Idhu Dhaan Win Pannum da */
-/* ✅ Yen - Mela .sAddWrap:not(...) Rule - Home la Colour ah Kill Panniduchu da */
-/* ✅ Idhu - #storyRow + #myStoryRing - High Specificity la - Fire ah Force Pannudhu da */
-/* =================================================== */
 #storyRow #myStoryRing.story-ring-unseen,
 #storyRow .sAddWrap.story-ring-unseen,
 #storyRow .sItem .sAddWrap.story-ring-unseen,
@@ -178,3 +139,26 @@ a, u{text-decoration:none!important}
   border:none!important;
   box-shadow:none!important;
 }
+
+/* ===== PIXORO SHARE BUTTON - v1278 - ELLA PAGE da ===== */
+.pixoro-share-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  background:transparent !important;
+  border:0 !important;
+  color:#fff !important;
+  cursor:pointer !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  padding:6px !important;
+  line-height:1 !important;
+}
+.pixoro-share-btn svg{
+  width:24px !important;
+  height:24px !important;
+  flex-shrink:0 !important;
+  display:block !important;
+}
+.pixoro-share-btn:active{transform:scale(.92) !important;}
+.pixoro-share-btn span{color:#fff !important;}
