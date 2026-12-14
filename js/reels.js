@@ -315,6 +315,21 @@ window.pixoroSaveReal=async function(id,btn){
   }catch(e){}
 };
 
+// Like button heart thudikkum (like / unlike rendu-kum)
+function pxBeat(btn){
+  try{
+    let icon=btn&&btn.querySelector('.vIcon');
+    if(!icon||!icon.animate) return;
+    icon.animate([
+      {transform:'scale(1)'},
+      {transform:'scale(1.4)',offset:.3},
+      {transform:'scale(.9)',offset:.55},
+      {transform:'scale(1.15)',offset:.78},
+      {transform:'scale(1)'}
+    ],{duration:420,easing:'ease-out'});
+  }catch(e){}
+}
+
 window.likeReel=function(id,el,e){
   if(e){e.stopPropagation();e.preventDefault();}
   if(!el||_likeLock) return;
@@ -328,6 +343,7 @@ window.likeReel=function(id,el,e){
   if(!clean) return;
   let liked=!el.classList.contains('liked');
   paintBtn(el,liked);
+  pxBeat(el);
   let cnt=el.querySelector('.rCount');
   let oldC=cnt?Number(cnt.textContent||0):0;
   let newC=liked?oldC+1:Math.max(0,oldC-1);
@@ -343,7 +359,7 @@ window.likeOnlyReel=function(id,el){
   if(!el) return;
   let clean=cleanId(id||'');
   let liked=el.classList.contains('liked')||getLikes().has(clean);
-  if(liked){paintBtn(el,true);return;}
+  if(liked){paintBtn(el,true);pxBeat(el);return;}
   window.likeReel(id,el,null);
 };
 
@@ -656,14 +672,16 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     // munnadi irukkura ella heart-um remove (2 heart varaama irukka)
     document.querySelectorAll('.px-heart,.reel-float-heart').forEach(function(n){n.remove();});
 
-    let old=document.getElementById('pxHeartCss');
-    if(old) old.remove();
-    if(!document.getElementById('pxHeartCss2')){
+    ['pxHeartCss','pxHeartCss2'].forEach(function(id){
+      let o=document.getElementById(id);
+      if(o) o.remove();
+    });
+    if(!document.getElementById('pxHeartCss3')){
       let st=document.createElement('style');
-      st.id='pxHeartCss2';
-      st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .8s ease-out forwards}'
+      st.id='pxHeartCss3';
+      st.textContent='.px-heart{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:9999;animation:pxHeart .95s ease-out forwards}'
       +'.px-heart svg{width:100%;height:100%;display:block;overflow:visible}'
-      +'@keyframes pxHeart{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.1);opacity:1}35%{transform:scale(1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}';
+      +'@keyframes pxHeart{0%{transform:translateY(0) scale(.4);opacity:0}15%{transform:translateY(0) scale(1.1);opacity:1}28%{transform:translateY(0) scale(1);opacity:1}60%{transform:translateY(-25px) scale(1);opacity:1}100%{transform:translateY(-120px) scale(.95);opacity:0}}';
       document.head.appendChild(st);
     }
     if(getComputedStyle(reel).position==='static') reel.style.position='relative';
@@ -674,8 +692,25 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     h.style.top=(y-rect.top)+'px';
     h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z" fill="#FF3040" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
     reel.appendChild(h);
-    setTimeout(function(){h.remove();},850);
+    setTimeout(function(){h.remove();},1000);
   }
+
+
+  // Vera edhaavadhu pazhaya code reel-kulla heart add pannina, udane remove (oru heart mattum)
+  try{
+    new MutationObserver(function(list){
+      list.forEach(function(m){
+        m.addedNodes.forEach(function(n){
+          if(n.nodeType!==1||!n.getAttribute) return;
+          let c=(n.getAttribute('class')||'')+' '+(n.id||'');
+          if(!/heart|burst/i.test(c)) return;
+          if(n.classList&&n.classList.contains('px-heart')) return;
+          if(n.closest&&(n.closest('.vBar,.btm')||!n.closest('.reel'))) return;
+          n.remove();
+        });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
 
   // 1) Double tap detect (2nd tap down)
   window.addEventListener('pointerdown',function(e){
