@@ -508,7 +508,7 @@ async function loadReels(){
     }
 
     // ✅ Pixoro Valaiya Corner Share da
-    const shareSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4 Q22 2 20.8 5.5 L16.5 18.5 Q15.5 21.5 13.8 19 L11.5 14.5 Q10.5 12.5 8.5 11.8 L5 10 Q2 9 5 7.5 Z"/><path d="M18 5 L11 13"/></svg>';
+    let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4 Q22 2 20.8 5.5 L16.5 18.5 Q15.5 21.5 13.8 19 L11.5 14.5 Q10.5 12.5 8.5 11.8 L5 10 Q2 9 5 7.5 Z"/><path d="M18 5 L11 13"/></svg>';
     let heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
     let commentSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
     let saveSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
