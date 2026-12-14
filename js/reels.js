@@ -1,4 +1,4 @@
-// ===== PIXORO REELS - v1280 - CORRECTED da =====
+// ===== PIXORO REELS - v1281 - DOUBLE TAP HEART ANIMATION =====
 (function(){
 "use strict";
 let loading=false;
@@ -136,7 +136,7 @@ window.openSheet=function(id){
 };
 window.openFriendProfile=function(u){
   if(!u) return;
-  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1280';
+  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1281';
 };
 
 function playOnlyOne(active){
@@ -338,6 +338,28 @@ window.likeReel=function(id,el,e){
   pushQueue({type:'like',post_id:clean,liked:liked,t:Date.now()});
   syncQueue();
 };
+
+// ===== NEW: Double tap heart animation (tap pannina idathula) =====
+function showReelHeart(item,e){
+  if(!document.getElementById('pixoroHeartCss')){
+    let st=document.createElement('style');
+    st.id='pixoroHeartCss';
+    st.textContent='.heart-pop{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;z-index:50;animation:heartPop .9s ease-out forwards;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}'
+    +'@keyframes heartPop{0%{transform:scale(0) rotate(-15deg);opacity:0}15%{transform:scale(1.2) rotate(-15deg);opacity:1}30%{transform:scale(.95) rotate(-15deg)}60%{transform:scale(1) rotate(-15deg);opacity:1}100%{transform:scale(1.4) translateY(-60px) rotate(-15deg);opacity:0}}';
+    document.head.appendChild(st);
+  }
+  let t=(e.changedTouches&&e.changedTouches[0])||e;
+  let rect=item.getBoundingClientRect();
+  if(getComputedStyle(item).position==='static') item.style.position='relative';
+  let h=document.createElement('div');
+  h.className='heart-pop';
+  h.style.left=(t.clientX-rect.left)+'px';
+  h.style.top=(t.clientY-rect.top)+'px';
+  h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110" fill="#FF3040"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z"/></svg>';
+  item.appendChild(h);
+  h.addEventListener('animationend',()=>h.remove());
+}
+
 window.likeOnlyReel=function(id,el){
   if(!el) return;
   let clean=cleanId(id||'');
@@ -513,7 +535,7 @@ let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke
 let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
 let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-   
+
     wrap.innerHTML=videos.map(post=>{
       let id=esc(post.id);
       let owner=esc(post.user_id||'');
@@ -586,6 +608,8 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
           clearTimeout(timer);
           lastTap=0;
           e.preventDefault();
+          // NEW: heart animation tap pannina idathula
+          showReelHeart(item,e);
           let likeBtn=item.querySelector('[data-action="like"]');
           if(likeBtn) window.likeOnlyReel(item.dataset.id,likeBtn);
           if(video&&video.paused) video.play().catch(()=>{});
