@@ -1,4 +1,4 @@
-// ===== PIXORO REELS - v1278 - CORRECTED da =====
+// ===== PIXORO REELS - v1280 - CORRECTED da =====
 (function(){
 "use strict";
 let loading=false;
@@ -136,7 +136,7 @@ window.openSheet=function(id){
 };
 window.openFriendProfile=function(u){
   if(!u) return;
-  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1278';
+  location.href='profile.html?user='+encodeURIComponent(u)+'&v=1280';
 };
 
 function playOnlyOne(active){
@@ -271,7 +271,6 @@ window.openLikesList=async function(postId){
   }
 };
 
-// ✅ Share - share.js irundha adhu dhaan - illana sheet mattum da - Fake Count Illa da
 window.pixoroShareReal=async function(id,btn){
   let clean=cleanId(id);
   if(window.sharePost&&window.sharePost!==window.pixoroShareReal){
@@ -508,7 +507,8 @@ async function loadReels(){
       reelObserver=null;
     }
 
-    let shareSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 H21 L11.5 19.5 Q11 20.3 10.3 19.4 L4.5 12.5"/><path d="M16 4.5 L7.5 12"/></svg>';
+    // ✅ Pixoro Valaiya Corner Share da
+    let shareSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 Q5 4.5 5 7 Q4.2 12 9.3 19.2 Q10.8 20 11.8 18 L19 7 Q20 4.5 17 4.5 Z"/><path d="M7 13.2 L14.2 9.8"/></svg>';
     let heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
     let commentSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
     let saveSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
