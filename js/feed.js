@@ -1,4 +1,4 @@
-// ===== PIXORO FEED - v1278 - CORRECTED da =====
+// ===== PIXORO FEED - v1279 - CORRECTED da =====
 (function(){
 "use strict";
 let loading=false;
@@ -167,7 +167,7 @@ async function syncMyAvatar(myId){
 window.pixoroSyncMyAvatar=syncMyAvatar;
 
 function showEmpty(feed){
-  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1278\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
+  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1279\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
 }
 
 async function loadPixoroFeed(isMore){
@@ -255,7 +255,11 @@ async function loadPixoroFeed(isMore){
     }
     window.profileMap=Object.assign(window.profileMap||{},profileMap);
 
-    let shareSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 H21 L11.5 19.5 Q11 20.3 10.3 19.4 L4.5 12.5"/><path d="M16 4.5 L7.5 12"/></svg>';
+    // ✅ Instagram Correct Share - PAPER PLANE da
+    let shareSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+    let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+    let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
+    let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
 
     let html=clean.map((post,idx)=>{
       let id=String(post.id);
@@ -309,10 +313,10 @@ async function loadPixoroFeed(isMore){
         +'</div>'
         +'<div class="post-media">'+mediaHtml+'</div>'
         +'<div class="postActionsBar" style="display:flex;gap:16px;padding:12px 14px 6px;align-items:center">'
-        +'<button class="like-btn" data-like-btn="true" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="like-count" data-like-count="true" style="color:#fff;font-size:14px">'+likes+'</span></button>'
-        +'<button data-action="comment" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg><span data-comment-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+comments+'</span></button>'
+        +'<button class="like-btn" data-like-btn="true" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px">'+heartSvg+'<span class="like-count" data-like-count="true" style="color:#fff;font-size:14px">'+likes+'</span></button>'
+        +'<button data-action="comment" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px">'+commentSvg+'<span data-comment-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+comments+'</span></button>'
         +'<button class="pixoro-share-btn" data-action="share" data-post-id="'+esc(id)+'" type="button">'+shareSvg+'<span data-share-count="'+esc(id)+'">'+shares+'</span></button>'
-        +'<button data-action="save" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px;margin-left:auto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-save-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+saves+'</span></button>'
+        +'<button data-action="save" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px;margin-left:auto">'+saveSvg+'<span data-save-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+saves+'</span></button>'
         +'</div>'
         +'<div style="padding:0 12px 10px;color:#fff;font-size:14px"><b>'+esc(username)+'</b> '+caption+'</div>'
         +'</article>';
@@ -353,7 +357,7 @@ async function loadPixoroFeed(isMore){
     feed.querySelectorAll('[data-profile-owner]').forEach(el=>{
       el.addEventListener('click',()=>{
         let uname=el.dataset.profileUsername||el.dataset.profileOwner||'';
-        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1278';
+        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1279';
       });
     });
 
