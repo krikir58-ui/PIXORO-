@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1317';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1318';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=true;v.playsInline=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>v.play().catch(()=>{}),200);});showCenter(r,false);}else{v.pause();}});}
 window.toggleMuteAll=function(){
@@ -152,13 +152,15 @@ let tm=document.createElement('div');tm.className='reelTime';tm.textContent='0:0
 let tmR=document.createElement('div');tmR.className='reelTimeRight';tmR.textContent='0:00';r.appendChild(tmR);
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 let scrub=false;
-function upd(){if(v&&v.duration&&isFinite(v.duration)&&!scrub&&fill)fill.style.width=(v.currentTime/v.duration*100)+'%';}
+function dur(){if(!v)return 0;let d=v.duration;if(d&&isFinite(d)&&d>0)return d;try{if(v.seekable&&v.seekable.length)return v.seekable.end(v.seekable.length-1);}catch(e){}return 0;}
+function upd(){if(!v||!fill||scrub)return;let d=dur();if(d>0)fill.style.width=(v.currentTime/d*100)+'%';}
 if(v&&fill)v.addEventListener('timeupdate',upd);
-if(v)v.addEventListener('loadedmetadata',()=>{tmR.textContent=fmt(v.duration);upd();});
+if(v)v.addEventListener('loadedmetadata',()=>{tmR.textContent=fmt(dur());upd();});
 if(v)v.addEventListener('loadeddata',upd);
 if(v)v.addEventListener('playing',upd);
+if(v)v.addEventListener('durationchange',()=>{tmR.textContent=fmt(dur());upd();});
 (function loop(){upd();requestAnimationFrame(loop);})();
-function seekTo(e){if(!v||!v.duration)return;let b=bar.firstElementChild.getBoundingClientRect();let x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));v.currentTime=x*v.duration;fill.style.width=(x*100)+'%';tm.textContent=fmt(v.currentTime);tmR.textContent=fmt(v.duration);}
+function seekTo(e){let d=dur();if(!v||!d)return;let b=bar.firstElementChild.getBoundingClientRect();let x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));v.currentTime=x*d;fill.style.width=(x*100)+'%';tm.textContent=fmt(v.currentTime);tmR.textContent=fmt(d);}
 if(bar&&v){
 bar.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();scrub=true;try{bar.setPointerCapture(e.pointerId)}catch(err){}tm.classList.add('show');tmR.classList.add('show');seekTo(e);});
 bar.addEventListener('pointermove',e=>{if(scrub)seekTo(e);});
