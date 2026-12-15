@@ -120,3 +120,5 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn span{display:block!important;visibility:visible!important;opacity:1!important;width:48px!important;font-size:12px!important;font-weight:700!important;color:#fff!important;text-align:center!important;margin-top:3px!important}
 .reel-float-heart,.heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 .px-heart{display:none!important}
+#commentModal[style*="flex"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;align-items:flex-end!important;justify-content:center!important}
+#commentModal.open,#commentModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
