@@ -1,4 +1,3 @@
-// ===== PIXORO FEED - v1282 - CORRECTED da =====
 (function(){
 "use strict";
 let loading=false;
@@ -167,7 +166,7 @@ async function syncMyAvatar(myId){
 window.pixoroSyncMyAvatar=syncMyAvatar;
 
 function showEmpty(feed){
-  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1282\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
+  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1295\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
 }
 
 async function loadPixoroFeed(isMore){
@@ -255,12 +254,10 @@ async function loadPixoroFeed(isMore){
     }
     window.profileMap=Object.assign(window.profileMap||{},profileMap);
 
-    // ✅ 2026 Thick Madichu Valaiya V Share da
-
-let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 H18 Q21.5 3 20 6.5 L13.5 19.5 Q12 22 10.5 19 L8 14 Q7.5 13 6.5 12 L3 8 Q1 5 4 3 Z"/><path d="M8 14 L15.5 7.5"/></svg>';
-let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
-let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
-let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 H18 Q21.5 3 20 6.5 L13.5 19.5 Q12 22 10.5 19 L8 14 Q7.5 13 6.5 12 L3 8 Q1 5 4 3 Z"/><path d="M8 14 L15.5 7.5"/></svg>';
+let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
+let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
     
     let html=clean.map((post,idx)=>{
       let id=String(post.id);
@@ -291,9 +288,9 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
       }
       let mediaHtml='';
       if(media&&isVideo){
-        mediaHtml='<video class="main" src="'+esc(media)+'" style="width:100%;min-height:280px;object-fit:cover;background:#111;display:block" playsinline preload="metadata"></video>';
+        mediaHtml='<video class="main" src="'+esc(media)+'" style="width:100%;min-height:280px;object-fit:cover;background:#111;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent" playsinline preload="metadata"></video>';
       }else if(media){
-        mediaHtml='<img class="main" src="'+esc(media)+'" loading="lazy" style="width:100%;min-height:280px;object-fit:cover;display:block;background:#111">';
+        mediaHtml='<img class="main" src="'+esc(media)+'" loading="lazy" style="width:100%;min-height:280px;object-fit:cover;display:block;background:#111;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;user-select:none">';
       }else{
         mediaHtml='<div style="padding:50px 20px;text-align:center;color:#888;background:#111">Photo Illa da</div>';
       }
@@ -312,12 +309,12 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
         +followBtn
         +'<button data-action="menu" data-post-id="'+esc(id)+'" data-owner="'+esc(owner)+'" data-username="'+esc(username)+'" style="background:none;border:0;color:#fff;font-size:22px">⋯</button>'
         +'</div>'
-        +'<div class="post-media">'+mediaHtml+'</div>'
+        +'<div class="post-media" style="touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:relative">'+mediaHtml+'</div>'
         +'<div class="postActionsBar" style="display:flex;gap:16px;padding:12px 14px 6px;align-items:center">'
-        +'<button class="like-btn" data-like-btn="true" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px">'+heartSvg+'<span class="like-count" data-like-count="true" style="color:#fff;font-size:14px">'+likes+'</span></button>'
-        +'<button data-action="comment" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px">'+commentSvg+'<span data-comment-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+comments+'</span></button>'
+        +'<button class="like-btn" data-like-btn="true" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px;outline:none;-webkit-tap-highlight-color:transparent">'+heartSvg+'<span class="like-count" data-like-count="true" style="color:#fff;font-size:14px">'+likes+'</span></button>'
+        +'<button data-action="comment" data-post-id="'+esc(id)+'" type="button" onclick="event.stopPropagation();window.openComment(this.dataset.postId)" style="background:none;border:0;display:flex;align-items:center;gap:6px">'+commentSvg+'<span data-comment-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+comments+'</span></button>'
         +'<button class="pixoro-share-btn" data-action="share" data-post-id="'+esc(id)+'" type="button">'+shareSvg+'<span data-share-count="'+esc(id)+'">'+shares+'</span></button>'
-        +'<button data-action="save" data-post-id="'+esc(id)+'" type="button" style="background:none;border:0;display:flex;align-items:center;gap:6px;margin-left:auto">'+saveSvg+'<span data-save-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+saves+'</span></button>'
+        +'<button data-action="save" data-post-id="'+esc(id)+'" type="button" onclick="event.stopPropagation();if(window.pixoroSaveReal)window.pixoroSaveReal(this.dataset.postId,this);else if(window.savePostFeed)window.savePostFeed(this.dataset.postId,this)" style="background:none;border:0;display:flex;align-items:center;gap:6px;margin-left:auto">'+saveSvg+'<span data-save-count="'+esc(id)+'" style="color:#fff;font-size:14px">'+saves+'</span></button>'
         +'</div>'
         +'<div style="padding:0 12px 10px;color:#fff;font-size:14px"><b>'+esc(username)+'</b> '+caption+'</div>'
         +'</article>';
@@ -358,7 +355,7 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     feed.querySelectorAll('[data-profile-owner]').forEach(el=>{
       el.addEventListener('click',()=>{
         let uname=el.dataset.profileUsername||el.dataset.profileOwner||'';
-        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1282';
+        if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1295';
       });
     });
 
@@ -373,6 +370,8 @@ let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke=
     });
 
     setTimeout(()=>{
+      if(window.pixoroPaintAllLikes) window.pixoroPaintAllLikes();
+      if(window.pixoroSyncLikes) window.pixoroSyncLikes();
       if(window.pixoroLoadAvatars) window.pixoroLoadAvatars();
       if(window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
       if(window.pixoroCheckBell) window.pixoroCheckBell();
