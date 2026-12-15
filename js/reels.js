@@ -2,6 +2,8 @@
 "use strict";
 let loading=false,reelObserver=null,_likeLock=false;
 if(window._MUTED===undefined)window._MUTED=false;
+const _homeOpenCommentReal = window.pixoroOpenCommentReal || null;
+const _homeLoadComments = window.loadComments || null;
 function getClient(){if(window.getSupa)return window.getSupa();if(window.pixoroProfileGetSupa)return window.pixoroProfileGetSupa();return window.supa||window.supabaseClient||null;}
 function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function cleanName(v){return String(v||'').replace(/^@+/,'').trim().toLowerCase().replace(/[^a-z0-9_.]/g,'');}
@@ -18,7 +20,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e)e.classList.remove('open','show');};
 window.openSheet=function(id){let e=document.getElementById(id);if(e)e.classList.add('open','show');};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1283';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1295';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
@@ -83,12 +85,17 @@ window.likeReel=function(id,el,e){if(e){e.stopPropagation();e.preventDefault();}
 window.likeOnlyReel=function(id,el){if(!el)return;let c=cleanId(id||'');if(el.classList.contains('liked')||getLikes().has(c)){paintBtn(el,true);pxBeat(el);return;}window.likeReel(id,el,null);};
 window.openReelComments=async function(id){
 let c=cleanId(id);window._CUR=c;window._commentPostId=c;window.CURRENT_COMMENT_POST=c;
+if(_homeOpenCommentReal) return _homeOpenCommentReal(c);
+let modal=document.getElementById('commentModal');
+if(modal&&_homeLoadComments){modal.dataset.postId=c;modal.style.display='flex';try{await _homeLoadComments(c);}catch(e){}return;}
 let s=document.getElementById('commentSheet');if(s){s.classList.add('open','show');s.style.display='flex';}
 let list=document.getElementById('commentList');if(!list)return;list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Loading da</p>';
 let supa=getClient();if(!supa||!isUuid(c)){list.innerHTML='';return;}
 try{let r=await supa.from('comments').select('*').eq('post_id',c).order('created_at',{ascending:true}).limit(50);let rows=r.data||[];if(!rows.length){list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Innum Comment Illa da</p>';return;}list.innerHTML=rows.map(x=>'<div style="display:flex;gap:8px;padding:10px 0;border-bottom:1px solid #222"><b style="color:#fff">'+esc(cleanName(x.username||'user'))+'</b><span style="color:#ddd">'+esc(x.text||x.content||x.comment||'')+'</span></div>').join('');}catch(e){list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Load Aagala da</p>';}
 };
-window.openComments=window.openReelComments;window.openComment=window.openReelComments;window.pixoroOpenComments=window.openReelComments;
+if(!window.openComments||window.openComments===window.openReelComments)window.openComments=window.openReelComments;
+if(!window.pixoroOpenComments)window.pixoroOpenComments=window.openReelComments;
+if(!window.openComment)window.openComment=window.openReelComments;
 window.postComment=function(){let inp=document.getElementById('commentInput');let txt=inp?inp.value.trim():'';if(!txt)return;let c=cleanId(window._commentPostId||window._CUR);let u=cleanName(window.MY_USERNAME||window.ME_RAW||localStorage.getItem('pixoro_username')||'');if(!u)return;if(inp)inp.value='';let cc=document.querySelector('[data-comment-count="'+c+'"]');if(cc)cc.textContent=Number(cc.textContent||0)+1;pushQueue({type:'comment',post_id:c,username:u,text:txt,t:Date.now()});syncQueue();window.openReelComments(c);};
 async function loadReels(){
 let wrap=document.getElementById('reelWrap');if(!wrap||loading)return;
