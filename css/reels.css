@@ -36,7 +36,6 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-username{font-size:14px!important;font-weight:700!important;cursor:pointer;max-width:140px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#fff!important}
 .reel-caption{margin-top:4px!important;font-size:13px!important;color:#ddd!important;line-height:1.4;display:block!important;max-height:40px!important;overflow:hidden!important}
 .followBtnPerusa{height:30px!important;min-width:76px!important;padding:0 12px!important;margin-left:8px!important;display:inline-flex!important;align-items:center!important;flex-shrink:0!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;cursor:pointer!important}
-
 .reelsTop{position:fixed;top:0;left:0;right:0;width:100vw;z-index:90;display:flex!important;justify-content:space-between!important;align-items:center!important;height:48px;padding:0 4px 0 12px!important;background:linear-gradient(180deg,rgba(0,0,0,.85),transparent)!important;pointer-events:none}
 .reelsTop b{color:#fff!important;font-size:17px!important;font-weight:700!important}
 .topRight{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;pointer-events:auto}
@@ -80,13 +79,12 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-bottom p{font-size:13px;margin-top:5px}
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important}
-.pixoro-big-heart{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
+.pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:84px!important;height:84px!important;pointer-events:none!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #commentSheet,#ownerSheet,#viewerSheet,#shareSheet,#likesSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show,#likesSheet.open,#likesSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
 #commentSheet .sheetBox,#ownerSheet .sheetBox,#viewerSheet .sheetBox,#shareSheet .sheetBox,#likesSheet .sheetBox{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:100%!important;max-width:480px!important;margin:0!important;border-radius:28px 28px 0 0!important;max-height:62vh!important}
 .reel-float-heart{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
-
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,#reelWrap .reel .vBar .vBtn[data-action="save"] span{display:block!important;visibility:visible!important;opacity:1!important;width:48px!important;height:auto!important;font-size:12px!important;line-height:1!important;text-align:center!important;color:#fff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
 #reelWrap .reel .vBar{gap:16px!important;width:48px!important}
 #reelWrap .reel .vBar .vBtn svg,#reelWrap .reel .vBar .vBtn .vIcon svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
@@ -105,7 +103,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .reel-pfp-wrap,#reelWrap .reel .audioDiscInBar{display:block!important;visibility:visible!important;opacity:1!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border:none!important;background:transparent!important;position:relative!important;overflow:visible!important}
 #reelWrap .reel .reel-pfp-wrap .pfp-gap,#reelWrap .reel .audioDiscInBar .pfp-gap{position:absolute!important;inset:4px!important;border-radius:50%!important;background:#000!important;overflow:hidden!important}
 #reelWrap .reel .reel-pfp-wrap.story-ring-none .pfp-gap{inset:0!important}
-#reelWrap .reel .reel-pfp-wrap .pfp-gap img,#reelWrap .reel .audioDiscInBar .pfp-gap img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important}
+#reelWrap .reel .reel-pfp-wrap .pfp-gap img,#reelWrap .reel .audioDiscInBar .pfp-gap img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:block!important}
 #reelWrap .reel .reel-username{display:block!important;visibility:visible!important;opacity:1!important}
 #reelWrap .reel .reel-caption{display:block!important;visibility:visible!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out!important}
@@ -117,7 +115,5 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:48px!important;background:transparent!important;border:none!important}
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.9!important;display:block!important}
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn span{display:block!important;visibility:visible!important;opacity:1!important;width:48px!important;font-size:12px!important;font-weight:700!important;color:#fff!important;text-align:center!important}
-.reel-float-heart,.pixoro-big-heart,.heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
-.px-heart{position:absolute!important;width:90px!important;height:90px!important;z-index:9999!important;pointer-events:none!important;display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;transform:translate(-50%,-50%);animation:pxUp .9s ease-out forwards!important}
-.px-heart svg{width:100%!important;height:100%!important;display:block!important}
-@keyframes pxUp{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-140%) scale(1.1);opacity:0}}
+.reel-float-heart,.heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
+.px-heart{display:none!important}
