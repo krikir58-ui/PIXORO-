@@ -43,9 +43,10 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .topRight .volBtn{display:flex!important;width:28px!important;height:28px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;cursor:pointer!important}
 .volBtn svg{width:20px!important;height:20px!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important}
 .hashtag{color:#FF4D8D!important;font-weight:700!important}
-.centerCtrl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:flex!important;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.2s;z-index:30;pointer-events:none}
+.centerCtrl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.35)!important;border:2px solid rgba(255,255,255,.95)!important;display:flex!important;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.2s;z-index:30;pointer-events:none}
 .centerCtrl.show{opacity:1!important;visibility:visible!important}
-.centerIcon svg{width:30px!important;height:30px!important;fill:#fff!important;display:block!important}
+.centerIcon svg{width:34px!important;height:34px!important;fill:none!important;stroke:#fff!important;stroke-width:2!important;display:block!important}
+.centerIcon svg path{fill:#fff!important;stroke:#fff!important;stroke-width:1.5!important}
 .heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:none;align-items:flex-end;justify-content:center}
 .sheet.show{display:flex}
@@ -79,7 +80,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-bottom p{font-size:13px;margin-top:5px}
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important}
-.pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:84px!important;height:84px!important;pointer-events:none!important}
+.pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:84px!important;height:84px!important;pointer-events:none!important;filter:drop-shadow(0 6px 18px rgba(255,48,64,.35))!important}
+.pixoro-big-heart svg path{stroke:#fff!important;stroke-width:2!important;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))!important}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #commentSheet,#ownerSheet,#viewerSheet,#shareSheet,#likesSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show,#likesSheet.open,#likesSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
@@ -107,7 +109,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .reel-username{display:block!important;visibility:visible!important;opacity:1!important}
 #reelWrap .reel .reel-caption{display:block!important;visibility:visible!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out!important}
-@keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(.92)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.45)}55%{transform:scale(.9)}75%{transform:scale(1.18)}100%{transform:scale(1)}}
 .reelsTitleLeft{font-size:13px!important;font-weight:700!important;letter-spacing:1.5px!important;line-height:1!important;text-transform:uppercase!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.6)!important;display:block!important;visibility:visible!important}
 #reelWrap,.reelWrap{scroll-snap-type:y mandatory!important;scroll-behavior:smooth!important}
 #reelWrap .reel{scroll-snap-align:start!important;scroll-snap-stop:always!important;height:100dvh!important}
