@@ -119,12 +119,21 @@ window.dispatchEvent(new Event('pixoro-reels-rendered'));syncQueue();
 }
 (function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
-let lastDown=0,lx=0,ly=0,sx=0,sy=0,timer=null,blockUntil=0;
+let sx=0,sy=0,timer=null,lastDown=0,lx=0,ly=0;
 const SKIP='.vBar,.btm,button,a,[data-profile],.sheet';
 function inReel(e){let t=e.target;if(!t||!t.closest)return null;let r=t.closest('.reel');if(!r||t.closest(SKIP))return null;return r;}
-window.addEventListener('pointerdown',function(e){let reel=inReel(e);if(!reel)return;if(e.pointerType==='mouse'&&e.button!==0)return;let now=Date.now();sx=e.clientX;sy=e.clientY;if(now-lastDown<320&&Math.abs(e.clientX-lx)<70&&Math.abs(e.clientY-ly)<70){lastDown=0;clearTimeout(timer);blockUntil=now+600;}else{lastDown=now;lx=e.clientX;ly=e.clientY;}},true);
-['touchstart','touchend','pointerup','mousedown','mouseup','click','dblclick'].forEach(function(t){window.addEventListener(t,function(e){if(Date.now()<blockUntil&&inReel(e)){e.stopImmediatePropagation();if(e.cancelable&&t!=='touchstart')e.preventDefault();}},{capture:true,passive:false});});
-window.addEventListener('pointerup',function(e){if(Date.now()<blockUntil)return;let reel=inReel(e);if(!reel)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;let v=reel.querySelector('video');clearTimeout(timer);timer=setTimeout(function(){if(!v)return;if(v.paused){v.play().catch(()=>{});showCenter(reel,false);}else{v.pause();showCenter(reel,true);}},330);},true);
+window.addEventListener('pointerdown',function(e){let reel=inReel(e);if(!reel)return;sx=e.clientX;sy=e.clientY;},true);
+window.addEventListener('pointerup',function(e){
+let reel=inReel(e);if(!reel)return;
+if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;
+let now=Date.now();
+let isDouble=(now-lastDown<320&&Math.abs(e.clientX-lx)<70&&Math.abs(e.clientY-ly)<70);
+lastDown=now;lx=e.clientX;ly=e.clientY;
+clearTimeout(timer);
+if(isDouble)return;
+let v=reel.querySelector('video');if(!v)return;
+timer=setTimeout(function(){if(v.paused){v.play().catch(()=>{});showCenter(reel,false);}else{v.pause();showCenter(reel,true);}},330);
+},true);
 })();
 window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>loadReels());
