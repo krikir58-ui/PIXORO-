@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1300';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1301';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
@@ -84,31 +84,14 @@ window.likeOnlyReel=function(id,el){if(!el)return;let c=cleanId(id||'');if(el.cl
 window.openReelComments=async function(id){
 let c=cleanId(id);window._CUR=c;window._commentPostId=c;window.CURRENT_COMMENT_POST=c;
 try{let v=document.querySelector('.reel video');if(v)v.pause();}catch(e){}
+if(window.openCommentModal) return window.openCommentModal(c);
 let s=document.getElementById('commentSheet');
 if(s){s.classList.add('open','show');s.style.display='flex';}
 let list=document.getElementById('commentList');if(!list)return;
 list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Loading da</p>';
-let supa=getClient();if(!supa||!isUuid(c)){list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Reel id illa da</p>';return;}
-try{
-let r=await supa.from('comments').select('*').eq('post_id',c).order('created_at',{ascending:true}).limit(50);
-let rows=r.data||[];
-if(!rows.length){list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Innum comment illa da, first nee pannu da</p>';return;}
-let ids=[...new Set(rows.map(x=>String(x.user_id)).filter(Boolean))],map={};
-if(ids.length){let pr=await supa.from('profiles').select('id,username,avatar_url').in('id',ids);(pr.data||[]).forEach(p=>{map[String(p.id)]=p;});}
-let myId=getActiveId();
-list.innerHTML=rows.map(x=>{
-let p=map[String(x.user_id)]||{},name=cleanName(p.username||x.username||'user'),av=safeURL(p.avatar_url||'');
-let mine=myId&&String(x.user_id)===String(myId);
-let when=x.created_at?new Date(x.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
-let avHtml=av?'<img src="'+esc(av)+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover">':'<div style="width:36px;height:36px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:800;color:#111">'+esc(name.charAt(0).toUpperCase()||'U')+'</div>';
-return '<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee;align-items:flex-start">'+avHtml+'<div style="flex:1"><b style="font-size:13px;color:#111">'+esc(name)+'</b> <span style="font-size:11px;color:#999">'+when+'</span><div style="font-size:14px;color:#111;margin-top:2px">'+esc(x.text||x.content||x.comment||'')+'</div><div style="font-size:12px;color:#999;margin-top:4px;cursor:pointer" onclick="var i=document.getElementById(\'commentInput\');if(i){i.value=\'@'+esc(name)+' \';i.focus();}">Reply</div></div>'+(mine?'<span onclick="window._delReelComment(\''+esc(x.id)+'\')" style="color:#ff3040;font-size:12px;font-weight:700;cursor:pointer">Delete</span>':'<span onclick="this.textContent=this.textContent===\'♥\'?\'♡\':\'♥\';this.style.color=\'#ff3040\'" style="color:#999;font-size:18px;cursor:pointer">♡</span>')+'</div>';
-}).join('');
-}catch(e){list.innerHTML='<p style="text-align:center;color:#999;padding:20px">Load aagala da</p>';}
 };
 window._delReelComment=async function(cid){if(!confirm('Delete pannalama?'))return;let supa=getClient();if(supa)await supa.from('comments').delete().eq('id',cid);window.openReelComments(window._CUR);};
-if(!window.openComments||window.openComments===window.openReelComments)window.openComments=window.openReelComments;
-if(!window.pixoroOpenComments)window.pixoroOpenComments=window.openReelComments;
-window.postComment=function(){let inp=document.getElementById('commentInput');let txt=inp?inp.value.trim():'';if(!txt)return;let c=cleanId(window._commentPostId||window._CUR);let u=cleanName(window.MY_USERNAME||window.ME_RAW||localStorage.getItem('pixoro_username')||'');if(!u)return;if(inp)inp.value='';let cc=document.querySelector('[data-comment-count="'+c+'"]');if(cc)cc.textContent=Number(cc.textContent||0)+1;pushQueue({type:'comment',post_id:c,username:u,text:txt,t:Date.now()});syncQueue();setTimeout(()=>window.openReelComments(c),600);};
+window.postComment=function(){let inp=document.querySelector('#commentModal #commentInput')||document.getElementById('commentInput');let txt=inp?inp.value.trim():'';if(!txt)return;let c=cleanId(window._commentPostId||window._CUR);let u=cleanName(window.MY_USERNAME||window.ME_RAW||localStorage.getItem('pixoro_username')||'');if(!u)return;if(inp)inp.value='';let cc=document.querySelector('[data-comment-count="'+c+'"]');if(cc)cc.textContent=Number(cc.textContent||0)+1;pushQueue({type:'comment',post_id:c,username:u,text:txt,t:Date.now()});syncQueue();setTimeout(()=>window.openReelComments(c),600);};
 async function loadReels(){
 let wrap=document.getElementById('reelWrap');if(!wrap||loading)return;
 let supa=getClient();if(!supa){wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Database ready illa da</div>';return;}
