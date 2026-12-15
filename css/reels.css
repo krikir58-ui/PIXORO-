@@ -6,14 +6,14 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel{width:100vw!important;height:100dvh!important;flex-shrink:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000!important;-webkit-tap-highlight-color:transparent!important}
 .reel-main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:2!important;display:block!important;background:#000}
 .progress{position:absolute;top:0;left:0;height:2px;background:#FF4D8D;width:0%;z-index:20}
-.vBar{position:absolute!important;right:12px!important;bottom:96px!important;width:48px!important;display:flex!important;flex-direction:column!important;gap:14px!important;align-items:center!important;z-index:50!important}
-.vBtn{outline:none!important;border:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:48px!important;cursor:pointer!important;background:transparent!important;padding:0!important;margin:0!important}
+.vBar{position:absolute!important;right:12px!important;bottom:96px!important;width:48px!important;display:flex!important;flex-direction:column!important;gap:14px!important;align-items:center!important;z-index:60!important;pointer-events:auto!important}
+.vBtn{outline:none!important;border:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:48px!important;cursor:pointer!important;background:transparent!important;padding:0!important;margin:0!important;pointer-events:auto!important}
 .vBtn:focus,.vBtn:active{outline:none!important;border:none!important;box-shadow:none!important;background:transparent!important}
-.vBtn span{font-size:12px!important;font-weight:700!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;width:48px!important;text-align:center!important;line-height:1!important;margin-top:3px!important}
-.vBtn svg{width:28px!important;height:28px!important}
+.vBtn span{font-size:12px!important;font-weight:700!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;width:48px!important;text-align:center!important;line-height:1!important;margin-top:3px!important;pointer-events:none!important}
+.vBtn svg{width:28px!important;height:28px!important;pointer-events:none!important}
 .vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.6!important;display:block!important;margin:0 auto!important}
 .vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.6!important}
-.vBtn .vIcon{display:flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important}
+.vBtn .vIcon{display:flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;pointer-events:none!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important;margin-top:3px!important}
 .vBtn:active{transform:none!important;background:transparent!important}
 .vBtn.liked svg{width:28px!important;height:28px!important;fill:#ff3040!important;stroke:#fff!important}
@@ -81,8 +81,9 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-bottom p{font-size:13px;margin-top:5px}
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important;margin-top:3px!important}
-.pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:64px!important;height:64px!important;pointer-events:none!important;filter:none!important}
+.pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:52px!important;height:52px!important;pointer-events:none!important;filter:none!important;animation:pxDance .85s ease-out forwards!important}
 .pixoro-big-heart svg path{stroke:#fff!important;stroke-width:1.1!important;filter:none!important}
+@keyframes pxDance{0%{transform:translate(-50%,-50%) scale(.6) rotate(0deg);opacity:1}30%{transform:translate(-50%,-70%) scale(1.1) rotate(-8deg);opacity:1}60%{transform:translate(-50%,-110%) scale(1) rotate(6deg);opacity:1}100%{transform:translate(-50%,-160%) scale(.9) rotate(-4deg);opacity:0}}
 #commentModal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #commentSheet,#ownerSheet,#viewerSheet,#shareSheet,#likesSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentSheet.open,#commentSheet.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show,#likesSheet.open,#likesSheet.show{display:flex!important;visibility:visible!important;opacity:1!important}
@@ -111,7 +112,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .reel-caption{display:block!important;visibility:visible!important}
 #reelWrap .reel .vBar .vBtn[data-action="like"] .vIcon.pixoro-thudikku{animation:pixoroThudikku 380ms ease-out!important}
 @keyframes pixoroThudikku{0%{transform:scale(1)}30%{transform:scale(1.45)}55%{transform:scale(.9)}75%{transform:scale(1.18)}100%{transform:scale(1)}}
-.reelsTitleLeft{font-size:13px!important;font-weight:700!important;letter-spacing:1.5px!important;line-height:1!important;text-transform:uppercase!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.6)!important;display:block!important;visibility:visible!important}
+.reelsTitleLeft{font-size:15px!important;font-weight:800!important;letter-spacing:1px!important;line-height:1!important;text-transform:uppercase!important;background:linear-gradient(90deg,#ff5ea8,#ff7a00,#a259ff,#00c6ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;display:block!important;visibility:visible!important}
 #reelWrap,.reelWrap{scroll-snap-type:y mandatory!important;scroll-behavior:smooth!important}
 #reelWrap .reel{scroll-snap-align:start!important;scroll-snap-stop:always!important;height:100dvh!important}
 .bottom-nav a,.bottom-nav a.active{border:none!important;text-decoration:none!important}
