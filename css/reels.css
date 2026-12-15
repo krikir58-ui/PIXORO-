@@ -33,7 +33,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .btm{position:absolute!important;left:12px!important;right:64px!important;bottom:76px!important;z-index:10!important;padding:20px 0 0 0}
 .reel-pfp-wrap{width:38px!important;height:38px!important;border-radius:50%!important;cursor:pointer;flex-shrink:0;display:block!important;position:relative!important}
 .reel-pfp-wrap .pfp-gap{position:absolute!important;inset:0!important;border-radius:50%!important;background:#000!important;overflow:hidden!important}
-.reel-pfp-wrap .pfp-gap img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}
+.reel-pfp-wrap .pfp-gap img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;display:block!important}
 .reel-username{font-size:14px!important;font-weight:700!important;cursor:pointer;max-width:140px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#fff!important}
 .reel-caption{margin-top:4px!important;font-size:13px!important;color:#ddd!important;line-height:1.4;display:block!important;max-height:40px!important;overflow:hidden!important}
 .followBtnPerusa{height:30px!important;min-width:76px!important;padding:0 12px!important;margin-left:8px!important;display:inline-flex!important;align-items:center!important;flex-shrink:0!important;border-radius:8px!important;font-size:13px!important;font-weight:600!important;background:transparent!important;color:#fff!important;border:1.2px solid #fff!important;cursor:pointer!important}
@@ -127,9 +127,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #commentModal[style*="flex"] #cmtList{text-align:left!important;width:100%!important;box-sizing:border-box!important}
 #commentModal[style*="flex"] .cmtInputArea,#commentModal[style*="flex"] .cmtBox{width:100%!important;max-width:480px!important;box-sizing:border-box!important;margin:0!important}
 .reelProg{position:absolute!important;left:0!important;right:0!important;bottom:56px!important;height:20px!important;z-index:999!important;display:flex!important;align-items:flex-end!important;cursor:pointer!important;touch-action:none!important}
-.reelProg>div{height:6px!important;width:auto!important;margin:0 7px!important;flex:1!important;background:rgba(0,0,0,.55)!important;position:relative!important}
-.reelProgFill{height:100%!important;width:0%!important;background:#fff!important;position:relative!important;box-shadow:0 0 6px rgba(0,0,0,.6)!important}
-.reelProgFill:after{content:''!important;display:block!important;position:absolute!important;right:-6px!important;top:50%!important;transform:translateY(-50%)!important;width:12px!important;height:12px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 6px rgba(0,0,0,.7)!important}
+.reelProg>div{height:3px!important;width:auto!important;margin:0 7px!important;flex:1!important;background:rgba(255,255,255,.35)!important;position:relative!important;overflow:hidden!important;border-radius:99px!important}
+.reelProgFill{height:100%!important;width:100%!important;background:#fff!important;transform-origin:left!important;transform:scaleX(0)!important;border-radius:99px!important}
 .reelTime{position:absolute!important;left:12px!important;bottom:84px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;background:rgba(0,0,0,.55)!important;padding:4px 9px!important;border-radius:20px!important;pointer-events:none!important;opacity:0!important;transition:.15s!important}
 .reelTime.show{opacity:1!important}
 .reelTimeRight{position:absolute!important;right:12px!important;bottom:84px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;background:rgba(0,0,0,.55)!important;padding:4px 9px!important;border-radius:20px!important;pointer-events:none!important;opacity:0!important;transition:.15s!important}
