@@ -18,9 +18,20 @@ async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getCli
 window.closeSheet=function(id){let e=document.getElementById(id);if(e)e.classList.remove('open','show');};
 window.openSheet=function(id){let e=document.getElementById(id);if(e)e.classList.add('open','show');};
 window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1283';};
-function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');setTimeout(()=>c.classList.remove('show'),700);}else c.classList.remove('show');}
+function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');setTimeout(()=>c.classList.remove('show'),900);}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!window._MUTED;v.play().catch(()=>{});showCenter(r,false);}else{v.pause();v.muted=true;}});}
-window.toggleMuteAll=function(){window._MUTED=!window._MUTED;let c=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(c)playOnlyOne(c);};
+window.toggleMuteAll=function(){
+window._MUTED=!window._MUTED;
+let b=document.querySelector('.volBtn');
+if(b){
+if(window._MUTED){
+b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+}else{
+b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+}
+}
+let c=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(c)playOnlyOne(c);
+};
 function paintBtn(b,l){if(!b)return;b.classList.toggle('liked',l);let s=b.querySelector('svg');if(s){s.style.fill=l?'#FF3040':'none';s.style.stroke='#fff';}}
 function getLikes(){try{return new Set(JSON.parse(localStorage.getItem('pixoro_likes')||'[]').map(String));}catch(e){return new Set();}}
 function saveLikes(s){try{localStorage.setItem('pixoro_likes',JSON.stringify([...s]));}catch(e){}}
@@ -66,7 +77,7 @@ let cur=el?Number(el.textContent||0):0;let nw=isS?Math.max(0,cur-1):cur+1;if(el)
 if(isS)saved.delete(c);else saved.add(c);try{localStorage.setItem('pixoro_saved',JSON.stringify([...saved]));}catch(e){}
 try{let supa=getClient(),uid=getActiveId();if(supa&&uid){if(!isS)await supa.from('saves').insert({post_id:c,user_id:uid});else await supa.from('saves').delete().eq('post_id',c).eq('user_id',uid);}}catch(e){}
 };
-function pxBeat(b){try{let i=b&&b.querySelector('.vIcon');if(i&&i.animate)i.animate([{transform:'scale(1)'},{transform:'scale(1.4)',offset:.3},{transform:'scale(.9)',offset:.55},{transform:'scale(1.15)',offset:.78},{transform:'scale(1)'}],{duration:420});}catch(e){}}
+function pxBeat(b){try{let i=b&&b.querySelector('.vIcon');if(i&&i.animate)i.animate([{transform:'scale(1)'},{transform:'scale(1.45)',offset:.3},{transform:'scale(.9)',offset:.55},{transform:'scale(1.18)',offset:.78},{transform:'scale(1)'}],{duration:420});}catch(e){}}
 window.likeReel=function(id,el,e){if(e){e.stopPropagation();e.preventDefault();}if(!el||_likeLock)return;_likeLock=true;setTimeout(()=>{_likeLock=false;},180);let c=cleanId(id||'');if(!c){let r=el.closest('.reel');if(r)c=cleanId(r.dataset.id);}if(!c)return;let liked=!el.classList.contains('liked');paintBtn(el,liked);pxBeat(el);let cnt=el.querySelector('.rCount');let oc=cnt?Number(cnt.textContent||0):0;if(cnt)cnt.textContent=liked?oc+1:Math.max(0,oc-1);let likes=getLikes();if(liked)likes.add(c);else likes.delete(c);saveLikes(likes);pushQueue({type:'like',post_id:c,liked:liked,t:Date.now()});syncQueue();};
 window.likeOnlyReel=function(id,el){if(!el)return;let c=cleanId(id||'');if(el.classList.contains('liked')||getLikes().has(c)){paintBtn(el,true);pxBeat(el);return;}window.likeReel(id,el,null);};
 window.openReelComments=async function(id){
