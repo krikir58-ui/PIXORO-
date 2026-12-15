@@ -112,10 +112,12 @@ let uids=[...new Set(videos.map(p=>p.user_id).filter(Boolean))],pmap={};
 if(uids.length){let pr2=await supa.from('profiles').select('*').in('id',uids);if(!pr2.error)(pr2.data||[]).forEach(p=>{pmap[String(p.id)]=p;});}
 window.profileMap=pmap;
 if(reelObserver){reelObserver.disconnect();reelObserver=null;}
-let hS='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.3C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
-let cS='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>';
-let sS='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 L22 20 L12 15.5 L2 20 Z"/><path d="M12 15.5 L12 22"/></svg>';
-let bS='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+
+let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 H18 Q21.5 3 20 6.5 L13.5 19.5 Q12 22 10.5 19 L8 14 Q7.5 13 6.5 12 L3 8 Q1 5 4 3 Z"/><path d="M8 14 L15.5 7.5"/></svg>';
+let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
+let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+   
 wrap.innerHTML=videos.map(post=>{
 let id=esc(post.id),owner=esc(post.user_id||''),profile=pmap[String(post.user_id)]||{},username=esc(cleanName(profile.username||post.username||''));if(!username)return'';
 let caption=esc(post.caption||''),avatar=getAvatar(owner,profile,post,MY_ID),media=safeURL(post.video_url||post.media_url||'');if(!media)return'';
