@@ -25,7 +25,7 @@ function paintBtn(b,l){if(!b)return;b.classList.toggle('liked',l);let s=b.queryS
 function getLikes(){try{return new Set(JSON.parse(localStorage.getItem('pixoro_likes')||'[]').map(String));}catch(e){return new Set();}}
 function saveLikes(s){try{localStorage.setItem('pixoro_likes',JSON.stringify([...s]));}catch(e){}}
 function pushQueue(i){try{let q=JSON.parse(localStorage.getItem('pixoro_sync_queue')||'[]');q.push(i);localStorage.setItem('pixoro_sync_queue',JSON.stringify(q));}catch(e){}}
-  async function syncQueue(){
+async function syncQueue(){
 let supa=getClient();if(!supa)return;
 let q=[];try{q=JSON.parse(localStorage.getItem('pixoro_sync_queue')||'[]');}catch(e){}
 if(!q.length)return;
@@ -40,7 +40,7 @@ if(item.type==='comment'&&isUuid(item.post_id))await supa.from('comments').inser
 try{localStorage.setItem('pixoro_sync_queue',JSON.stringify(remain));}catch(e){}
 }
 setInterval(syncQueue,5000);
-window.openLikesList=async function(postId){
+  window.openLikesList=async function(postId){
 let clean=cleanId(postId);if(!clean)return;window._CUR=clean;
 let sheet=document.getElementById('likesSheet'),list=document.getElementById('likesList'),sub=document.getElementById('likesSheetSub');
 if(!sheet||!list){let d=document.createElement('div');d.id='likesSheet';d.className='sheet';d.innerHTML='<div class="sheetBox"><div class="pixHead"><b>Likes</b><p id="likesSheetSub">Loading da</p></div><div id="likesList"></div></div>';document.body.appendChild(d);sheet=d;list=document.getElementById('likesList');sub=document.getElementById('likesSheetSub');}
@@ -78,8 +78,7 @@ try{let r=await supa.from('comments').select('*').eq('post_id',c).order('created
 };
 window.openComments=window.openReelComments;window.openComment=window.openReelComments;window.pixoroOpenComments=window.openReelComments;
 window.postComment=function(){let inp=document.getElementById('commentInput');let txt=inp?inp.value.trim():'';if(!txt)return;let c=cleanId(window._commentPostId||window._CUR);let u=cleanName(window.MY_USERNAME||window.ME_RAW||localStorage.getItem('pixoro_username')||'');if(!u)return;if(inp)inp.value='';let cc=document.querySelector('[data-comment-count="'+c+'"]');if(cc)cc.textContent=Number(cc.textContent||0)+1;pushQueue({type:'comment',post_id:c,username:u,text:txt,t:Date.now()});syncQueue();window.openReelComments(c);};
- 
-  async function loadReels(){
+async function loadReels(){
 let wrap=document.getElementById('reelWrap');if(!wrap||loading)return;
 let supa=getClient();if(!supa){wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Database ready illa da</div>';return;}
 loading=true;
@@ -109,7 +108,7 @@ let caption=esc(post.caption||''),avatar=getAvatar(owner,profile,post,MY_ID),med
 let letter=username.charAt(0).toUpperCase()||'P',isMine=MY_ID&&String(post.user_id)===String(MY_ID);
 let avHtml=avatar?'<img src="'+esc(avatar)+'" onerror="this.remove()">':'<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;color:#fff">'+letter+'</div>';
 let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-user="'+username+'" data-owner="'+owner+'">Follow</button>';
-return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'"><video class="reel-main" src="'+esc(media)+'" loop playsinline muted preload="metadata"></video><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'">'+(Number(post.likes_count)||0)+'</span></div><div class="vBtn" data-action="comments">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div><div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div><div class="vBtn" data-action="save">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count||0))+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="audioWrap"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
+return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'"><video class="reel-main" src="'+esc(media)+'" loop playsinline muted preload="metadata"></video><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'">'+(Number(post.likes_count)||0)+'</span></div><div class="vBtn" data-action="comments">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div><div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div><div class="vBtn" data-action="save">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="audioWrap"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
 reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
@@ -117,9 +116,8 @@ if(!wrap.dataset.bound){wrap.dataset.bound='1';wrap.addEventListener('click',asy
 wrap.querySelectorAll('[data-profile]').forEach(el=>el.addEventListener('click',()=>window.openFriendProfile(el.dataset.profile)));
 window.dispatchEvent(new Event('pixoro-reels-rendered'));syncQueue();
 }catch(err){console.error(err);wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Reels load aagala da</div>';}finally{loading=false;}
-                      }
-
-  (function(){
+}
+(function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
 let lastDown=0,lx=0,ly=0,sx=0,sy=0,timer=null,blockUntil=0,lastHeartAt=0;
 const SKIP='.vBar,.btm,button,a,[data-profile],.sheet';
@@ -130,8 +128,14 @@ document.querySelectorAll('.px-heart,.heartBurst,.reel-float-heart,.pixoro-big-h
 if(getComputedStyle(reel).position==='static')reel.style.position='relative';
 let rect=reel.getBoundingClientRect();
 let h=document.createElement('div');h.className='px-heart';
-h.style.cssText='position:absolute;left:'+(x-rect.left)+'px;top:'+(y-rect.top)+'px;width:90px;height:90px;z-index:9999;pointer-events:none';
-h.innerHTML='<svg viewBox="0 0 24 24" style="width:100%;height:100%"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z" fill="#FF3040" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+h.style.setProperty('left',(x-rect.left)+'px','important');
+h.style.setProperty('top',(y-rect.top)+'px','important');
+h.style.setProperty('position','absolute','important');
+h.style.setProperty('width','90px','important');
+h.style.setProperty('height','90px','important');
+h.style.setProperty('z-index','9999','important');
+h.style.setProperty('pointer-events','none','important');
+h.innerHTML='<svg viewBox="0 0 24 24" style="width:100%;height:100%"><path d="M12 21s-7-4.6-9.5-9C.9 9 2.3 5.5 5.5 5.5c2 0 3.3 1.1 4.5 2.7 1.2-1.6 2.5-2.7 4.5-2.7 3.2 0 4.6 3.5 3 6.5C19 16.4 12 21 12 21z" fill="#FF3040" stroke="#fff" stroke-width="1.3"/></svg>';
 reel.appendChild(h);setTimeout(()=>h.remove(),900);
 }
 try{new MutationObserver(list=>{list.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType!==1||!n.getAttribute)return;let c=(n.getAttribute('class')||'')+' '+(n.id||'');if(!/heart|burst/i.test(c))return;if(n.classList&&n.classList.contains('px-heart'))return;n.remove();});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
@@ -143,4 +147,3 @@ window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>loadReels());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadReels,{once:true});else loadReels();
 })();
-  
