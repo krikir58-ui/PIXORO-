@@ -6,7 +6,7 @@
   window.PIXORO_LIKE_V70 = true;
   const TABLE = "likes";
   const DOUBLE_TAP_DELAY = 300;
-  const HEART_DURATION = 1000;
+  const HEART_DURATION = 850;
   const lastTap = new Map();
   const pending = new Map();
   const revisions = new Map();
@@ -100,15 +100,14 @@
     const heart = document.createElement("div");
     const gid = "pixoroV94Heart" + (++heartId);
     heart.className = "pixoro-big-heart";
-    heart.style.cssText = `position:fixed;z-index:999999;pointer-events:none;left:${px}px;top:${py}px;width:84px;height:84px;transform:translate(-50%,-50%) scale(0);opacity:0;`;
-    heart.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;filter:drop-shadow(0 8px 18px rgba(255,45,149,.6))"><defs><linearGradient id="${gid}"><stop offset="0%" stop-color="#FF2D95"/><stop offset="55%" stop-color="#FF5E8A"/><stop offset="100%" stop-color="#C86BFF"/></linearGradient></defs><path fill="url(#${gid})" stroke="#FFFFFF" stroke-width=".6" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+    heart.style.cssText = `position:fixed;z-index:999999;pointer-events:none;left:${px}px;top:${py}px;width:52px;height:52px;transform:translate(-50%,-50%) scale(0);opacity:0;background:transparent;border:none;box-shadow:none;`;
+    heart.innerHTML = `<svg viewBox="0 0 24 24" style="width:100%;height:100%;filter:none;display:block"><defs><linearGradient id="${gid}"><stop offset="0%" stop-color="#FF2D95"/><stop offset="55%" stop-color="#FF5E8A"/><stop offset="100%" stop-color="#C86BFF"/></linearGradient></defs><path fill="url(#${gid})" stroke="#FFFFFF" stroke-width="1.1" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
     document.body.appendChild(heart);
     const anim = heart.animate([
-      { transform: "translate(-50%,-50%) scale(0)", opacity: 0 },
-      { transform: "translate(-50%,-50%) scale(1.4)", opacity: 1, offset: .18 },
-      { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: .42 },
-      { transform: "translate(-50%,-65%) scale(1.05)", opacity: 1, offset: .70 },
-      { transform: "translate(-50%,-120%) scale(.8)", opacity: 0 }
+      { transform: "translate(-50%,-50%) scale(0) rotate(0deg)", opacity: 0 },
+      { transform: "translate(calc(-50% - 6px),-65%) scale(1.15) rotate(-8deg)", opacity: 1, offset: .30 },
+      { transform: "translate(calc(-50% + 6px),-95%) scale(1) rotate(6deg)", opacity: 1, offset: .60 },
+      { transform: "translate(calc(-50% - 3px),-130%) scale(.9) rotate(-4deg)", opacity: 0 }
     ], { duration: HEART_DURATION, easing: "ease-out", fill: "forwards" });
     anim.onfinish = () => heart.remove();
   }
@@ -123,27 +122,29 @@
     const y = rect.top - 6;
     const heart = document.createElement("div");
     heart.className = "pixoro-unlike-heart";
-    heart.style.cssText = `position:fixed;z-index:999999;pointer-events:none;left:${x}px;top:${y}px;width:44px!important;height:44px!important;transform:translate(-50%,-50%) scale(1);opacity:1;`;
-    heart.innerHTML = `<svg viewBox="0 0 24 24" style="width:44px!important;height:44px!important;filter:drop-shadow(0 8px 18px rgba(255,45,149,.6))"><path fill="#FF2D95" stroke="#FFFFFF" stroke-width=".6" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+    heart.style.cssText = `position:fixed;z-index:999999;pointer-events:none;left:${x}px;top:${y}px;width:40px!important;height:40px!important;transform:translate(-50%,-50%) scale(1);opacity:1;background:transparent;border:none;box-shadow:none;`;
+    heart.innerHTML = `<svg viewBox="0 0 24 24" style="width:40px!important;height:40px!important;filter:none;display:block"><path fill="#FF2D95" stroke="#FFFFFF" stroke-width="1.1" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
     document.body.appendChild(heart);
     const anim = heart.animate([
       { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
-      { transform: "translate(-50%,-90%) scale(0.9)", opacity: 0.9, offset: 0.3 },
-      { transform: "translate(-50%,-160%) scale(0.7)", opacity: 0.5, offset: 0.65 },
-      { transform: "translate(-50%,-220%) scale(0.4)", opacity: 0 }
-    ], { duration: 900, easing: "ease-out", fill: "forwards" });
+      { transform: "translate(calc(-50% - 4px),-90%) scale(0.9) rotate(-6deg)", opacity: 0.9, offset: 0.3 },
+      { transform: "translate(calc(-50% + 4px),-150%) scale(0.7) rotate(5deg)", opacity: 0.5, offset: 0.65 },
+      { transform: "translate(-50%,-200%) scale(0.4) rotate(0deg)", opacity: 0 }
+    ], { duration: 800, easing: "ease-out", fill: "forwards" });
     anim.onfinish = () => heart.remove();
   }
   function buttonAnimation(post) {
-    const icon = getLikeButton(post)?.querySelector("svg");
+    const btn = getLikeButton(post);
+    const icon = btn?.querySelector(".vIcon") || btn?.querySelector("svg") || btn;
     if (!icon) return;
-    icon.getAnimations().forEach(a => a.cancel());
+    try{ icon.getAnimations().forEach(a => a.cancel()); }catch(e){}
     icon.animate([
       { transform: "scale(1)" },
-      { transform: "scale(1.30)", offset: .35 },
-      { transform: "scale(.95)", offset: .65 },
+      { transform: "scale(1.45)", offset: .30 },
+      { transform: "scale(.9)", offset: .55 },
+      { transform: "scale(1.18)", offset: .78 },
       { transform: "scale(1)" }
-    ], { duration: 250, easing: "ease-out" });
+    ], { duration: 380, easing: "ease-out" });
   }
   async function serverSave(postId, liked) {
     const supa = getSupa();
@@ -196,7 +197,9 @@
   function handleDoubleTap(media, postId, post, x, y) {
     suppressMediaClickUntil = Date.now() + 500;
     showBigHeart(media, x, y);
+    buttonAnimation(post);
     toggleLike(postId, post, true);
+    buttonAnimation(post);
   }
   function pixoroIsRealDoubleTap(postId, x, y){
     let now = Date.now();
@@ -300,8 +303,9 @@
       .like-btn, .like-button, [data-like-btn], [data-action='like'] { background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; overflow: visible !important; cursor: pointer !important; -webkit-tap-highlight-color: transparent !important; }
       .like-btn.liked svg, .like-button.liked svg, [data-like-btn].liked svg, [data-action='like'].liked svg { fill: #FF3040 !important; stroke: #FFFFFF !important; }
       .like-btn:not(.liked) svg, .like-button:not(.liked) svg, [data-like-btn]:not(.liked) svg, [data-action='like']:not(.liked) svg { fill: none !important; stroke: #FFFFFF !important; }
-      .pixoro-big-heart { pointer-events: none !important; background: transparent !important; border: none !important; box-shadow: none !important; display:block !important; visibility:visible !important; opacity:1 !important; }
-      .pixoro-unlike-heart { width: 44px !important; height: 44px !important; pointer-events: none !important; background: transparent !important; border: none !important; }
+      .pixoro-big-heart { width:52px !important; height:52px !important; pointer-events: none !important; background: transparent !important; border: none !important; box-shadow: none !important; filter:none !important; display:block !important; visibility:visible !important; opacity:1 !important; }
+      .pixoro-big-heart svg { filter:none !important; display:block !important; }
+      .pixoro-unlike-heart { width: 40px !important; height: 40px !important; pointer-events: none !important; background: transparent !important; border: none !important; filter:none !important; }
       [data-like-count], .like-count, .likes-count { flex-shrink: 0 !important; }
     `;
     document.head.appendChild(style);
@@ -315,6 +319,5 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });
   } else { start(); }
-  console.log("PIXORO LIKE V94 REELS READY ❤️");
+  console.log("PIXORO LIKE V95 REELS READY ❤️");
 })();
- 
