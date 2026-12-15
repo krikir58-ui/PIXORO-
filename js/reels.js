@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1306';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1307';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
@@ -112,12 +112,11 @@ let uids=[...new Set(videos.map(p=>p.user_id).filter(Boolean))],pmap={};
 if(uids.length){let pr2=await supa.from('profiles').select('*').in('id',uids);if(!pr2.error)(pr2.data||[]).forEach(p=>{pmap[String(p.id)]=p;});}
 window.profileMap=pmap;
 if(reelObserver){reelObserver.disconnect();reelObserver=null;}
-
 let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 H18 Q21.5 3 20 6.5 L13.5 19.5 Q12 22 10.5 19 L8 14 Q7.5 13 6.5 12 L3 8 Q1 5 4 3 Z"/><path d="M8 14 L15.5 7.5"/></svg>';
 let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 let commentSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/></svg>';
 let saveSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-   
+let hS=heartSvg,cS=commentSvg,sS=shareSvg,bS=saveSvg;
 wrap.innerHTML=videos.map(post=>{
 let id=esc(post.id),owner=esc(post.user_id||''),profile=pmap[String(post.user_id)]||{},username=esc(cleanName(profile.username||post.username||''));if(!username)return'';
 let caption=esc(post.caption||''),avatar=getAvatar(owner,profile,post,MY_ID),media=safeURL(post.video_url||post.media_url||'');if(!media)return'';
@@ -132,7 +131,7 @@ if(!wrap.dataset.bound){wrap.dataset.bound='1';wrap.addEventListener('click',asy
 wrap.querySelectorAll('[data-profile]').forEach(el=>el.addEventListener('click',()=>window.openFriendProfile(el.dataset.profile)));
 window.dispatchEvent(new Event('pixoro-reels-rendered'));syncQueue();
 videos.forEach(p=>{if(window.pixoroBumpPostCommentCount)window.pixoroBumpPostCommentCount(String(p.id),0).catch(()=>{});});
-}catch(err){console.error(err);wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Reels load aagala da</div>';}finally{loading=false;}
+}catch(err){console.error(err);wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Reels load aagala da<br><small style="color:#888">'+esc(err&&err.message?err.message:err)+'</small></div>';}finally{loading=false;}
 }
 (function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
