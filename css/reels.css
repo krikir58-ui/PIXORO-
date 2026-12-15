@@ -122,3 +122,5 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .px-heart{display:none!important}
 #commentModal[style*="flex"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;align-items:flex-end!important;justify-content:center!important}
 #commentModal.open,#commentModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#commentModal[style*="flex"] #commentSheet{display:flex!important;flex-direction:column!important;width:100%!important;max-width:480px!important;max-height:62vh!important;background:#000!important;border-radius:28px 28px 0 0!important;overflow:hidden!important;margin:0 auto!important;position:relative!important;inset:auto!important}
+#commentModal[style*="flex"]{align-items:flex-end!important;justify-content:center!important}
