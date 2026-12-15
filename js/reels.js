@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1299';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1300';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
@@ -166,6 +166,10 @@ let v=reel.querySelector('video');if(!v)return;
 timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(reel,false);}else{v.pause();showCenter(reel,true);}},330);
 },true);
 })();
+document.addEventListener('pointerdown',function(e){
+var b=e.target.closest&&e.target.closest('[data-action="comments"]');
+if(b){e.stopPropagation();var r=b.closest('.reel');if(r)window.openReelComments(r.dataset.id);}
+},true);
 window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>loadReels());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadReels,{once:true});else loadReels();
