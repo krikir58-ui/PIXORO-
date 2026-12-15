@@ -124,3 +124,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #commentModal.open,#commentModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #commentModal[style*="flex"] #commentSheet{display:flex!important;flex-direction:column!important;width:100%!important;max-width:480px!important;max-height:62vh!important;background:#000!important;border-radius:28px 28px 0 0!important;overflow:hidden!important;margin:0 auto!important;position:relative!important;inset:auto!important}
 #commentModal[style*="flex"]{align-items:flex-end!important;justify-content:center!important}
+#commentModal[style*="flex"] #commentSheet{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;top:auto!important;transform:translateX(-50%)!important;width:100vw!important;max-width:480px!important;margin:0!important}
+#commentModal[style*="flex"] .cmtHeader{text-align:center!important;width:100%!important;box-sizing:border-box!important}
+#commentModal[style*="flex"] #cmtList{text-align:left!important;width:100%!important;box-sizing:border-box!important}
+#commentModal[style*="flex"] .cmtInputArea,#commentModal[style*="flex"] .cmtBox{width:100%!important;max-width:480px!important;box-sizing:border-box!important;margin:0!important}
