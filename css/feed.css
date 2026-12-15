@@ -1,5 +1,5 @@
-/* ===== PIXORO FEED.CSS - v1279 - CLEAN da ===== */
-*{margin:0;padding:0;box-sizing:border-box;
+/* ===== PIXORO FEED.CSS - v1295 - HOME LIKE da ===== */
+*{-webkit-tap-highlight-color:transparent!important;margin:0;padding:0;box-sizing:border-box;
 font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 html{background:#000;scroll-behavior:auto}
 body{background:#000!important;color:#fff;
@@ -55,15 +55,15 @@ justify-content:flex-start!important;align-items:center!important;gap:16px!impor
 width:auto!important;min-width:0!important;height:30px!important;cursor:pointer;
 background:none;border:0;display:flex!important;flex-direction:row!important;
 align-items:center!important;justify-content:center!important;gap:6px!important;
-color:#fff!important;font-size:14px!important;font-weight:700!important;padding:0!important}
+color:#fff!important;font-size:14px!important;font-weight:700!important;padding:0!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
 .act svg{
 width:28px!important;height:28px!important;fill:none;stroke:#fff;
-stroke-width:1.9!important;flex-shrink:0;display:block!important;margin:0!important}
-.act svg path{fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+stroke-width:1.6!important;flex-shrink:0;display:block!important;margin:0!important;pointer-events:none!important}
+.act svg path{fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .act span{
 font-size:14px!important;color:#fff!important;line-height:1!important;width:auto!important;
 min-width:14px!important;text-align:left!important;display:block!important;
-visibility:visible!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important}
+visibility:visible!important;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;pointer-events:none!important}
 .act.liked svg,.act.liked svg path{fill:#FF3040!important;stroke:#fff!important}
 .act.saved svg,.act.saved svg path{fill:#fff!important;stroke:#fff!important}
 .actions .act[data-save-btn]{margin-left:auto!important;flex-shrink:0!important}
@@ -74,11 +74,13 @@ align-items:center!important;justify-content:flex-start!important}
 .postActionsBar button{
 display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;
 height:30px!important;width:auto!important;min-width:0!important;
-background:none!important;border:0!important;cursor:pointer!important;padding:0!important;margin:0!important}
-.postActionsBar svg{width:28px!important;height:28px!important;stroke-width:1.9!important;flex-shrink:0!important;display:block!important;margin:0!important}
-.postActionsBar .rCount,.postActionsBar .cmtCount{
+background:none!important;border:0!important;cursor:pointer!important;padding:0!important;margin:0!important;outline:none!important;-webkit-tap-highlight-color:transparent!important;pointer-events:auto!important}
+.postActionsBar button:focus,.postActionsBar button:active{outline:none!important;border:none!important;box-shadow:none!important;background:transparent!important}
+.postActionsBar svg{width:28px!important;height:28px!important;stroke-width:1.6!important;flex-shrink:0!important;display:block!important;margin:0!important;pointer-events:none!important}
+.postActionsBar svg path{stroke-width:1.6!important}
+.postActionsBar .rCount,.postActionsBar .cmtCount,.postActionsBar .like-count{
 font-size:14px!important;line-height:1!important;width:auto!important;min-width:14px!important;
-text-align:left!important;display:block!important;visibility:visible!important}
+text-align:left!important;display:block!important;visibility:visible!important;pointer-events:none!important}
 .postActionsBar button[data-action="save"],
 .postActionsBar button[data-save-btn],
 .actions .act[data-action="save"]{margin-left:auto!important;margin-right:0!important}
@@ -96,7 +98,7 @@ min-width:0!important;margin:0!important;padding:0!important;opacity:0!important
 .post-media,.postMedia,.pixoro-media{
 position:relative!important;overflow:hidden!important;border-radius:0!important;
 touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
-user-select:none!important;width:100%!important;display:block!important;background:#111!important}
+user-select:none!important;-webkit-user-select:none!important;width:100%!important;display:block!important;background:#111!important}
 
 .post .pfpRing,.postTop .pfpRing,#feed .pfpRing{
 width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%;
@@ -131,7 +133,7 @@ border-bottom:1px solid #111!important;min-height:98px!important;scrollbar-width
 justify-content:flex-start!important;width:100%!important}
 #storyBar::-webkit-scrollbar,.storyBar::-webkit-scrollbar{display:none!important}
 #storyBox{padding:0!important;margin:0!important;display:flex!important;gap:12px!important;justify-content:flex-start!important;width:100%!important;border:0!important;box-shadow:none!important;overflow-x:auto!important;overflow-y:visible!important}
-#storyRow{display:flex!important;gap:12px!important;padding:0!important;margin:0!important;justify-content:flex-start!important;width:auto!important;border:0!important;box-shadow:none!important;overflow-y:visible!important}
+#storyRow{display:flex!important;gap:12px!important;margin:0!important;justify-content:flex-start!important;width:auto!important;border:0!important;box-shadow:none!important;overflow-y:visible!important}
 #storyBox::-webkit-scrollbar,#storyRow::-webkit-scrollbar{display:none!important}
 .sItem{
 text-align:center;min-width:78px!important;max-width:78px!important;flex:0 0 78px!important;
@@ -255,7 +257,7 @@ color:#fff!important;border:0!important;box-sizing:border-box!important}
 #feedError.show{display:block!important;color:#fff;text-align:center;padding:20px}
 #storyBar .story-ring,#storyBar .storyCircle,#storyBar .myStoryCircle,#storyBar .story-item .pfpRing,#storyBar .storiesRow .pfpRing,#storyBar .story-item .pixoro-ring,#storyBar .pfpRing,#storyBox .pfpRing{width:74px!important;height:74px!important;min-width:74px!important;padding:2px!important}
 #storyBar .story-ring.story-ring-none,#storyBar .pfpRing.story-ring-none{padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
-#storyBar .story-ring.story-ring-seen,#storyBar .pfpRing.story-ring-seen{padding:1.5px!important;background:#333!important;border:0!important;box-shadow:none!important}
+#storyBar .story-ring.story-ring-seen,#storyBar .pfpRing.story-ring-seen{padding:1.5px!important;background:#333!important;border:none!important;box-shadow:none!important}
 #storyBar .story-ring.story-ring-unseen,#storyBar .pfpRing.story-ring-unseen{padding:3px!important;background:var(--pixoro-ring)!important;border:0!important;box-shadow:0 0 12px rgba(255,45,204,.55)!important}
 #storyBar .story-ring .pfpInner,#storyBar .storyCircle .pfpInner,#storyBar .story-item .pfpInner{width:100%!important;height:100%!important;padding:2px!important;background:#000!important}
 .story-item,.storyItem,.story{width:78px!important;min-width:78px!important}
@@ -283,30 +285,32 @@ a,u,.sName,.storyName,.myStoryLabel{text-decoration:none!important;border-bottom
 .post .postActionsBar button[data-action="save"],#feed .postActionsBar button[data-action="save"]{margin-left:auto!important;margin-right:0!important}
 .post .postActionsBar button[data-action="menu"],#feed .postActionsBar button[data-action="menu"],.post .postActionsBar .pixoroMenuLine,#feed .postActionsBar .pixoroMenuLine,.post .postActionsBar .pixoroLine,#feed .postActionsBar .pixoroLine{display:none!important;visibility:hidden!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
 
-/* ===== PIXORO SHARE BUTTON - v1279 PAPER PLANE - KADAISILA da ===== */
 .post .postActionsBar .pixoro-share-btn,
 #feed .postActionsBar .pixoro-share-btn{
 display:flex !important;flex-direction:row !important;align-items:center !important;
 gap:6px !important;width:auto !important;height:30px !important;
 background:none !important;border:0 !important;cursor:pointer !important;
-padding:0 !important;margin:0 !important;color:#fff !important;
-}
+padding:0 !important;margin:0 !important;color:#fff !important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
 .post .postActionsBar .pixoro-share-btn svg,
 #feed .postActionsBar .pixoro-share-btn svg{
 width:28px !important;height:28px !important;fill:none !important;
-stroke:#fff !important;stroke-width:1.9 !important;flex-shrink:0 !important;
-display:block !important;
-}
+stroke:#fff !important;stroke-width:1.6 !important;flex-shrink:0 !important;
+display:block !important;pointer-events:none!important}
 .post .postActionsBar .pixoro-share-btn svg path,
 #feed .postActionsBar .pixoro-share-btn svg path{
-fill:none !important;stroke:#fff !important;
-stroke-linecap:round !important;stroke-linejoin:round !important;
-}
+fill:none !important;stroke:#fff !important;stroke-width:1.6!important;
+stroke-linecap:round !important;stroke-linejoin:round !important}
 .post .postActionsBar .pixoro-share-btn span,
 #feed .postActionsBar .pixoro-share-btn span{
 display:block !important;visibility:visible !important;font-size:14px !important;
 font-weight:700 !important;color:#fff !important;line-height:1 !important;
-min-width:14px !important;text-align:left !important;
-}
+min-width:14px !important;text-align:left !important;pointer-events:none!important}
 .post .postActionsBar .pixoro-share-btn:active,
-#feed .postActionsBar .pixoro-share-btn:active{transform:scale(.92) !important;}
+#feed .postActionsBar .pixoro-share-btn:active{transform:scale(.92) !important}
+.pixoro-big-heart{width:52px!important;height:52px!important;filter:none!important;pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.pixoro-big-heart svg{filter:none!important;display:block!important}
+.pixoro-unlike-heart{width:40px!important;height:40px!important;filter:none!important;pointer-events:none!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.like-btn,.like-button,[data-like-btn]{outline:none!important;border:none!important;box-shadow:none!important;background:transparent!important;-webkit-tap-highlight-color:transparent!important}
+.like-btn svg,.like-button svg,[data-like-btn] svg{pointer-events:none!important}
+.like-btn.liked svg,.like-button.liked svg,[data-like-btn].liked svg{fill:#FF3040!important;stroke:#fff!important;stroke-width:1.6!important}
+.like-btn:not(.liked) svg,.like-button:not(.liked) svg,[data-like-btn]:not(.liked) svg{fill:none!important;stroke:#fff!important;stroke-width:1.6!important}
