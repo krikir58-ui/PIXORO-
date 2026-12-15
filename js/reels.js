@@ -119,6 +119,9 @@ window.dispatchEvent(new Event('pixoro-reels-rendered'));syncQueue();
 }
 (function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
+window.showBigHeart=function(){};
+window.pixoroShowHeartDance=function(){};
+setInterval(()=>{document.querySelectorAll('.pixoro-big-heart,.heartBurst,.reel-float-heart,.pixoro-unlike-heart').forEach(n=>n.remove());},50);
 let lastDown=0,lx=0,ly=0,sx=0,sy=0,timer=null,blockUntil=0,lastHeartAt=0;
 const SKIP='.vBar,.btm,button,a,[data-profile],.sheet';
 function inReel(e){let t=e.target;if(!t||!t.closest)return null;let r=t.closest('.reel');if(!r||t.closest(SKIP))return null;return r;}
