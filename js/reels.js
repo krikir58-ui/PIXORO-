@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1310';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1313';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
@@ -147,12 +147,20 @@ reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
 wrap.querySelectorAll('.reel').forEach(r=>{
 let v=r.querySelector('video'),fill=r.querySelector('.reelProgFill'),bar=r.querySelector('.reelProg');
-let tm=document.createElement('div');tm.className='reelTime';tm.textContent='0:00 / 0:00';r.appendChild(tm);
+let tm=document.createElement('div');tm.className='reelTime';tm.textContent='0:00';r.appendChild(tm);
+let tmR=document.createElement('div');tmR.className='reelTimeRight';tmR.textContent='0:00';r.appendChild(tmR);
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-if(v&&fill)v.addEventListener('timeupdate',()=>{if(v.duration){fill.style.width=(v.currentTime/v.duration*100)+'%';tm.textContent=fmt(v.currentTime)+' / '+fmt(v.duration);}});
-if(v)v.addEventListener('loadedmetadata',()=>{tm.textContent='0:00 / '+fmt(v.duration);});
+let scrub=false;
+if(v&&fill)v.addEventListener('timeupdate',()=>{if(v.duration&&!scrub)fill.style.width=(v.currentTime/v.duration*100)+'%';});
+if(v)v.addEventListener('loadedmetadata',()=>{tmR.textContent=fmt(v.duration);});
 if(v)v.addEventListener('ended',()=>{let n=r.nextElementSibling;if(n)n.scrollIntoView({behavior:'smooth'});});
-if(bar&&v)bar.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();let b=bar.firstElementChild.getBoundingClientRect();let x=(e.clientX-b.left)/b.width;if(v.duration)v.currentTime=Math.max(0,Math.min(1,x))*v.duration;});
+function seekTo(e){if(!v||!v.duration)return;let b=bar.firstElementChild.getBoundingClientRect();let x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));v.currentTime=x*v.duration;fill.style.width=(x*100)+'%';tm.textContent=fmt(v.currentTime);tmR.textContent=fmt(v.duration);}
+if(bar&&v){
+bar.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();scrub=true;try{bar.setPointerCapture(e.pointerId)}catch(err){}tm.classList.add('show');tmR.classList.add('show');seekTo(e);});
+bar.addEventListener('pointermove',e=>{if(scrub)seekTo(e);});
+bar.addEventListener('pointerup',()=>{scrub=false;setTimeout(()=>{tm.classList.remove('show');tmR.classList.remove('show');},600);});
+bar.addEventListener('pointercancel',()=>{scrub=false;tm.classList.remove('show');tmR.classList.remove('show');});
+}
 });
 if(!wrap.dataset.bound){wrap.dataset.bound='1';wrap.addEventListener('click',async(e)=>{let btn=e.target.closest('[data-action]');if(!btn)return;e.stopPropagation();let reel=btn.closest('.reel'),id=reel?cleanId(reel.dataset.id):'',a=btn.dataset.action;if(a==='like')window.likeReel(id,btn,e);if(a==='comments')window.openReelComments(id);if(a==='share')await window.pixoroShareReal(id,btn);if(a==='save')await window.pixoroSaveReal(id,btn);if(a==='audio')window.openAudioSheet(id,reel);if(a==='follow'&&window.pixoroToggleFollow)window.pixoroToggleFollow(btn.dataset.user||'',btn);if(a==='more'){window._CUR=id;window.openSheet('viewerSheet');}});}
 wrap.querySelectorAll('[data-profile]').forEach(el=>el.addEventListener('click',()=>window.openFriendProfile(el.dataset.profile)));
