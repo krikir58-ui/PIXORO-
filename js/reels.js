@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1338';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1339';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
 window.toggleMuteAll=function(){
@@ -223,4 +223,33 @@ window.addEventListener('pointercancel',function(){clearTimeout(longTimer);docum
 window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>loadReels());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadReels,{once:true});else loadReels();
+})();
+// PIXORO MINI PLAYER - Secret
+(function(){
+function saveMini(){
+let v=document.querySelector('.reel video');
+let r=v?v.closest('.reel'):null;
+if(!v||!r||v.paused)return;
+try{localStorage.setItem('pixoro_mini',JSON.stringify({src:v.currentSrc||v.src,t:v.currentTime,id:r.dataset.id}));}catch(e){}
+}
+document.addEventListener('click',e=>{
+let a=e.target.closest('.bottom-nav a');
+if(a&&a.getAttribute('href')&&a.getAttribute('href').indexOf('reels.html')===-1)saveMini();
+},true);
+window.addEventListener('pagehide',saveMini);
+function showMini(){
+let data=null;try{data=JSON.parse(localStorage.getItem('pixoro_mini')||'null');}catch(e){}
+if(!data||!data.src||document.getElementById('reelMini'))return;
+let box=document.createElement('div');box.id='reelMini';
+box.style.cssText='position:fixed;left:12px;right:12px;bottom:78px;z-index:9999;background:#111;border:1px solid rgba(255,255,255,.25);border-radius:16px;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+box.innerHTML='<video id="miniVid" src="'+data.src+'" playsinline loop muted style="width:52px;height:72px;object-fit:cover;border-radius:10px;background:#000"></video><div style="flex:1;min-width:0;color:#fff"><b style="font-size:13px">▶ Reel Playing</b><div style="font-size:11px;color:#aaa">Mini Player da - tap panna perusa varum da</div></div><span id="miniClose" style="color:#fff;font-size:20px;padding:6px 10px;cursor:pointer">✕</span>';
+document.body.appendChild(box);
+let mv=box.querySelector('#miniVid');mv.currentTime=data.t||0;mv.play().catch(()=>{});
+box.onclick=function(e){
+if(e.target.id==='miniClose'){mv.pause();box.remove();try{localStorage.removeItem('pixoro_mini');}catch(err){}return;}
+mv.muted=false;mv.play().catch(()=>{});location.href='reels.html?v=1339';
+};
+setInterval(()=>{if(mv&&!mv.paused){try{localStorage.setItem('pixoro_mini',JSON.stringify({src:data.src,t:mv.currentTime,id:data.id}));}catch(e){}}},2000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showMini);else showMini();
 })();
