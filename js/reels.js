@@ -18,9 +18,9 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1363';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1365';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
-/* ✅ v1363 - REAL VIEWS LOG da */
+/* ✅ v1365 - REAL VIEWS - veliya unique, ulla total plays da */
 window._viewLog={};window._curViewKey=null;window._curViewReel=null;
 function pxSource(){let r=document.referrer||'';if(r.indexOf('profile')>-1)return'Profile';if(r.indexOf('search')>-1)return'Explore';if(r.indexOf('index')>-1)return'Feed';return'Reels tab';}
 async function pxLogView(reel){
@@ -162,9 +162,12 @@ let hideLike=post.hide_like_count||post.hide_likes||false,hideComment=post.hide_
 let avHtml=avatar?'<img src="'+esc(avatar)+'" onerror="this.remove()">':'<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;color:#fff">'+letter+'</div>';
 let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-user="'+username+'" data-owner="'+owner+'">Follow</button>';
 let sideBtns=isMine?'<button class="btmSideBtn btmInsightsBtn" onclick="event.stopPropagation();window._CUR=\''+id+'\';window.pixoroInsights&&pixoroInsights()"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</button>':'';
-return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+sideBtns+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
+let viewsHtml='<span class="reelViews" data-views-count="'+id+'">0 views</span>';
+return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+sideBtns+viewsHtml+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
 (function(){let ids=videos.map(p=>String(p.id));if(!ids.length||!supa)return;supa.from('comments').select('post_id').in('post_id',ids).then(cr=>{if(cr.error)return;let cm={};(cr.data||[]).forEach(r=>{let k=String(r.post_id);cm[k]=(cm[k]||0)+1;});Object.keys(cm).forEach(k=>{let e=document.querySelector('[data-comment-count="'+k+'"]');if(e)e.textContent=cm[k];});}).catch(()=>{});})();
+/* ✅ v1365 - veliya unique views da */
+(function(){let ids=videos.map(p=>String(p.id));if(!ids.length||!supa)return;supa.from('reel_views').select('post_id,user_id').in('post_id',ids).then(r=>{if(r.error)return;let m={};(r.data||[]).forEach(x=>{let k=String(x.post_id);m[k]=m[k]||new Set();m[k].add(String(x.user_id||x.post_id));});Object.keys(m).forEach(k=>{let e=document.querySelector('[data-views-count="'+k+'"]');if(e)e.textContent=m[k].size+' views';});}).catch(()=>{});})();
 reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);pxLogView(en.target);});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
 wrap.querySelectorAll('.reel').forEach(r=>{
@@ -240,7 +243,7 @@ timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();
 },true);
 window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=window._pxSpeed||1);document.querySelectorAll('.speedBadge').forEach(b=>b.remove());},true);
 })();
-/* ===== v1363 - ELLA FUTURE da ===== */
+/* ===== v1365 - ELLA FUTURE da ===== */
 let _sp=0;const _speeds=[1,0.5,1.5,2];window._pxSpeed=1;
 function pixoroToast(msg,undo){
   let t=document.getElementById('toast');
@@ -290,13 +293,14 @@ window.pixoroPinComment=function(el){
   el.style.border='1.5px solid #FF3040';el.style.borderRadius='12px';
   pixoroToast('Pin panniten da');
 };
-/* ✅ v1363 - Insights REAL views da */
+/* ✅ v1365 - Insights - Views unique, Total plays vera da */
 window.pixoroInsights=async function(){
   let r=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(!r)return;
   if(window._curViewReel)pxUpdateView(window._curViewReel);
   let id=cleanId(window._CUR);let views=[];let s=getClient();
   if(s&&isUuid(id)){try{let q=await s.from('reel_views').select('*').eq('post_id',id).order('created_at',{ascending:true});views=q.data||[];}catch(e){}}
   let viewers=[...new Set(views.map(x=>String(x.user_id||x.id)))].length;
+  let totalPlays=views.length;
   let avg=views.length?Math.round(views.reduce((a,x)=>a+Number(x.seconds_watched||0),0)/views.length):0;
   let g=sel=>{let e=r.querySelector(sel);return e?parseInt((e.textContent||'0').replace(/[^0-9]/g,''))||0:0};
   let likes=g('[data-like-count]'),comments=g('[data-comment-count]'),shares=g('[data-share-count]'),saves=g('[data-save-count]');
@@ -306,8 +310,8 @@ window.pixoroInsights=async function(){
   let d=document.createElement('div');d.className='sheet open';d.style.display='flex';
   d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>Real views da</p></div><div style="padding:6px 20px 24px">'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
-    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+views.length+'</b></div>'
-    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Viewers</div><b style="font-size:20px">'+viewers+'</b></div>'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+viewers+'</b></div>'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Total plays</div><b style="font-size:20px">'+totalPlays+'</b></div>'
     +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Average watch time</div><b style="font-size:20px">'+avg+'s</b></div>'
     +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Likes</div><b style="font-size:20px">'+likes+'</b></div></div>'
     +'<div style="color:#fff;font-weight:800;margin:14px 0 8px">What impacts your views</div>'
