@@ -1,4 +1,4 @@
-/* ===== PIXORO REELS.CSS - v1359 - = BOX BLOCK + LONG PRESS da ===== */
+/* ===== PIXORO REELS.CSS - v1361 - LONG BOX CHINNATHU + ID BUTTON da ===== */
 html{background:#000}
 *{-webkit-tap-highlight-color:transparent!important;margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hidden}
@@ -136,7 +136,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reelTimeRight.show{opacity:1!important}
 body:has(#commentModal.show) #reelWrap,body:has(#commentModal.open) #reelWrap{overflow:hidden!important}
 body:has(#shareSheet.show) #reelWrap,body:has(#viewerSheet.show) #reelWrap{overflow:hidden!important}
-/* ===== v1359 - = BOX BLOCK + LONG PRESS BOX da ===== */
+/* ===== v1361 - = BOX BLOCK + LONG BOX CHINNATHU OREY BOX da ===== */
 .safeCard{background:#000!important;margin:0!important}
 .safeItem{background:#000!important;padding:14px 20px!important}
 .safeItem:active{background:#111!important}
@@ -151,13 +151,15 @@ body.hide-like .vBtn[data-action="like"] span,body.hide-like .rCount{display:non
 body.hide-comment .vBtn[data-action="comments"]{display:none!important}
 body.hide-share .vBtn[data-action="share"],body.hide-share .pixoro-share-btn{display:none!important}
 .watchCount{display:none;position:absolute;left:12px;bottom:118px;z-index:60;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px}
-.pxLongMenu{position:absolute!important;left:12px!important;right:12px!important;bottom:96px!important;z-index:999!important;display:flex!important;flex-direction:column!important;gap:10px!important}
-.pxLongBox{background:#000!important;border:1.5px solid #333!important;border-radius:20px!important;padding:14px!important;color:#fff!important}
-.pxLongTitle{text-align:center!important;font-size:13px!important;font-weight:800!important;color:#fff!important;margin-bottom:10px!important}
-.pxSpeedRow{display:flex!important;gap:8px!important}
-.pxSpeedRow button{flex:1!important;background:transparent!important;border:1.5px solid #444!important;border-radius:14px!important;color:#fff!important;padding:10px 4px!important;font-size:12px!important;font-weight:700!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;cursor:pointer!important}
+.btmSideBtn{width:32px!important;height:32px!important;border-radius:50%!important;background:rgba(0,0,0,.45)!important;border:1.5px solid rgba(255,255,255,.9)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important;padding:0!important}
+.btmSideBtn svg{width:17px!important;height:17px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.pxLongMenu{position:absolute!important;left:12px!important;right:12px!important;bottom:72px!important;z-index:999!important;display:flex!important;flex-direction:column!important;gap:0!important}
+.pxLongBox{background:#000!important;border:1.5px solid #333!important;border-bottom:none!important;border-radius:18px 18px 0 0!important;padding:10px!important;color:#fff!important}
+.pxLongTitle{text-align:center!important;font-size:12px!important;font-weight:800!important;color:#fff!important;margin-bottom:8px!important}
+.pxSpeedRow{display:flex!important;gap:6px!important}
+.pxSpeedRow button{flex:1!important;background:transparent!important;border:1.5px solid #444!important;border-radius:12px!important;color:#fff!important;padding:7px 2px!important;font-size:11px!important;font-weight:700!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;cursor:pointer!important}
 .pxSpeedRow button.on{border-color:#fff!important;background:#1a1a1a!important}
-.pxSpeedRow button svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.pxLong2{display:flex!important;gap:10px!important}
-.pxLong2 button{flex:1!important;background:#000!important;border:1.5px solid #333!important;border-radius:16px!important;color:#fff!important;padding:14px!important;font-size:13px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;cursor:pointer!important}
-.pxLong2 button svg{width:20px!important;height:20px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.pxSpeedRow button svg{width:18px!important;height:18px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.pxLong2{display:flex!important;gap:6px!important;background:#000!important;border:1.5px solid #333!important;border-top:1.5px solid #333!important;border-radius:0 0 18px 18px!important;padding:8px 10px 10px!important}
+.pxLong2 button{flex:1!important;background:transparent!important;border:1.5px solid #444!important;border-radius:12px!important;color:#fff!important;padding:9px!important;font-size:12px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;cursor:pointer!important}
+.pxLong2 button svg{width:17px!important;height:17px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
