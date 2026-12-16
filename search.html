@@ -11,8 +11,11 @@
 .grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:2px!important;padding:2px!important}
 .post-card{position:relative!important;width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;background:#111!important;cursor:pointer!important}
 .post-card img,.post-card video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none!important}
-.reel-badge{position:absolute!important;top:6px!important;right:6px!important;color:#fff!important;font-size:14px!important;text-shadow:0 1px 4px #000!important}
-.vxThumbViews{position:absolute!important;left:6px!important;bottom:6px!important;z-index:99!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px #000!important;display:flex!important;gap:4px!important;align-items:center!important;pointer-events:none!important}
+.reel-badge{position:absolute!important;top:6px!important;right:6px!important;color:#fff!important;font-size:14px!important;text-shadow:0 1px 4px #000!important;z-index:99!important}
+.vxThumbViews{position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;display:flex!important;gap:5px!important;align-items:center!important;pointer-events:none!important;background:none!important;padding:0!important;border-radius:0!important;text-shadow:0 1px 4px #000,0 0 6px rgba(0,0,0,.95)!important}
+.vxThumbViews svg{width:16px!important;height:16px!important;flex-shrink:0!important;fill:none!important;stroke:#fff!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.95))!important}
+.vxThumbViews svg circle{fill:none!important;stroke:#fff!important}
+.vxThumbViews span{color:#fff!important;text-shadow:0 1px 4px #000,0 0 6px rgba(0,0,0,.95)!important}
 #searchDebug{display:block!important;color:#aaa!important;font-size:11px!important;padding:6px 12px!important;text-align:center!important}
 </style>
 </head>
@@ -35,7 +38,7 @@
 <script src="./js/supabase.js?v=1370"></script>
 <script src="./js/pixoro-core.js?v=1370"></script>
 <script src="./js/avatar.js?v=1370"></script>
-<script src="./js/reel-views.js?v=1371"></script>
+<script src="./js/reel-views.js?v=1374"></script>
 <script>
 (function(){
   var dbgEl=document.getElementById("searchDebug");
@@ -58,8 +61,8 @@
   function card(p){
     var u=urlOf(p);if(!u)return null;
     var d=document.createElement("div");d.className="post-card";d.dataset.vxId=String(p.id||"");
-    d.innerHTML=isVid(p,u)?'<video src="'+u+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶</span><div class="vxThumbViews"></div>':'<img src="'+u+'" loading="lazy"><div class="vxThumbViews"></div>';
-    d.onclick=function(){location.href="./reels.html?post="+encodeURIComponent(p.id||"")+"&v=1370";};
+    d.innerHTML=isVid(p,u)?'<video src="'+u+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶</span>':'<img src="'+u+'" loading="lazy">';
+    d.onclick=function(){try{if(window.pxAddView)pxAddView(p.id);}catch(e){} location.href="./reels.html?post="+encodeURIComponent(p.id||"")+"&v=1370";};
     return d;
   }
   function render(list,id){
