@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1277">
-<link rel="stylesheet" href="css/base.css?v=1277">
-<link rel="stylesheet" href="css/profile.css?v=1277">
-<link rel="stylesheet" href="css/profile-edit.css?v=1277">
-<link rel="stylesheet" href="css/settings.css?v=1277">
+<link rel="stylesheet" href="css/variables.css?v=1349">
+<link rel="stylesheet" href="css/base.css?v=1349">
+<link rel="stylesheet" href="css/profile.css?v=1349">
+<link rel="stylesheet" href="css/profile-edit.css?v=1349">
+<link rel="stylesheet" href="css/settings.css?v=1349">
 </head><body>
 <div class="top"><b class="topName" id="topUsername"></b><div class="topRight">
 <span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -49,10 +49,10 @@
 <div class="setSec">APP</div>
 <div class="setRow" onclick="openSubSheet('s3')"><div><b>Notifications</b><small>Like • Comment • Follow</small></div><span>›</span></div>
 <div class="setRow" onclick="openSubSheet('s4')"><div><b>Appearance</b><small>Theme • Colour</small></div><span>›</span></div>
-<div class="setRow" onclick="openSubSheet('s5')"><div><b>Chat & Messages</b><small>Seen • Online</small></div><span>›</span></div>
+<div class="setRow" onclick="openSubSheet('s5')"><div><b>Chat & Messages</b><small>Seen • Online • DM Mini Reels</small></div><span>›</span></div>
 <div class="setRow" onclick="openSubSheet('s6')"><div><b>Advanced</b><small>Hidden Words • Spam</small></div><span>›</span></div>
 <div class="setSec">HELP</div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div><b>Help & About</b><small>v1277 • Pixoro</small></div><span>›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div><b>Help & About</b><small>v1349 • Pixoro</small></div><span>›</span></div>
 <div class="setRow" onclick="doPixoroLogout()"><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div><span>›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin:10px 0">Back</button>
 </div></div>
@@ -91,9 +91,10 @@
 <div class="inRow"><div><b>Data Saver</b></div><label class="pixSwitch"><input type="checkbox" data-skey="data_saver" onchange="toggleMiniSwitch(this,'data_saver')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 <div id="s5" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Chat & Messages</b></div>
-<div class="inRow"><div><b>Read Receipts</b></div><label class="pixSwitch"><input type="checkbox" data-skey="read_receipt" checked onchange="toggleMiniSwitch(this,'read_receipt')"><span class="pixSlider"></span></label></div>
-<div class="inRow"><div><b>Online Status</b></div><label class="pixSwitch"><input type="checkbox" data-skey="online" checked onchange="toggleMiniSwitch(this,'online')"><span class="pixSlider"></span></label></div>
-<div class="inRow"><div><b>Secret Chat</b></div><label class="pixSwitch"><input type="checkbox" data-skey="secret_chat" onchange="toggleMiniSwitch(this,'secret_chat')"><span class="pixSlider"></span></label></div>
+<div class="inRow"><div><b>Read Receipts</b><small>Seen theriyanuma?</small></div><label class="pixSwitch"><input type="checkbox" data-skey="read_receipt" checked onchange="toggleMiniSwitch(this,'read_receipt')"><span class="pixSlider"></span></label></div>
+<div class="inRow"><div><b>Online Status</b><small>Online irukura maari kaattanuma?</small></div><label class="pixSwitch"><input type="checkbox" data-skey="online" checked onchange="toggleMiniSwitch(this,'online')"><span class="pixSlider"></span></label></div>
+<div class="inRow"><div><b>Secret Chat</b><small>Secret chat venuma?</small></div><label class="pixSwitch"><input type="checkbox" data-skey="secret_chat" onchange="toggleMiniSwitch(this,'secret_chat')"><span class="pixSlider"></span></label></div>
+<div class="inRow"><div><b>DM Mini Reels</b><small>DM la kutti reels kaattanuma? OFF na varadhu da</small></div><label class="pixSwitch"><input type="checkbox" data-skey="dmMini" onchange="toggleMiniSwitch(this,'dmMini')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 <div id="s6" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Advanced</b></div>
 <div class="inRow"><div><b>Hidden Words</b></div><label class="pixSwitch"><input type="checkbox" data-skey="hide_words" checked onchange="toggleMiniSwitch(this,'hide_words')"><span class="pixSlider"></span></label></div>
@@ -101,30 +102,30 @@
 <div class="inRow"><div><b>Screenshot Privacy</b></div><label class="pixSwitch"><input type="checkbox" data-skey="screenshot" onchange="toggleMiniSwitch(this,'screenshot')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Blocked Accounts</b></div><div>Blocked list</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Help & About</b></div><div>Pixoro - v1277<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Help & About</b></div><div>Pixoro - v1349<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox"><b class="editTitle">Edit Profile</b>
 <div class="editPfpBox" style="text-align:center;padding-top:10px"><div class="editPfpCircle" style="margin:0 auto"><img id="editPfpPreview" style="display:block;margin:0 auto"></div><br><button onclick="pixoroOpenPhotoPicker()" class="changePhotoBtn">Edit photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
 <div class="fieldBox"><span>Name</span><input id="editName"></div><div class="fieldBox"><span>Username</span><input id="editUsername"></div><div class="fieldBox"><span>Bio</span><textarea id="editBio" rows="2"></textarea></div><div class="fieldBox"><span>Link</span><input id="editLink"></div>
 <button onclick="saveEdit(this)" class="saveBtn">Save</button><div onclick="document.getElementById('editSheet').style.display='none'" class="sheetCancelText">Cancel</div></div></div>
-<div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()">✕</span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropReset">Reset</button><button onclick="applyCrop()" class="cropSave">Crop & Save</button></div></div></div>
+<div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()">✕</span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropSave">Crop & Save</button><button onclick="applyCrop()" class="cropDone">Done</span></div></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1277"><span>Home</span></a>
-<a href="./search.html?v=1277"><span>Search</span></a>
-<a href="./reels.html?v=1277"><span>Reels</span></a>
-<a href="./dm.html?v=1277"><span>DM</span></a>
-<a href="./profile.html?v=1277" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
+<a href="./index.html?v=1349"><span>Home</span></a>
+<a href="./search.html?v=1349"><span>Search</span></a>
+<a href="./reels.html?v=1349"><span>Reels</span></a>
+<a href="./dm.html?v=1349"><span>DM</span></a>
+<a href="./profile.html?v=1349" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1277"></script>
-<script src="js/pixoro-core.js?v=1277"></script>
-<script src="js/profile-settings.js?v=1277"></script>
-<script src="js/profile-sync.js?v=1277"></script>
-<script src="js/profile.js?v=1277"></script>
-<script src="js/profile-edit.js?v=1277"></script>
-<script src="js/story.js?v=1277"></script>
-<script src="js/story-viewer.js?v=1277"></script>
-<script src="js/story-edit.js?v=1277"></script>
-<script src="js/story-viewers.js?v=1277"></script>
-<script src="js/profile-inline.js?v=1277"></script>
+<script src="js/supabase.js?v=1349"></script>
+<script src="js/pixoro-core.js?v=1349"></script>
+<script src="js/profile-settings.js?v=1349"></script>
+<script src="js/profile-sync.js?v=1349"></script>
+<script src="js/profile.js?v=1349"></script>
+<script src="js/profile-edit.js?v=1349"></script>
+<script src="js/story.js?v=1349"></script>
+<script src="js/story-viewer.js?v=1349"></script>
+<script src="js/story-edit.js?v=1349"></script>
+<script src="js/story-viewers.js?v=1349"></script>
+<script src="js/profile-inline.js?v=1349"></script>
 </body></html>
