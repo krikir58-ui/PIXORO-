@@ -18,9 +18,10 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1359';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1361';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
-function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
+/* ✅ v1361 - next reel audio kekkadhu da */
+function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
 window._MUTED=!window._MUTED;
 let b=document.querySelector('.volBtn');
@@ -34,7 +35,7 @@ b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 let c=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');
 if(c){let v=c.querySelector('video');if(v){v.muted=!!window._MUTED;if(v.paused)v.play().catch(()=>{});}}
 };
-/* ✅ LIKE - THODALA da - pazhaya code apadiye da */
+/* ✅ LIKE - THODALA da */
 function paintBtn(b,l){if(!b)return;b.classList.toggle('liked',l);let s=b.querySelector('svg');if(s){s.style.fill=l?'#FF3040':'none';s.style.stroke='#fff';}}
 function getLikes(){try{return new Set(JSON.parse(localStorage.getItem('pixoro_likes')||'[]').map(String));}catch(e){return new Set();}}
 function saveLikes(s){try{localStorage.setItem('pixoro_likes',JSON.stringify([...s]));}catch(e){}}
@@ -124,8 +125,8 @@ let videos=posts.filter(p=>p.is_archived!==true&&p.visibility!=='private_share'&
 videos.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));videos=sortToOpenPost(videos);
 if(!videos.length){wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Innum Reels Illa da</div>';loading=false;return;}
 window.PIXORO_REELS_POSTS=videos;
-let cmap={};try{let ids=videos.map(p=>String(p.id));if(ids.length){let cr=await supa.from('comments').select('post_id').in('post_id',ids);if(!cr.error)(cr.data||[]).forEach(r=>{let k=String(r.post_id);cmap[k]=(cmap[k]||0)+1;});}}catch(e){}
-videos.forEach(p=>{p.comments_count=cmap[String(p.id)]||0;});
+/* ✅ v1361 - comments ku wait pannadha da, page udane varum da */
+videos.forEach(p=>{p.comments_count=Number(p.comments_count)||0;});
 let uids=[...new Set(videos.map(p=>p.user_id).filter(Boolean))],pmap={};
 if(uids.length){let pr2=await supa.from('profiles').select('*').in('id',uids);if(!pr2.error)(pr2.data||[]).forEach(p=>{pmap[String(p.id)]=p;});}
 window.profileMap=pmap;
@@ -145,8 +146,15 @@ let letter=username.charAt(0).toUpperCase()||'P',isMine=MY_ID&&String(post.user_
 let hideLike=post.hide_like_count||post.hide_likes||false,hideComment=post.hide_comments||false,hideShare=post.hide_share||false;
 let avHtml=avatar?'<img src="'+esc(avatar)+'" onerror="this.remove()">':'<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;color:#fff">'+letter+'</div>';
 let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-user="'+username+'" data-owner="'+owner+'">Follow</button>';
-return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
+/* ✅ v1361 - ID pakkathula veliya da - Insights owner ku mattum da */
+let sideBtns='';
+if(isMine)sideBtns+='<button class="btmSideBtn" onclick="event.stopPropagation();window._CUR=\''+id+'\';window.pixoroInsights&&pixoroInsights()" title="Insights"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></button>';
+sideBtns+='<button class="btmSideBtn" onclick="event.stopPropagation();window._CUR=\''+id+'\';window.pixoroSpeed&&pixoroSpeed(this)" title="Speed"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></button>';
+sideBtns+='<button class="btmSideBtn" onclick="event.stopPropagation();let r=this.closest(\'.reel\');if(document.fullscreenElement)document.exitFullscreen();else if(r.requestFullscreen)r.requestFullscreen()" title="Full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+sideBtns+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
+/* comments count pinnadi update da - block varadhu da */
+(function(){let ids=videos.map(p=>String(p.id));if(!ids.length||!supa)return;supa.from('comments').select('post_id').in('post_id',ids).then(cr=>{if(cr.error)return;let cm={};(cr.data||[]).forEach(r=>{let k=String(r.post_id);cm[k]=(cm[k]||0)+1;});Object.keys(cm).forEach(k=>{let e=document.querySelector('[data-comment-count="'+k+'"]');if(e)e.textContent=cm[k];});}).catch(()=>{});})();
 reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
 wrap.querySelectorAll('.reel').forEach(r=>{
@@ -197,9 +205,8 @@ window.addEventListener('pointerdown',function(e){
 let reel=inReel(e);if(!reel)return;
 sx=e.clientX;sy=e.clientY;longActive=false;
 let v=reel.querySelector('video');if(!v)return;
-window._MUTED=false;document.querySelectorAll('.reel video').forEach(x=>x.muted=false);
+/* ✅ v1361 - ella video unmute pannadha da, next audio kekkum da */
 clearTimeout(longTimer);
-/* ✅ v1359 - 1 SEC LONG PRESS da */
 longTimer=setTimeout(()=>{longActive=true;if(window.pxOpenLongMenu)window.pxOpenLongMenu(reel);},1000);
 },true);
 window.addEventListener('pointerup',function(e){
@@ -224,7 +231,7 @@ timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();
 },true);
 window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=window._pxSpeed||1);document.querySelectorAll('.speedBadge').forEach(b=>b.remove());},true);
 })();
-/* ===== v1359 - ELLA FUTURE + LONG PRESS da ===== */
+/* ===== v1361 - ELLA FUTURE + LONG PRESS CHINNATHU da ===== */
 let _sp=0;const _speeds=[1,0.5,1.5,2];window._pxSpeed=1;
 function pixoroToast(msg,undo){
   let t=document.getElementById('toast');
@@ -233,42 +240,43 @@ function pixoroToast(msg,undo){
   t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
 }
 window.pixoroToast=pixoroToast;
+function _closeAllSheets(){['ownerSheet','viewerSheet','shareSheet','likesSheet'].forEach(id=>window.closeSheet&&closeSheet(id));}
 window.pixoroSpeed=function(el){
   _sp=(_sp+1)%_speeds.length;let s=_speeds[_sp];window._pxSpeed=s;
-  document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=s);
-  if(el){let sub=el.querySelector('.sub');if(sub)sub.textContent=s+'x Speed da';}
+  document.querySelectorAll('.reel video').forEach(v=>{v.playbackRate=s;if(!v.paused)v.play().catch(()=>{});});
   pixoroToast('Speed '+s+'x da');
 };
-/* ✅ LONG PRESS 1SEC - chinna box speed + killa 2 option da */
+/* ✅ LONG PRESS - pause pannadha da, speed vacha play aagum da, orey box da */
 window.pxOpenLongMenu=function(reel){
   let old=reel.querySelector('.pxLongMenu');if(old)old.remove();
-  let v=reel.querySelector('video');if(v)v.pause();
+  let v=reel.querySelector('video');
   let m=document.createElement('div');m.className='pxLongMenu';
   m.innerHTML='<div class="pxLongBox"><div class="pxLongTitle">Speed</div><div class="pxSpeedRow">'
     +'<button data-s="0.5"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg>0.5x Slow</button>'
     +'<button data-s="1" class="'+((window._pxSpeed||1)===1?'on':'')+'"><svg viewBox="0 0 24 24"><path d="M5 4l14 8-14 8z"/></svg>1x Normal</button>'
     +'<button data-s="1.5"><svg viewBox="0 0 24 24"><path d="M4 5v14l6-7z"/><path d="M12 5v14l6-7z"/></svg>1.5x</button>'
     +'<button data-s="2"><svg viewBox="0 0 24 24"><path d="M3 5v14l5-7z"/><path d="M10 5v14l5-7z"/><path d="M17 5v14l4-7z"/></svg>2x Fast</button>'
-    +'</div></div>'
+    +'</div>'
     +'<div class="pxLong2">'
     +'<button id="pxFullBtn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full Screen</button>'
     +'<button id="pxMuteBtn"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg>Mute</button>'
-    +'</div>';
+    +'</div></div>';
   reel.appendChild(m);
   m.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{
     e.stopPropagation();
     let s=parseFloat(b.dataset.s);window._pxSpeed=s;
-    if(v)v.playbackRate=s;
+    if(v){v.playbackRate=s;if(v.paused)v.play().catch(()=>{});}
     m.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));
   });
   let fb=m.querySelector('#pxFullBtn');
   if(fb)fb.onclick=e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else if(reel.requestFullscreen)reel.requestFullscreen();};
   let mb=m.querySelector('#pxMuteBtn');
   if(mb)mb.onclick=e=>{e.stopPropagation();window.toggleMuteAll();};
-  m.onclick=e=>{e.stopPropagation();m.remove();if(v&&v.paused)v.play().catch(()=>{});};
+  m.onclick=e=>{e.stopPropagation();m.remove();};
 };
 window.pixoroPinComment=function(el){
-  let list=document.getElementById('cmtList');if(!list)return;
+  _closeAllSheets();
+  let list=document.getElementById('cmtList');if(!list){window.openReelComments(window._CUR);list=document.getElementById('cmtList');if(!list)return;}
   el=el||list.firstElementChild;if(!el)return;
   list.prepend(el);el.dataset.pinned='1';
   el.style.border='1.5px solid #FF3040';el.style.borderRadius='12px';
@@ -280,6 +288,7 @@ window.pixoroInsights=function(){
   alert('Insights da\nLikes: '+g('[data-like-count]')+'\nComments: '+g('[data-comment-count]')+'\nShares: '+g('[data-share-count]')+'\nSaves: '+g('[data-save-count]'));
 };
 window.pixoroSetCover=function(){
+  _closeAllSheets();
   let r=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');let v=r&&r.querySelector('video');if(!v)return;
   let c=document.createElement('canvas');c.width=v.videoWidth||360;c.height=v.videoHeight||640;
   c.getContext('2d').drawImage(v,0,0,c.width,c.height);
@@ -287,12 +296,14 @@ window.pixoroSetCover=function(){
   pixoroToast('Cover set panniten da');
 };
 window.pixoroSaveDraft=function(){
+  _closeAllSheets();
   localStorage.setItem('pixoroDraft',JSON.stringify({id:cleanId(window._CUR),speed:_speeds[_sp],t:Date.now()}));
   pixoroToast('Draft save aayiduchu da');
 };
 window.pixoroLoadDraft=function(){try{return JSON.parse(localStorage.getItem('pixoroDraft')||'null')}catch(e){return null}};
 let _lastReel=null;
 window.pixoroNotInterested=function(){
+  _closeAllSheets();
   let r=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(!r)return;
   _lastReel=r;r.style.display='none';
   pixoroToast('Not Interested da',true);
@@ -301,12 +312,51 @@ window.pixoroUndoNotInterested=function(){
   if(_lastReel){_lastReel.style.display='';pixoroToast('Thirumba kondu vandhuten da')}
 };
 window.pixoroSaveCollection=function(name){
+  _closeAllSheets();
   name=name||prompt('Collection name enna da?','Favorites');if(!name)return;
   let a=[];try{a=JSON.parse(localStorage.getItem('pixoroCollections')||'[]')}catch(e){}
   a.push({name:name,id:cleanId(window._CUR),t:Date.now()});
   localStorage.setItem('pixoroCollections',JSON.stringify(a));
   pixoroToast(name+' la save panniten da');
 };
+/* ✅ ULLA ELLAME REAL WORK da */
+window.editReel=async function(){
+  _closeAllSheets();
+  let r=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(!r)return;
+  let capEl=r.querySelector('.reel-caption');
+  let nv=prompt('Pudhu caption enna da?',capEl?capEl.textContent.trim():'');if(nv===null)return;
+  if(capEl)capEl.textContent=nv;
+  let s=getClient();if(s){try{await s.from('posts').update({caption:nv}).eq('id',cleanId(window._CUR));}catch(e){} try{await s.from('reels').update({caption:nv}).eq('id',cleanId(window._CUR));}catch(e){}}
+  pixoroToast('Caption maathiten da');
+};
+window.shareQR=function(){
+  _closeAllSheets();
+  let url=location.origin+location.pathname.replace(/[^/]*$/,'')+'reels.html?post='+cleanId(window._CUR);
+  let qr='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(url);
+  let d=document.createElement('div');d.className='sheet open';d.style.display='flex';
+  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Share via QR</b><p>Scan panni reel paakalam da</p></div><div style="text-align:center;padding:10px 20px 24px"><img src="'+qr+'" style="width:220px;height:220px;border-radius:16px;background:#fff;padding:8px"><div style="color:#888;font-size:12px;margin-top:10px;word-break:break-all">'+url+'</div></div></div>';
+  d.onclick=()=>d.remove();document.body.appendChild(d);
+};
+window.deleteSafe=async function(){
+  if(!confirm('Indha reel delete pannalama da?'))return;
+  _closeAllSheets();
+  let id=cleanId(window._CUR);
+  let r=document.querySelector('.reel[data-id="'+id+'"]');
+  let s=getClient();if(s){try{await s.from('posts').update({is_archived:true}).eq('id',id);}catch(e){} try{await s.from('reels').delete().eq('id',id);}catch(e){}}
+  if(r)r.remove();pixoroToast('Delete panniten da');
+};
+window.copyLinkSafe=function(){
+  _closeAllSheets();
+  let url=location.origin+location.pathname.replace(/[^/]*$/,'')+'reels.html?post='+cleanId(window._CUR);
+  if(navigator.clipboard)navigator.clipboard.writeText(url);pixoroToast('Link copy aayiduchu da');
+};
+window.shareWA=function(){
+  _closeAllSheets();
+  let url=location.origin+location.pathname.replace(/[^/]*$/,'')+'reels.html?post='+cleanId(window._CUR);
+  window.open('https://wa.me/?text='+encodeURIComponent('Indha reel paaru da '+url),'_blank');
+};
+window.notInterestedSafe=function(){window.pixoroNotInterested&&pixoroNotInterested();};
+window.saveReel=function(id,el){_closeAllSheets();window.pixoroSaveReal&&pixoroSaveReal(id,el);};
 window.pixoroApplyHide=function(){
   let h=t=>localStorage.getItem('pixoroHide_'+t)==='1';
   document.body.classList.toggle('hide-like',h('like'));
