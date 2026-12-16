@@ -7,17 +7,23 @@
 <link rel="stylesheet" href="./css/variables.css?v=1370">
 <link rel="stylesheet" href="./css/base.css?v=1370">
 <link rel="stylesheet" href="./css/search.css?v=1314">
+<style>
+.grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:2px!important;padding:2px!important}
+.post-card{position:relative!important;width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important;background:#111!important;cursor:pointer!important}
+.post-card img,.post-card video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none!important}
+.reel-badge{position:absolute!important;top:6px!important;right:6px!important;color:#fff!important;font-size:14px!important;text-shadow:0 1px 4px #000!important}
+.vxThumbViews{position:absolute!important;left:6px!important;bottom:6px!important;z-index:99!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px #000!important;display:flex!important;gap:4px!important;align-items:center!important;pointer-events:none!important}
+#searchDebug{display:block!important;color:#aaa!important;font-size:11px!important;padding:6px 12px!important;text-align:center!important}
+</style>
 </head>
 <body>
 <div class="top"><div class="searchWrap">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-<input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off" autocapitalize="none" spellcheck="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off">
 </div></div>
-
-<div id="searchDebug" style="display:none"></div>
-<div id="results"></div>
+<div id="searchDebug">Loading... ⏳</div>
+<div id="results" style="display:none"><div class="grid" id="resultsGrid"></div></div>
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
-
 <div class="bottom-nav">
 <a href="./index.html?v=1370"><span>Home</span></a>
 <a href="./search.html?v=1370" class="active"><span>Search</span></a>
@@ -25,18 +31,86 @@
 <a href="./dm.html?v=1370"><span>DM</span></a>
 <a href="./profile.html?v=1370" id="navProfileLink"><span>Profile</span></a>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="./js/supabase.js?v=1370"></script>
 <script src="./js/pixoro-core.js?v=1370"></script>
 <script src="./js/avatar.js?v=1370"></script>
-<script src="./js/search.js?v=9999"></script>
 <script>
-try{
-  var u=localStorage.getItem("pixoro_username")||"";
-  var link=document.getElementById("navProfileLink");
-  if(link && u) link.href="./profile.html?user="+encodeURIComponent(u)+"&v=1370";
-}catch(e){}
+(function(){
+  var dbgEl=document.getElementById("searchDebug");
+  function dbg(m){if(dbgEl)dbgEl.textContent=m;}
+  function getSupa(){
+    try{
+      if(typeof window.pixoroGetSupa==="function"){var d=window.pixoroGetSupa();if(d&&d.from)return d;}
+      if(window.PIXORO&&typeof window.PIXORO.getSupa==="function"){var d2=window.PIXORO.getSupa();if(d2&&d2.from)return d2;}
+      if(typeof window.getSupa==="function"){var d3=window.getSupa();if(d3&&d3.from)return d3;}
+      if(window.supabaseClient&&window.supabaseClient.from)return window.supabaseClient;
+      if(window.supa&&window.supa.from)return window.supa;
+      if(window.__pixoroSupa&&window.__pixoroSupa.from)return window.__pixoroSupa;
+    }catch(e){}
+    return null;
+  }
+  async function waitSupa(){for(var i=0;i<25;i++){var s=getSupa();if(s)return s;await new Promise(r=>setTimeout(r,200));}return null;}
+  function isUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||""));}
+  async function paintViews(){
+    try{
+      var cards=[...document.querySelectorAll('[data-vx-id]')];if(!cards.length)return;
+      var supa=getSupa();if(!supa)return;
+      var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(isUuid))];if(!ids.length)return;
+      var vr=await supa.from("reel_views").select("post_id,user_id").in("post_id",ids);
+      var vm={};(vr.data||[]).forEach(x=>{var k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(String(x.user_id||x.post_id));});
+      cards.forEach(function(c){
+        var box=c.querySelector('.vxThumbViews');
+        if(!box){box=document.createElement('div');box.className='vxThumbViews';c.appendChild(box);}
+        var v=vm[String(c.dataset.vxId)]?vm[String(c.dataset.vxId)].size:0;
+        box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg><span>'+Number(v).toLocaleString('en-IN')+'</span>';
+      });
+    }catch(e){}
+  }
+  setInterval(paintViews,2000);
+  function urlOf(p){return p.media_url||p.image_url||p.video_url||p.url||p.media||p.image||"";}
+  function isVid(p,u){return p.media_type==="video"||p.type==="reel"||(u&&(u.includes(".mp4")||u.includes(".mov")||u.includes(".webm")));}
+  function card(p){
+    var u=urlOf(p);if(!u)return null;
+    var d=document.createElement("div");d.className="post-card";d.dataset.vxId=String(p.id||"");
+    d.innerHTML=isVid(p,u)?'<video src="'+u+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶</span><div class="vxThumbViews"></div>':'<img src="'+u+'" loading="lazy"><div class="vxThumbViews"></div>';
+    d.onclick=function(){location.href="./reels.html?post="+encodeURIComponent(p.id||"")+"&v=1370";};
+    return d;
+  }
+  function render(list,id){
+    var g=document.getElementById(id);if(!g)return;g.innerHTML="";
+    if(!list.length){g.innerHTML='<p style="padding:30px;color:#999;text-align:center;grid-column:1/-1;width:100%">Innum posts illa 📸</p>';return;}
+    list.forEach(p=>{var c=card(p);if(c)g.appendChild(c);});
+    setTimeout(paintViews,100);setTimeout(paintViews,900);
+  }
+  async function fetchPosts(){
+    var supa=await waitSupa();
+    if(!supa){dbg("Supabase connection illa ❌");return null;}
+    var all=[],errs=[];
+    try{var r=await supa.from("posts").select("*").order("created_at",{ascending:false}).limit(30);if(r.error)errs.push(r.error.message);else if(r.data)all=all.concat(r.data);}catch(e){errs.push(e.message);}
+    try{var r2=await supa.from("reels").select("*").order("created_at",{ascending:false}).limit(30);if(r2.error)errs.push(r2.error.message);else if(r2.data)all=all.concat(r2.data);}catch(e){errs.push(e.message);}
+    if(errs.length)dbg("Error: "+errs.join(" | "));
+    return all;
+  }
+  async function loadTrending(){var l=await fetchPosts();if(l===null)return;dbg("Explore ready ✅ "+l.length+" posts");render(l,"grid");}
+  var t;
+  function doSearch(){
+    clearTimeout(t);
+    t=setTimeout(async function(){
+      var q=(document.getElementById("searchInput").value||"").trim().toLowerCase().replace("@","");
+      var trend=document.getElementById("trendingWrap"),res=document.getElementById("results");
+      if(!q){trend.style.display="";res.style.display="none";loadTrending();return;}
+      trend.style.display="none";res.style.display="";
+      var l=await fetchPosts();if(l===null)return;
+      var f=l.filter(p=>JSON.stringify(p).toLowerCase().includes(q));
+      dbg("Found "+f.length+" for: "+q);
+      render(f.length?f:l,"resultsGrid");
+    },300);
+  }
+  document.getElementById("searchInput").addEventListener("input",doSearch);
+  loadTrending();
+  try{var u=localStorage.getItem("pixoro_username")||"";var link=document.getElementById("navProfileLink");if(link&&u)link.href="./profile.html?user="+encodeURIComponent(u)+"&v=1370";}catch(e){}
+})();
 </script>
 </body>
 </html>
