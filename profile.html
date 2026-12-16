@@ -3,7 +3,7 @@
 <title>Profile - Pixoro</title>
 <link rel="stylesheet" href="css/variables.css?v=1369">
 <link rel="stylesheet" href="css/base.css?v=1369">
-<link rel="stylesheet" href="css/profile.css?v=1369">
+<link rel="stylesheet" href="css/profile.css?v=1370">
 <link rel="stylesheet" href="css/profile-edit.css?v=1369">
 <link rel="stylesheet" href="css/settings.css?v=1369">
 </head><body>
@@ -122,41 +122,11 @@
 <script src="js/reel-views.js?v=1369"></script>
 <script src="js/profile-settings.js?v=1369"></script>
 <script src="js/profile-sync.js?v=1369"></script>
-<script src="js/profile.js?v=1369"></script>
+<script src="js/profile.js?v=1370"></script>
 <script src="js/profile-edit.js?v=1369"></script>
 <script src="js/story.js?v=1369"></script>
 <script src="js/story-viewer.js?v=1369"></script>
 <script src="js/story-edit.js?v=1369"></script>
 <script src="js/story-viewers.js?v=1369"></script>
 <script src="js/profile-inline.js?v=1369"></script>
-<script>
-(function(){
-var EYE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg>';
-function supa(){try{if(window.getSupa)return window.getSupa();}catch(e){} try{if(window.pixoroProfileGetSupa)return window.pixoroProfileGetSupa();}catch(e){} return window.supa||window.supabaseClient||null;}
-function draw(c,v){var b=c.querySelector('.vxThumbViews');if(!b)return;b.innerHTML='<span style="width:28px;height:28px;border-radius:50%;background:rgba(15,35,45,.65);display:inline-grid;place-items:center;flex-shrink:0">'+EYE+'</span><span>'+(Number(v)||0).toLocaleString('en-IN')+'</span>';}
-async function paint(){
-  var cards=[...document.querySelectorAll('.gridItem')];
-  if(!cards.length) return;
-  cards.forEach(function(c){
-    c.style.position='relative';
-    var box=c.querySelector('.vxThumbViews');
-    if(!box){
-      box=document.createElement('div');box.className='vxThumbViews';
-      box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:6px!important;align-items:center!important';
-      c.appendChild(box); draw(c,0);
-    }
-  });
-  try{
-    var s=supa(); if(!s) return;
-    var ids=cards.map(c=>{var m=(c.getAttribute('onclick')||'').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);return m?m[0]:'';}).filter(Boolean);
-    if(!ids.length) return;
-    var vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
-    var vm={}; (vr.data||[]).forEach(x=>{var k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(String(x.user_id||x.post_id));});
-    cards.forEach(function(c){var m=(c.getAttribute('onclick')||'').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);var id=m?m[0]:'';draw(c,vm[id]?vm[id].size:0);});
-  }catch(e){}
-}
-setInterval(paint,1500); paint();
-setTimeout(paint,1000); setTimeout(paint,3000);
-})();
-</script>
 </body></html>
