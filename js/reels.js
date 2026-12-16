@@ -19,8 +19,8 @@ async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getCli
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
 window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1323';};
-function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
-function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
+function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
+function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
 window.toggleMuteAll=function(){
 window._MUTED=!window._MUTED;
 let b=document.querySelector('.volBtn');
@@ -142,7 +142,7 @@ let audUrl=esc(post.audio_url||post.music_url||post.audio||'');let audName=esc(p
 let letter=username.charAt(0).toUpperCase()||'P',isMine=MY_ID&&String(post.user_id)===String(MY_ID);
 let avHtml=avatar?'<img src="'+esc(avatar)+'" onerror="this.remove()">':'<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;color:#fff">'+letter+'</div>';
 let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-user="'+username+'" data-owner="'+owner+'">Follow</button>';
-return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="auto"></video><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'">'+(Number(post.likes_count)||0)+'</span></div><div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div><div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div><div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
+return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'">'+(Number(post.likes_count)||0)+'</span></div><div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div><div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div><div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
 reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
@@ -177,11 +177,29 @@ videos.forEach(p=>{if(window.pixoroBumpPostCommentCount)window.pixoroBumpPostCom
 }
 (function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
+let st=document.createElement('style');st.textContent='.reel video{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.reel{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.centerIcon{background:transparent!important;box-shadow:none!important}';document.head.appendChild(st);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.reel'))e.preventDefault();},true);
 let sx=0,sy=0,timer=null,lastDown=0,lx=0,ly=0,longTimer=null,longActive=false;
 const SKIP='.vBar,.btm,button,a,[data-profile],.sheet,.reelProg';
 function inReel(e){let t=e.target;if(!t||!t.closest)return null;let r=t.closest('.reel');if(!r||t.closest(SKIP))return null;return r;}
 function pxToast(txt){let t=document.getElementById('toast');if(!t)return;let old=t.textContent;t.textContent=txt;t.classList.add('show');clearTimeout(t._hide);t._hide=setTimeout(()=>{t.classList.remove('show');t.textContent=old;},700);}
-window.addEventListener('pointerdown',function(e){let reel=inReel(e);if(!reel)return;sx=e.clientX;sy=e.clientY;longActive=false;let v=reel.querySelector('video');if(!v)return;window._MUTED=false;document.querySelectorAll('.reel video').forEach(x=>x.muted=false);clearTimeout(longTimer);longTimer=setTimeout(()=>{longActive=true;v.playbackRate=2;pxToast('2x ⏩');},350);},true);
+function outlineHeart(reel,x,y){
+let r=reel.getBoundingClientRect();
+let d=document.createElement('div');
+d.style.cssText='position:absolute;left:'+(x-r.left-40)+'px;top:'+(y-r.top-40)+'px;width:80px;height:80px;pointer-events:none;z-index:99;display:flex;align-items:center;justify-content:center';
+d.innerHTML='<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+reel.appendChild(d);
+try{d.animate([{transform:'scale(.6)',opacity:1},{transform:'scale(1.25)',opacity:1,offset:.35},{transform:'scale(1)',opacity:0}],{duration:650,easing:'ease-out'});}catch(e){}
+setTimeout(()=>d.remove(),700);
+}
+window.addEventListener('pointerdown',function(e){
+let reel=inReel(e);if(!reel)return;
+sx=e.clientX;sy=e.clientY;longActive=false;
+let v=reel.querySelector('video');if(!v)return;
+window._MUTED=false;document.querySelectorAll('.reel video').forEach(x=>x.muted=false);
+clearTimeout(longTimer);
+longTimer=setTimeout(()=>{longActive=true;v.playbackRate=2;pxToast('2x ⏩');},350);
+},true);
 window.addEventListener('pointerup',function(e){
 let reel=inReel(e);clearTimeout(longTimer);
 let v=reel?reel.querySelector('video'):null;
@@ -194,7 +212,12 @@ let isDouble=(now-lastDown<320&&Math.abs(e.clientX-lx)<70&&Math.abs(e.clientY-ly
 lastDown=now;lx=e.clientX;ly=e.clientY;
 clearTimeout(timer);
 if(!v)return;
-if(isDouble){let back=e.clientX<window.innerWidth/2;if(back){v.currentTime=Math.max(0,v.currentTime-10);pxToast('-10s ⏪');}else{if(v.duration)v.currentTime=Math.min(v.duration,v.currentTime+10);else v.currentTime+=10;pxToast('+10s ⏩');}return;}
+if(isDouble){
+outlineHeart(reel,e.clientX,e.clientY);
+let likeBtn=reel.querySelector('[data-action="like"]');
+if(likeBtn&&window.likeOnlyReel)window.likeOnlyReel(reel.dataset.id,likeBtn);
+return;
+}
 timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(reel,false);}else{v.pause();showCenter(reel,true);}},330);
 },true);
 window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=1);},true);
