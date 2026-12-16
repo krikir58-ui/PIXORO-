@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1374 - ELLA PAGE UM SAME COUNT da ===== */
+/* ===== PIXORO REEL VIEWS - v1375 - ORU THADAVA PAATHA AVLO DHAAN da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -17,21 +17,47 @@ function vxClient(){
 function vxClean(id){return String(id||'').replace(/^reel-/,'');}
 function vxUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
 function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';return vxUuid(v)?v:null;}catch(e){return vxUuid(window.ME_ID)?window.ME_ID:null;}}
+function vxDevice(){
+  try{
+    var d=localStorage.getItem('pixoro_device_id');
+    if(!d){d='dev-'+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('pixoro_device_id',d);}
+    return d;
+  }catch(e){return 'guest';}
+}
 function vxEsc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 window._vxLog={};window._vxKey=null;window._vxReel=null;window._vxLikeId='';
 var vxDone={};
+function vxSeenKey(id){return 'vx_seen_'+id+'_'+(vxUid()||vxDevice());}
 async function vxLog(reel){
-  if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!id||!vxUuid(id)||vxDone[id])return;vxDone[id]=1;
+  if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!id||!vxUuid(id))return;
+  var key=vxSeenKey(id);
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){if(vxDone[id])return;vxDone[id]=1;}
   window._vxReel=reel;
   let s=vxClient();if(!s)return;
-  try{let r=await s.from('reel_views').insert({post_id:id,user_id:vxUid()}).select('id').single();if(r.data)window._vxLog[id]=r.data.id;}catch(e){}
+  try{
+    var uid=vxUid();
+    if(uid){
+      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',uid).limit(1);
+      if(ex.data&&ex.data.length)return;
+    }
+    await s.from('reel_views').insert({post_id:id,user_id:uid});
+  }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
 }
 window.pxAddView=async function(id){
-  id=vxClean(id);if(!id||!vxUuid(id)||vxDone[id])return;vxDone[id]=1;
+  id=vxClean(id);if(!id||!vxUuid(id))return;
+  var key=vxSeenKey(id);
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){if(vxDone[id])return;vxDone[id]=1;}
   let s=vxClient();if(!s)return;
-  try{await s.from('reel_views').insert({post_id:id,user_id:vxUid()});}catch(e){}
+  try{
+    var uid=vxUid();
+    if(uid){
+      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',uid).limit(1);
+      if(ex.data&&ex.data.length)return;
+    }
+    await s.from('reel_views').insert({post_id:id,user_id:uid});
+  }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
 };
 window.pxLogView=vxLog;window.pxUpdateView=function(){};
@@ -60,18 +86,23 @@ window.pxPaintViews=async function(){
   let s=vxClient();if(!s)return;
   let ids=[...new Set(cards.map(c=>c.id).filter(vxUuid))];if(!ids.length)return;
   try{
-    let vr=await s.from('reel_views').select('post_id').in('post_id',ids);
-    let vm={};(vr.data||[]).forEach(x=>{let k=String(x.post_id);vm[k]=(vm[k]||0)+1;});
+    let vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
+    let vm={};
+    (vr.data||[]).forEach(x=>{
+      let k=String(x.post_id);
+      vm[k]=vm[k]||new Set();
+      vm[k].add(x.user_id?String(x.user_id):String(x.post_id));
+    });
     cards.forEach(c=>{
       let box=c.querySelector('.vxThumbViews');
       if(!box){
         if(getComputedStyle(c).position==='static')c.style.position='relative';
         box=document.createElement('div');box.className='vxThumbViews';
-        box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:rgba(0,0,0,.45)!important;padding:2px 7px!important;border-radius:20px!important';
+        box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 4px #000,0 0 6px rgba(0,0,0,.95)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:none!important;padding:0!important;border-radius:0!important';
         c.appendChild(box);
       }
-      let v=vm[c.id]||0;
-      box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg><span>'+vxFmt(v)+'</span>';
+      let v=vm[c.id]?vm[c.id].size:0;
+      box.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.95))"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>'+vxFmt(v)+'</span>';
     });
   }catch(e){}
 };
@@ -91,11 +122,12 @@ async function vxPaintLikeList(){
   let target=null;
   for(let c of candidates){if(c.offsetParent!==null){target=c;break;}}
   if(!target)return;
-  if(!target||target.querySelector('.vxLikeListViews'))return;
+  if(target.querySelector('.vxLikeListViews'))return;
   let s=vxClient();if(!s)return;
   try{
-    let vr=await s.from('reel_views').select('post_id').eq('post_id',id);
-    let total=(vr.data||[]).length;
+    let vr=await s.from('reel_views').select('user_id').eq('post_id',id);
+    let set=new Set();(vr.data||[]).forEach(x=>set.add(x.user_id?String(x.user_id):String(id)));
+    let total=set.size;
     let head=document.createElement('div');head.className='vxLikeListViews';
     head.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;padding:12px 16px;margin:10px 14px;background:#1a1a1a;border:1px solid #FF4D8D;border-radius:14px';
     head.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(total)+' views';
@@ -118,7 +150,8 @@ if(document.body)vxStart();else document.addEventListener('DOMContentLoaded',vxS
 window.pxGetViewStats=async function(id){
   let s=vxClient();let rows=[];
   if(s&&vxUuid(id)){try{let q=await s.from('reel_views').select('*').eq('post_id',id).order('created_at',{ascending:true});rows=q.data||[];}catch(e){}}
-  return {rows:rows,viewers:rows.length,totalPlays:rows.length,avg:0,src:{}};
+  let set=new Set();rows.forEach(x=>set.add(x.user_id?String(x.user_id):String(x.id)));
+  return {rows:rows,viewers:set.size,totalPlays:set.size,avg:0,src:{}};
 };
 window.pixoroInsights=async function(){
   let id=vxClean(window._CUR||'');let r=document.querySelector('.reel[data-id="'+id+'"]');if(!r)return;
