@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profile - Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1351">
-<link rel="stylesheet" href="css/base.css?v=1351">
-<link rel="stylesheet" href="css/profile.css?v=1351">
-<link rel="stylesheet" href="css/profile-edit.css?v=1351">
-<link rel="stylesheet" href="css/settings.css?v=1351">
+<link rel="stylesheet" href="css/variables.css?v=1369">
+<link rel="stylesheet" href="css/base.css?v=1369">
+<link rel="stylesheet" href="css/profile.css?v=1369">
+<link rel="stylesheet" href="css/profile-edit.css?v=1369">
+<link rel="stylesheet" href="css/settings.css?v=1369">
 </head><body>
 <div class="top"><b class="topName" id="topUsername"></b><div class="topRight">
 <span class="topIcon" onclick="openCreate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -52,7 +52,7 @@
 <div class="setRow" onclick="openSubSheet('s5')"><div><b>Chat & Messages</b><small>Seen • Online • DM Mini Reels</small></div><span>›</span></div>
 <div class="setRow" onclick="openSubSheet('s6')"><div><b>Advanced</b><small>Hidden Words • Spam</small></div><span>›</span></div>
 <div class="setSec">HELP</div>
-<div class="setRow" onclick="openSubSheet('sHelp')"><div><b>Help & About</b><small>v1351 • Pixoro</small></div><span>›</span></div>
+<div class="setRow" onclick="openSubSheet('sHelp')"><div><b>Help & About</b><small>v1369 • Pixoro</small></div><span>›</span></div>
 <div class="setRow" onclick="doPixoroLogout()"><div><b style="color:#FF5252">Log Out</b><small>Veliya po</small></div><span>›</span></div>
 <button onclick="backToMain()" style="width:100%;padding:11px;border-radius:12px;background:transparent;color:#fff;border:1px solid #333;margin:10px 0">Back</button>
 </div></div>
@@ -64,7 +64,7 @@
 <button onclick="backToMain()" class="whiteBtn" style="margin-top:12px;width:100%">Back</button>
 </div></div>
 <div id="s1" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()" style="font-size:20px;cursor:pointer">←</span><b>Account & Security</b></div>
-<div style="background:#131313;border:1px solid #262626;border-radius:12px;padding:12px;margin:10px 0"><div>PERMANENT KEY</div><div id="pixoroAccountKey">PIXORO-••••-••••</div><div>Recover panna idhu venum</div><div style="display:flex;gap:8px"><button onclick="pixoroCopyAccountKey()">Copy Key</button><button onclick="pixoroShowAccountKey()">Show Key</button></div></div>
+<div style="background:#131313;border:1px solid #262626;border-radius:12px;margin:10px 0;padding:12px"><div>PERMANENT KEY</div><div id="pixoroAccountKey">PIXORO-••••-••••</div><div>Recover panna idhu venum</div><div style="display:flex;gap:8px"><button onclick="pixoroCopyAccountKey()">Copy Key</button><button onclick="pixoroShowAccountKey()">Show Key</button></div></div>
 <div class="inRow" onclick="pixoroChangePassword()"><div><b>Change Password</b></div><span>›</span></div>
 <div class="inRow" onclick="pixoroCreateNewAccount()"><div><b>Create New Account</b></div><span>›</span></div>
 <div class="inRow" onclick="openSubSheet('sAccounts')"><div><b>Add / Switch Account</b></div><span>›</span></div>
@@ -102,7 +102,7 @@
 <div class="inRow"><div><b>Screenshot Privacy</b></div><label class="pixSwitch"><input type="checkbox" data-skey="screenshot" onchange="toggleMiniSwitch(this,'screenshot')"><span class="pixSlider"></span></label></div>
 <button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 <div id="sBlocked" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Blocked Accounts</b></div><div>Blocked list</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
-<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Help & About</b></div><div>Pixoro - v1351<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
+<div id="sHelp" class="editSheet setFull" style="display:none"><div class="sheetBox setFullBox" style="background:#0a0a0a"><div style="display:flex;gap:10px"><span onclick="backToMain()">←</span><b>Help & About</b></div><div>Pixoro - v1369<br>Be Safe • Stay Private • Enjoy PIXORO</div><button onclick="backToMain()" class="whiteBtn" style="width:100%">Back</button></div></div>
 </div>
 <div id="editSheet" class="editSheet"><div class="sheetBox"><b class="editTitle">Edit Profile</b>
 <div class="editPfpBox" style="text-align:center;padding-top:10px"><div class="editPfpCircle" style="margin:0 auto"><img id="editPfpPreview" style="display:block;margin:0 auto"></div><br><button onclick="pixoroOpenPhotoPicker()" class="changePhotoBtn">Edit photo</button><input type="file" id="pfpInput" accept="image/*" style="display:none"></div>
@@ -110,22 +110,23 @@
 <button onclick="saveEdit(this)" class="saveBtn">Save</button><div onclick="document.getElementById('editSheet').style.display='none'" class="sheetCancelText">Cancel</div></div></div>
 <div id="cropOverlay" class="cropOverlay"><div class="cropTop"><span onclick="closeCrop()">✕</span><b>Adjust Profile Photo</b><span onclick="applyCrop()" class="cropDone">Done</span></div><div class="cropStage"><div class="cropCircle" id="cropCircle"><img id="cropImg"></div></div><div class="cropBottom"><input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1"><div class="cropBtns"><button onclick="resetCrop()" class="cropSave">Crop & Save</button><button onclick="applyCrop()" class="cropDone">Done</span></div></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1351"><span>Home</span></a>
-<a href="./search.html?v=1351"><span>Search</span></a>
-<a href="./reels.html?v=1351"><span>Reels</span></a>
-<a href="./dm.html?v=1351"><span>DM</span></a>
-<a href="./profile.html?v=1351" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
+<a href="./index.html?v=1369"><span>Home</span></a>
+<a href="./search.html?v=1369"><span>Search</span></a>
+<a href="./reels.html?v=1369"><span>Reels</span></a>
+<a href="./dm.html?v=1369"><span>DM</span></a>
+<a href="./profile.html?v=1369" class="active"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a></div>
 <div id="debugBox" style="display:none"></div><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1351"></script>
-<script src="js/pixoro-core.js?v=1351"></script>
-<script src="js/profile-settings.js?v=1351"></script>
-<script src="js/profile-sync.js?v=1351"></script>
-<script src="js/profile.js?v=1351"></script>
-<script src="js/profile-edit.js?v=1351"></script>
-<script src="js/story.js?v=1351"></script>
-<script src="js/story-viewer.js?v=1351"></script>
-<script src="js/story-edit.js?v=1351"></script>
-<script src="js/story-viewers.js?v=1351"></script>
-<script src="js/profile-inline.js?v=1351"></script>
+<script src="js/supabase.js?v=1369"></script>
+<script src="js/pixoro-core.js?v=1369"></script>
+<script src="js/reel-views.js?v=1369"></script>
+<script src="js/profile-settings.js?v=1369"></script>
+<script src="js/profile-sync.js?v=1369"></script>
+<script src="js/profile.js?v=1369"></script>
+<script src="js/profile-edit.js?v=1369"></script>
+<script src="js/story.js?v=1369"></script>
+<script src="js/story-viewer.js?v=1369"></script>
+<script src="js/story-edit.js?v=1369"></script>
+<script src="js/story-viewers.js?v=1369"></script>
+<script src="js/profile-inline.js?v=1369"></script>
 </body></html>
