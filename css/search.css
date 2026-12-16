@@ -1,4 +1,4 @@
-/* ===== PIXORO SEARCH.CSS - v1313 ===== */
+/* ===== PIXORO SEARCH.CSS - v1314 ===== */
 /* SEARCH PAGE ONLY - BASE CSS BOTTOM NAV UNCHANGED */
 
 * {
@@ -49,7 +49,7 @@ button svg {
   display: block !important;
 }
 
-/* ✅ DEBUG / ALERT - FULL AH REMOVE da */
+/* DEBUG / ALERT - FULL AH REMOVE da */
 #searchDebug {
   display: none !important;
   visibility: hidden !important;
@@ -198,7 +198,7 @@ input::placeholder {
   background: #000 !important;
 }
 
-/* EXPLORE GRID - Instagram Mari da */
+/* EXPLORE GRID */
 .grid,
 #grid,
 #exploreGrid,
@@ -243,8 +243,7 @@ input::placeholder {
   pointer-events: none;
 }
 
-/* ✅ CORRECT ADD - INSTAGRAM PATTERN da */
-/* 📸 PHOTO - Square da - 1:1 */
+/* PHOTO - Square da - 1:1 */
 .post-card.photo,
 .gridItem.photo {
   aspect-ratio: 1 / 1 !important;
@@ -256,7 +255,7 @@ input::placeholder {
   border: none !important;
 }
 
-/* 🎬 REELS - Instagram Mari - Square Dhaan da - Tall Illa da */
+/* REELS - Square Dhaan da */
 .post-card.reel,
 .gridItem.reel {
   aspect-ratio: 1 / 1 !important;
@@ -277,7 +276,7 @@ input::placeholder {
   pointer-events: none;
 }
 
-/* ✅ Chinna ▶ Icon Mattum da - "Reels" Text Illa da */
+/* Chinna Icon Mattum da */
 .post-card .reel-badge {
   position: absolute !important;
   top: 6px !important;
@@ -291,7 +290,7 @@ input::placeholder {
   border-radius: 0 !important;
 }
 
-/* ✅ Keela Caption - Full Remove da - "Pixoro Test Post" Varaadhu da */
+/* Keela Caption - Full Remove da */
 .post-card .cap {
   display: none !important;
   visibility: hidden !important;
@@ -349,3 +348,8 @@ u {
   stroke: #fff !important;
   stroke-width: 1.9 !important;
 }
+
+/* v1314 - VIEWS PLAIN EYE da */
+.vxThumbViews{position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:4px!important;align-items:center!important;visibility:visible!important;opacity:1!important}
+.vxThumbViews svg{width:15px!important;height:15px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
+.gridItem,.exploreItem,.post-card{position:relative!important}
