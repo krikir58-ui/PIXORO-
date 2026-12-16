@@ -265,3 +265,21 @@ async function load(){
   render();
 }
 init();
+// PIXORO MINI PLAYER - DM la odum da
+(function(){
+function showMini(){
+let data=null;try{data=JSON.parse(localStorage.getItem('pixoro_mini')||'null');}catch(e){}
+if(!data||!data.src||document.getElementById('reelMini'))return;
+let box=document.createElement('div');box.id='reelMini';
+box.style.cssText='position:fixed;left:12px;right:12px;bottom:78px;z-index:9999;background:#111;border:1px solid rgba(255,255,255,.25);border-radius:16px;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+box.innerHTML='<video id="miniVid" src="'+data.src+'" playsinline loop muted style="width:52px;height:72px;object-fit:cover;border-radius:10px;background:#000"></video><div style="flex:1;min-width:0;color:#fff"><b style="font-size:13px">▶ Reel Playing</b><div style="font-size:11px;color:#aaa">Mini Player da - tap panna perusa varum da</div></div><span id="miniClose" style="color:#fff;font-size:20px;padding:6px 10px;cursor:pointer">✕</span>';
+document.body.appendChild(box);
+let mv=box.querySelector('#miniVid');mv.currentTime=data.t||0;mv.play().catch(()=>{});
+box.onclick=function(e){
+if(e.target.id==='miniClose'){mv.pause();box.remove();try{localStorage.removeItem('pixoro_mini');}catch(err){}return;}
+location.href='reels.html?v=1339';
+};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showMini);else showMini();
+setTimeout(showMini,1500);
+})();
