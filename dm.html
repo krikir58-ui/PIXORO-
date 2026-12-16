@@ -4,24 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>PIXORO - Chats</title>
-<link rel="stylesheet" href="css/variables.css?v=1343">
-<link rel="stylesheet" href="css/base.css?v=1343">
-<link rel="stylesheet" href="css/dm.css?v=1343">
-<link rel="stylesheet" href="css/reels.css?v=1343">
-<link rel="stylesheet" href="css/comments.css?v=1343">
+<link rel="stylesheet" href="css/variables.css?v=1344">
+<link rel="stylesheet" href="css/base.css?v=1344">
+<link rel="stylesheet" href="css/dm.css?v=1344">
+<link rel="stylesheet" href="css/reels.css?v=1344">
+<link rel="stylesheet" href="css/comments.css?v=1344">
 <style>
-#dmMiniReels #reelWrap{position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:100%!important;flex:1}
-#dmMiniReels .reel{width:100%!important;height:100%!important;min-height:240px}
-#dmMiniReels .vBar{right:6px!important;bottom:44px!important;width:32px!important;gap:10px!important}
-#dmMiniReels .vBtn{width:32px!important}
-#dmMiniReels .vBtn svg{width:20px!important;height:20px!important}
-#dmMiniReels .vBtn span{font-size:9px!important;width:32px!important}
-#dmMiniReels .btm{left:8px!important;right:42px!important;bottom:36px!important}
-#dmMiniReels .reel-username{font-size:11px!important}
-#dmMiniReels .reel-caption{font-size:10px!important}
-#dmMiniReels .reel-pfp-wrap,#dmMiniReels .audioDiscInBar{width:26px!important;height:26px!important}
-#dmMiniReels .followBtnPerusa{height:22px!important;font-size:10px!important;min-width:52px!important}
-#dmMiniReels .reelProg{bottom:28px!important}
+#dmMiniReels #reelWrap{position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:100%!important;flex:1;overflow-y:scroll!important}
+#dmMiniReels .reel{width:100%!important;height:100%!important;min-height:0!important}
+#dmMiniReels .vBar{right:4px!important;bottom:52px!important;width:28px!important;gap:8px!important}
+#dmMiniReels .vBtn{width:28px!important;gap:2px!important}
+#dmMiniReels .vBtn svg{width:18px!important;height:18px!important}
+#dmMiniReels .vBtn span{font-size:8px!important;width:28px!important;margin-top:1px!important}
+#dmMiniReels .btm{left:6px!important;right:36px!important;bottom:28px!important;padding:0!important}
+#dmMiniReels .reel-username{font-size:10px!important;max-width:70px!important}
+#dmMiniReels .reel-caption{font-size:9px!important;max-height:24px!important}
+#dmMiniReels .reel-pfp-wrap{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+#dmMiniReels .audioDiscInBar{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+#dmMiniReels .followBtnPerusa{display:none!important}
+#dmMiniReels .reelProg{bottom:20px!important}
+#dmMiniReels .reelTime,#dmMiniReels .reelTimeRight{font-size:8px!important;padding:2px 6px!important;bottom:52px!important}
 </style>
 <script>
   try{
@@ -60,24 +62,24 @@
 <div class="sheet" id="viewerSheet" onclick="closeSheet('viewerSheet')"><div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel Options</b><p>Safe & kind actions only</p></div><div class="safeCard"><div class="safeItem" onclick="saveReel(window._CUR, this)"><div class="txt"><div class="title">Save for later</div><div class="sub">Watch it again anytime</div></div></div><div class="safeItem" onclick="copyLinkSafe()"><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div><div class="safeItem" onclick="notInterestedSafe()"><div class="txt"><div class="title">Not Interested</div><div class="sub">We'll show fewer like this</div></div></div></div></div></div>
 <div class="sheet" id="shareSheet" onclick="closeSheet('shareSheet')"><div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Share Reel</b><p>Spread the vibe</p></div><div class="safeCard"><div class="safeItem" onclick="shareWA()"><div class="txt"><div class="title">WhatsApp</div><div class="sub">Send to friends</div></div></div><div class="safeItem" onclick="copyLinkSafe()"><div class="txt"><div class="title">Copy Link</div><div class="sub">Paste anywhere</div></div></div><div class="safeItem" onclick="sharePost(window._CUR)"><div class="txt"><div class="title">Share Pixoro</div><div class="sub">Count save aagum da</div></div></div></div></div></div>
 <div class="bottom-nav">
-<a href="./index.html?v=1343"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
-<a href="./search.html?v=1343"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
-<a href="./reels.html?v=1343"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
-<a href="./dm.html?v=1343" class="active"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span><span class="navBadge" id="navTotal" style="display:none">0</span></a>
+<a href="./index.html?v=1344"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1 1V9.5z"/></svg><span>Home</span></a>
+<a href="./search.html?v=1344"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.2-3.2"/></svg><span>Search</span></a>
+<a href="./reels.html?v=1344"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4V8z"/></svg><span>Reels</span></a>
+<a href="./dm.html?v=1344" class="active"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 22 15 22 11 13 2 9 22 2"/></svg><span>DM</span><span class="navBadge" id="navTotal" style="display:none">0</span></a>
 <a href="./profile.html" id="navProfileLink"><img class="navPfp myPfp" id="navPfp" src=""><span>Profile</span></a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1343"></script>
-<script src="js/pixoro-core.js?v=1343"></script>
-<script src="js/avatar.js?v=1343"></script>
-<script src="js/profile-sync.js?v=1343"></script>
-<script src="js/dm.js?v=1343"></script>
-<script src="js/follow.js?v=1343"></script>
-<script src="js/comments.js?v=1343"></script>
-<script src="js/share.js?v=1343"></script>
-<script src="js/save.js?v=1343"></script>
-<script src="js/like.js?v=1343"></script>
-<script src="js/reels.js?v=1343"></script>
+<script src="js/supabase.js?v=1344"></script>
+<script src="js/pixoro-core.js?v=1344"></script>
+<script src="js/avatar.js?v=1344"></script>
+<script src="js/profile-sync.js?v=1344"></script>
+<script src="js/dm.js?v=1344"></script>
+<script src="js/follow.js?v=1344"></script>
+<script src="js/comments.js?v=1344"></script>
+<script src="js/share.js?v=1344"></script>
+<script src="js/save.js?v=1344"></script>
+<script src="js/like.js?v=1344"></script>
+<script src="js/reels.js?v=1344"></script>
 <script>
 (function(){
   try{
@@ -89,18 +91,17 @@
     }
     var uname2 = (window.MY_USERNAME || localStorage.getItem("pixoro_username") || "");
     var pl = document.getElementById("navProfileLink");
-    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1343"; }
+    if(pl && uname2){ pl.href = "./profile.html?user=" + encodeURIComponent(uname2) + "&v=1344"; }
   }catch(e){}
 })();
 </script>
 <script>
-// PIXORO DM MINI REELS - Reels page code apadiye, kutti box la da
 (function(){
 let old=document.getElementById('dmMiniReels');if(old)old.remove();
 function showDmReels(){
 if(document.getElementById('dmMiniReels'))return;
 let box=document.createElement('div');box.id='dmMiniReels';
-box.style.cssText='position:fixed;right:12px;bottom:90px;width:150px;height:280px;z-index:9998;background:#000;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #444;box-shadow:0 15px 40px rgba(0,0,0,.7)';
+box.style.cssText='position:fixed;right:12px;bottom:90px;width:130px;height:240px;z-index:9998;background:#000;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #444;box-shadow:0 15px 40px rgba(0,0,0,.7)';
 box.innerHTML='<div id="dmDrag" style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;color:#fff;background:#111;cursor:grab;touch-action:none;flex-shrink:0;z-index:10"><b style="font-size:11px">Mini Reels</b><span id="dmReelsClose" style="font-size:16px;cursor:pointer;padding:2px 6px">✕</span></div><div id="reelWrap" class="reelWrap"></div>';
 document.body.appendChild(box);
 let drag=box.querySelector('#dmDrag'),sx=0,sy=0,ox=0,oy=0,dragging=false;
