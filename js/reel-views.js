@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1368 - veliya views illa da ===== */
+/* ===== PIXORO REEL VIEWS - v1369 - reels la box illa, profile/search la veliya da ===== */
 (function(){
 "use strict";
 function vxClient(){if(window.getSupa)return window.getSupa();return window.supa||window.supabaseClient||null;}
@@ -6,6 +6,7 @@ function vxClean(id){return String(id||'').replace(/^reel-/,'');}
 function vxUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
 function vxUid(){try{return localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';}catch(e){return window.ME_ID||'';}}
 function vxEsc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function vxFmt(n){n=Number(n)||0;if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+'M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'k';return ''+n;}
 function vxSource(){let r=document.referrer||'';if(r.indexOf('profile')>-1)return'Profile';if(r.indexOf('search')>-1)return'Explore';if(r.indexOf('index')>-1)return'Feed';return'Reels tab';}
 window._vxLog={};window._vxKey=null;window._vxReel=null;
 async function vxLog(reel){
@@ -26,6 +27,7 @@ function vxInject(){
   let my=vxUid();
   document.querySelectorAll('.reel[data-id]').forEach(rl=>{
     let old=rl.querySelector('[data-views-count]');if(old)old.remove();
+    let boxTop=rl.querySelector('.vxViewsBox');if(boxTop)boxTop.remove();
     let row=rl.querySelector('.btm > div');if(!row)return;
     let owner=rl.dataset.owner||'';
     if(my&&owner&&String(owner)===String(my)&&!rl.querySelector('.btmInsightsBtn')){
@@ -36,14 +38,46 @@ function vxInject(){
     }
   });
 }
+/* ✅ v1369 - profile/search/home thumbnail la veliya views + likes da */
+window.pxPaintViews=async function(){
+  let cards=[];
+  document.querySelectorAll('[data-vx-id]').forEach(c=>cards.push({el:c,id:vxClean(c.dataset.vxId)}));
+  if(!cards.length){
+    document.querySelectorAll('a[href*="post="]').forEach(a=>{
+      try{let id=new URL(a.href).searchParams.get('post')||'';if(vxUuid(id))cards.push({el:a,id:id});}catch(e){}
+    });
+  }
+  if(!cards.length)return;
+  let s=vxClient();if(!s)return;
+  let ids=[...new Set(cards.map(c=>c.id).filter(vxUuid))];if(!ids.length)return;
+  try{
+    let vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
+    let vm={};(vr.data||[]).forEach(x=>{let k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(String(x.user_id||x.post_id));});
+    let lr=await s.from('likes').select('post_id').in('post_id',ids);
+    let lm={};(lr.data||[]).forEach(x=>{let k=String(x.post_id);lm[k]=(lm[k]||0)+1;});
+    cards.forEach(c=>{
+      let box=c.querySelector('.vxThumbViews');
+      if(!box){
+        if(getComputedStyle(c).position==='static')c.style.position='relative';
+        box=document.createElement('div');box.className='vxThumbViews';
+        box.style.cssText='position:absolute;left:6px;bottom:6px;z-index:5;display:flex;gap:10px;align-items:center;color:#fff;font-size:12px;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.9);pointer-events:none';
+        c.appendChild(box);
+      }
+      let v=vm[c.id]?vm[c.id].size:0;
+      let l=lm[c.id]||0;
+      box.innerHTML='<span style="display:flex;gap:4px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+vxFmt(v)+'</span><span style="display:flex;gap:4px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF3040" stroke="#FF3040" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'+vxFmt(l)+'</span>';
+    });
+  }catch(e){}
+};
 let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)vxLog(en.target);else vxUpdate(en.target);});},{threshold:0.6});
-let vxSeen=new WeakSet();
+let vxSeen=new WeakSet();let vxPaintT=null;
 function vxWatch(){
   vxInject();
   document.querySelectorAll('.reel[data-id]').forEach(rl=>{if(vxSeen.has(rl))return;vxSeen.add(rl);vxObs.observe(rl);});
+  clearTimeout(vxPaintT);vxPaintT=setTimeout(()=>window.pxPaintViews&&pxPaintViews(),500);
 }
 new MutationObserver(()=>vxWatch()).observe(document.body,{childList:true,subtree:true});
-setInterval(vxWatch,1200);vxWatch();
+setInterval(vxWatch,1500);vxWatch();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&window._vxReel)vxUpdate(window._vxReel);});
 window.addEventListener('beforeunload',()=>{if(window._vxReel)vxUpdate(window._vxReel);});
 window.pxGetViewStats=async function(id){
