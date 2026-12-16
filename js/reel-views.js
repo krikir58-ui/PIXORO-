@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1367 - ELLA VIEWS INGEDHAAN da ===== */
+/* ===== PIXORO REEL VIEWS - v1368 - veliya views illa da ===== */
 (function(){
 "use strict";
 function vxClient(){if(window.getSupa)return window.getSupa();return window.supa||window.supabaseClient||null;}
@@ -22,23 +22,11 @@ async function vxUpdate(reel){
   try{await s.from('reel_views').update({seconds_watched:Math.round(v.currentTime||0)}).eq('id',info.row);}catch(e){}
 }
 window.pxLogView=vxLog;window.pxUpdateView=vxUpdate;
-async function vxLoadBar(){
-  let reels=[...document.querySelectorAll('.reel[data-id]')];if(!reels.length)return;
-  let s=vxClient();if(!s)return;
-  let ids=reels.map(r=>vxClean(r.dataset.id)).filter(vxUuid);
-  try{let r=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);if(r.error)return;
-    let m={};(r.data||[]).forEach(x=>{let k=String(x.post_id);m[k]=m[k]||new Set();m[k].add(String(x.user_id||x.post_id));});
-    reels.forEach(rl=>{let k=vxClean(rl.dataset.id);let e=rl.querySelector('[data-views-count]');if(e)e.textContent=(m[k]?m[k].size:0)+' views';});
-  }catch(e){}
-}
-window.pxLoadViewsBar=async function(ids){vxLoadBar();};
 function vxInject(){
   let my=vxUid();
   document.querySelectorAll('.reel[data-id]').forEach(rl=>{
+    let old=rl.querySelector('[data-views-count]');if(old)old.remove();
     let row=rl.querySelector('.btm > div');if(!row)return;
-    if(!rl.querySelector('[data-views-count]')){
-      let sp=document.createElement('span');sp.className='reelViews';sp.setAttribute('data-views-count',vxClean(rl.dataset.id));sp.textContent='0 views';row.appendChild(sp);
-    }
     let owner=rl.dataset.owner||'';
     if(my&&owner&&String(owner)===String(my)&&!rl.querySelector('.btmInsightsBtn')){
       let b=document.createElement('button');b.className='btmSideBtn btmInsightsBtn';
@@ -47,7 +35,6 @@ function vxInject(){
       row.appendChild(b);
     }
   });
-  vxLoadBar();
 }
 let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)vxLog(en.target);else vxUpdate(en.target);});},{threshold:0.6});
 let vxSeen=new WeakSet();
