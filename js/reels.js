@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1323';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1338';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
 window.toggleMuteAll=function(){
@@ -177,33 +177,32 @@ videos.forEach(p=>{if(window.pixoroBumpPostCommentCount)window.pixoroBumpPostCom
 }
 (function(){
 if(window._pxTapBound)return;window._pxTapBound=true;
-let st=document.createElement('style');st.textContent='.reel video{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.reel{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.centerIcon{background:transparent!important;box-shadow:none!important}';document.head.appendChild(st);
+let st=document.createElement('style');st.textContent='.reel video{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.reel{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.centerIcon{background:transparent!important;box-shadow:none!important}.bigHeart{display:none!important}';document.head.appendChild(st);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.reel'))e.preventDefault();},true);
 let sx=0,sy=0,timer=null,lastDown=0,lx=0,ly=0,longTimer=null,longActive=false;
 const SKIP='.vBar,.btm,button,a,[data-profile],.sheet,.reelProg';
 function inReel(e){let t=e.target;if(!t||!t.closest)return null;let r=t.closest('.reel');if(!r||t.closest(SKIP))return null;return r;}
-function showHeart(reel,x,y){
-document.querySelectorAll('.bigHeart,.likeHeart,.heartBurst,.doubleHeart').forEach(e=>e.remove());
-let r=reel.getBoundingClientRect();
-let d=document.createElement('div');
-d.style.cssText='position:absolute;left:'+(x-r.left-45)+'px;top:'+(y-r.top-45)+'px;width:90px;height:90px;pointer-events:none;z-index:99;background:transparent!important;border:none!important;box-shadow:none!important;filter:none!important';
-d.innerHTML='<svg width="90" height="90" viewBox="0 0 24 24" fill="#FF3040" stroke="none" style="filter:none!important;background:transparent!important"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+function showSpeed(reel){
+let old=reel.querySelector('.speedBadge');if(old)old.remove();
+let d=document.createElement('div');d.className='speedBadge';
+d.style.cssText='position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:99;pointer-events:none;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.95);background:transparent;color:#fff;font-weight:800;font-size:14px';
+d.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5v14l8-7z"/><path d="M12 5v14l8-7z"/></svg>2x';
 reel.appendChild(d);
-try{d.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(1.2)',opacity:1,offset:.35},{transform:'scale(1)',opacity:0}],{duration:650,easing:'ease-out'});}catch(e){}
-setTimeout(()=>d.remove(),700);
 }
+function hideSpeed(reel){let b=reel.querySelector('.speedBadge');if(b)b.remove();}
 window.addEventListener('pointerdown',function(e){
 let reel=inReel(e);if(!reel)return;
 sx=e.clientX;sy=e.clientY;longActive=false;
 let v=reel.querySelector('video');if(!v)return;
 window._MUTED=false;document.querySelectorAll('.reel video').forEach(x=>x.muted=false);
 clearTimeout(longTimer);
-longTimer=setTimeout(()=>{longActive=true;v.playbackRate=2;},350);
+longTimer=setTimeout(()=>{longActive=true;v.playbackRate=2;showSpeed(reel);},350);
 },true);
 window.addEventListener('pointerup',function(e){
 let reel=inReel(e);clearTimeout(longTimer);
 let v=reel?reel.querySelector('video'):null;
 if(v&&v.playbackRate!==1)v.playbackRate=1;
+if(reel)hideSpeed(reel);
 if(!reel)return;
 if(longActive){longActive=false;return;}
 if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;
@@ -213,14 +212,13 @@ lastDown=now;lx=e.clientX;ly=e.clientY;
 clearTimeout(timer);
 if(!v)return;
 if(isDouble){
-showHeart(reel,e.clientX,e.clientY);
 let likeBtn=reel.querySelector('[data-action="like"]');
 if(likeBtn&&window.likeOnlyReel)window.likeOnlyReel(reel.dataset.id,likeBtn);
 return;
 }
 timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});showCenter(reel,false);}else{v.pause();showCenter(reel,true);}},330);
 },true);
-window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=1);},true);
+window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=1);document.querySelectorAll('.speedBadge').forEach(b=>b.remove());},true);
 })();
 window.loadPixoroReels=loadReels;
 window.addEventListener('pixoro-supa-ready',()=>loadReels());
