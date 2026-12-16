@@ -35,6 +35,7 @@
 <script src="./js/supabase.js?v=1370"></script>
 <script src="./js/pixoro-core.js?v=1370"></script>
 <script src="./js/avatar.js?v=1370"></script>
+<script src="./js/reel-views.js?v=1371"></script>
 <script>
 (function(){
   var dbgEl=document.getElementById("searchDebug");
@@ -51,23 +52,7 @@
     return null;
   }
   async function waitSupa(){for(var i=0;i<25;i++){var s=getSupa();if(s)return s;await new Promise(r=>setTimeout(r,200));}return null;}
-  function isUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||""));}
-  async function paintViews(){
-    try{
-      var cards=[...document.querySelectorAll('[data-vx-id]')];if(!cards.length)return;
-      var supa=getSupa();if(!supa)return;
-      var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(isUuid))];if(!ids.length)return;
-      var vr=await supa.from("reel_views").select("post_id,user_id").in("post_id",ids);
-      var vm={};(vr.data||[]).forEach(x=>{var k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(String(x.user_id||x.post_id));});
-      cards.forEach(function(c){
-        var box=c.querySelector('.vxThumbViews');
-        if(!box){box=document.createElement('div');box.className='vxThumbViews';c.appendChild(box);}
-        var v=vm[String(c.dataset.vxId)]?vm[String(c.dataset.vxId)].size:0;
-        box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg><span>'+Number(v).toLocaleString('en-IN')+'</span>';
-      });
-    }catch(e){}
-  }
-  setInterval(paintViews,2000);
+  function paint(){try{if(window.pxPaintViews)pxPaintViews();}catch(e){}}
   function urlOf(p){return p.media_url||p.image_url||p.video_url||p.url||p.media||p.image||"";}
   function isVid(p,u){return p.media_type==="video"||p.type==="reel"||(u&&(u.includes(".mp4")||u.includes(".mov")||u.includes(".webm")));}
   function card(p){
@@ -81,7 +66,7 @@
     var g=document.getElementById(id);if(!g)return;g.innerHTML="";
     if(!list.length){g.innerHTML='<p style="padding:30px;color:#999;text-align:center;grid-column:1/-1;width:100%">Innum posts illa 📸</p>';return;}
     list.forEach(p=>{var c=card(p);if(c)g.appendChild(c);});
-    setTimeout(paintViews,100);setTimeout(paintViews,900);
+    setTimeout(paint,100);setTimeout(paint,900);setTimeout(paint,2000);
   }
   async function fetchPosts(){
     var supa=await waitSupa();
@@ -109,6 +94,7 @@
   }
   document.getElementById("searchInput").addEventListener("input",doSearch);
   loadTrending();
+  setInterval(paint,2000);
   try{var u=localStorage.getItem("pixoro_username")||"";var link=document.getElementById("navProfileLink");if(link&&u)link.href="./profile.html?user="+encodeURIComponent(u)+"&v=1370";}catch(e){}
 })();
 </script>
