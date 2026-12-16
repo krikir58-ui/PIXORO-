@@ -1,4 +1,4 @@
-/* ===== PIXORO REELS.CSS - v1353 - KILLA LINE CORRECT THICKNESS da ===== */
+/* ===== PIXORO REELS.CSS - v1354 - ELLA OUTLINE SVG da ===== */
 html{background:#000}
 *{-webkit-tap-highlight-color:transparent!important;margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hidden}
@@ -11,15 +11,15 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn{outline:none!important;border:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:48px!important;cursor:pointer!important;background:transparent!important;padding:0!important;margin:0!important;pointer-events:auto!important}
 .vBtn:focus,.vBtn:active{outline:none!important;border:none!important;box-shadow:none!important;background:transparent!important}
 .vBtn span{font-size:12px!important;font-weight:700!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;width:48px!important;text-align:center!important;line-height:1!important;margin-top:3px!important;pointer-events:none!important}
-.vBtn svg{width:28px!important;height:28px!important;pointer-events:none!important}
-.vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.6!important;display:block!important;margin:0 auto!important}
-.vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.6!important}
+.vBtn svg{width:28px!important;height:28px!important;pointer-events:none!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.vBtn:not(.liked) svg{width:28px!important;height:28px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important;display:block!important;margin:0 auto!important}
+.vBtn:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 .vBtn .vIcon{display:flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;pointer-events:none!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important;margin-top:3px!important}
 .vBtn:active{transform:none!important;background:transparent!important}
-.vBtn.liked svg{width:28px!important;height:28px!important;fill:#ff3040!important;stroke:#fff!important}
-.vBtn.liked svg path{fill:#ff3040!important;stroke:#fff!important}
-.vBtn.saved svg{fill:#fff!important;stroke:#fff!important}
+.vBtn.liked svg{width:28px!important;height:28px!important;fill:none!important;stroke:#FF3040!important;stroke-width:1.8!important}
+.vBtn.liked svg path{fill:none!important;stroke:#FF3040!important;stroke-width:1.8!important}
+.vBtn.saved svg{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 .vBtn.tildeBtn{background:transparent!important;border:none!important;width:48px!important;height:28px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
 .vBtn.tildeBtn svg{display:none!important}
 .pixoroMenuLine{width:22px!important;height:22px!important;background:transparent!important;border:none!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:6px!important;cursor:pointer!important;padding:0!important}
@@ -43,12 +43,12 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .topRight{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;pointer-events:auto}
 .topRight .topPlus,.topRight .bellWhite{display:none!important;width:0!important;height:0!important;visibility:hidden!important;opacity:0!important}
 .topRight .volBtn{display:flex!important;width:28px!important;height:28px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important;background:transparent!important;border:none!important;cursor:pointer!important;outline:none!important;-webkit-tap-highlight-color:transparent!important}
-.volBtn svg{width:20px!important;height:20px!important;stroke:#fff!important;fill:none!important;stroke-width:1.7!important}
+.volBtn svg{width:20px!important;height:20px!important;stroke:#fff!important;fill:none!important;stroke-width:1.8!important}
 .hashtag{color:#FF4D8D!important;font-weight:700!important}
 .centerCtrl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.35)!important;border:2px solid rgba(255,255,255,.95)!important;display:flex!important;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.2s;z-index:30;pointer-events:none}
 .centerCtrl.show{opacity:1!important;visibility:visible!important}
 .centerIcon svg{width:36px!important;height:36px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
-.centerIcon svg path{fill:#fff!important;stroke:#fff!important;stroke-width:1.5!important}
+.centerIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 .heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;display:none;align-items:flex-end;justify-content:center}
 .sheet.show{display:flex}
@@ -83,7 +83,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .vBtn svg{overflow:visible!important;opacity:1!important;visibility:visible!important}
 .vBtn .rCount{font-size:12px!important;line-height:1!important;display:block!important;visibility:visible!important;opacity:1!important;margin-top:3px!important}
 .pixoro-big-heart{display:block!important;visibility:visible!important;opacity:1!important;width:52px!important;height:52px!important;pointer-events:none!important;filter:none!important;animation:pxDance .85s ease-out forwards!important}
-.pixoro-big-heart svg path{stroke:#fff!important;stroke-width:1.1!important;filter:none!important}
+.pixoro-big-heart svg path{stroke:#FF3040!important;fill:none!important;stroke-width:1.8!important;filter:none!important}
 @keyframes pxDance{0%{transform:translate(-50%,-50%) scale(.6) rotate(0deg);opacity:1}30%{transform:translate(-50%,-70%) scale(1.1) rotate(-8deg);opacity:1}60%{transform:translate(-50%,-110%) scale(1) rotate(6deg);opacity:1}100%{transform:translate(-50%,-160%) scale(.9) rotate(-4deg);opacity:0}}
 #commentModal,#ownerSheet,#viewerSheet,#shareSheet,#likesSheet{position:fixed!important;inset:0!important;background:rgba(0,0,0,.5)!important;z-index:9999!important;display:none!important;align-items:flex-end!important;justify-content:center!important}
 #commentModal.open,#commentModal.show,#ownerSheet.open,#ownerSheet.show,#viewerSheet.open,#viewerSheet.show,#shareSheet.open,#shareSheet.show,#likesSheet.open,#likesSheet.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
@@ -91,8 +91,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reel-float-heart{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 #reelWrap .reel .vBar .vBtn[data-action="share"] span,#reelWrap .reel .vBar .vBtn[data-action="save"] span{display:block!important;visibility:visible!important;opacity:1!important;width:48px!important;height:auto!important;font-size:12px!important;line-height:1!important;text-align:center!important;color:#fff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;margin-top:3px!important}
 #reelWrap .reel .vBar{gap:14px!important;width:48px!important}
-#reelWrap .reel .vBar .vBtn svg,#reelWrap .reel .vBar .vBtn .vIcon svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#reelWrap .reel .vBar .vBtn svg path,#reelWrap .reel .vBar .vBtn .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.6!important}
+#reelWrap .reel .vBar .vBtn svg,#reelWrap .reel .vBar .vBtn .vIcon svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#reelWrap .reel .vBar .vBtn svg path,#reelWrap .reel .vBar .vBtn .vIcon svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 #reelWrap .reel .vBar .vBtn[data-action="more"]{width:48px!important;height:28px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #reelWrap .reel .vBar .vBtn[data-action="more"] svg,#reelWrap .reel .vBar .vBtn[data-action="more"] svg path{display:none!important}
 #reelWrap .reel .vBar .vBtn[data-action="more"] span:not(.pixoroLine){display:none!important}
@@ -101,8 +101,8 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel .vBar .vBtn[data-action="more"] .pixoroLine1{width:22px!important}
 #reelWrap .reel .vBar .vBtn[data-action="more"] .pixoroLine2{width:14px!important}
 #reelWrap .reel .vBar .vBtn[data-action="comments"]{pointer-events:auto!important;cursor:pointer!important;z-index:60!important}
-#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg path{fill:#FF3040!important;stroke:#fff!important;stroke-width:1.6!important}
-#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.6!important}
+#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg,#reelWrap .reel .vBar .vBtn[data-action="like"].liked svg path{fill:none!important;stroke:#FF3040!important;stroke-width:1.8!important}
+#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg,#reelWrap .reel .vBar .vBtn[data-action="like"]:not(.liked) svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
 #reelWrap .reel .btm{display:block!important;visibility:visible!important;opacity:1!important}
 #reelWrap .reel .reel-pfp-wrap,#reelWrap .reel .audioDiscInBar{display:block!important;visibility:visible!important;opacity:1!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border:none!important;background:transparent!important;position:relative!important;overflow:visible!important}
 #reelWrap .reel .reel-pfp-wrap .pfp-gap,#reelWrap .reel .audioDiscInBar .pfp-gap{position:absolute!important;inset:4px!important;border-radius:50%!important;background:#000!important;overflow:hidden!important}
@@ -117,7 +117,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 #reelWrap .reel{scroll-snap-align:start!important;scroll-snap-stop:always!important;height:100dvh!important}
 .bottom-nav a,.bottom-nav a.active{border:none!important;text-decoration:none!important}
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:48px!important;background:transparent!important;border:none!important}
-#reelWrap .reel .vBar .vBtn.pixoro-share-btn svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.6!important;display:block!important}
+#reelWrap .reel .vBar .vBtn.pixoro-share-btn svg{width:28px!important;height:28px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;display:block!important}
 #reelWrap .reel .vBar .vBtn.pixoro-share-btn span{display:block!important;visibility:visible!important;opacity:1!important;width:48px!important;font-size:12px!important;font-weight:700!important;color:#fff!important;text-align:center!important;margin-top:3px!important}
 .reel-float-heart,.heartBurst{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important}
 .px-heart{display:none!important}
@@ -136,3 +136,7 @@ body{background:#000!important;color:#fff;width:100vw;height:100dvh;overflow:hid
 .reelTimeRight.show{opacity:1!important}
 body:has(#commentModal.show) #reelWrap,body:has(#commentModal.open) #reelWrap{overflow:hidden!important}
 body:has(#shareSheet.show) #reelWrap,body:has(#viewerSheet.show) #reelWrap{overflow:hidden!important}
+/* ===== v1354 - ELLA OUTLINE SVG FINAL LOCK da ===== */
+.vBtn svg,.vBtn svg path,.vBtn svg circle,.vBtn svg rect{fill:none!important;stroke:#fff!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.vBtn.liked svg,.vBtn.liked svg path{fill:none!important;stroke:#FF3040!important;stroke-width:1.8!important}
+.vBtn.saved svg,.vBtn.saved svg path{fill:none!important;stroke:#fff!important;stroke-width:1.8!important}
