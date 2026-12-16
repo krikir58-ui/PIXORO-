@@ -18,7 +18,7 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1358';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1359';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();}});}
 window.toggleMuteAll=function(){
@@ -183,7 +183,7 @@ if(window._pxTapBound)return;window._pxTapBound=true;
 let st=document.createElement('style');st.textContent='.reel video{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.reel{-webkit-touch-callout:none!important;-webkit-user-select:none!important}.centerIcon{background:transparent!important;box-shadow:none!important}.bigHeart{display:none!important}';document.head.appendChild(st);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.reel'))e.preventDefault();},true);
 let sx=0,sy=0,timer=null,lastDown=0,lx=0,ly=0,longTimer=null,longActive=false;
-const SKIP='.vBar,.btm,button,a,[data-profile],.sheet,.reelProg';
+const SKIP='.vBar,.btm,button,a,[data-profile],.sheet,.reelProg,.pxLongMenu';
 function inReel(e){let t=e.target;if(!t||!t.closest)return null;let r=t.closest('.reel');if(!r||t.closest(SKIP))return null;return r;}
 function showSpeed(reel){
 let old=reel.querySelector('.speedBadge');if(old)old.remove();
@@ -199,7 +199,8 @@ sx=e.clientX;sy=e.clientY;longActive=false;
 let v=reel.querySelector('video');if(!v)return;
 window._MUTED=false;document.querySelectorAll('.reel video').forEach(x=>x.muted=false);
 clearTimeout(longTimer);
-longTimer=setTimeout(()=>{longActive=true;v.playbackRate=2;showSpeed(reel);},350);
+/* ✅ v1359 - 1 SEC LONG PRESS da */
+longTimer=setTimeout(()=>{longActive=true;if(window.pxOpenLongMenu)window.pxOpenLongMenu(reel);},1000);
 },true);
 window.addEventListener('pointerup',function(e){
 let reel=inReel(e);clearTimeout(longTimer);
@@ -223,7 +224,7 @@ timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();
 },true);
 window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=window._pxSpeed||1);document.querySelectorAll('.speedBadge').forEach(b=>b.remove());},true);
 })();
-/* ===== v1358 - ELLA FUTURE - LIKE THODALA, HIDE REELS MENU LA ILLA da ===== */
+/* ===== v1359 - ELLA FUTURE + LONG PRESS da ===== */
 let _sp=0;const _speeds=[1,0.5,1.5,2];window._pxSpeed=1;
 function pixoroToast(msg,undo){
   let t=document.getElementById('toast');
@@ -237,6 +238,34 @@ window.pixoroSpeed=function(el){
   document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=s);
   if(el){let sub=el.querySelector('.sub');if(sub)sub.textContent=s+'x Speed da';}
   pixoroToast('Speed '+s+'x da');
+};
+/* ✅ LONG PRESS 1SEC - chinna box speed + killa 2 option da */
+window.pxOpenLongMenu=function(reel){
+  let old=reel.querySelector('.pxLongMenu');if(old)old.remove();
+  let v=reel.querySelector('video');if(v)v.pause();
+  let m=document.createElement('div');m.className='pxLongMenu';
+  m.innerHTML='<div class="pxLongBox"><div class="pxLongTitle">Speed</div><div class="pxSpeedRow">'
+    +'<button data-s="0.5"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg>0.5x Slow</button>'
+    +'<button data-s="1" class="'+((window._pxSpeed||1)===1?'on':'')+'"><svg viewBox="0 0 24 24"><path d="M5 4l14 8-14 8z"/></svg>1x Normal</button>'
+    +'<button data-s="1.5"><svg viewBox="0 0 24 24"><path d="M4 5v14l6-7z"/><path d="M12 5v14l6-7z"/></svg>1.5x</button>'
+    +'<button data-s="2"><svg viewBox="0 0 24 24"><path d="M3 5v14l5-7z"/><path d="M10 5v14l5-7z"/><path d="M17 5v14l4-7z"/></svg>2x Fast</button>'
+    +'</div></div>'
+    +'<div class="pxLong2">'
+    +'<button id="pxFullBtn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full Screen</button>'
+    +'<button id="pxMuteBtn"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg>Mute</button>'
+    +'</div>';
+  reel.appendChild(m);
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    let s=parseFloat(b.dataset.s);window._pxSpeed=s;
+    if(v)v.playbackRate=s;
+    m.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  let fb=m.querySelector('#pxFullBtn');
+  if(fb)fb.onclick=e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else if(reel.requestFullscreen)reel.requestFullscreen();};
+  let mb=m.querySelector('#pxMuteBtn');
+  if(mb)mb.onclick=e=>{e.stopPropagation();window.toggleMuteAll();};
+  m.onclick=e=>{e.stopPropagation();m.remove();if(v&&v.paused)v.play().catch(()=>{});};
 };
 window.pixoroPinComment=function(el){
   let list=document.getElementById('cmtList');if(!list)return;
