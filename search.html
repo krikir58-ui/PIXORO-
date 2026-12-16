@@ -6,34 +6,12 @@
 <title>PIXORO Search</title>
 <link rel="stylesheet" href="./css/variables.css?v=1370">
 <link rel="stylesheet" href="./css/base.css?v=1370">
-<link rel="stylesheet" href="./css/search.css?v=1370">
-<script>window.PIXORO = window.PIXORO || {};</script>
-<script>
-try {
-  const activeId = localStorage.getItem("pixoro_active_id") || "";
-  let pfp = activeId ? localStorage.getItem("pixoro_avatar_" + activeId) || "" : "";
-  if (!pfp) { pfp = localStorage.getItem("pixoro_avatar") || localStorage.getItem("pixoro_pfp") || localStorage.getItem("my_avatar") || ""; }
-  if (pfp) window.MY_PFP = pfp;
-  const username = localStorage.getItem("pixoro_username") || "";
-  if (username) { window.MY_USERNAME = username; window.PIXORO_USERNAME = username; window.ME_RAW = username; }
-  if (activeId) window.ME_ID = activeId;
-} catch(e) {}
-</script>
-<style>
-.grid{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:2px !important; padding:2px !important; }
-.post-card{ position:relative !important; width:100% !important; aspect-ratio:1/1 !important; overflow:hidden !important; background:#111 !important; cursor:pointer !important; border-radius:2px !important; border:none !important; }
-.post-card img, .post-card video{ width:100% !important; height:100% !important; object-fit:cover !important; display:block !important; pointer-events:none !important; }
-.post-card.photo{ aspect-ratio:1/1 !important; }
-.post-card.reel{ aspect-ratio:1/1 !important; }
-.post-card .reel-badge{ position:absolute !important; top:6px !important; right:6px !important; color:#fff !important; font-size:14px !important; text-shadow:0 1px 4px #000 !important; background:none !important; padding:0 !important; }
-.post-card .cap{ display:none !important; }
-#searchDebug{ display:none !important; }
-</style>
+<link rel="stylesheet" href="./css/search.css?v=1314">
 </head>
 <body>
 <div class="top"><div class="searchWrap">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-<input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="if(window.doSearch) doSearch()">
+<input id="searchInput" type="search" placeholder="Search name or ID... @name" autocomplete="off" autocapitalize="none" spellcheck="false">
 </div></div>
 
 <div id="results" style="display:none"><div class="grid" id="resultsGrid"></div></div>
@@ -51,114 +29,6 @@ try {
 <script src="./js/supabase.js?v=1370"></script>
 <script src="./js/pixoro-core.js?v=1370"></script>
 <script src="./js/avatar.js?v=1370"></script>
-<script src="./js/reel-views.js?v=1370"></script>
-
-<script>
-(function(){
-  window.PIXORO = window.PIXORO || {};
-  function getSupa(){
-    try{
-      if(window.PIXORO && window.PIXORO.getSupa) return window.PIXORO.getSupa();
-      if(window.getSupa) return window.getSupa();
-      if(window.supabaseClient) return window.supabaseClient;
-      if(window.supabase) return window.supabase;
-    }catch(e){} return null;
-  }
-  function getMedia(p){
-    return p.media_url || p.image_url || p.video_url || p.url || p.media || p.image || p.thumbnail || (p.images && p.images[0]) || "";
-  }
-  function isVideo(p, url){
-    if(p.media_type === "video" || p.type === "reel" || p.type === "video") return true;
-    return url && (url.includes(".mp4") || url.includes(".mov") || url.includes(".webm"));
-  }
-  function isUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
-  /* ✅ v1370 SEARCH SECRET - eye mattum da, heart illa da */
-  async function paintSearchViews(){
-    try{
-      if(window.pxPaintViews){window.pxPaintViews();return;}
-      var cards=[...document.querySelectorAll('[data-vx-id]')]; if(!cards.length) return;
-      var supa=getSupa(); if(!supa) return;
-      var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(isUuid))]; if(!ids.length) return;
-      var vr=await supa.from("reel_views").select("post_id,user_id").in("post_id",ids);
-      var vm={}; (vr.data||[]).forEach(x=>{var k=String(x.post_id); vm[k]=vm[k]||new Set(); vm[k].add(String(x.user_id||x.post_id));});
-      cards.forEach(function(c){
-        var id=String(c.dataset.vxId);
-        var box=c.querySelector('.vxThumbViews');
-        if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:none!important;padding:0!important'; c.appendChild(box); }
-        var v=vm[id]?vm[id].size:0;
-        box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+(Number(v)||0).toLocaleString('en-IN');
-      });
-    }catch(e){}
-  }
-  window.paintSearchViews=paintSearchViews;
-  function postCard(p){
-    var url = getMedia(p);
-    if(!url) return null;
-    var id = p.id || p.post_id || "";
-    var d = document.createElement("div");
-    d.setAttribute("data-post-id", id);
-    d.setAttribute("data-vx-id", id);
-    if(isVideo(p, url)){
-      d.className = "post-card reel";
-      d.innerHTML = '<video src="'+url+'" muted playsinline preload="metadata"></video><span class="reel-badge">▶</span>';
-    } else {
-      d.className = "post-card photo";
-      d.innerHTML = '<img src="'+url+'" loading="lazy">';
-    }
-    d.onclick = function(){
-      try{
-        localStorage.setItem("pixoro_open_post", String(id));
-        localStorage.setItem("pixoro_open_post_url", url);
-        localStorage.setItem("pixoro_open_post_type", isVideo(p, url) ? "reel" : "photo");
-      }catch(e){}
-      location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1370";
-    };
-    return d;
-  }
-  function render(list, gridId){
-    var grid = document.getElementById(gridId);
-    if(!grid) return 0;
-    grid.innerHTML = "";
-    var count = 0;
-    list.forEach(function(p){ var c = postCard(p); if(c){ grid.appendChild(c); count++; } });
-    setTimeout(paintSearchViews,50);
-    return count;
-  }
-  async function fetchPosts(q){
-    var supa = getSupa();
-    if(!supa) return [];
-    try{
-      var query = supa.from("posts").select("*").order("created_at",{ascending:false}).limit(30);
-      if(q) query = supa.from("posts").select("*").or("caption.ilike.%"+q+"%,username.ilike.%"+q+"%,title.ilike.%"+q+"%").order("created_at",{ascending:false}).limit(30);
-      var res = await query;
-      if(!res.error && res.data && res.data.length) return res.data;
-    }catch(e){}
-    try{
-      var r2 = await supa.from("reels").select("*").order("created_at",{ascending:false}).limit(30);
-      if(!r2.error && r2.data) return r2.data;
-    }catch(e){}
-    return [];
-  }
-  async function loadTrending(){
-    var list = await fetchPosts("");
-    render(list, "grid");
-  }
-  window.doSearch = async function(){
-    var q = (document.getElementById("searchInput").value||"").trim().toLowerCase().replace("@","");
-    var trend = document.getElementById("trendingWrap");
-    var resBox = document.getElementById("results");
-    if(!q){ if(trend) trend.style.display=""; if(resBox) resBox.style.display="none"; return; }
-    if(trend) trend.style.display="none";
-    if(resBox) resBox.style.display="";
-    var list = await fetchPosts(q);
-    render(list, "resultsGrid");
-  };
-  setTimeout(loadTrending, 500);
-})();
-</script>
-
-<script>
-(function(){ try{ const u = window.MY_USERNAME || localStorage.getItem("pixoro_username") || ""; const link = document.getElementById("navProfileLink"); if(link && u) link.href = "./profile.html?user=" + encodeURIComponent(u) + "&v=1370"; }catch(e){} })();
-</script>
+<script src="./js/search.js?v=1314"></script>
 </body>
 </html>
