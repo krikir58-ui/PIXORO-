@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>PIXORO Search</title>
-<link rel="stylesheet" href="./css/variables.css?v=1369">
-<link rel="stylesheet" href="./css/base.css?v=1369">
-<link rel="stylesheet" href="./css/search.css?v=1369">
+<link rel="stylesheet" href="./css/variables.css?v=1370">
+<link rel="stylesheet" href="./css/base.css?v=1370">
+<link rel="stylesheet" href="./css/search.css?v=1370">
 <script>window.PIXORO = window.PIXORO || {};</script>
 <script>
 try {
@@ -40,18 +40,18 @@ try {
 <div id="trendingWrap"><div class="grid" id="grid"></div></div>
 
 <div class="bottom-nav">
-<a href="./index.html?v=1369"><span>Home</span></a>
-<a href="./search.html?v=1369" class="active"><span>Search</span></a>
-<a href="./reels.html?v=1369"><span>Reels</span></a>
-<a href="./dm.html?v=1369"><span>DM</span></a>
-<a href="./profile.html?v=1369" id="navProfileLink"><span>Profile</span></a>
+<a href="./index.html?v=1370"><span>Home</span></a>
+<a href="./search.html?v=1370" class="active"><span>Search</span></a>
+<a href="./reels.html?v=1370"><span>Reels</span></a>
+<a href="./dm.html?v=1370"><span>DM</span></a>
+<a href="./profile.html?v=1370" id="navProfileLink"><span>Profile</span></a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="./js/supabase.js?v=1369"></script>
-<script src="./js/pixoro-core.js?v=1369"></script>
-<script src="./js/avatar.js?v=1369"></script>
-<script src="./js/reel-views.js?v=1369"></script>
+<script src="./js/supabase.js?v=1370"></script>
+<script src="./js/pixoro-core.js?v=1370"></script>
+<script src="./js/avatar.js?v=1370"></script>
+<script src="./js/reel-views.js?v=1370"></script>
 
 <script>
 (function(){
@@ -71,9 +71,8 @@ try {
     if(p.media_type === "video" || p.type === "reel" || p.type === "video") return true;
     return url && (url.includes(".mp4") || url.includes(".mov") || url.includes(".webm"));
   }
-  function fmt1369(n){n=Number(n)||0;if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+'M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'k';return ''+n;}
   function isUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
-  /* ✅ v1369 - search thumbnail la veliya views + likes da */
+  /* ✅ v1370 SEARCH SECRET - eye mattum da, heart illa da */
   async function paintSearchViews(){
     try{
       if(window.pxPaintViews){window.pxPaintViews();return;}
@@ -82,14 +81,12 @@ try {
       var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(isUuid))]; if(!ids.length) return;
       var vr=await supa.from("reel_views").select("post_id,user_id").in("post_id",ids);
       var vm={}; (vr.data||[]).forEach(x=>{var k=String(x.post_id); vm[k]=vm[k]||new Set(); vm[k].add(String(x.user_id||x.post_id));});
-      var lr=await supa.from("likes").select("post_id").in("post_id",ids);
-      var lm={}; (lr.data||[]).forEach(x=>{var k=String(x.post_id); lm[k]=(lm[k]||0)+1;});
       cards.forEach(function(c){
         var id=String(c.dataset.vxId);
         var box=c.querySelector('.vxThumbViews');
-        if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; box.style.cssText='position:absolute;left:6px;bottom:6px;z-index:5;display:flex;gap:10px;align-items:center;color:#fff;font-size:12px;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.9);pointer-events:none'; c.appendChild(box); }
-        var v=vm[id]?vm[id].size:0; var l=lm[id]||0;
-        box.innerHTML='<span style="display:flex;gap:4px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+fmt1369(v)+'</span><span style="display:flex;gap:4px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF3040" stroke="#FF3040" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>'+fmt1369(l)+'</span>';
+        if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:none!important;padding:0!important'; c.appendChild(box); }
+        var v=vm[id]?vm[id].size:0;
+        box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+(Number(v)||0).toLocaleString('en-IN');
       });
     }catch(e){}
   }
@@ -114,7 +111,7 @@ try {
         localStorage.setItem("pixoro_open_post_url", url);
         localStorage.setItem("pixoro_open_post_type", isVideo(p, url) ? "reel" : "photo");
       }catch(e){}
-      location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1369";
+      location.href = "./reels.html?post=" + encodeURIComponent(id) + "&v=1370";
     };
     return d;
   }
@@ -161,7 +158,7 @@ try {
 </script>
 
 <script>
-(function(){ try{ const u = window.MY_USERNAME || localStorage.getItem("pixoro_username") || ""; const link = document.getElementById("navProfileLink"); if(link && u) link.href = "./profile.html?user=" + encodeURIComponent(u) + "&v=1369"; }catch(e){} })();
+(function(){ try{ const u = window.MY_USERNAME || localStorage.getItem("pixoro_username") || ""; const link = document.getElementById("navProfileLink"); if(link && u) link.href = "./profile.html?user=" + encodeURIComponent(u) + "&v=1370"; }catch(e){} })();
 </script>
 </body>
 </html>
