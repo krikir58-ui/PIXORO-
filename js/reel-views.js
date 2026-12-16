@@ -1,10 +1,21 @@
-/* ===== PIXORO REEL VIEWS - v1370 - PIXORO SECRET da ===== */
+/* ===== PIXORO REEL VIEWS - v1371 FIXED da ===== */
 (function(){
 "use strict";
-function vxClient(){if(window.getSupa)return window.getSupa();return window.supa||window.supabaseClient||null;}
+function vxClient(){
+  try{
+    if(typeof window.pixoroGetSupa==="function"){var d=window.pixoroGetSupa();if(d&&d.from)return d;}
+    if(window.PIXORO&&typeof window.PIXORO.getSupa==="function"){var d2=window.PIXORO.getSupa();if(d2&&d2.from)return d2;}
+    if(typeof window.getSupa==="function"){var d3=window.getSupa();if(d3&&d3.from)return d3;}
+    if(window.supabaseClient&&window.supabaseClient.from)return window.supabaseClient;
+    if(window.supa&&window.supa.from)return window.supa;
+    if(window.__pixoroSupa&&window.__pixoroSupa.from)return window.__pixoroSupa;
+    if(window.client&&window.client.from)return window.client;
+  }catch(e){}
+  return null;
+}
 function vxClean(id){return String(id||'').replace(/^reel-/,'');}
 function vxUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
-function vxUid(){try{return localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';}catch(e){return window.ME_ID||'';}}
+function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';return vxUuid(v)?v:'';}catch(e){return vxUuid(window.ME_ID)?window.ME_ID:'';}}
 function vxEsc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 function vxSource(){let r=document.referrer||'';if(r.indexOf('profile')>-1)return'Profile';if(r.indexOf('search')>-1)return'Explore';if(r.indexOf('index')>-1)return'Feed';return'Reels tab';}
@@ -38,21 +49,17 @@ function vxInject(){
     }
   });
 }
-/* ✅ v1370 VELIYA - eye mattum da, heart illa da */
 window.pxPaintViews=async function(){
   let cards=[];
   document.querySelectorAll('[data-vx-id]').forEach(c=>cards.push({el:c,id:vxClean(c.dataset.vxId)}));
   if(!cards.length){
-    document.querySelectorAll('.gridItem,.post-card,a[href*="post="]').forEach(c=>{
-      let id='';
-      try{let m=(c.getAttribute('onclick')||'').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);id=m?m[0]:'';}catch(e){}
-      if(!id)id=c.dataset.postId||c.dataset.vxId||'';
+    document.querySelectorAll('.gridItem,.post-card,.reel,a[href*="post="]').forEach(c=>{
+      let id=c.dataset.postId||c.dataset.vxId||c.dataset.id||'';
       if(!id&&c.href){try{id=new URL(c.href).searchParams.get('post')||'';}catch(e){}}
       if(vxUuid(id))cards.push({el:c,id:id});
     });
   }
   if(!cards.length)return;
-  /* SECRET: profile main grid la owner ku mattum da */
   try{
     if(location.pathname.includes('profile')){
       let tab=window.currentTab||'';
@@ -81,7 +88,6 @@ window.pxPaintViews=async function(){
     });
   }catch(e){}
 };
-/* ✅ v1370 ULLA SECRET - Like list top la views da */
 document.addEventListener('click',function(e){
   let el=e.target.closest('[data-like-count],.likeBtn,.likeCount');
   let reel=el?el.closest('.reel'):null;
@@ -118,8 +124,12 @@ function vxWatch(){
   document.querySelectorAll('.reel[data-id]').forEach(rl=>{if(vxSeen.has(rl))return;vxSeen.add(rl);vxObs.observe(rl);});
   clearTimeout(vxPaintT);vxPaintT=setTimeout(()=>window.pxPaintViews&&pxPaintViews(),500);
 }
-new MutationObserver(()=>vxWatch()).observe(document.body,{childList:true,subtree:true});
-setInterval(vxWatch,1500);vxWatch();
+function vxStart(){
+  if(!document.body)return;
+  new MutationObserver(()=>vxWatch()).observe(document.body,{childList:true,subtree:true});
+  setInterval(vxWatch,1500);vxWatch();
+}
+if(document.body)vxStart();else document.addEventListener('DOMContentLoaded',vxStart);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&window._vxReel)vxUpdate(window._vxReel);});
 window.addEventListener('beforeunload',()=>{if(window._vxReel)vxUpdate(window._vxReel);});
 window.pxGetViewStats=async function(id){
