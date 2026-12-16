@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1370 - PIXORO SECRET VIEWS da =====
+// ===== PIXORO PROFILE - v1370 - REELS FULL SCREEN + SECRET VIEWS da =====
 (function cleanStorage(){
   try{
     let del=[];
@@ -605,12 +605,12 @@ async function blockPostUser(postId){
 }
 window.blockPostUser=blockPostUser;
 
-/* ✅ v1370 SECRET - eye mattum da, heart illa da */
+/* ✅ v1370 SECRET - eye circle kulla, reels la chinna da */
+var VX_EYE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg>';
 async function pixoroPaintProfileViews(){
   try{
     if(window.pxPaintViews){window.pxPaintViews();return;}
     var cards=[...document.querySelectorAll('[data-vx-id]')]; if(!cards.length) return;
-    /* SECRET: main grid la owner ku mattum da */
     var viewId=String((VIEW_PROFILE&&VIEW_PROFILE.id)||'');
     var isMine=viewId&&String(ME_ID)===viewId;
     if(currentTab!=='reels'&&currentTab!=='saved'&&!isMine) return;
@@ -621,9 +621,9 @@ async function pixoroPaintProfileViews(){
     cards.forEach(function(c){
       var id=String(c.dataset.vxId);
       var box=c.querySelector('.vxThumbViews');
-      if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:none!important;padding:0!important'; c.appendChild(box); }
+      if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; c.appendChild(box); }
       var v=vm[id]?vm[id].size:0;
-      box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+(Number(v)||0).toLocaleString('en-IN');
+      box.innerHTML='<span>'+VX_EYE+'</span><span>'+(Number(v)||0).toLocaleString('en-IN')+'</span>';
     });
   }catch(e){}
 }
@@ -632,6 +632,7 @@ window.pixoroPaintProfileViews=pixoroPaintProfileViews;
 let _PIXORO_GRID_KEY='';
 function renderGrid(list,emptyMsg){
   var gridEl=document.getElementById('myGrid'); if(!gridEl) return;
+  gridEl.classList.toggle('reelsFull',currentTab==='reels');
   if(!list.length){ _PIXORO_GRID_KEY='empty|'+currentTab; gridEl.innerHTML='<div>'+(emptyMsg||'No posts yet')+'</div>'; return; }
   var newKey=currentTab+'|'+list.map(p=>String(p.id)).join(',');
   if(newKey===_PIXORO_GRID_KEY) return; _PIXORO_GRID_KEY=newKey;
@@ -713,6 +714,7 @@ async function showTab(type){
   document.getElementById('tabPosts').classList.toggle('active',type=='all');
   document.getElementById('tabReels').classList.toggle('active',type=='reels');
   let st=document.getElementById('tabSaved'); if(st) st.classList.toggle('active',type=='saved');
+  var g=document.getElementById('myGrid'); if(g) g.classList.toggle('reelsFull',type==='reels');
   fixTabsIcon();
   if(type=='saved'){ await loadSavedList(); renderGrid(savedPosts,'No saved posts da'); return; }
   let list=myPosts; if(type=='reels') list=myPosts.filter(isReelPost); renderGrid(list);
