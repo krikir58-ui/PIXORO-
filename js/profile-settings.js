@@ -225,6 +225,10 @@ function loadAllSwitches(){
         if(v!==null) inp.checked=(v==='1');
       }
     });
+    try{
+      let dmOn = ('dmMini' in s) ? !!s.dmMini : (localStorage.getItem(getMySettingKey('dmMini'))==='1');
+      localStorage.setItem('pixoro_dm_mini', dmOn?'1':'0');
+    }catch(e){}
     updatePrivacyUI();
     paintSegBoxes();
     updateSettingHints();
@@ -290,7 +294,12 @@ function toggleMiniSwitch(el,key){
   if(!el||!key) return;
   let isOn=!!el.checked;
   saveSafetyReal(key,isOn);
-  pixoroToast(key+' '+(isOn?'ON':'OFF'));
+  if(key==='dmMini'){
+    try{localStorage.setItem('pixoro_dm_mini',isOn?'1':'0');}catch(e){}
+    pixoroToast(isOn?'DM Mini Reels ON da':'DM Mini Reels OFF da');
+  }else{
+    pixoroToast(key+' '+(isOn?'ON':'OFF'));
+  }
 }
 window.toggleMiniSwitch=toggleMiniSwitch;
 
@@ -309,6 +318,7 @@ window.applyPixoroTheme=applyPixoroTheme;
 
 async function saveSafetyReal(key,isOn){
   try{localStorage.setItem(getMySettingKey(key),isOn?'1':'0');}catch(e){}
+  if(key==='dmMini'){ try{localStorage.setItem('pixoro_dm_mini',isOn?'1':'0');}catch(e){} }
   try{
     document.querySelectorAll('input[data-skey="'+key+'"]').forEach(i=>{
       i.checked=!!isOn;
@@ -401,7 +411,6 @@ function pixoroShowAccountKey(){
 window.pixoroCopyAccountKey=pixoroCopyAccountKey;
 window.pixoroShowAccountKey=pixoroShowAccountKey;
 
-// ===== MELLA CIRCLE PHOTO da =====
 function syncSettingTop(){
   try{
     let acc=pixoroCurrentAccount();
@@ -434,7 +443,6 @@ function syncSettingTop(){
 }
 window.syncSettingTop=syncSettingTop;
 
-// ===== SETTINGS SIZE - NADU SIZE da =====
 function injectSettingsStyle(){
   try{
     if(document.getElementById('pixoroSettingsFix')) return;
