@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1373 - 3 PER ROW REELS + VIEWS da =====
+// ===== PIXORO PROFILE - v1374 - 3 PER ROW REELS + VIEWS FIX da =====
 (function cleanStorage(){
   try{
     let del=[];
@@ -19,15 +19,24 @@ function pixoroProfileGetSupa(){
   try{
     if(typeof window.__pixoroRealGetSupa==='function'){
       let s=window.__pixoroRealGetSupa();
-      if(s&&s.auth) return s;
+      if(s&&s.from) return s;
+    }
+    if(typeof window.pixoroGetSupa==='function'){
+      let s0=window.pixoroGetSupa();
+      if(s0&&s0.from) return s0;
     }
     if(typeof window.getSupa==='function'){
       let s2=window.getSupa();
-      if(s2&&s2.auth) return s2;
+      if(s2&&s2.from) return s2;
+    }
+    if(window.PIXORO&&typeof window.PIXORO.getSupa==='function'){
+      let s3=window.PIXORO.getSupa();
+      if(s3&&s3.from) return s3;
     }
   }catch(e){}
-  if(window.supa&&window.supa.auth) return window.supa;
-  if(window.supabaseClient&&window.supabaseClient.auth) return window.supabaseClient;
+  if(window.supa&&window.supa.from) return window.supa;
+  if(window.supabaseClient&&window.supabaseClient.from) return window.supabaseClient;
+  if(window.__pixoroSupa&&window.__pixoroSupa.from) return window.__pixoroSupa;
   return null;
 }
 window.pixoroProfileGetSupa=pixoroProfileGetSupa;
@@ -287,7 +296,7 @@ async function pixoroSwitchAccount(id){
   if(pixoroIsMyOwn(id)||a){
     try{localStorage.setItem('pixoro_just_switched',uname||'');}catch(e){}
     pixoroSetActiveId(id); try{localStorage.setItem('pixoro_username',uname||'');}catch(e){}
-    setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1373'; },150); return;
+    setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1374'; },150); return;
   }
   showToast('Account kedaikala da');
 }
@@ -299,9 +308,9 @@ function pixoroAddPixoro(){
   var s=document.getElementById('pixoroAddSheet'); if(s) s.style.display='flex';
 }
 window.pixoroAddPixoro=pixoroAddPixoro;
-async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1373'; }
+async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1374'; }
 window.pixoroLoginExisting=pixoroLoginExisting;
-async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1373'; }
+async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1374'; }
 window.pixoroCreateNewAccount=pixoroCreateNewAccount;
 window.pixoroAddAccount=pixoroAddPixoro;
 
@@ -415,7 +424,7 @@ async function init(){
       try{ let rRes=await supa.auth.refreshSession(); if(rRes.data&&rRes.data.session){session=rRes.data.session;break;} }catch(e){}
       await new Promise(r=>setTimeout(r,700));
     }
-    if(!session){location.href='login.html?v=1373';return;}
+    if(!session){location.href='login.html?v=1374';return;}
     let authId=session.user.id; let effectiveEmail=session.user.email||'';
     let owned=[];
     try{ let r1=await supa.from('profiles').select('*').eq('owner_id',authId); if(r1.data) owned=owned.concat(r1.data); }catch(e){}
@@ -438,7 +447,6 @@ async function init(){
     if(_myP) pixoroSetAvatarFor(ME_ID,_myP);
     window.MY_PFP=_myP; window.ME_PFP=_myP;
     if(window.pixoroLoadFollowing) await window.pixoroLoadFollowing();
-
     let vp=null;
     if(!urlUser){ vp=myProfile; VIEW_USER=fixId1128(myProfile.username); }
     else if(urlUser.includes('-')&&urlUser.length>20){ let resId=await supa.from('profiles').select('*').eq('id',urlUser).maybeSingle(); if(resId.data) vp=resId.data; }
@@ -451,11 +459,9 @@ async function init(){
     if(!vp){pixoroUpdateTopName();return;}
     VIEW_PROFILE=vp; VIEW_USER=fixId1128(vp.username); window.VIEW_PROFILE=VIEW_PROFILE; window.VIEW_USER=VIEW_USER;
     let isMine=pixoroIsMyOwn(VIEW_PROFILE.id);
-
     let dn=document.getElementById('displayName'); if(dn) dn.innerText=VIEW_PROFILE.name||VIEW_PROFILE.full_name||VIEW_PROFILE.display_name||fixId1128(VIEW_PROFILE.username);
     let bioEl=document.getElementById('bioText'); if(bioEl) bioEl.innerText=String(VIEW_PROFILE.bio||'');
     let linkEl=document.getElementById('linkText'); if(linkEl) linkEl.innerText=VIEW_PROFILE.link||VIEW_PROFILE.website||'';
-
     let pfpEl=document.getElementById('pfpImg');
     if(pfpEl){
       pfpEl.dataset.errDone='';
@@ -466,11 +472,9 @@ async function init(){
       pfpEl.onerror=()=>pfpErr(pfpEl,VIEW_USER);
     }
     await pixoroPaintProfileRing();
-
     let _ep=document.getElementById('editPfpPreview'); if(_ep){ let _epP=getPfpFrom(VIEW_PROFILE); if(_epP) _ep.src=_epP; }
     let navEl=document.getElementById('navPfp');
     if(navEl){ navEl.dataset.errDone=''; let _navP=getPfpFrom(myProfile); if(_navP){navEl.src=_navP;navEl.style.display='block';} else{navEl.style.display='none';} navEl.onerror=()=>pfpErr(navEl,ME_RAW); }
-
     let [myFollowsRes,viewFollowersRes,viewFollowingRes,allP2Res,blRes,blMeRes,postsRes,reelsRes]=await Promise.all([
       supa.from('follows').select('follower_id,following_id,status').eq('follower_id',ME_ID).eq('status','accepted').then(r=>r).catch(()=>({data:[]})),
       supa.from('follows').select('id').eq('following_id',VIEW_PROFILE.id).eq('status','accepted').then(r=>r).catch(()=>({data:[]})),
@@ -484,7 +488,6 @@ async function init(){
     await pixoroLoadBlockedAll();
     (blRes.data||[]).forEach(x=>{ if(!blockedUsers.includes(String(x.blocked_user_id))) blockedUsers.push(String(x.blocked_user_id)); });
     (blMeRes.data||[]).forEach(x=>{ if(!blockedMe.includes(String(x.user_id))) blockedMe.push(String(x.user_id)); });
-
     try{
       let [extraP,extraR]=await Promise.all([
         supa.from('posts').select('*').eq('username',VIEW_USER).order('created_at',{ascending:false}).limit(60),
@@ -493,9 +496,7 @@ async function init(){
       (extraP.data||[]).forEach(p=>{ if(String(p.user_id)===String(VIEW_PROFILE.id)||!p.user_id) postsRes.data.push(p); });
       (extraR.data||[]).forEach(p=>{ if(String(p.user_id)===String(VIEW_PROFILE.id)||!p.user_id) reelsRes.data.push(p); });
     }catch(e){}
-
     allFollows=myFollowsRes.data||[]; allProfiles=allP2Res.data||[]; buildFollowMaps();
-
     let isFollow=window.PIXORO_FOLLOWING.has(String(VIEW_PROFILE.id));
     let isBlocked=blockedUsers.includes(String(VIEW_PROFILE.id));
     let isBlockedByThem=blockedMe.includes(String(VIEW_PROFILE.id));
@@ -507,11 +508,9 @@ async function init(){
       else{ let label=isFollow?'Following':'Follow'; actionEl.innerHTML='<button class="btn btnPrimary" id="followBtnMain" onclick="pixoroToggleFollow(\''+VIEW_USER+'\',this)">'+label+'</button><button class="btn" onclick="openMessageFriend()">Message</button>'; }
     }
     cleanFollowBtnsProfile();
-
     let all=[];
     if(postsRes.data) all=all.concat(postsRes.data.map(p=>({...p,_from:'posts'})));
     if(reelsRes.data) all=all.concat(reelsRes.data.map(p=>({...p,_from:'reels'})));
-
     let seenUrl=new Set(), seenId=new Set(), deduped=[];
     for(let p of all){
       if(p.is_archived===true) continue;
@@ -524,11 +523,9 @@ async function init(){
     let posts2=deduped.filter(p=>{ if(String(p.user_id)===String(VIEW_PROFILE.id)) return true; if(String(p.owner_id)===String(VIEW_PROFILE.id)) return true; return false; });
     if(isBlocked||isBlockedByThem) posts2=[];
     myPosts=posts2;
-
     let pc=document.getElementById('postCount'); if(pc) pc.textContent=myPosts.length;
     let fc=document.getElementById('followerCount'); if(fc) fc.textContent=(viewFollowersRes.data||[]).length||0;
     let fgc=document.getElementById('followingCount'); if(fgc) fgc.textContent=(viewFollowingRes.data||[]).length||0;
-
     fixTabsIcon(); renderGrid(myPosts); loadHighlights();
     if(new URLSearchParams(location.search).get('tab')==='saved') showTab('saved');
   }catch(e){ pixoroShowError('init Crash: '+e.message); _INIT_DONE=false; }
@@ -605,18 +602,19 @@ async function blockPostUser(postId){
 }
 window.blockPostUser=blockPostUser;
 
-/* v1373 - VIEWS PLAIN EYE da */
+/* v1374 - VIEWS FIX da - total plays da */
 async function pixoroPaintProfileViews(){
   try{
     var cards=[...document.querySelectorAll('[data-vx-id]')]; if(!cards.length) return;
     var supa=pixoroProfileGetSupa(); if(!supa) return;
     var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(pixoroIsUuidLocal))]; if(!ids.length) return;
-    var vr=await supa.from('reel_views').select('post_id,user_id').in('post_id',ids);
-    var vm={}; (vr.data||[]).forEach(x=>{var k=String(x.post_id); vm[k]=vm[k]||new Set(); vm[k].add(String(x.user_id||x.post_id));});
+    var vr=await supa.from('reel_views').select('post_id').in('post_id',ids);
+    if(vr.error){ pixoroShowError("Views: "+vr.error.message); return; }
+    var vm={}; (vr.data||[]).forEach(x=>{var k=String(x.post_id); vm[k]=(vm[k]||0)+1;});
     cards.forEach(function(c){
       var box=c.querySelector('.vxThumbViews');
       if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; c.appendChild(box); }
-      var v=vm[String(c.dataset.vxId)]?vm[String(c.dataset.vxId)].size:0;
+      var v=vm[String(c.dataset.vxId)]||0;
       box.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg><span>'+Number(v).toLocaleString('en-IN')+'</span>';
     });
   }catch(e){}
@@ -630,13 +628,15 @@ function renderGrid(list,emptyMsg){
   gridEl.classList.toggle('reelsFull',currentTab==='reels');
   if(!list.length){ _PIXORO_GRID_KEY='empty|'+currentTab; gridEl.innerHTML='<div>'+(emptyMsg||'No posts yet')+'</div>'; return; }
   var newKey=currentTab+'|'+list.map(p=>String(p.id)).join(',');
-  if(newKey===_PIXORO_GRID_KEY) return; _PIXORO_GRID_KEY=newKey;
+  if(newKey===_PIXORO_GRID_KEY){ setTimeout(pixoroPaintProfileViews,50); return; }
+  _PIXORO_GRID_KEY=newKey;
   gridEl.innerHTML=list.map(p=>{
     var best=getBestMedia(p);
     var media=best.isVid?'<video src="'+best.url+'" muted playsinline preload="metadata" class="gridMedia"></video>':'<img src="'+best.url+'" loading="lazy" class="gridMedia">';
     return '<div class="gridItem" data-vx-id="'+p.id+'" style="position:relative" onclick="openPixoroPost(\''+p.id+'\')">'+media+'</div>';
   }).join('');
   setTimeout(function(){pixoroPaintProfileViews();},50);
+  setTimeout(function(){pixoroPaintProfileViews();},800);
 }
 window.renderGrid=renderGrid;
 
@@ -666,8 +666,16 @@ function openPixoroPost(id){
   if(currentTab==='saved'&&savedLongPressed){savedLongPressed=false;return;}
   let p=[...myPosts,...savedPosts].find(x=>String(x.id)==String(id)); if(!p) return;
   try{ localStorage.setItem('pixoro_open_post',String(id)); localStorage.setItem('pixoro_open_post_url',p.media_url||p.video_url||''); localStorage.setItem('pixoro_open_post_type',isReelPost(p)?'reel':'photo'); }catch(e){}
-  if(p._from==='reels'||isReelPost(p)){ location.href='reels.html?post='+encodeURIComponent(id)+'&v=1373'; return; }
-  location.href='index.html?post='+encodeURIComponent(id)+'&v=1373';
+  var dest=(p._from==='reels'||isReelPost(p))?'reels.html?post='+encodeURIComponent(id)+'&v=1374':'index.html?post='+encodeURIComponent(id)+'&v=1374';
+  try{
+    var s2=pixoroProfileGetSupa();
+    if(s2&&pixoroIsUuidLocal(id)){
+      s2.from('reel_views').insert({post_id:String(id),user_id:pixoroIsUuidLocal(ME_ID)?ME_ID:null}).then(function(){ location.href=dest; }).catch(function(){ location.href=dest; });
+      setTimeout(function(){ location.href=dest; },600);
+      return;
+    }
+  }catch(e){}
+  location.href=dest;
 }
 window.openPixoroPost=openPixoroPost;
 function hideMenu(){ document.getElementById('pixoroMenu').style.display='none'; }
@@ -722,7 +730,7 @@ function openSettings(){
     let s=document.getElementById('setSheet');
     if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); if(window.pixoroRefreshAccounts) window.pixoroRefreshAccounts(); return; }
     if(window.__settingsLoading) return; window.__settingsLoading=true;
-    fetch('settings.html?v=1373').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{
+    fetch('settings.html?v=1374').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{
       let h=document.getElementById('settingsHolder'); if(h&&html.indexOf('setSheet')!==-1) h.innerHTML=html;
       window.__settingsLoading=false; let s2=document.getElementById('setSheet'); if(s2) s2.style.display='flex';
     }).catch(()=>{ window.__settingsLoading=false; showToast('Setting file illa da'); });
@@ -730,7 +738,7 @@ function openSettings(){
 }
 window.openSettings=openSettings;
 
-async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1373'; }
+async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1374'; }
 window.doPixoroLogout=doPixoroLogout;
 
 function shareProfile(){ try{ if(!VIEW_USER) return; navigator.clipboard.writeText(location.origin+'/profile.html?user='+encodeURIComponent(VIEW_USER)); showToast('Link Copy Aayiduchu da'); }catch(e){} }
