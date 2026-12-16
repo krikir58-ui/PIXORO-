@@ -1,4 +1,4 @@
-/* ===== PIXORO PROFILE.CSS - v1370 - REELS FULL SCREEN + VIEWS CHINNA da ===== */
+/* ===== PIXORO PROFILE.CSS - v1371 - REELS 3 PER ROW TALL + VIEWS da ===== */
 html{background:#000}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#000!important;background-image:none!important;color:#fff;max-width:100%!important;width:100%!important;margin:0 auto;padding-bottom:70px;overflow-x:hidden}
@@ -281,11 +281,12 @@ body,.stats div,.tab,.gridItem,.topIcon{touch-action:manipulation!important;-web
 #profilePfpWrap,.profile-pfp-wrap,.pfpBig{pointer-events:auto!important}
 .pixoro-flip-wrap{pointer-events:auto!important}
 .tab{pointer-events:auto!important;position:relative!important;z-index:10!important}
-/* ===== v1370 - REELS FULL SCREEN + VIEWS CHINNA da ===== */
-#myGrid.reelsFull{display:flex!important;flex-direction:column!important;gap:14px!important;padding:2px 2px 14px!important}
-#myGrid.reelsFull .gridItem{width:100%!important;aspect-ratio:9/16!important;max-height:78vh!important;border-radius:10px!important;overflow:hidden!important;background:#111!important;min-height:auto!important}
+/* ===== v1371 - REELS 3 PER ROW TALL + VIEWS CHINNA da ===== */
+#myGrid.reelsFull{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:2px!important;padding:2px!important}
+#myGrid.reelsFull .gridItem{width:100%!important;aspect-ratio:9/16!important;min-height:auto!important;border-radius:2px!important;overflow:hidden!important;background:#111!important}
 #myGrid.reelsFull .gridItem img,#myGrid.reelsFull .gridItem video,#myGrid.reelsFull .gridMedia{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;display:block!important}
-#myGrid.reelsFull .vxThumbViews{left:10px!important;bottom:10px!important;font-size:12px!important}
-#myGrid.reelsFull .vxThumbViews span:first-child{width:24px!important;height:24px!important}
+#myGrid.reelsFull .vxThumbViews{left:6px!important;bottom:6px!important;font-size:11px!important;gap:4px!important}
+#myGrid.reelsFull .vxThumbViews span:first-child{width:20px!important;height:20px!important;background:none!important}
+#myGrid.reelsFull .vxThumbViews svg{width:14px!important;height:14px!important}
 .vxThumbViews{position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:6px!important;align-items:center!important}
 .vxThumbViews span:first-child{width:28px!important;height:28px!important;border-radius:50%!important;background:rgba(15,35,45,.65)!important;display:inline-grid!important;place-items:center!important;flex-shrink:0!important}
