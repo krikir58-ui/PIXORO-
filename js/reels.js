@@ -18,9 +18,26 @@ function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getM
 async function getBlockedAll(myId){let b=new Set(),bm=new Set();try{let s=getClient();if(s&&myId){let r1=await s.from('blocked_users').select('blocked_user_id').eq('user_id',myId);(r1.data||[]).forEach(x=>b.add(String(x.blocked_user_id)));let r2=await s.from('blocked_users').select('user_id').eq('blocked_user_id',myId);(r2.data||[]).forEach(x=>bm.add(String(x.user_id)));}}catch(e){}return{blocked:b,blockedMe:bm};}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1362';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1363';};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
-function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();v.muted=true;}});}
+/* ✅ v1363 - REAL VIEWS LOG da */
+window._viewLog={};window._curViewKey=null;window._curViewReel=null;
+function pxSource(){let r=document.referrer||'';if(r.indexOf('profile')>-1)return'Profile';if(r.indexOf('search')>-1)return'Explore';if(r.indexOf('index')>-1)return'Feed';return'Reels tab';}
+async function pxLogView(reel){
+  if(!reel)return;let id=cleanId(reel.dataset.id);if(!id||!isUuid(id))return;
+  if(window._curViewReel===reel&&window._curViewKey)return;
+  window._curViewReel=reel;
+  let key=id+'_'+Date.now();window._curViewKey=key;window._viewLog[key]={id:id,row:null};
+  let s=getClient();if(!s)return;
+  try{let r=await s.from('reel_views').insert({post_id:id,user_id:getActiveId()||null,seconds_watched:0,source:pxSource()}).select('id').single();if(r.data)window._viewLog[key].row=r.data.id;}catch(e){}
+}
+async function pxUpdateView(reel){
+  if(!reel||!window._curViewKey)return;let info=window._viewLog[window._curViewKey];if(!info||!info.row)return;
+  let v=reel.querySelector('video');if(!v)return;
+  let s=getClient();if(!s)return;
+  try{await s.from('reel_views').update({seconds_watched:Math.round(v.currentTime||0)}).eq('id',info.row);}catch(e){}
+}
+function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{if(!v.paused)pxUpdateView(r);v.pause();v.muted=true;}});}
 window.toggleMuteAll=function(){
 window._MUTED=!window._MUTED;
 let b=document.querySelector('.volBtn');
@@ -144,12 +161,11 @@ let letter=username.charAt(0).toUpperCase()||'P',isMine=MY_ID&&String(post.user_
 let hideLike=post.hide_like_count||post.hide_likes||false,hideComment=post.hide_comments||false,hideShare=post.hide_share||false;
 let avHtml=avatar?'<img src="'+esc(avatar)+'" onerror="this.remove()">':'<div style="width:100%;height:100%;background:#333;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;color:#fff">'+letter+'</div>';
 let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-user="'+username+'" data-owner="'+owner+'">Follow</button>';
-/* ✅ v1362 - ID pakkathula Insights NAME mattum da, mathadhu remove da */
 let sideBtns=isMine?'<button class="btmSideBtn btmInsightsBtn" onclick="event.stopPropagation();window._CUR=\''+id+'\';window.pixoroInsights&&pixoroInsights()"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Insights</button>':'';
 return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+sideBtns+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like" data-liked="false"><span class="vIcon">'+hS+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+cS+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+sS+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+bS+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
 (function(){let ids=videos.map(p=>String(p.id));if(!ids.length||!supa)return;supa.from('comments').select('post_id').in('post_id',ids).then(cr=>{if(cr.error)return;let cm={};(cr.data||[]).forEach(r=>{let k=String(r.post_id);cm[k]=(cm[k]||0)+1;});Object.keys(cm).forEach(k=>{let e=document.querySelector('[data-comment-count="'+k+'"]');if(e)e.textContent=cm[k];});}).catch(()=>{});})();
-reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);});},{threshold:0.6});
+reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);pxLogView(en.target);});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
 wrap.querySelectorAll('.reel').forEach(r=>{
 let v=r.querySelector('video'),fill=r.querySelector('.reelProgFill'),bar=r.querySelector('.reelProg');
@@ -224,7 +240,7 @@ timer=setTimeout(function(){if(v.paused){v.muted=!!window._MUTED;let p=v.play();
 },true);
 window.addEventListener('pointercancel',function(){clearTimeout(longTimer);document.querySelectorAll('.reel video').forEach(v=>v.playbackRate=window._pxSpeed||1);document.querySelectorAll('.speedBadge').forEach(b=>b.remove());},true);
 })();
-/* ===== v1362 - ELLA FUTURE da ===== */
+/* ===== v1363 - ELLA FUTURE da ===== */
 let _sp=0;const _speeds=[1,0.5,1.5,2];window._pxSpeed=1;
 function pixoroToast(msg,undo){
   let t=document.getElementById('toast');
@@ -274,19 +290,29 @@ window.pixoroPinComment=function(el){
   el.style.border='1.5px solid #FF3040';el.style.borderRadius='12px';
   pixoroToast('Pin panniten da');
 };
-/* ✅ v1362 - Insights ulla full graph da */
-window.pixoroInsights=function(){
+/* ✅ v1363 - Insights REAL views da */
+window.pixoroInsights=async function(){
   let r=document.querySelector('.reel[data-id="'+cleanId(window._CUR)+'"]');if(!r)return;
-  let g=s=>{let e=r.querySelector(s);return e?parseInt((e.textContent||'0').replace(/[^0-9]/g,''))||0:0};
+  if(window._curViewReel)pxUpdateView(window._curViewReel);
+  let id=cleanId(window._CUR);let views=[];let s=getClient();
+  if(s&&isUuid(id)){try{let q=await s.from('reel_views').select('*').eq('post_id',id).order('created_at',{ascending:true});views=q.data||[];}catch(e){}}
+  let viewers=[...new Set(views.map(x=>String(x.user_id||x.id)))].length;
+  let avg=views.length?Math.round(views.reduce((a,x)=>a+Number(x.seconds_watched||0),0)/views.length):0;
+  let g=sel=>{let e=r.querySelector(sel);return e?parseInt((e.textContent||'0').replace(/[^0-9]/g,''))||0:0};
   let likes=g('[data-like-count]'),comments=g('[data-comment-count]'),shares=g('[data-share-count]'),saves=g('[data-save-count]');
-  let rows=[['Likes',likes,'#FF3040'],['Comments',comments,'#FF4D8D'],['Shares',shares,'#FF7A00'],['Saves',saves,'#00C6FF']];
-  let max=Math.max(1,...rows.map(x=>x[1]));let total=likes+comments+shares+saves;
+  let rate=n=>viewers?((n/viewers*100).toFixed(1)+'%'):'0%';
+  let src={};views.forEach(x=>{src[x.source||'Reels tab']=(src[x.source||'Reels tab']||0)+1});
+  let srcHtml=views.length?Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>'+esc(k)+'</span><b>'+Math.round(v/views.length*100)+'%</b></div><div style="height:8px;background:#222;border-radius:20px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+Math.round(v/views.length*100)+'%;background:#FF4D8D"></div></div>').join(''):'<p style="color:#888;text-align:center;padding:8px 0">Innum views illa da</p>';
   let d=document.createElement('div');d.className='sheet open';d.style.display='flex';
-  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div>'
-    +'<div class="pixHead"><b>Insights</b><p>Indha reel oda full details da</p></div>'
-    +'<div style="padding:6px 20px 24px">'
-    +'<div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:14px"><span style="color:#888">Total engagement</span><b>'+total+'</b></div>'
-    +rows.map(x=>'<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin-bottom:6px"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div style="height:10px;background:#222;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.round(x[1]/max*100)+'%;background:'+x[2]+';border-radius:20px"></div></div></div>').join('')
+  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>Real views da</p></div><div style="padding:6px 20px 24px">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+views.length+'</b></div>'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Viewers</div><b style="font-size:20px">'+viewers+'</b></div>'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Average watch time</div><b style="font-size:20px">'+avg+'s</b></div>'
+    +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Likes</div><b style="font-size:20px">'+likes+'</b></div></div>'
+    +'<div style="color:#fff;font-weight:800;margin:14px 0 8px">What impacts your views</div>'
+    +[['Like rate',rate(likes)],['Comment rate',rate(comments)],['Share rate',rate(shares)],['Save rate',rate(saves)]].map(x=>'<div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')
+    +'<div style="color:#fff;font-weight:800;margin:16px 0 8px">Top sources of views</div>'+srcHtml
     +'</div></div>';
   d.onclick=()=>d.remove();document.body.appendChild(d);
 };
