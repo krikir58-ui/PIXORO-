@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1377 - REAL LIVE NO FAKE da ===== */
+/* ===== PIXORO REEL VIEWS - v1378 - ELLA PAGE LAYUM LIVE da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -20,22 +20,24 @@ function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorag
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 window._vxReel=null;window._vxLikeId='';
 
-async function vxLog(reel){
-  if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!vxUuid(id))return;
-  var my=vxUid();
-  if(!my)return; // FAKE FIX 1: Login illama count illa da
-  var owner=reel.dataset.owner||'';
-  if(owner&&String(owner)===String(my))return; // FAKE FIX 2: Owner paatha count illa da
+/* FIX: Ipo id vechu dhaan count pannuvom da */
+async function vxLogId(rawId,owner){
+  let id=vxClean(rawId); if(!vxUuid(id))return;
+  var my=vxUid(); if(!my)return;
+  if(owner&&String(owner)===String(my))return;
   var key='vx_seen_'+id+'_'+my;
   try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
-  window._vxReel=reel;
-  let s=vxClient();if(!s)return;
+  let s=vxClient(); if(!s)return;
   try{
     var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',my).limit(1);
-    if(ex.data&&ex.data.length)return; // FAKE FIX 3: Oru aalu ku oru view dhaan da
+    if(ex.data&&ex.data.length)return;
     await s.from('reel_views').insert({post_id:id,user_id:my});
   }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
+}
+async function vxLog(reel){
+  if(!reel)return; window._vxReel=reel;
+  vxLogId(reel.dataset.id||reel.dataset.vxId, reel.dataset.owner||'');
 }
 window.pxAddView=function(){};
 window.pxLogView=vxLog;window.pxUpdateView=function(){};
@@ -80,7 +82,14 @@ window.pxPaintViews=async function(){
   }catch(e){}
 };
 
+/* FIX: Home/Profile/Search la click pannalum count aagum da */
 document.addEventListener('click',function(e){
+  let card=e.target.closest('.gridItem,.post-card,[data-vx-id],[data-post-id]');
+  if(card){
+    let id=card.dataset.vxId||card.dataset.postId||card.dataset.id||'';
+    let owner=card.dataset.owner||card.dataset.userId||card.dataset.author||'';
+    if(vxUuid(vxClean(id))) vxLogId(id,owner);
+  }
   let el=e.target.closest('[data-like-count],.likeBtn,.likeCount');
   let reel=el?el.closest('.reel'):null;
   if(reel)window._vxLikeId=vxClean(reel.dataset.id);
@@ -106,7 +115,6 @@ async function vxPaintLikeList(){
   }catch(e){}
 }
 
-/* LIVE REALTIME - Vera aalu paatha udane eriidum da */
 let vxLiveOn=false;
 function vxLive(){
   if(vxLiveOn)return;vxLiveOn=true;
@@ -118,11 +126,17 @@ function vxLive(){
   }catch(e){}
 }
 
-let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)vxLog(en.target);});},{threshold:0.6});
+/* FIX: Pazhaya code la .reel mattum dhaan irundhuchu da, adhaan Home/Profile la count aagala da */
+let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{
+  if(!en.isIntersecting)return;
+  let t=en.target;
+  if(t.classList.contains('reel')) vxLog(t);
+  else vxLogId(t.dataset.vxId||t.dataset.postId||t.dataset.id, t.dataset.owner||t.dataset.userId||'');
+});},{threshold:0.6});
 let vxSeen=new WeakSet();let vxPaintT=null;
 function vxWatch(){
   vxInject();
-  document.querySelectorAll('.reel[data-id]').forEach(rl=>{if(vxSeen.has(rl))return;vxSeen.add(rl);vxObs.observe(rl);});
+  document.querySelectorAll('.reel[data-id],.gridItem,.post-card,[data-vx-id]').forEach(rl=>{if(vxSeen.has(rl))return;vxSeen.add(rl);vxObs.observe(rl);});
   clearTimeout(vxPaintT);vxPaintT=setTimeout(()=>window.pxPaintViews&&pxPaintViews(),500);
 }
 function vxStart(){
