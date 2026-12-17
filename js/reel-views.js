@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1376 - INSTAGRAM SECRET METHOD da ===== */
+/* ===== PIXORO REEL VIEWS - v1377 - REAL LIVE NO FAKE da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -17,29 +17,29 @@ function vxClient(){
 function vxClean(id){return String(id||'').replace(/^reel-/,'');}
 function vxUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
 function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';return vxUuid(v)?v:null;}catch(e){return vxUuid(window.ME_ID)?window.ME_ID:null;}}
-function vxDevice(){try{var d=localStorage.getItem('pixoro_device_id');if(!d){d='dev-'+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('pixoro_device_id',d);}return d;}catch(e){return 'guest';}}
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
-window._vxLog={};window._vxReel=null;window._vxLikeId='';
-function vxSeenKey(id){return 'vx_seen_'+id+'_'+(vxUid()||vxDevice());}
+window._vxReel=null;window._vxLikeId='';
+
 async function vxLog(reel){
-  if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!id||!vxUuid(id))return;
-  var my=vxUid();var owner=reel.dataset.owner||'';
-  if(my&&owner&&String(owner)===String(my))return;
-  var key=vxSeenKey(id);
+  if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!vxUuid(id))return;
+  var my=vxUid();
+  if(!my)return; // FAKE FIX 1: Login illama count illa da
+  var owner=reel.dataset.owner||'';
+  if(owner&&String(owner)===String(my))return; // FAKE FIX 2: Owner paatha count illa da
+  var key='vx_seen_'+id+'_'+my;
   try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
   window._vxReel=reel;
   let s=vxClient();if(!s)return;
   try{
-    if(my){
-      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',my).limit(1);
-      if(ex.data&&ex.data.length)return;
-    }
+    var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',my).limit(1);
+    if(ex.data&&ex.data.length)return; // FAKE FIX 3: Oru aalu ku oru view dhaan da
     await s.from('reel_views').insert({post_id:id,user_id:my});
   }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
 }
 window.pxAddView=function(){};
 window.pxLogView=vxLog;window.pxUpdateView=function(){};
+
 function vxInject(){
   let my=vxUid();
   document.querySelectorAll('.reel[data-id]').forEach(rl=>{
@@ -53,6 +53,7 @@ function vxInject(){
     }
   });
 }
+
 window.pxPaintViews=async function(){
   let cards=[];
   document.querySelectorAll('[data-vx-id]').forEach(c=>cards.push({el:c,id:vxClean(c.dataset.vxId)}));
@@ -64,7 +65,7 @@ window.pxPaintViews=async function(){
   try{
     let vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
     let vm={};
-    (vr.data||[]).forEach(x=>{let k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(x.user_id?String(x.user_id):String(x.post_id));});
+    (vr.data||[]).forEach(x=>{if(!x.user_id)return;let k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(String(x.user_id));});
     cards.forEach(c=>{
       let box=c.querySelector('.vxThumbViews');
       if(!box){
@@ -78,6 +79,7 @@ window.pxPaintViews=async function(){
     });
   }catch(e){}
 };
+
 document.addEventListener('click',function(e){
   let el=e.target.closest('[data-like-count],.likeBtn,.likeCount');
   let reel=el?el.closest('.reel'):null;
@@ -85,6 +87,7 @@ document.addEventListener('click',function(e){
   else if(window._vxReel)window._vxLikeId=vxClean(window._vxReel.dataset.id);
   setTimeout(vxPaintLikeList,300);setTimeout(vxPaintLikeList,900);
 },true);
+
 async function vxPaintLikeList(){
   let id=window._vxLikeId||vxClean(window._CUR||'')||(window._vxReel?vxClean(window._vxReel.dataset.id):'');
   if(!vxUuid(id))return;
@@ -95,13 +98,26 @@ async function vxPaintLikeList(){
   let s=vxClient();if(!s)return;
   try{
     let vr=await s.from('reel_views').select('user_id').eq('post_id',id);
-    let set=new Set();(vr.data||[]).forEach(x=>set.add(x.user_id?String(x.user_id):String(id)));
+    let set=new Set();(vr.data||[]).forEach(x=>{if(x.user_id)set.add(String(x.user_id));});
     let head=document.createElement('div');head.className='vxLikeListViews';
     head.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;padding:12px 16px;margin:10px 14px;background:#1a1a1a;border:1px solid #FF4D8D;border-radius:14px';
     head.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(set.size)+' views';
     target.prepend(head);
   }catch(e){}
 }
+
+/* LIVE REALTIME - Vera aalu paatha udane eriidum da */
+let vxLiveOn=false;
+function vxLive(){
+  if(vxLiveOn)return;vxLiveOn=true;
+  let s=vxClient();if(!s)return;
+  try{
+    s.channel('vx-live-views')
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'reel_views'},()=>{window.pxPaintViews&&pxPaintViews();})
+      .subscribe();
+  }catch(e){}
+}
+
 let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)vxLog(en.target);});},{threshold:0.6});
 let vxSeen=new WeakSet();let vxPaintT=null;
 function vxWatch(){
@@ -112,13 +128,14 @@ function vxWatch(){
 function vxStart(){
   if(!document.body)return;
   new MutationObserver(()=>vxWatch()).observe(document.body,{childList:true,subtree:true});
-  setInterval(vxWatch,1500);vxWatch();
+  setInterval(vxWatch,1500);vxWatch();vxLive();
 }
 if(document.body)vxStart();else document.addEventListener('DOMContentLoaded',vxStart);
+
 window.pxGetViewStats=async function(id){
   let s=vxClient();let rows=[];
   if(s&&vxUuid(id)){try{let q=await s.from('reel_views').select('*').eq('post_id',id).order('created_at',{ascending:true});rows=q.data||[];}catch(e){}}
-  let set=new Set();rows.forEach(x=>set.add(x.user_id?String(x.user_id):String(x.id)));
+  let set=new Set();rows.forEach(x=>{if(x.user_id)set.add(String(x.user_id));});
   return {rows:rows,viewers:set.size,totalPlays:set.size,avg:0,src:{}};
 };
 window.pixoroInsights=async function(){
@@ -128,7 +145,7 @@ window.pixoroInsights=async function(){
   let likes=g('[data-like-count]'),comments=g('[data-comment-count]'),shares=g('[data-share-count]'),saves=g('[data-save-count]');
   let rate=n=>total?((n/total*100).toFixed(1)+'%'):'0%';
   let d=document.createElement('div');d.className='sheet open';d.style.display='flex';
-  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>Real views da</p></div><div style="padding:6px 20px 24px">'
+  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>Real live views da</p></div><div style="padding:6px 20px 24px">'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
     +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+total+'</b></div>'
     +'<div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Likes</div><b style="font-size:20px">'+likes+'</b></div></div>'
