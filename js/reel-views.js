@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1378 - ELLA PAGE LAYUM LIVE da ===== */
+/* ===== PIXORO REEL VIEWS - v1379 - SMALL ICON da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -20,7 +20,6 @@ function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorag
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 window._vxReel=null;window._vxLikeId='';
 
-/* FIX: Ipo id vechu dhaan count pannuvom da */
 async function vxLogId(rawId,owner){
   let id=vxClean(rawId); if(!vxUuid(id))return;
   var my=vxUid(); if(!my)return;
@@ -73,16 +72,15 @@ window.pxPaintViews=async function(){
       if(!box){
         if(getComputedStyle(c).position==='static')c.style.position='relative';
         box=document.createElement('div');box.className='vxThumbViews';
-        box.style.cssText='position:absolute!important;left:8px!important;bottom:8px!important;z-index:999!important;color:#fff!important;font-size:13px!important;font-weight:800!important;text-shadow:0 1px 4px #000,0 0 6px rgba(0,0,0,.95)!important;pointer-events:none!important;display:flex!important;gap:5px!important;align-items:center!important;background:none!important;padding:0!important;border-radius:0!important';
+        box.style.cssText='position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:11px!important;font-weight:600!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important;pointer-events:none!important;display:flex!important;gap:3px!important;align-items:center!important;background:none!important;padding:0!important;border-radius:0!important';
         c.appendChild(box);
       }
       let v=vm[c.id]?vm[c.id].size:0;
-      box.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.95))"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>'+vxFmt(v)+'</span>';
+      box.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>'+vxFmt(v)+'</span>';
     });
   }catch(e){}
 };
 
-/* FIX: Home/Profile/Search la click pannalum count aagum da */
 document.addEventListener('click',function(e){
   let card=e.target.closest('.gridItem,.post-card,[data-vx-id],[data-post-id]');
   if(card){
@@ -109,8 +107,8 @@ async function vxPaintLikeList(){
     let vr=await s.from('reel_views').select('user_id').eq('post_id',id);
     let set=new Set();(vr.data||[]).forEach(x=>{if(x.user_id)set.add(String(x.user_id));});
     let head=document.createElement('div');head.className='vxLikeListViews';
-    head.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;padding:12px 16px;margin:10px 14px;background:#1a1a1a;border:1px solid #FF4D8D;border-radius:14px';
-    head.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(set.size)+' views';
+    head.style.cssText='display:flex;gap:6px;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;padding:10px 14px;margin:10px 14px;background:#1a1a1a;border:1px solid #FF4D8D;border-radius:14px';
+    head.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(set.size)+' views';
     target.prepend(head);
   }catch(e){}
 }
@@ -126,7 +124,6 @@ function vxLive(){
   }catch(e){}
 }
 
-/* FIX: Pazhaya code la .reel mattum dhaan irundhuchu da, adhaan Home/Profile la count aagala da */
 let vxObs=new IntersectionObserver(es=>{es.forEach(en=>{
   if(!en.isIntersecting)return;
   let t=en.target;
