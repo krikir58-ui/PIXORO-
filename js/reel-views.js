@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1375 - ORU THADAVA PAATHA AVLO DHAAN da ===== */
+/* ===== PIXORO REEL VIEWS - v1376 - INSTAGRAM SECRET METHOD da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -17,49 +17,28 @@ function vxClient(){
 function vxClean(id){return String(id||'').replace(/^reel-/,'');}
 function vxUuid(s){return/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
 function vxUid(){try{let v=localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||window.ME_ID||'';return vxUuid(v)?v:null;}catch(e){return vxUuid(window.ME_ID)?window.ME_ID:null;}}
-function vxDevice(){
-  try{
-    var d=localStorage.getItem('pixoro_device_id');
-    if(!d){d='dev-'+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('pixoro_device_id',d);}
-    return d;
-  }catch(e){return 'guest';}
-}
-function vxEsc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function vxDevice(){try{var d=localStorage.getItem('pixoro_device_id');if(!d){d='dev-'+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('pixoro_device_id',d);}return d;}catch(e){return 'guest';}}
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
-window._vxLog={};window._vxKey=null;window._vxReel=null;window._vxLikeId='';
-var vxDone={};
+window._vxLog={};window._vxReel=null;window._vxLikeId='';
 function vxSeenKey(id){return 'vx_seen_'+id+'_'+(vxUid()||vxDevice());}
 async function vxLog(reel){
   if(!reel)return;let id=vxClean(reel.dataset.id||reel.dataset.vxId);if(!id||!vxUuid(id))return;
+  var my=vxUid();var owner=reel.dataset.owner||'';
+  if(my&&owner&&String(owner)===String(my))return;
   var key=vxSeenKey(id);
-  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){if(vxDone[id])return;vxDone[id]=1;}
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
   window._vxReel=reel;
   let s=vxClient();if(!s)return;
   try{
-    var uid=vxUid();
-    if(uid){
-      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',uid).limit(1);
+    if(my){
+      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',my).limit(1);
       if(ex.data&&ex.data.length)return;
     }
-    await s.from('reel_views').insert({post_id:id,user_id:uid});
+    await s.from('reel_views').insert({post_id:id,user_id:my});
   }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
 }
-window.pxAddView=async function(id){
-  id=vxClean(id);if(!id||!vxUuid(id))return;
-  var key=vxSeenKey(id);
-  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){if(vxDone[id])return;vxDone[id]=1;}
-  let s=vxClient();if(!s)return;
-  try{
-    var uid=vxUid();
-    if(uid){
-      var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',uid).limit(1);
-      if(ex.data&&ex.data.length)return;
-    }
-    await s.from('reel_views').insert({post_id:id,user_id:uid});
-  }catch(e){}
-  setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
-};
+window.pxAddView=function(){};
 window.pxLogView=vxLog;window.pxUpdateView=function(){};
 function vxInject(){
   let my=vxUid();
@@ -78,21 +57,14 @@ window.pxPaintViews=async function(){
   let cards=[];
   document.querySelectorAll('[data-vx-id]').forEach(c=>cards.push({el:c,id:vxClean(c.dataset.vxId)}));
   document.querySelectorAll('.reel[data-id]').forEach(c=>{let id=vxClean(c.dataset.id);if(vxUuid(id)&&!cards.some(x=>x.el===c))cards.push({el:c,id:id});});
-  document.querySelectorAll('.gridItem,.post-card').forEach(c=>{
-    let id=c.dataset.postId||c.dataset.vxId||c.dataset.id||'';
-    if(vxUuid(id)&&!cards.some(x=>x.el===c))cards.push({el:c,id:id});
-  });
+  document.querySelectorAll('.gridItem,.post-card').forEach(c=>{let id=c.dataset.postId||c.dataset.vxId||c.dataset.id||'';if(vxUuid(id)&&!cards.some(x=>x.el===c))cards.push({el:c,id:id});});
   if(!cards.length)return;
   let s=vxClient();if(!s)return;
   let ids=[...new Set(cards.map(c=>c.id).filter(vxUuid))];if(!ids.length)return;
   try{
     let vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
     let vm={};
-    (vr.data||[]).forEach(x=>{
-      let k=String(x.post_id);
-      vm[k]=vm[k]||new Set();
-      vm[k].add(x.user_id?String(x.user_id):String(x.post_id));
-    });
+    (vr.data||[]).forEach(x=>{let k=String(x.post_id);vm[k]=vm[k]||new Set();vm[k].add(x.user_id?String(x.user_id):String(x.post_id));});
     cards.forEach(c=>{
       let box=c.querySelector('.vxThumbViews');
       if(!box){
@@ -107,8 +79,6 @@ window.pxPaintViews=async function(){
   }catch(e){}
 };
 document.addEventListener('click',function(e){
-  let card=e.target.closest('[data-vx-id]');
-  if(card)window.pxAddView(card.dataset.vxId);
   let el=e.target.closest('[data-like-count],.likeBtn,.likeCount');
   let reel=el?el.closest('.reel'):null;
   if(reel)window._vxLikeId=vxClean(reel.dataset.id);
@@ -121,16 +91,14 @@ async function vxPaintLikeList(){
   let candidates=[...document.querySelectorAll('#likeList,.likeList,.likeSheet,.likesSheet,.followModalBox,.sheetBox')];
   let target=null;
   for(let c of candidates){if(c.offsetParent!==null){target=c;break;}}
-  if(!target)return;
-  if(target.querySelector('.vxLikeListViews'))return;
+  if(!target||target.querySelector('.vxLikeListViews'))return;
   let s=vxClient();if(!s)return;
   try{
     let vr=await s.from('reel_views').select('user_id').eq('post_id',id);
     let set=new Set();(vr.data||[]).forEach(x=>set.add(x.user_id?String(x.user_id):String(id)));
-    let total=set.size;
     let head=document.createElement('div');head.className='vxLikeListViews';
     head.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;padding:12px 16px;margin:10px 14px;background:#1a1a1a;border:1px solid #FF4D8D;border-radius:14px';
-    head.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(total)+' views';
+    head.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D8D" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg> '+vxFmt(set.size)+' views';
     target.prepend(head);
   }catch(e){}
 }
