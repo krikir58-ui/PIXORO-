@@ -27,56 +27,23 @@
   </div>
 
   <div class="card">
-    <div class="row">
-      <span class="left">
-        <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        Likes
-      </span><b id="likes">0</b>
-    </div>
-    <div class="row">
-      <span class="left">
-        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        Comments
-      </span><b id="comments">0</b>
-    </div>
-    <div class="row">
-      <span class="left">
-        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        Shares
-      </span><b id="shares">0</b>
-    </div>
-    <div class="row">
-      <span class="left">
-        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        Saves
-      </span><b id="saves">0</b>
-    </div>
-    <div class="row">
-      <span class="left">
-        <svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        Like rate
-      </span><b id="likeRate">0%</b>
-    </div>
+    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Likes</span><b id="likes">0</b></div>
+    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Comments</span><b id="comments">0</b></div>
+    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Shares</span><b id="shares">0</b></div>
+    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saves</span><b id="saves">0</b></div>
+    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>Like rate</span><b id="likeRate">0%</b></div>
   </div>
 
   <div class="card">
-    <h3>
-      <svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-      Views Graph
-    </h3>
+    <h3><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>Views Graph</h3>
     <canvas id="myGraph" width="700" height="360"></canvas>
+    <div id="perReel" style="margin-top:10px">Loading...</div>
   </div>
 
   <div class="card">
-    <h3>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      Country
-    </h3>
+    <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Country</h3>
     <div id="countryData">Loading...</div>
-    <h3>
-      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Men / Women
-    </h3>
+    <h3><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Men / Women</h3>
     <div id="genderData">Loading...</div>
   </div>
 
@@ -97,6 +64,7 @@ function draw(vals){
     x.fillStyle="#fff";
     x.font="22px sans-serif";
     x.fillText(v,i*w+8,300-h);
+    x.fillText("R"+(i+1),i*w+8,345);
   });
 }
 async function load(){
@@ -113,21 +81,34 @@ async function load(){
       document.getElementById('countryData').textContent="Table illa da";
       return;
     }
-    let views=0,likes=0,comments=0,shares=0,saves=0,skip=0,vals=[];
+    let rvRes = await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let rvRows = rvRes.ok ? await rvRes.json() : [];
+    let realCount = rvRows.filter(x=>!x.is_skip).length;
+    let skipCount = rvRows.filter(x=>x.is_skip).length;
+    document.getElementById('totalViews').textContent=realCount+skipCount;
+    document.getElementById('realViews').textContent=realCount;
+    document.getElementById('skipViews').textContent=skipCount;
+
+    let likes=0,comments=0,shares=0,saves=0,vals=[],listHtml='';
     rows.forEach((r,i)=>{
-      let v=Number(r.views||r.view_count||r.plays||0);
-      views+=v;likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);skip+=Number(r.skip||r.skips||0);
-      vals.push(v);
+      likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);
+      let myViews = rvRows.filter(x=>String(x.post_id||x.reel_id||"")==String(r.id||r.post_id||"") && !x.is_skip).length;
+      if(myViews==0 && rvRows.length>0){
+        let grouped={};
+        rvRows.filter(x=>!x.is_skip).forEach(x=>{ let k=String(x.post_id||x.reel_id||"x"); grouped[k]=(grouped[k]||0)+1; });
+        let keys=Object.keys(grouped);
+        myViews = grouped[keys[i]]||0;
+      }
+      vals.push(myViews);
+      listHtml += '<div class="row"><span class="left">Reel '+(i+1)+'</span><b>'+myViews+' views</b></div>';
     });
-    document.getElementById('totalViews').textContent=views;
-    document.getElementById('realViews').textContent=views;
-    document.getElementById('skipViews').textContent=skip;
     document.getElementById('likes').textContent=likes;
     document.getElementById('comments').textContent=comments;
     document.getElementById('shares').textContent=shares;
     document.getElementById('saves').textContent=saves;
-    document.getElementById('likeRate').textContent=views?Math.round(likes/views*100)+"%":"0%";
+    document.getElementById('likeRate').textContent=realCount?Math.round(likes/realCount*100)+"%":"0%";
     document.getElementById('msg').textContent="✅ Live da! "+tname+" • "+rows.length+" reels";
+    document.getElementById('perReel').innerHTML=listHtml;
     document.getElementById('countryData').textContent="Data vandhuchu da";
     document.getElementById('genderData').textContent="Data vandhuchu da";
     draw(vals);
