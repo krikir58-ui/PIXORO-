@@ -50,56 +50,66 @@
 <script src="supabase.js"></script>
 <script>
 let chart=null;
-function getSupa(){
-  if(window.supa && window.supa.from) return window.supa;
-  if(window.PIXORO && window.PIXORO.getSupa) return window.PIXORO.getSupa();
-  if(window.getSupa) return window.getSupa();
-  return null;
-}
-async function load(supa){
-  let tables=['reels','videos','posts','pixoro_reels'];
-  let rows=null,tname='';
-  for(let t of tables){
-    let r=await supa.from(t).select('*').limit(100);
-    if(!r.error){rows=r.data;tname=t;break;}
+async function load(){
+  try{
+    document.getElementById('msg').textContent="Data edukiren da...";
+    let base = (window.PIXORO && window.PIXORO.SUPA_URL) || "https://yecpltndhlzfjplzhcpm.supabase.co";
+    let key = (window.PIXORO && window.PIXORO.SUPA_KEY) || "";
+    let tables=['reels','videos','posts','pixoro_reels'];
+    let rows=null,tname='';
+    for(let t of tables){
+      let res = await fetch(base+"/rest/v1/"+t+"?select=*&limit=100",{headers:{apikey:key,Authorization:"Bearer "+key}});
+      if(res.ok){ rows = await res.json(); tname=t; break; }
+    }
+    if(!rows){
+      document.getElementById('msg').textContent="❌ Table illa da";
+      document.getElementById('countryData').textContent="Table illa da";
+      return;
+    }
+    let views=0,likes=0,comments=0,shares=0,saves=0,skip=0,labels=[],vals=[];
+    rows.forEach((r,i)=>{
+      let v=Number(r.views||r.view_count||r.plays||0);
+      views+=v;likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);skip+=Number(r.skip||r.skips||0);
+      labels.push("Reel "+(i+1)); vals.push(v);
+    });
+    document.getElementById('totalViews').textContent=views;
+    document.getElementById('realViews').textContent=views;
+    document.getElementById('skipViews').textContent=skip;
+    document.getElementById('likes').textContent=likes;
+    document.getElementById('comments').textContent=comments;
+    document.getElementById('shares').textContent=shares;
+    document.getElementById('saves').textContent=saves;
+    document.getElementById('likeRate').textContent=views?Math.round(likes/views*100)+"%":"0%";
+    document.getElementById('msg').textContent="✅ Live da! "+tname+" • "+rows.length+" reels";
+    document.getElementById('countryData').textContent="Data vandhuchu da";
+    document.getElementById('genderData').textContent="Data vandhuchu da";
+    if(window.Chart){
+      if(chart) chart.destroy();
+      chart=new Chart(document.getElementById('myGraph'),{
+        type:'bar',
+        data:{
+          labels:labels,
+          datasets:[{label:'Views',data:vals,backgroundColor:'#ff2e7d'}]
+        },
+        options:{plugins:{legend:{display:false}}}
+      });
+    }
+  }catch(e){
+    document.getElementById('msg').textContent="❌ Error da: "+e.message;
   }
-  if(!rows){document.getElementById('countryData').textContent="Table illa da";document.getElementById('msg').textContent="❌ Table kandupudika mudiyala da";return;}
-  let views=0,likes=0,comments=0,shares=0,saves=0,skip=0,labels=[],vals=[],country={},men=0,women=0;
-  rows.forEach((r,i)=>{
-    let v=Number(r.views||r.view_count||r.plays||0);
-    views+=v;likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);skip+=Number(r.skip||r.skips||0);
-    labels.push(r.title||r.caption||("Reel "+(i+1)));vals.push(v);
-    if(r.country)country[r.country]=(country[r.country]||0)+v;
-    if(r.men)men+=Number(r.men); if(r.women)women+=Number(r.women);
-  });
-  document.getElementById('totalViews').textContent=views.toLocaleString();
-  document.getElementById('realViews').textContent=views.toLocaleString();
-  document.getElementById('skipViews').textContent=skip;
-  document.getElementById('likes').textContent=likes;
-  document.getElementById('comments').textContent=comments;
-  document.getElementById('shares').textContent=shares;
-  document.getElementById('saves').textContent=saves;
-  document.getElementById('likeRate').textContent=views?Math.round(likes/views*100)+"%":"0%";
-  document.getElementById('msg').textContent="✅ Live da! Table: "+tname+" • "+rows.length+" reels • "+new Date().toLocaleTimeString();
-  if(chart)chart.destroy();
-  chart=new Chart(document.getElementById('myGraph'),{type:'bar',data:{labels:labels,datasets:[{label:'Views',data:vals,backgroundColor:'#ff2e7d'}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}});
-  document.getElementById('countryData').innerHTML=Object.keys(country).length?Object.entries(country).map(([k,v])=>k+": "+v).join("<br>"):"Data illa da";
-  document.getElementById('genderData').innerHTML=(men||women)?("Men: "+men+"<br>Women: "+women):"Data illa da";
 }
 async function start(){
   for(let i=0;i<75;i++){
     document.getElementById('msg').textContent="Connect panren da... "+Math.round(i*0.2)+"s";
-    let s=getSupa();
-    if(s && s.from){ await load(s); setInterval(()=>load(getSupa()),5000); return; }
-    if(window.PIXORO && window.PIXORO.SUPA_URL && window.supabase && window.supabase.createClient){
-      window.supa = window.supabase.createClient(window.PIXORO.SUPA_URL, window.PIXORO.SUPA_KEY);
-      await load(window.supa); setInterval(()=>load(window.supa),5000); return;
+    if(window.PIXORO && window.PIXORO.SUPA_URL && window.PIXORO.SUPA_KEY){
+      await load();
+      setInterval(load,5000);
+      return;
     }
     await new Promise(r=>setTimeout(r,200));
   }
   document.getElementById('msg').textContent="❌ Supa varala da";
 }
-window.addEventListener('pixoro-supa-ready',()=>{let s=getSupa(); if(s) load(s);});
 start();
 </script>
 </body>
