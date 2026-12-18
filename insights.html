@@ -46,23 +46,21 @@
     <div id="genderData">Loading...</div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="supabase.js"></script>
 <script>
 let chart=null;
+const SUPA_URL = "https://yecpltndhlzfjplzhcpm.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllY3BsdG5kaGx6ZmpwbHpoY3BtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTkzODksImV4cCI6MjEwNTIzNTM4OX0.I5icBkP7A-Lpt-EJhrOrBDZYG-G9fW8qKbbaQbnQHSM";
 async function load(){
   try{
     document.getElementById('msg').textContent="Data edukiren da...";
-    let base = (window.PIXORO && window.PIXORO.SUPA_URL) || "https://yecpltndhlzfjplzhcpm.supabase.co";
-    let key = (window.PIXORO && window.PIXORO.SUPA_KEY) || "";
     let tables=['reels','videos','posts','pixoro_reels'];
     let rows=null,tname='';
     for(let t of tables){
-      let res = await fetch(base+"/rest/v1/"+t+"?select=*&limit=100",{headers:{apikey:key,Authorization:"Bearer "+key}});
-      if(res.ok){ rows = await res.json(); tname=t; break; }
+      let res=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&limit=100",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      if(res.ok){ rows=await res.json(); tname=t; break; }
     }
     if(!rows){
-      document.getElementById('msg').textContent="❌ Table illa da";
+      document.getElementById('msg').textContent="❌ Table illa da - enna table peru nu sollu da";
       document.getElementById('countryData').textContent="Table illa da";
       return;
     }
@@ -87,30 +85,15 @@ async function load(){
       if(chart) chart.destroy();
       chart=new Chart(document.getElementById('myGraph'),{
         type:'bar',
-        data:{
-          labels:labels,
-          datasets:[{label:'Views',data:vals,backgroundColor:'#ff2e7d'}]
-        },
-        options:{plugins:{legend:{display:false}}}
+        data:{labels:labels,[STRIPPED]
       });
     }
   }catch(e){
     document.getElementById('msg').textContent="❌ Error da: "+e.message;
   }
 }
-async function start(){
-  for(let i=0;i<75;i++){
-    document.getElementById('msg').textContent="Connect panren da... "+Math.round(i*0.2)+"s";
-    if(window.PIXORO && window.PIXORO.SUPA_URL && window.PIXORO.SUPA_KEY){
-      await load();
-      setInterval(load,5000);
-      return;
-    }
-    await new Promise(r=>setTimeout(r,200));
-  }
-  document.getElementById('msg').textContent="❌ Supa varala da";
-}
-start();
+load();
+setInterval(load,5000);
 </script>
 </body>
 </html>
