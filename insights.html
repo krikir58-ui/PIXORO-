@@ -84,7 +84,59 @@
     <div id="genderData">Loading...</div>
   </div>
 
-  <script src="supabase.js"></script>
-  <script src="insights.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let chart=null;
+async function findSupa(){
+  let files=['supabase.js','index.html','script.js','app.js','main.js'];
+  for(let f of files){
+    try{
+      let t=await (await fetch(f+'?v='+Date.now())).text();
+      let url=(t.match(/https:\/\/[a-z0-9]+\.supabase\.co/)||[])[0];
+      let key=(t.match(/eyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+/)||[])[0];
+      if(url&&key) return {url,key};
+    }catch(e){}
+  }
+  return null;
+}
+async function load(supa){
+  let tables=['reels','videos','posts','pixoro_reels'];
+  let rows=null;
+  for(let t of tables){
+    let r=await supa.from(t).select('*').limit(100);
+    if(!r.error){rows=r.data;break;}
+  }
+  if(!rows){document.getElementById('countryData').textContent="Table illa da";return;}
+  let views=0,likes=0,comments=0,shares=0,saves=0,skip=0,labels=[],vals=[],country={},men=0,women=0;
+  rows.forEach((r,i)=>{
+    let v=Number(r.views||r.view_count||r.plays||0);
+    views+=v;likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);skip+=Number(r.skip||r.skips||0);
+    labels.push(r.title||r.caption||("Reel "+(i+1)));vals.push(v);
+    if(r.country)country[r.country]=(country[r.country]||0)+v;
+    if(r.men)men+=Number(r.men); if(r.women)women+=Number(r.women);
+  });
+  document.getElementById('totalViews').textContent=views.toLocaleString();
+  document.getElementById('realViews').textContent=views.toLocaleString();
+  document.getElementById('skipViews').textContent=skip;
+  document.getElementById('likes').textContent=likes;
+  document.getElementById('comments').textContent=comments;
+  document.getElementById('shares').textContent=shares;
+  document.getElementById('saves').textContent=saves;
+  document.getElementById('likeRate').textContent=views?Math.round(likes/views*100)+"%":"0%";
+  if(chart)chart.destroy();
+  chart=new Chart(document.getElementById('myGraph'),{type:'bar',data:{labels:labels,datasets:[{label:'Views',data:vals,backgroundColor:'#ff2e7d'}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{color:'#fff'}},x:{ticks:{color:'#fff'}}}}});
+  document.getElementById('countryData').innerHTML=Object.keys(country).length?Object.entries(country).map(([k,v])=>k+": "+v).join("<br>"):"Data illa da";
+  document.getElementById('genderData').innerHTML=(men||women)?("Men: "+men+"<br>Women: "+women):"Data illa da";
+}
+async function start(){
+  let f=await findSupa();
+  if(!f){document.getElementById('countryData').textContent="Supabase URL/KEY kandupudika mudiyala da";return;}
+  const supa=window.supabase.createClient(f.url,f.key);
+  await load(supa);
+  setInterval(()=>load(supa),5000);
+  try{supa.channel('live').on('postgres_changes',{event:'*',schema:'public'},()=>load(supa)).subscribe();}catch(e){}
+}
+start();
+</script>
 </body>
 </html>
