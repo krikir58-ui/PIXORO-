@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I̤n̤s̤ig̤hts̤</title>
+  <title>Reel Insights</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     body{background:#000;color:#fff;font-family:sans-serif;padding:15px}
@@ -45,6 +45,7 @@
     <h3><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Men / Women</h3>
     <div id="genderData">Loading...</div>
   </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="supabase.js"></script>
 <script>
@@ -81,19 +82,22 @@ async function load(supa){
   document.getElementById('likeRate').textContent=views?Math.round(likes/views*100)+"%":"0%";
   document.getElementById('msg').textContent="✅ Live da! Table: "+tname+" • "+rows.length+" reels • "+new Date().toLocaleTimeString();
   if(chart)chart.destroy();
-  chart=new Chart(document.getElementById('myGraph'),{type:'bar',data:{labels:labels,[STRIPPED]
+  chart=new Chart(document.getElementById('myGraph'),{type:'bar',data:{labels:labels,datasets:[{label:'Views',data:vals,backgroundColor:'#ff2e7d'}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#fff'}},y:{ticks:{color:'#fff'}}}}});
   document.getElementById('countryData').innerHTML=Object.keys(country).length?Object.entries(country).map(([k,v])=>k+": "+v).join("<br>"):"Data illa da";
   document.getElementById('genderData').innerHTML=(men||women)?("Men: "+men+"<br>Women: "+women):"Data illa da";
 }
 async function start(){
-  document.getElementById('msg').textContent="Supabase connect panren da...";
-  for(let i=0;i<25;i++){
+  for(let i=0;i<75;i++){
+    document.getElementById('msg').textContent="Connect panren da... "+Math.round(i*0.2)+"s";
     let s=getSupa();
-    if(s){ await load(s); setInterval(()=>load(getSupa()),5000); return; }
+    if(s && s.from){ await load(s); setInterval(()=>load(getSupa()),5000); return; }
+    if(window.PIXORO && window.PIXORO.SUPA_URL && window.supabase && window.supabase.createClient){
+      window.supa = window.supabase.createClient(window.PIXORO.SUPA_URL, window.PIXORO.SUPA_KEY);
+      await load(window.supa); setInterval(()=>load(window.supa),5000); return;
+    }
     await new Promise(r=>setTimeout(r,200));
   }
-  document.getElementById('msg').textContent="❌ Supa varala da, supabase.js load aagala";
-  document.getElementById('countryData').textContent="Supa varala da";
+  document.getElementById('msg').textContent="❌ Supa varala da";
 }
 window.addEventListener('pixoro-supa-ready',()=>{let s=getSupa(); if(s) load(s);});
 start();
