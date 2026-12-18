@@ -1,13 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reel Insights</title>
+<title>PIXORO Insights</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;font-family:system-ui;background:#0a0a0f;color:#fff;padding:20px}
+h1{font-size:22px}
+.card{background:#15151f;border:1px solid #262633;border-radius:16px;padding:16px;margin:12px 0}
+.big{font-size:28px;font-weight:800;color:#ff2e7d}
+.small{color:#9a9ab0;font-size:13px}
+.err{color:#ff5c5c;background:#2a1218;padding:12px;border-radius:12px;white-space:pre-wrap}
+.ok{color:#4ade80}
+</style>
 </head>
 <body>
+<h1>📊 PIXORO Insights</h1>
+<div id="status" class="small">Loading...</div>
 <div id="app"></div>
-<script src="supabase.js"></script>
-<script src="insights.js?v=1350"></script>
+
+<script>
+async function start(){
+  const status = document.getElementById('status');
+  const app = document.getElementById('app');
+  try{
+    // 1. supabase.js file ah TEXT ah eduthu, ulla irukura URL + KEY ah kandupudikudhu
+    // Apdi panna enna peru la variable irundhalum connect aagum da
+    status.textContent = "supabase.js ah padikiren da...";
+    let txt = await (await fetch('supabase.js?v=' + Date.now())).text();
+    console.log(txt);
+    let url = (txt.match(/https:\/\/[a-z0-9]+\.supabase\.co/) || [])[0];
+    let key = (txt.match(/eyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+/) || [])[0];
+    if(!url || !key){
+      app.innerHTML = '<div class="err">URL / KEY kandupudika mudiyala da 😭\n\nsupabase.js la indha 2-um irukanum da:\n1. https://xxxx.supabase.co\n2. eyJ... nu start aagura key\n\nIpo irukura supabase.js:\n\n' + txt.slice(0,1000) + '</div>';
+      status.textContent = "❌ Connect aagala";
+      return;
+    }
+    status.innerHTML = "✅ URL kandupudichen da: " + url;
+    const supa = window.supabase.createClient(url, key);
+
+    // 2. reels table ah try pannudhu, illana vera table ah try pannudhu
+    let tables = ['reels','videos','posts','pixoro_reels'];
+    let found = null, rows = null, lastErr = "";
+    for(let t of tables){
+      let r = await supa.from(t).select('*').limit(20);
+      if(!r.error){ found = t; rows = r.data; break; }
+      lastErr = r.error.message;
+    }
+    if(!found){
+      app.innerHTML = '<div class="err">Table eh kandupudika mudiyala da 😭\n\nError: ' + lastErr + '\n\nUn Supabase la enna table peru iruku nu sollu da, naan adha vechu maathi tharen da.</div>';
+      return;
+    }
+    status.innerHTML = "✅ Connect aachu da! Table: <b>" + found + "</b> - " + rows.length + " reels iruku da";
+    let totalViews = 0;
+    rows.forEach(x=>{ totalViews += Number(x.views||x.view_count||x.plays||0) });
+    let html = '<div class="card"><div class="small">Total Reels</div><div class="big">' + rows.length + '</div></div>';
+    html += '<div class="card"><div class="small">Total Views</div><div class="big">' + totalViews.toLocaleString() + '</div></div>';
+    rows.forEach((x,i)=>{
+      let title = x.title || x.caption || x.name || ('Reel '+(i+1));
+      let v = x.views || x.view_count || x.plays || 0;
+      html += '<div class="card"><b>' + title + '</b><div class="small">Views: ' + v + ' | Likes: ' + (x.likes||0) + '</div></div>';
+    });
+    app.innerHTML = html;
+  }catch(e){
+    app.innerHTML = '<div class="err">Error da: ' + e.message + '</div>';
+    status.textContent = "❌ Error";
+  }
+}
+start();
+</script>
 </body>
 </html>
