@@ -2,16 +2,30 @@ const style=document.createElement('style');
 style.innerHTML='body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}.card{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:15px}.big{font-size:28px;font-weight:bold}.small{color:#aaa;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.left{display:flex;align-items:center;gap:10px}';
 document.head.appendChild(style);
 
+if(!document.getElementById('totalViews')){
+  var app=document.getElementById('app')||document.body;
+  app.innerHTML='<h2>Reel insights</h2>'
+  +'<div class="card"><div class="small">Views</div><div class="big" id="totalViews">0</div>'
+  +'<div class="small">Real Views: <span id="realViews">0</span> | Skip: <span id="skipViews">0</span></div></div>'
+  +'<div class="card">'
+  +'<div class="row"><span class="left">Likes</span><b id="likes">0</b></div>'
+  +'<div class="row"><span class="left">Comments</span><b id="comments">0</b></div>'
+  +'<div class="row"><span class="left">Shares</span><b id="shares">0</b></div>'
+  +'<div class="row"><span class="left">Saves</span><b id="saves">0</b></div>'
+  +'<div class="row"><span class="left">Like rate</span><b id="likeRate">0%</b></div>'
+  +'</div>'
+  +'<div class="card"><div>Country</div><div id="countryData">Loading...</div>'
+  +'<div style="margin-top:10px">Men / Women</div><div id="genderData">Loading...</div></div>';
+}
+
 function getClient2(){
   if(window.getSupa) return window.getSupa();
   if(window.pixoroProfileGetSupa) return window.pixoroProfileGetSupa();
   if(window.pixoroGetSupa) return window.pixoroGetSupa();
   return window.supa||window.supabaseClient||null;
 }
-
 let _q=new URLSearchParams(location.search);
 let postId=String(_q.get('id')||_q.get('post_id')||localStorage.getItem('pixoro_insight_id')||window._CUR||'').replace('reel-','').trim();
-
 async function loadInsights(){
   const supa=getClient2();
   if(!supa){setTimeout(loadInsights,800);return;}
