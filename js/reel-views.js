@@ -1,4 +1,4 @@
-/* ===== PIXORO REEL VIEWS - v1379 - SMALL ICON da ===== */
+/* ===== PIXORO REEL VIEWS - v1379 FIXED da ===== */
 (function(){
 "use strict";
 function vxClient(){
@@ -23,14 +23,11 @@ window._vxReel=null;window._vxLikeId='';
 async function vxLogId(rawId,owner){
   let id=vxClean(rawId); if(!vxUuid(id))return;
   var my=vxUid(); if(!my)return;
-  if(owner&&String(owner)===String(my))return;
-  var key='vx_seen_'+id+'_'+my;
-  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){}
   let s=vxClient(); if(!s)return;
   try{
     var ex=await s.from('reel_views').select('id').eq('post_id',id).eq('user_id',my).limit(1);
     if(ex.data&&ex.data.length)return;
-    await s.from('reel_views').insert({post_id:id,user_id:my});
+    await s.from('reel_views').insert({post_id:id,user_id:my,is_skip:false});
   }catch(e){}
   setTimeout(()=>window.pxPaintViews&&pxPaintViews(),300);
 }
