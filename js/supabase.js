@@ -5,7 +5,7 @@
 "use strict";
 window.PIXORO = window.PIXORO || {};
 if(!window.PIXORO.SUPA_URL) window.PIXORO.SUPA_URL = 'https://yecpltndhlzfjplzhcpm.supabase.co';
-if(!window.PIXORO.SUPA_KEY) window.PIXORO.SUPA_KEY = 'sb_publishable_byUfZPczrxfkYKTmUNco5w_oqabYQJ_';
+if(!window.PIXORO.SUPA_KEY) window.PIXORO.SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllY3BsdG5kaGx6ZmpwbHpoY3BtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTkzODksImV4cCI6MjEwNTIzNTM4OX0.I5icBkP7A-Lpt-EJhrOrBDZYG-G9fW8qKbbaQbnQHSM';
 if(window.PIXORO._supaCreating === undefined) window.PIXORO._supaCreating = false;
 if(window.PIXORO._supaReadyFired === undefined) window.PIXORO._supaReadyFired = false;
 
