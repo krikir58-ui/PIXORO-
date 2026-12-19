@@ -11,22 +11,23 @@ function vxClient(){
   return null;
 }
 function vxClean(id){return String(id||'').replace(/^reel-/,'').trim();}
-function vxUuid(s){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||''));}
+// FIX 1: UUID check remove panniyachu da, number id yum pass aagum da
+function vxUuid(s){return !!String(s||'').trim();}
 function vxUid(){
   try{
     var v=localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_my_id')||localStorage.getItem('pixoro_user_id')||window.ME_ID||'';
-    if(vxUuid(v))return v;
+    if(v)return String(v);
   }catch(e){}
-  return vxUuid(window.ME_ID)?window.ME_ID:null;
+  return window.ME_ID?String(window.ME_ID):null;
 }
 async function vxMyId(s){
   var my=vxUid();
   if(my)return my;
   try{
     var u=await s.auth.getUser();
-    if(u.data&&u.data.user)return u.data.user.id;
+    if(u.data&&u.data.user)return String(u.data.user.id);
   }catch(e){}
-  return null;
+  return 'guest_'+Math.random().toString(36).slice(2,9);
 }
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 window._vxReel=null;
@@ -34,7 +35,7 @@ window._vxLikeId='';
 
 async function vxLogId(rawId){
   var id=vxClean(rawId);
-  if(!vxUuid(id))return;
+  if(!id)return;
   var s=vxClient();
   if(!s)return;
   var my=await vxMyId(s);
@@ -73,18 +74,18 @@ window.pxPaintViews=async function(){
   var cards=[];
   document.querySelectorAll('.reel[data-id]').forEach(function(c){
     var id=vxClean(c.dataset.id);
-    if(vxUuid(id))cards.push({el:c,id:id});
+    if(id)cards.push({el:c,id:id});
   });
   document.querySelectorAll('.gridItem,.post-card,[data-vx-id]').forEach(function(c){
     var id=vxClean(c.dataset.postId||c.dataset.vxId||c.dataset.id||'');
-    if(vxUuid(id)&&!cards.some(function(x){return x.el===c;}))cards.push({el:c,id:id});
+    if(id&&!cards.some(function(x){return x.el===c;}))cards.push({el:c,id:id});
   });
   var s=vxClient();
   if(!s)return;
   var ids=[];
   cards.forEach(function(c){if(ids.indexOf(c.id)<0)ids.push(c.id);});
-  var qId=vxClean(new URLSearchParams(location.search).get('id')||window._CUR||'');
-  if(vxUuid(qId)&&ids.indexOf(qId)<0)ids.push(qId);
+  var qId=vxClean(new URLSearchParams(location.search).get('id')||new URLSearchParams(location.search).get('post_id')||window._CUR||'');
+  if(qId&&ids.indexOf(qId)<0)ids.push(qId);
   if(!ids.length)return;
   try{
     var vr=await s.from('reel_views').select('post_id,user_id').in('post_id',ids);
@@ -108,7 +109,7 @@ window.pxPaintViews=async function(){
       box.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>'+vxFmt(v)+'</span>';
     });
     var t=document.getElementById('totalViews');
-    if(t&&vxUuid(qId)){
+    if(t&&qId){
       var tv=vm[qId]?vm[qId].size:0;
       t.innerText=tv;
       var r=document.getElementById('realViews');
@@ -148,8 +149,8 @@ function vxLive(){
 function vxStart(){
   if(!document.body)return;
   new MutationObserver(function(){vxWatch();}).observe(document.body,{childList:true,subtree:true});
-  setInterval(vxWatch,3000);
-  setInterval(function(){if(window.pxPaintViews)window.pxPaintViews();},4000);
+  setInterval(vxWatch,5000);
+  setInterval(function(){if(window.pxPaintViews)window.pxPaintViews();},6000);
   vxWatch();
   vxLive();
 }
@@ -160,7 +161,7 @@ window.pxGetViewStats=async function(id){
   var s=vxClient();
   var rows=[];
   id=vxClean(id);
-  if(s&&vxUuid(id)){
+  if(s&&id){
     try{
       var q=await s.from('reel_views').select('*').eq('post_id',id).order('created_at',{ascending:true});
       rows=q.data||[];
@@ -172,7 +173,10 @@ window.pxGetViewStats=async function(id){
 };
 window.pixoroInsights=async function(){
   var id=vxClean(window._CUR||'');
-  var r=document.querySelector('.reel[data-id="'+id+'"]');
+  var r=null;
+  document.querySelectorAll('.reel[data-id]').forEach(function(el){
+    if(!r && vxClean(el.dataset.id)===id) r=el;
+  });
   if(!r)return;
   var st=await window.pxGetViewStats(id);
   var total=st.totalPlays;
