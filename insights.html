@@ -94,13 +94,13 @@ function drawLine(points){
   x.stroke();
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
-function pct(part,total){ return total?Math.round(part/total*100):0; }
-function barRow(label,part,total,blue){ let p=pct(part,total); return '<div class="row"><span>'+label+'</span><b>'+part+' • '+p+'%</b></div><div class="bar"><div class="'+(blue?'fillBlue':'fill')+'" style="width:'+p+'%"></div></div>'; }
-async function realCount(table,postId){
+function pct(p,t){ return t?Math.round(p/t*100):0; }
+function barRow(l,p,t,b){ let pc=pct(p,t); return '<div class="row"><span>'+l+'</span><b>'+p+' • '+pc+'%</b></div><div class="bar"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div>'; }
+async function countTable(table,id){
   try{
-    let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=*&post_id=eq."+encodeURIComponent(postId)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&post_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
     if(r.ok){ let d=await r.json(); if(d.length) return d.length; }
-    let r2=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=*&reel_id=eq."+encodeURIComponent(postId)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let r2=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&reel_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
     if(r2.ok){ let d=await r2.json(); if(d.length) return d.length; }
   }catch(e){}
   return null;
@@ -109,55 +109,55 @@ async function load(){
   try{
     if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
     if(!SUPA_URL||!ONLY_POST) return;
-    let posts=[];
+    // FAST: oru post mattum edu da, 500 edukadha da
+    let post=null;
     for(let t of ['posts','reels']){
-      let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(r.ok){ let d=await r.json(); if(d.length){ posts=d; break; } }
+      let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      if(r.ok){ let d=await r.json(); if(d.length){ post=d[0]; break; } }
+      let r2=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      if(r2.ok){ let d=await r2.json(); if(d.length){ post=d[0]; break; } }
     }
-    let post=posts.find(p=>String(p.id||p.post_id||"")===String(ONLY_POST)); if(!post) return;
-    let thumb=post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||"";
+    if(!post) return;
+    let thumb=post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||post.file_url||"";
     let box=document.getElementById('thumbBox');
     if(thumb){
       if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb+'" muted playsinline preload="metadata"></video>'; let v=box.querySelector('video'); v.addEventListener('loadedmetadata',function(){ try{v.currentTime=1;}catch(e){} }); }
       else box.innerHTML='<img src="'+thumb+'">';
     }
     document.getElementById('reelLabel').textContent=post.title||post.caption||post.text||"";
-    let likes=await realCount('likes',ONLY_POST) ?? await realCount('post_likes',ONLY_POST) ?? num(post.likes,post.like_count);
-    let comments=await realCount('comments',ONLY_POST) ?? num(post.comments,post.comment_count);
-    let shares=await realCount('shares',ONLY_POST) ?? num(post.shares,post.share_count);
-    let saves=await realCount('saves',ONLY_POST) ?? await realCount('post_saves',ONLY_POST) ?? num(post.saves,post.save_count,post.saved);
-    document.getElementById('likeCount').textContent=likes; document.getElementById('commentCount').textContent=comments; document.getElementById('shareCount').textContent=shares; document.getElementById('saveCount').textContent=saves;
-    document.getElementById('likes').textContent=likes; document.getElementById('comments').textContent=comments; document.getElementById('shares').textContent=shares; document.getElementById('saves').textContent=saves;
-    let rvRes=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-    let rows=rvRes.ok?await rvRes.json():[];
-    if(!rows.length){ let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(rv2.ok) rows=await rv2.json(); }
-    let realRows=rows.filter(x=>!x.is_skip); let skipCount=rows.filter(x=>x.is_skip).length; let realCount=realRows.length; let total=realCount+skipCount;
-    document.getElementById('totalViews').textContent=total; document.getElementById('realViews').textContent=realCount; document.getElementById('skipViews').textContent=skipCount;
-    document.getElementById('viewers').textContent=new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||realCount;
-    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||x.watch_time||x.watch_sec||0),0); let avgTxt=realCount?Math.round(avg/realCount)+"s":"0s";
+    let likes=await countTable('likes',ONLY_POST) ?? num(post.likes,post.like_count);
+    let comments=await countTable('comments',ONLY_POST) ?? num(post.comments,post.comment_count);
+    let shares=await countTable('shares',ONLY_POST) ?? num(post.shares,post.share_count);
+    let saves=await countTable('saves',ONLY_POST) ?? num(post.saves,post.save_count,post.saved);
+    ['likeCount','likes'].forEach(id=>document.getElementById(id).textContent=likes);
+    ['commentCount','comments'].forEach(id=>document.getElementById(id).textContent=comments);
+    ['shareCount','shares'].forEach(id=>document.getElementById(id).textContent=shares);
+    ['saveCount','saves'].forEach(id=>document.getElementById(id).textContent=saves);
+    let rv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let rows=rv.ok?await rv.json():[];
+    if(!rows.length){ let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(rv2.ok) rows=await rv2.json(); }
+    let realRows=rows.filter(x=>!x.is_skip); let skip=rows.filter(x=>x.is_skip).length; let real=realRows.length; let total=real+skip;
+    document.getElementById('totalViews').textContent=total; document.getElementById('realViews').textContent=real; document.getElementById('skipViews').textContent=skip;
+    document.getElementById('viewers').textContent=new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||real;
+    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||0),0); let avgTxt=real?Math.round(avg/real)+"s":"0s";
     document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
     let foll=realRows.filter(x=>x.is_follower).length; document.getElementById('follows').textContent=foll;
-    document.getElementById('skipRate').textContent=pct(skipCount,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,realCount)+"%"; document.getElementById('shareRate').textContent=pct(shares,realCount)+"%"; document.getElementById('saveRate').textContent=pct(saves,realCount)+"%";
-    let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
-    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:realCount}]; drawLine(points);
-    let src={}; realRows.forEach(x=>{ let s=x.source||"Reels tab"; src[s]=(src[s]||0)+1; }); document.getElementById('sources').innerHTML=Object.keys(src).map(k=>barRow(k,src[k],realCount,false)).join('');
-    let viewerIds=[...new Set(realRows.map(x=>String(x.user_id||x.viewer_id||"")).filter(Boolean))]; let profiles={};
-    if(viewerIds.length){ let q=viewerIds.slice(0,200).map(id=>encodeURIComponent(id)).join(','); for(let t of ['profiles','users']){ let pr=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=in.("+q+")&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(pr.ok){ let pd=await pr.json(); pd.forEach(p=>profiles[String(p.id||p.user_id||"")]=p); if(Object.keys(profiles).length) break; } } }
-    let men=0,women=0,others=0; let country={};
+    document.getElementById('skipRate').textContent=pct(skip,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,real)+"%"; document.getElementById('shareRate').textContent=pct(shares,real)+"%"; document.getElementById('saveRate').textContent=pct(saves,real)+"%";
+    let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
+    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
+    let src={}; realRows.forEach(x=>{ let s=x.source||"Reels tab"; src[s]=(src[s]||0)+1; }); document.getElementById('sources').innerHTML=Object.keys(src).map(k=>barRow(k,src[k],real,false)).join('');
+    let men=0,women=0,other=0,country={};
     realRows.forEach(x=>{
-      let prof=profiles[String(x.user_id||x.viewer_id||"")]||{};
-      let g=String(x.gender||prof.gender||prof.sex||"").toLowerCase();
-      if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else others++;
-      let c=x.country||prof.country||prof.country_name||"";
-      if(c) country[c]=(country[c]||0)+1; else country["Unknown"]=(country["Unknown"]||0)+1;
+      let g=String(x.gender||"").toLowerCase(); if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else other++;
+      let c=x.country||"Unknown"; country[c]=(country[c]||0)+1;
     });
-    let audTotal=men+women+others||realCount;
-    document.getElementById('genderData').innerHTML=barRow('Men',men,audTotal,true)+barRow('Women',women,audTotal,false)+barRow('Other',others,audTotal,false);
-    document.getElementById('countryData').innerHTML=Object.keys(country).sort((a,b)=>country[b]-country[a]).map(k=>barRow(k,country[k],realCount,true)).join('');
-    document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+pct(foll,realCount)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(realCount-foll,realCount)+'%</b></div>';
+    let aud=men+women+other||real;
+    document.getElementById('genderData').innerHTML=barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false);
+    document.getElementById('countryData').innerHTML=Object.keys(country).map(k=>barRow(k,country[k],real,true)).join('');
+    document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+pct(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(real-foll,real)+'%</b></div>';
   }catch(e){}
 }
-load(); setInterval(load,5000);
+load();
 </script>
 </body>
 </html>
