@@ -7,15 +7,11 @@
 <style>
 body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
 .card{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:15px}
-.big{font-size:28px;font-weight:bold}
 .small{color:#aaa;font-size:13px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
 .left{display:flex;align-items:center;gap:10px}
 svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 h3{display:flex;align-items:center;gap:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{background:#222;padding:14px;border-radius:12px}
-.box b{font-size:20px}
 .tab{flex:1;text-align:center;padding:10px;color:#888;border-bottom:2px solid #333;cursor:pointer}
 .tab.on{color:#fff;border-color:#fff}
 #myGraph{width:100%;height:190px}
@@ -31,58 +27,49 @@ h3{display:flex;align-items:center;gap:8px}
   <div class="tab" onclick="showTab(1,this)">Engagement</div>
   <div class="tab" onclick="showTab(2,this)">Audience</div>
 </div>
+
 <div id="tab0">
   <div class="card">
-    <div class="small">Summary</div>
-    <div class="grid" style="margin-top:10px">
-      <div class="box"><div class="small">Views</div><b id="totalViews">0</b></div>
-      <div class="box"><div class="small">Viewers</div><b id="viewers">0</b></div>
-      <div class="box"><div class="small">Average watch time</div><b id="avgWatch">0s</b></div>
-      <div class="box"><div class="small">Follows</div><b id="follows">0</b></div>
-    </div>
-    <div class="small" style="margin-top:10px">Real Views: <span id="realViews">0</span> | Skip: <span id="skipViews">0</span></div>
+    <h3>Ovvoru Reel Kum Thani Count</h3>
+    <div id="perReel">Loading...</div>
   </div>
   <div class="card">
     <h3><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>Views over time</h3>
     <canvas id="myGraph" width="700" height="380"></canvas>
-    <div id="perReel" style="margin-top:10px">Loading...</div>
   </div>
   <div class="card">
     <h3>What impacts your views</h3>
     <div class="row"><span class="left">⏱ Skip rate</span><b id="skipRate">0%</b></div>
-    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share rate</span><b id="shareRate">0%</b></div>
-    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Like rate</span><b id="likeRate">0%</b></div>
-    <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Save rate</span><b id="saveRate">0%</b></div>
+    <div class="row"><span class="left">Share rate</span><b id="shareRate">0%</b></div>
+    <div class="row"><span class="left">Like rate</span><b id="likeRate">0%</b></div>
+    <div class="row"><span class="left">Save rate</span><b id="saveRate">0%</b></div>
   </div>
   <div class="card"><h3>Top sources of views</h3><div id="sources">Loading...</div></div>
 </div>
+
 <div id="tab1" style="display:none">
   <div class="card">
     <div class="row"><span>Likes</span><b id="likes">0</b></div>
     <div class="row"><span>Comments</span><b id="comments">0</b></div>
     <div class="row"><span>Shares</span><b id="shares">0</b></div>
     <div class="row"><span>Saves</span><b id="saves">0</b></div>
-    <div class="row"><span>Reposts</span><b>0</b></div>
   </div>
 </div>
 <div id="tab2" style="display:none">
   <div class="card">
-    <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Country</h3>
-    <div id="countryData">Loading...</div>
-    <h3><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Men / Women</h3>
-    <div id="genderData">Loading...</div>
+    <h3>Country</h3><div id="countryData">Loading...</div>
+    <h3>Men / Women</h3><div id="genderData">Loading...</div>
     <div id="audData" style="margin-top:10px"></div>
   </div>
 </div>
 
 <script>
-// ✅ CORRECT ADD - Thani Key Illa da, supabase.js Ah Thedi Edukudhu da
 (function(){
   var paths = ["./supabase.js", "../supabase.js", "/supabase.js", "./js/supabase.js", "../js/supabase.js"];
   var i = 0;
   function tryLoad(){
     if(window.PIXORO && window.PIXORO.SUPA_URL) return;
-    if(i >= paths.length){ document.getElementById('msg').textContent="❌ supabase.js kedaikala da - repo la enga iruku nu screenshot anuppu da"; return; }
+    if(i >= paths.length) return;
     var s = document.createElement("script");
     s.src = paths[i++];
     s.onload = function(){ if(!(window.PIXORO && window.PIXORO.SUPA_URL)) tryLoad(); };
@@ -96,6 +83,7 @@ h3{display:flex;align-items:center;gap:8px}
 <script>
 let SUPA_URL = window.PIXORO?.SUPA_URL || window.SUPA_URL;
 let SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
+const ONLY_POST = new URLSearchParams(location.search).get('post_id') || new URLSearchParams(location.search).get('reel_id') || new URLSearchParams(location.search).get('id') || null;
 
 function showTab(i,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on');
@@ -118,6 +106,7 @@ function drawLine(points){
   });
   x.stroke();
 }
+
 async function load(){
   try{
     if(!SUPA_URL){
@@ -125,58 +114,61 @@ async function load(){
       SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
     }
     if(!SUPA_URL){ document.getElementById('msg').textContent="❌ Key illa da - supabase.js load aagala da"; return; }
-    document.getElementById('msg').textContent="Real server la irundhu edukiren da...";
-    let rvRes=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-    let rvRows=rvRes.ok?await rvRes.json():[];
-    let realRows=rvRows.filter(x=>!x.is_skip);
-    let skipCount=rvRows.filter(x=>x.is_skip).length;
-    let realCount=realRows.length;
-    let total=realCount+skipCount;
-    document.getElementById('totalViews').textContent=total;
-    document.getElementById('realViews').textContent=realCount;
-    document.getElementById('skipViews').textContent=skipCount;
-    document.getElementById('viewers').textContent=new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||realCount;
-    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||x.watch_time||0),0);
-    document.getElementById('avgWatch').textContent=realCount?Math.round(avg/realCount)+"s":"0s";
-    document.getElementById('skipRate').textContent=total?Math.round(skipCount/total*100)+"%":"0%";
+
+    let posts = [];
+    for(let t of ['posts','reels']){
+      let r = await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      if(r.ok){ let d = await r.json(); if(d.length){ posts = d; break; } }
+    }
+    if(!posts.length){ document.getElementById('msg').textContent="❌ Posts data illa da"; return; }
+
+    let targetPosts = ONLY_POST ? posts.filter(p=>String(p.id||p.post_id||"")===String(ONLY_POST)) : posts;
+    if(ONLY_POST && !targetPosts.length){ document.getElementById('perReel').innerHTML="Andha reel delete aayiduchu da"; document.getElementById('msg').textContent="❌ Andha reel illa da"; return; }
+    let validIds = new Set(targetPosts.map(p=>String(p.id||p.post_id||"")));
+
+    let rvRes = await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let allRows = rvRes.ok ? await rvRes.json() : [];
+    let rows = allRows.filter(x=>validIds.has(String(x.post_id||x.reel_id||"")));
+    let realRows = rows.filter(x=>!x.is_skip);
+
+    let grouped = {};
+    realRows.forEach(x=>{ let k=String(x.post_id||x.reel_id||""); grouped[k]=(grouped[k]||0)+1; });
+
+    let listHtml='', totalLikes=0,totalComments=0,totalShares=0,totalSaves=0;
+    targetPosts.forEach(p=>{
+      let pid = String(p.id||p.post_id||"");
+      let my = grouped[pid]||0;
+      totalLikes+=Number(p.likes||0); totalComments+=Number(p.comments||0); totalShares+=Number(p.shares||0); totalSaves+=Number(p.saves||0);
+      let label = p.title || p.caption || p.text || ('Reel '+pid.slice(0,6));
+      if(String(label).length>35) label=String(label).slice(0,35)+'...';
+      listHtml += '<div class="row"><span class="left">'+label+'</span><b>'+my+' views</b></div>';
+    });
+    document.getElementById('perReel').innerHTML = listHtml || "Reel illa da";
+
     let byDay={};
     realRows.forEach(x=>{ let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
-    let cum=0, points=Object.keys(byDay).sort().map(d=>{ cum+=byDay[d]; return {d:d.slice(5),v:cum}; });
-    if(!points.length) points=[{d:"Today",v:realCount}];
+    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]}));
+    if(!points.length) points=[{d:"Today",v:0}];
     drawLine(points);
-    let grouped={};
-    realRows.forEach(x=>{ let k=String(x.post_id||x.reel_id||"x"); grouped[k]=(grouped[k]||0)+1; });
-    let gKeys=Object.keys(grouped);
-    let rows=null,tname='reel_views';
-    for(let t of ['posts','reels']){
-      let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&limit=100",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(r.ok){ let d=await r.json(); if(d.length>gKeys.length||!rows){rows=d;tname=t;} if(d.length>=gKeys.length) break; }
-    }
-    if(!rows) rows=gKeys.map(k=>({id:k}));
-    let listRows=rows.length>=gKeys.length?rows:gKeys.map(k=>({id:k}));
-    let likes=0,comments=0,shares=0,saves=0,listHtml='';
-    listRows.forEach((r,i)=>{
-      likes+=Number(r.likes||0);comments+=Number(r.comments||0);shares+=Number(r.shares||0);saves+=Number(r.saves||0);
-      let my=grouped[String(r.id||r.post_id||"")]||grouped[gKeys[i]]||0;
-      listHtml+='<div class="row"><span class="left">Reel '+(i+1)+'</span><b>'+my+' views</b></div>';
-    });
-    document.getElementById('perReel').innerHTML=listHtml;
-    document.getElementById('likes').textContent=likes;
-    document.getElementById('comments').textContent=comments;
-    document.getElementById('shares').textContent=shares;
-    document.getElementById('saves').textContent=saves;
-    document.getElementById('likeRate').textContent=realCount?Math.round(likes/realCount*100)+"%":"0%";
-    document.getElementById('shareRate').textContent=realCount?Math.round(shares/realCount*100)+"%":"0%";
-    document.getElementById('saveRate').textContent=realCount?Math.round(saves/realCount*100)+"%":"0%";
+
+    let realCount=realRows.length, skipCount=rows.filter(x=>x.is_skip).length, total=realCount+skipCount;
+    document.getElementById('skipRate').textContent = total?Math.round(skipCount/total*100)+"%":"0%";
+    document.getElementById('likes').textContent=totalLikes;
+    document.getElementById('comments').textContent=totalComments;
+    document.getElementById('shares').textContent=totalShares;
+    document.getElementById('saves').textContent=totalSaves;
+    document.getElementById('likeRate').textContent=realCount?Math.round(totalLikes/realCount*100)+"%":"0%";
+    document.getElementById('shareRate').textContent=realCount?Math.round(totalShares/realCount*100)+"%":"0%";
+    document.getElementById('saveRate').textContent=realCount?Math.round(totalSaves/realCount*100)+"%":"0%";
+
     let src={}; realRows.forEach(x=>{ let s=x.source||"Feed"; src[s]=(src[s]||0)+1; });
-    let srcHtml=Object.keys(src).map(k=>{ let p=realCount?Math.round(src[k]/realCount*100):0; return '<div class="row"><span>'+k+'</span><b>'+p+'%</b></div><div class="bar"><div class="fill" style="width:'+p+'%"></div></div>'; }).join('');
-    document.getElementById('sources').innerHTML=srcHtml||"Source data illa da";
+    document.getElementById('sources').innerHTML = Object.keys(src).map(k=>{ let p=realCount?Math.round(src[k]/realCount*100):0; return '<div class="row"><span>'+k+'</span><b>'+p+'%</b></div><div class="bar"><div class="fill" style="width:'+p+'%"></div></div>'; }).join('') || "Source data illa da";
+
     let foll=realRows.filter(x=>x.is_follower).length;
-    let non=realCount-foll;
-    document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+(realCount?Math.round(foll/realCount*100):0)+'%</b></div><div class="row"><span>Non-followers</span><b>'+(realCount?Math.round(non/realCount*100):0)+'%</b></div>';
+    document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+(realCount?Math.round(foll/realCount*100):0)+'%</b></div><div class="row"><span>Non-followers</span><b>'+(realCount?Math.round((realCount-foll)/realCount*100):0)+'%</b></div>';
     document.getElementById('countryData').textContent="Data vandhuchu da";
     document.getElementById('genderData').textContent="Data vandhuchu da";
-    document.getElementById('msg').textContent="✅ Live da! Real server • "+total+" views • "+listRows.length+" reels";
+    document.getElementById('msg').textContent = ONLY_POST ? "✅ Live da! Indha reel ku mattum • "+realCount+" views" : "✅ Live da! "+targetPosts.length+" reels • Ovvoru reel kum thani count";
   }catch(e){ document.getElementById('msg').textContent="❌ Error da: "+e.message; }
 }
 load(); setInterval(load,5000);
