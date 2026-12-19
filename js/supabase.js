@@ -1,11 +1,14 @@
 // ===== PIXORO SUPABASE - v1242 CORRECT ADD =====
-// ✅ BEST - Veliya const / let Illa da - Ellaam window.PIXORO Kulla da
-// ✅ BEST - Supa Create Pannradhu - Inga Mattum Dhaan da
 (function(){
 "use strict";
 window.PIXORO = window.PIXORO || {};
 if(!window.PIXORO.SUPA_URL) window.PIXORO.SUPA_URL = 'https://yecpltndhlzfjplzhcpm.supabase.co';
 if(!window.PIXORO.SUPA_KEY) window.PIXORO.SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllY3BsdG5kaGx6ZmpwbHpoY3BtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTkzODksImV4cCI6MjEwNTIzNTM4OX0.I5icBkP7A-Lpt-EJhrOrBDZYG-G9fW8qKbbaQbnQHSM';
+
+// ✅ CORRECT ADD - Insights ku dhaan da idhu
+window.SUPA_URL = window.PIXORO.SUPA_URL;
+window.SUPA_KEY = window.PIXORO.SUPA_KEY;
+
 if(window.PIXORO._supaCreating === undefined) window.PIXORO._supaCreating = false;
 if(window.PIXORO._supaReadyFired === undefined) window.PIXORO._supaReadyFired = false;
 
@@ -13,9 +16,8 @@ function pixoroCreateSupa(){
   if(window.supa && window.supa.from) return window.supa;
   if(window.PIXORO._supaCreating) return window.supa || null;
   if(!window.supabase || !window.supabase.createClient) return null;
-  // ✅ CORRECT ADD - Key Cut Aana Check Pannidu da
   if(!window.PIXORO.SUPA_URL || !window.PIXORO.SUPA_KEY || window.PIXORO.SUPA_KEY.length < 20){
-    console.log("❌ Supabase KEY Short / Cut Aayiduchu da - Dashboard la Full Key Copy Pannu da");
+    console.log("❌ Supabase KEY Short / Cut Aayiduchu da");
     return null;
   }
   window.PIXORO._supaCreating = true;
@@ -27,7 +29,6 @@ function pixoroCreateSupa(){
   window.PIXORO._supaCreating = false;
   window.__pixoroSupa = window.supa;
   window.PIXORO_SUPA_READY = true;
-  // ✅ CORRECT ADD - supa.supabaseUrl Illana Kooda Search ku Base Kedaikkanum da
   try{ if(!window.supa.supabaseUrl) window.supa.supabaseUrl = window.PIXORO.SUPA_URL; }catch(e){}
   console.log("✅ Pixoro Supa Connected da! v1242 CORRECT ADD");
   if(!window.PIXORO._supaReadyFired){
@@ -49,19 +50,16 @@ window.pixoroGetSupa = window.PIXORO.getSupa;
 window.getSupa = window.PIXORO.getSupa;
 window.PIXORO_URL = window.PIXORO.SUPA_URL;
 
-// ✅ CORRECT ADD - CDN Kedaikkala na - UMD Version Dhaan Podanum da - @2 Podakoodadhu da
 function pixoroEnsureSupa(){
   if(window.supa && window.supa.from) return;
   if(window.supabase && window.supabase.createClient){ pixoroCreateSupa(); return; }
   if(document.querySelector('script[data-pixoro-supa-cdn="1"]')) return;
   var script = document.createElement("script");
   script.setAttribute("data-pixoro-supa-cdn","1");
-  // ✅ UMD Dhaan da - window.supabase Varum da
   script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js";
   script.onload = function(){ window.PIXORO._supaCreating = false; pixoroCreateSupa(); };
   script.onerror = function(){ window.PIXORO._supaCreating = false; console.log("Supabase CDN Load Failed da"); };
   document.head.appendChild(script);
-  // ✅ CORRECT ADD - CDN Late ah Vandhaalum Retry Pannidu da
   var tries = 0;
   var timer = setInterval(function(){
     tries++;
@@ -72,7 +70,6 @@ function pixoroEnsureSupa(){
 }
 if(!window.supa) pixoroEnsureSupa();
 
-// ✅ Gold Tick - DB la Irundhu Dhaan Varum da - Hardcode Illa da
 function isGoldUser(p){
   if(!p) return false;
   if(typeof p === 'string'){
