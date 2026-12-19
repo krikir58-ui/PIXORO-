@@ -75,9 +75,25 @@ h3{display:flex;align-items:center;gap:8px}
   </div>
 </div>
 
-<script src="./supabase.js"></script>
 <script>
-// ✅ CORRECT ADD - Rendu Perayum Edukudhu da
+// ✅ CORRECT ADD - Thani Key Illa da, supabase.js Ah Thedi Edukudhu da
+(function(){
+  var paths = ["./supabase.js", "../supabase.js", "/supabase.js", "./js/supabase.js", "../js/supabase.js"];
+  var i = 0;
+  function tryLoad(){
+    if(window.PIXORO && window.PIXORO.SUPA_URL) return;
+    if(i >= paths.length){ document.getElementById('msg').textContent="❌ supabase.js kedaikala da - repo la enga iruku nu screenshot anuppu da"; return; }
+    var s = document.createElement("script");
+    s.src = paths[i++];
+    s.onload = function(){ if(!(window.PIXORO && window.PIXORO.SUPA_URL)) tryLoad(); };
+    s.onerror = function(){ tryLoad(); };
+    document.head.appendChild(s);
+  }
+  tryLoad();
+})();
+</script>
+
+<script>
 let SUPA_URL = window.PIXORO?.SUPA_URL || window.SUPA_URL;
 let SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
 
@@ -104,12 +120,11 @@ function drawLine(points){
 }
 async function load(){
   try{
-    // ✅ CORRECT ADD - Key Late Ah Vandha Marubadiyum Edukudhu da
     if(!SUPA_URL){
       SUPA_URL = window.PIXORO?.SUPA_URL || window.SUPA_URL;
       SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
     }
-    if(!SUPA_URL){ document.getElementById('msg').textContent="❌ Key illa da - supabase.js load aagala da, rendu file um ore folder la iruka nu check pannu da"; return; }
+    if(!SUPA_URL){ document.getElementById('msg').textContent="❌ Key illa da - supabase.js load aagala da"; return; }
     document.getElementById('msg').textContent="Real server la irundhu edukiren da...";
     let rvRes=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
     let rvRows=rvRes.ok?await rvRes.json():[];
