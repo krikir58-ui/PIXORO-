@@ -26,13 +26,11 @@ h3{display:flex;align-items:center;gap:8px}
 <body>
 <h2>Reel insights</h2>
 <div id="msg" class="small">Connect panren da...</div>
-
 <div style="display:flex;margin:10px 0">
   <div class="tab on" onclick="showTab(0,this)">Overview</div>
   <div class="tab" onclick="showTab(1,this)">Engagement</div>
   <div class="tab" onclick="showTab(2,this)">Audience</div>
 </div>
-
 <div id="tab0">
   <div class="card">
     <div class="small">Summary</div>
@@ -44,13 +42,11 @@ h3{display:flex;align-items:center;gap:8px}
     </div>
     <div class="small" style="margin-top:10px">Real Views: <span id="realViews">0</span> | Skip: <span id="skipViews">0</span></div>
   </div>
-
   <div class="card">
     <h3><svg viewBox="0 0 24 24"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>Views over time</h3>
     <canvas id="myGraph" width="700" height="380"></canvas>
     <div id="perReel" style="margin-top:10px">Loading...</div>
   </div>
-
   <div class="card">
     <h3>What impacts your views</h3>
     <div class="row"><span class="left">⏱ Skip rate</span><b id="skipRate">0%</b></div>
@@ -58,13 +54,8 @@ h3{display:flex;align-items:center;gap:8px}
     <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Like rate</span><b id="likeRate">0%</b></div>
     <div class="row"><span class="left"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Save rate</span><b id="saveRate">0%</b></div>
   </div>
-
-  <div class="card">
-    <h3>Top sources of views</h3>
-    <div id="sources">Loading...</div>
-  </div>
+  <div class="card"><h3>Top sources of views</h3><div id="sources">Loading...</div></div>
 </div>
-
 <div id="tab1" style="display:none">
   <div class="card">
     <div class="row"><span>Likes</span><b id="likes">0</b></div>
@@ -74,7 +65,6 @@ h3{display:flex;align-items:center;gap:8px}
     <div class="row"><span>Reposts</span><b>0</b></div>
   </div>
 </div>
-
 <div id="tab2" style="display:none">
   <div class="card">
     <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Country</h3>
@@ -85,9 +75,10 @@ h3{display:flex;align-items:center;gap:8px}
   </div>
 </div>
 
+<script src="./supabase.js"></script>
 <script>
-const SUPA_URL="https://yecpltndhlzfjplzhcpm.supabase.co";
-const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllY3BsdG5kaGx6ZmpwbHpoY3BtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTkzODksImV4cCI6MjEwNTIzNTM4OX0.I5icBkP7A-Lpt-EJhrOrBDZYG-G9fW8qKbbaQbnQHSM";
+const SUPA_URL = window.SUPA_URL;
+const SUPA_KEY = window.SUPA_KEY;
 function showTab(i,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on');
   for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none');
@@ -111,6 +102,7 @@ function drawLine(points){
 }
 async function load(){
   try{
+    if(!SUPA_URL){ document.getElementById('msg').textContent="❌ supabase.js la URL illa da"; return; }
     document.getElementById('msg').textContent="Real server la irundhu edukiren da...";
     let rvRes=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
     let rvRows=rvRes.ok?await rvRes.json():[];
@@ -125,16 +117,11 @@ async function load(){
     let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||x.watch_time||0),0);
     document.getElementById('avgWatch').textContent=realCount?Math.round(avg/realCount)+"s":"0s";
     document.getElementById('skipRate').textContent=total?Math.round(skipCount/total*100)+"%":"0%";
-
     let byDay={};
-    realRows.forEach(x=>{
-      let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today";
-      byDay[d]=(byDay[d]||0)+1;
-    });
+    realRows.forEach(x=>{ let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let cum=0, points=Object.keys(byDay).sort().map(d=>{ cum+=byDay[d]; return {d:d.slice(5),v:cum}; });
     if(!points.length) points=[{d:"Today",v:realCount}];
     drawLine(points);
-
     let grouped={};
     realRows.forEach(x=>{ let k=String(x.post_id||x.reel_id||"x"); grouped[k]=(grouped[k]||0)+1; });
     let gKeys=Object.keys(grouped);
@@ -159,11 +146,9 @@ async function load(){
     document.getElementById('likeRate').textContent=realCount?Math.round(likes/realCount*100)+"%":"0%";
     document.getElementById('shareRate').textContent=realCount?Math.round(shares/realCount*100)+"%":"0%";
     document.getElementById('saveRate').textContent=realCount?Math.round(saves/realCount*100)+"%":"0%";
-
     let src={}; realRows.forEach(x=>{ let s=x.source||"Feed"; src[s]=(src[s]||0)+1; });
     let srcHtml=Object.keys(src).map(k=>{ let p=realCount?Math.round(src[k]/realCount*100):0; return '<div class="row"><span>'+k+'</span><b>'+p+'%</b></div><div class="bar"><div class="fill" style="width:'+p+'%"></div></div>'; }).join('');
-    document.getElementById('sources').innerHTML=srcHtml||"Source data illa da - app la source anuppanum da";
-
+    document.getElementById('sources').innerHTML=srcHtml||"Source data illa da";
     let foll=realRows.filter(x=>x.is_follower).length;
     let non=realCount-foll;
     document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+(realCount?Math.round(foll/realCount*100):0)+'%</b></div><div class="row"><span>Non-followers</span><b>'+(realCount?Math.round(non/realCount*100):0)+'%</b></div>';
