@@ -83,7 +83,9 @@ function goBack(){ if(window.history.length>1) window.history.back(); else locat
 <script>
 let SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL;
 let SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY;
-const ONLY_POST=new URLSearchParams(location.search).get('post_id')||new URLSearchParams(location.search).get('reel_id')||new URLSearchParams(location.search).get('id')||null;
+// FIX 1: reel- prefix clean pannu da
+const RAW_ID=new URLSearchParams(location.search).get('post_id')||new URLSearchParams(location.search).get('reel_id')||new URLSearchParams(location.search).get('id')||null;
+const ONLY_POST=RAW_ID?String(RAW_ID).replace(/^reel-/,'').trim():null;
 function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none'); }
 function drawLine(points){
   let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length) return;
@@ -105,11 +107,12 @@ async function countTable(table,id){
   }catch(e){}
   return null;
 }
+let tries=0;
 async function load(){
   try{
     if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
-    if(!SUPA_URL||!ONLY_POST) return;
-    // FAST: oru post mattum edu da, 500 edukadha da
+    // FIX 2: SUPA_URL varalana 10 vaati wait pannu da, block aagama speed la varum da
+    if(!SUPA_URL||!ONLY_POST){ if(tries++<10) setTimeout(load,400); return; }
     let post=null;
     for(let t of ['posts','reels']){
       let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
