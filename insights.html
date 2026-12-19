@@ -32,30 +32,17 @@ h3{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
-
-<div class="top">
-  <span class="back" onclick="goBack()">←</span>
-  <h2 style="margin:0">Reel insights</h2>
-</div>
-
+<div class="top"><span class="back" onclick="goBack()">←</span><h2 style="margin:0">Reel insights</h2></div>
 <div class="thumbWrap"><div id="thumbBox" class="thumbBox"></div></div>
-
 <div class="icons">
   <div><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b id="likeCount">0</b></div>
   <div><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><b id="commentCount">0</b></div>
   <div><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><b id="shareCount">0</b></div>
   <div><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b id="saveCount">0</b></div>
 </div>
-
-<div class="tabs">
-  <div class="tab on" onclick="showTab(0,this)">Overview</div>
-  <div class="tab" onclick="showTab(1,this)">Engagement</div>
-  <div class="tab" onclick="showTab(2,this)">Audience</div>
-</div>
-
+<div class="tabs"><div class="tab on" onclick="showTab(0,this)">Overview</div><div class="tab" onclick="showTab(1,this)">Engagement</div><div class="tab" onclick="showTab(2,this)">Audience</div></div>
 <div id="tab0">
-  <div style="font-size:18px;font-weight:bold">Summary</div>
-  <div id="reelLabel" class="small" style="margin-top:4px"></div>
+  <div style="font-size:18px;font-weight:bold">Summary</div><div id="reelLabel" class="small" style="margin-top:4px"></div>
   <div class="grid">
     <div class="box"><div class="label">Views</div><b id="totalViews">0</b></div>
     <div class="box"><div class="label">Viewers</div><b id="viewers">0</b></div>
@@ -63,193 +50,110 @@ h3{display:flex;align-items:center;gap:8px}
     <div class="box"><div class="label">Follows</div><b id="follows">0</b></div>
   </div>
   <div class="small" style="margin-top:10px">Real Views: <span id="realViews">0</span> | Skip: <span id="skipViews">0</span></div>
-
-  <div class="card" style="margin-top:15px">
-    <h3>Views over time</h3>
-    <canvas id="myGraph" width="700" height="380"></canvas>
-  </div>
-
-  <div class="card">
-    <h3>What impacts your views</h3>
+  <div class="card" style="margin-top:15px"><h3>Views over time</h3><canvas id="myGraph" width="700" height="380"></canvas></div>
+  <div class="card"><h3>What impacts your views</h3>
     <div class="row"><span>Skip rate</span><b id="skipRate">0%</b></div>
     <div class="row"><span>Share rate</span><b id="shareRate">0%</b></div>
     <div class="row"><span>Like rate</span><b id="likeRate">0%</b></div>
     <div class="row"><span>Save rate</span><b id="saveRate">0%</b></div>
     <div class="row"><span>Average watch time</span><b id="watchRate">0s</b></div>
   </div>
-
   <div class="card"><h3>Top sources of views</h3><div id="sources"></div></div>
 </div>
-
-<div id="tab1" style="display:none">
-  <div class="card">
-    <div class="row"><span>Likes</span><b id="likes">0</b></div>
-    <div class="row"><span>Comments</span><b id="comments">0</b></div>
-    <div class="row"><span>Shares</span><b id="shares">0</b></div>
-    <div class="row"><span>Saves</span><b id="saves">0</b></div>
-  </div>
-</div>
-
-<div id="tab2" style="display:none">
-  <div class="card">
-    <h3>Country</h3><div id="countryData"></div>
-    <h3 style="margin-top:18px">Men / Women</h3><div id="genderData"></div>
-    <div id="audData" style="margin-top:14px"></div>
-  </div>
-</div>
+<div id="tab1" style="display:none"><div class="card">
+  <div class="row"><span>Likes</span><b id="likes">0</b></div>
+  <div class="row"><span>Comments</span><b id="comments">0</b></div>
+  <div class="row"><span>Shares</span><b id="shares">0</b></div>
+  <div class="row"><span>Saves</span><b id="saves">0</b></div>
+</div></div>
+<div id="tab2" style="display:none"><div class="card">
+  <h3>Country</h3><div id="countryData"></div>
+  <h3 style="margin-top:18px">Men / Women</h3><div id="genderData"></div>
+  <div id="audData" style="margin-top:14px"></div>
+</div></div>
 
 <script>
-function goBack(){
-  if(window.history.length>1) window.history.back();
-  else location.href="./index.html";
-}
+function goBack(){ if(window.history.length>1) window.history.back(); else location.href="./index.html"; }
 (function(){
-  var paths = ["./supabase.js", "../supabase.js", "/supabase.js", "./js/supabase.js", "../js/supabase.js"];
-  var i = 0;
-  function tryLoad(){
-    if(window.PIXORO && window.PIXORO.SUPA_URL) return;
-    if(i >= paths.length) return;
-    var s = document.createElement("script");
-    s.src = paths[i++];
-    s.onload = function(){ if(!(window.PIXORO && window.PIXORO.SUPA_URL)) tryLoad(); };
-    s.onerror = function(){ tryLoad(); };
-    document.head.appendChild(s);
-  }
+  var paths=["./supabase.js","../supabase.js","/supabase.js","./js/supabase.js","../js/supabase.js"]; var i=0;
+  function tryLoad(){ if(window.PIXORO&&window.PIXORO.SUPA_URL) return; if(i>=paths.length) return; var s=document.createElement("script"); s.src=paths[i++]; s.onload=function(){ if(!(window.PIXORO&&window.PIXORO.SUPA_URL)) tryLoad(); }; s.onerror=function(){ tryLoad(); }; document.head.appendChild(s); }
   tryLoad();
 })();
 </script>
-
 <script>
-let SUPA_URL = window.PIXORO?.SUPA_URL || window.SUPA_URL;
-let SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
-const ONLY_POST = new URLSearchParams(location.search).get('post_id') || new URLSearchParams(location.search).get('reel_id') || new URLSearchParams(location.search).get('id') || null;
-
-function showTab(i,el){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on');
-  for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none');
-}
+let SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL;
+let SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY;
+const ONLY_POST=new URLSearchParams(location.search).get('post_id')||new URLSearchParams(location.search).get('reel_id')||new URLSearchParams(location.search).get('id')||null;
+function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none'); }
 function drawLine(points){
-  let c=document.getElementById('myGraph'),x=c.getContext('2d');
-  x.clearRect(0,0,c.width,c.height);
-  if(!points.length) return;
-  let max=Math.max(...points.map(p=>p.v),1);
-  x.strokeStyle="#333"; x.lineWidth=1;
+  let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length) return;
+  let max=Math.max(...points.map(p=>p.v),1); x.strokeStyle="#333"; x.lineWidth=1;
   for(let i=0;i<4;i++){ let y=40+i*75; x.beginPath(); x.moveTo(50,y); x.lineTo(680,y); x.stroke(); x.fillStyle="#aaa"; x.fillText(Math.round(max*(3-i)/3),5,y+5); }
   x.strokeStyle="#ff2e7d"; x.lineWidth=4; x.beginPath();
-  points.forEach((p,i)=>{
-    let px=60+(620/(points.length-1||1))*i;
-    let py=320-(p.v/max)*260;
-    if(i==0) x.moveTo(px,py); else x.lineTo(px,py);
-    x.fillStyle="#fff"; x.font="18px sans-serif"; x.fillText(p.v,px-10,py-12);
-    x.fillStyle="#aaa"; x.fillText(p.d,px-20,355);
-  });
+  points.forEach((p,i)=>{ let px=60+(620/(points.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0) x.moveTo(px,py); else x.lineTo(px,py); x.fillStyle="#fff"; x.font="18px sans-serif"; x.fillText(p.v,px-10,py-12); x.fillStyle="#aaa"; x.fillText(p.d,px-20,355); });
   x.stroke();
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
 function pct(part,total){ return total?Math.round(part/total*100):0; }
-function barRow(label,part,total,blue){
-  let p=pct(part,total);
-  return '<div class="row"><span>'+label+'</span><b>'+part+' • '+p+'%</b></div><div class="bar"><div class="'+(blue?'fillBlue':'fill')+'" style="width:'+p+'%"></div></div>';
+function barRow(label,part,total,blue){ let p=pct(part,total); return '<div class="row"><span>'+label+'</span><b>'+part+' • '+p+'%</b></div><div class="bar"><div class="'+(blue?'fillBlue':'fill')+'" style="width:'+p+'%"></div></div>'; }
+async function realCount(table,postId){
+  try{
+    let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=*&post_id=eq."+encodeURIComponent(postId)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    if(r.ok){ let d=await r.json(); if(d.length) return d.length; }
+    let r2=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=*&reel_id=eq."+encodeURIComponent(postId)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    if(r2.ok){ let d=await r2.json(); if(d.length) return d.length; }
+  }catch(e){}
+  return null;
 }
-
 async function load(){
   try{
-    if(!SUPA_URL){
-      SUPA_URL = window.PIXORO?.SUPA_URL || window.SUPA_URL;
-      SUPA_KEY = window.PIXORO?.SUPA_KEY || window.SUPA_KEY;
-    }
-    if(!SUPA_URL || !ONLY_POST) return;
-
+    if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
+    if(!SUPA_URL||!ONLY_POST) return;
     let posts=[];
     for(let t of ['posts','reels']){
       let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
       if(r.ok){ let d=await r.json(); if(d.length){ posts=d; break; } }
     }
-    let post = posts.find(p=>String(p.id||p.post_id||"")===String(ONLY_POST));
-    if(!post) return;
-
-    let thumb = post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||"";
+    let post=posts.find(p=>String(p.id||p.post_id||"")===String(ONLY_POST)); if(!post) return;
+    let thumb=post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||"";
     let box=document.getElementById('thumbBox');
     if(thumb){
-      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){
-        box.innerHTML='<video src="'+thumb+'" muted playsinline preload="metadata"></video>';
-        let v=box.querySelector('video');
-        v.addEventListener('loadedmetadata',function(){ try{v.currentTime=1;}catch(e){} });
-      }else{
-        box.innerHTML='<img src="'+thumb+'">';
-      }
+      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb+'" muted playsinline preload="metadata"></video>'; let v=box.querySelector('video'); v.addEventListener('loadedmetadata',function(){ try{v.currentTime=1;}catch(e){} }); }
+      else box.innerHTML='<img src="'+thumb+'">';
     }
-    document.getElementById('reelLabel').textContent = post.title||post.caption||post.text||"";
-
-    let likes=num(post.likes,post.like_count), comments=num(post.comments,post.comment_count), shares=num(post.shares,post.share_count), saves=num(post.saves,post.save_count,post.saved);
-    document.getElementById('likeCount').textContent=likes;
-    document.getElementById('commentCount').textContent=comments;
-    document.getElementById('shareCount').textContent=shares;
-    document.getElementById('saveCount').textContent=saves;
-    document.getElementById('likes').textContent=likes;
-    document.getElementById('comments').textContent=comments;
-    document.getElementById('shares').textContent=shares;
-    document.getElementById('saves').textContent=saves;
-
+    document.getElementById('reelLabel').textContent=post.title||post.caption||post.text||"";
+    let likes=await realCount('likes',ONLY_POST) ?? await realCount('post_likes',ONLY_POST) ?? num(post.likes,post.like_count);
+    let comments=await realCount('comments',ONLY_POST) ?? num(post.comments,post.comment_count);
+    let shares=await realCount('shares',ONLY_POST) ?? num(post.shares,post.share_count);
+    let saves=await realCount('saves',ONLY_POST) ?? await realCount('post_saves',ONLY_POST) ?? num(post.saves,post.save_count,post.saved);
+    document.getElementById('likeCount').textContent=likes; document.getElementById('commentCount').textContent=comments; document.getElementById('shareCount').textContent=shares; document.getElementById('saveCount').textContent=saves;
+    document.getElementById('likes').textContent=likes; document.getElementById('comments').textContent=comments; document.getElementById('shares').textContent=shares; document.getElementById('saves').textContent=saves;
     let rvRes=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-    let rows = rvRes.ok ? await rvRes.json() : [];
-    if(!rows.length){
-      let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(rv2.ok) rows=await rv2.json();
-    }
-    let realRows=rows.filter(x=>!x.is_skip);
-    let skipCount=rows.filter(x=>x.is_skip).length;
-    let realCount=realRows.length;
-    let total=realCount+skipCount;
-
-    document.getElementById('totalViews').textContent=total;
-    document.getElementById('realViews').textContent=realCount;
-    document.getElementById('skipViews').textContent=skipCount;
+    let rows=rvRes.ok?await rvRes.json():[];
+    if(!rows.length){ let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(rv2.ok) rows=await rv2.json(); }
+    let realRows=rows.filter(x=>!x.is_skip); let skipCount=rows.filter(x=>x.is_skip).length; let realCount=realRows.length; let total=realCount+skipCount;
+    document.getElementById('totalViews').textContent=total; document.getElementById('realViews').textContent=realCount; document.getElementById('skipViews').textContent=skipCount;
     document.getElementById('viewers').textContent=new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||realCount;
-    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||x.watch_time||x.watch_sec||0),0);
-    let avgTxt = realCount?Math.round(avg/realCount)+"s":"0s";
-    document.getElementById('avgWatch').textContent=avgTxt;
-    document.getElementById('watchRate').textContent=avgTxt;
-    let foll=realRows.filter(x=>x.is_follower).length;
-    document.getElementById('follows').textContent=foll;
-
-    document.getElementById('skipRate').textContent=pct(skipCount,total)+"%";
-    document.getElementById('likeRate').textContent=pct(likes,realCount)+"%";
-    document.getElementById('shareRate').textContent=pct(shares,realCount)+"%";
-    document.getElementById('saveRate').textContent=pct(saves,realCount)+"%";
-
-    let byDay={};
-    realRows.forEach(x=>{ let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
-    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]}));
-    if(!points.length) points=[{d:"Today",v:realCount}];
-    drawLine(points);
-
-    let src={}; realRows.forEach(x=>{ let s=x.source||"Reels tab"; src[s]=(src[s]||0)+1; });
-    document.getElementById('sources').innerHTML=Object.keys(src).map(k=>barRow(k,src[k],realCount,false)).join('');
-
-    let viewerIds=[...new Set(realRows.map(x=>String(x.user_id||x.viewer_id||"")).filter(Boolean))];
-    let profiles={};
-    if(viewerIds.length){
-      let q=viewerIds.slice(0,200).map(id=>encodeURIComponent(id)).join(',');
-      for(let t of ['profiles','users']){
-        let pr=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=in.("+q+")&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-        if(pr.ok){ let pd=await pr.json(); pd.forEach(p=>profiles[String(p.id||p.user_id||"")]=p); if(Object.keys(profiles).length) break; }
-      }
-    }
-    let men=0,women=0,others=0;
-    let country={};
+    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||x.watch_time||x.watch_sec||0),0); let avgTxt=realCount?Math.round(avg/realCount)+"s":"0s";
+    document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
+    let foll=realRows.filter(x=>x.is_follower).length; document.getElementById('follows').textContent=foll;
+    document.getElementById('skipRate').textContent=pct(skipCount,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,realCount)+"%"; document.getElementById('shareRate').textContent=pct(shares,realCount)+"%"; document.getElementById('saveRate').textContent=pct(saves,realCount)+"%";
+    let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||x.viewed_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
+    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:realCount}]; drawLine(points);
+    let src={}; realRows.forEach(x=>{ let s=x.source||"Reels tab"; src[s]=(src[s]||0)+1; }); document.getElementById('sources').innerHTML=Object.keys(src).map(k=>barRow(k,src[k],realCount,false)).join('');
+    let viewerIds=[...new Set(realRows.map(x=>String(x.user_id||x.viewer_id||"")).filter(Boolean))]; let profiles={};
+    if(viewerIds.length){ let q=viewerIds.slice(0,200).map(id=>encodeURIComponent(id)).join(','); for(let t of ['profiles','users']){ let pr=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=in.("+q+")&limit=500",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(pr.ok){ let pd=await pr.json(); pd.forEach(p=>profiles[String(p.id||p.user_id||"")]=p); if(Object.keys(profiles).length) break; } } }
+    let men=0,women=0,others=0; let country={};
     realRows.forEach(x=>{
       let prof=profiles[String(x.user_id||x.viewer_id||"")]||{};
       let g=String(x.gender||prof.gender||prof.sex||"").toLowerCase();
-      if(g.startsWith('m')) men++;
-      else if(g.startsWith('f')) women++;
-      else others++;
-      let c=x.country||prof.country||prof.country_name||"India";
-      country[c]=(country[c]||0)+1;
+      if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else others++;
+      let c=x.country||prof.country||prof.country_name||"";
+      if(c) country[c]=(country[c]||0)+1; else country["Unknown"]=(country["Unknown"]||0)+1;
     });
     let audTotal=men+women+others||realCount;
-    document.getElementById('genderData').innerHTML = barRow('Men',men,audTotal,true)+barRow('Women',women,audTotal,false)+barRow('Other',others,audTotal,false);
-    document.getElementById('countryData').innerHTML = Object.keys(country).sort((a,b)=>country[b]-country[a]).map(k=>barRow(k,country[k],realCount,true)).join('') || barRow('India',realCount,realCount,true);
+    document.getElementById('genderData').innerHTML=barRow('Men',men,audTotal,true)+barRow('Women',women,audTotal,false)+barRow('Other',others,audTotal,false);
+    document.getElementById('countryData').innerHTML=Object.keys(country).sort((a,b)=>country[b]-country[a]).map(k=>barRow(k,country[k],realCount,true)).join('');
     document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+pct(foll,realCount)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(realCount-foll,realCount)+'%</b></div>';
   }catch(e){}
 }
