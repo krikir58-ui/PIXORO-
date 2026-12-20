@@ -26,7 +26,7 @@ body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
 .box .label{color:#aaa;font-size:12.5px;font-weight:600}
 .box b{font-size:20px;font-weight:700;display:block;margin-top:4px}
 #myGraph{width:100%;height:170px}
-.bar{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:5px 0}
+.bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:5px 0}
 .fill{height:100%;background:#ff2e7d}
 .fillBlue{height:100%;background:#4da3ff}
 h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:8px 0}
@@ -73,9 +73,12 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
   <div class="row"><span>Comments</span><b id="comments">0</b></div>
   <div class="row"><span>Shares</span><b id="shares">0</b></div>
   <div class="row"><span>Saves</span><b id="saves">0</b></div>
+  <div class="row"><span>Profile visits</span><b id="profileVisits">---</b></div>
+  <div class="row"><span>Follows</span><b id="followsTab">---</b></div>
 </div></div>
 <div id="tab2" style="display:none"><div class="card">
   <h3>Country</h3><div id="countryData"></div>
+  <h3 style="margin-top:14px">Age</h3><div id="ageData"></div>
   <h3 style="margin-top:14px">Men / Women</h3><div id="genderData"></div>
   <div id="audData" style="margin-top:12px"></div>
 </div></div>
@@ -95,17 +98,21 @@ const RAW_ID=new URLSearchParams(location.search).get('post_id')||new URLSearchP
 const ONLY_POST=RAW_ID?String(RAW_ID).replace(/^reel-/,'').trim():null;
 function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++){ let d=document.getElementById('tab'+k); if(d) d.style.display=(k==i?'block':'none'); } window.scrollTo(0,0); }
 function drawLine(points){
-  let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length) return;
-  let max=Math.max(...points.map(p=>p.v),1); x.strokeStyle="#333"; x.lineWidth=1;
-  for(let i=0;i<4;i++){ let y=40+i*75; x.beginPath(); x.moveTo(50,y); x.lineTo(680,y); x.stroke(); x.fillStyle="#aaa"; x.fillText(Math.round(max*(3-i)/3),5,y+5); }
+  let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length)return;
+  let cum=[],s=0; points.forEach(p=>{s+=p.v; cum.push({d:p.d,v:s});});
+  let max=Math.max(...cum.map(p=>p.v),1);
+  x.strokeStyle="#333"; x.lineWidth=1;
+  for(let i=0;i<3;i++){ let y=40+i*110; x.beginPath(); x.moveTo(50,y); x.lineTo(680,y); x.stroke(); x.fillStyle="#aaa"; x.font="15px sans-serif"; x.fillText(i==0?(max>=1000?Math.round(max/100)/10+'K':max):i==1?(max>=2000?Math.round(max/200)/10+'K':Math.round(max/2)):'0',5,y+5); }
   x.strokeStyle="#ff2e7d"; x.lineWidth=3; x.beginPath();
-  points.forEach((p,i)=>{ let px=60+(620/(points.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0) x.moveTo(px,py); else x.lineTo(px,py); x.fillStyle="#fff"; x.font="16px sans-serif"; x.fillText(p.v,px-10,py-12); x.fillStyle="#aaa"; x.fillText(p.d,px-20,355); });
+  cum.forEach((p,i)=>{ let px=60+(620/(cum.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0)x.moveTo(px,py); else x.lineTo(px,py); });
   x.stroke();
+  x.fillStyle="#aaa"; x.font="14px sans-serif";
+  if(cum[0])x.fillText(cum[0].d,50,355);
+  if(cum[cum.length-1])x.fillText(cum[cum.length-1].d,620,355);
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
-function pct(p,t){ return t?Math.round(p/t*100):0; }
 function pctCap(p,t){ return t?Math.min(100,Math.round(p/t*100)):0; }
-function barRow(l,p,t,b){ let pc=pctCap(p,t); return '<div class="row"><span>'+l+'</span><b>'+p+' • '+pc+'%</b></div><div class="bar"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div>'; }
+function barRow(l,p,t,b){ let pc=pctCap(p,t); return '<div style="margin:10px 0"><div style="font-size:13.5px;font-weight:600">'+l+'</div><div style="display:flex;align-items:center;gap:8px;margin-top:5px"><div class="bar" style="flex:1;height:8px;margin:0"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div><b style="font-size:12px;color:#aaa;min-width:42px;text-align:right">'+pc+'%</b></div></div>'; }
 async function countTable(table,id){
   try{
     let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&post_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
@@ -155,6 +162,7 @@ async function load(){
     document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
     let foll=realRows.filter(x=>x.is_follower).length;
     document.getElementById('follows').textContent = foll>0 ? foll : '---';
+    document.getElementById('followsTab').textContent = foll>0 ? foll : '---';
     let vs = real ? Math.min(100, Math.round(real*3 + likes*8 + comments*10 + shares*15 + saves*12 + (avg>0?10:0))) : 0;
     document.getElementById('viralScore').textContent = real ? vs : '---';
     document.getElementById('viralPct').textContent = real ? '%' : '';
@@ -164,6 +172,11 @@ async function load(){
       let allRv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=post_id&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
       if(allRv.ok){ let all=await allRv.json(); let cnt={}; all.forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1); let maxId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(maxId===ONLY_POST && real>0) document.getElementById('topBadge').textContent='🏆 Un Top Reel da'; }
     }catch(e){}
+    try{
+      let pv=await fetch(SUPA_URL+"/rest/v1/profile_visits?select=id&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      let pvCount=pv.ok?(await pv.json()).length:0;
+      document.getElementById('profileVisits').textContent = pvCount>0 ? pvCount : '---';
+    }catch(e){ document.getElementById('profileVisits').textContent='---'; }
     document.getElementById('skipRate').textContent = total ? pctCap(skip,total)+"%" : '---';
     document.getElementById('likeRate').textContent = real ? pctCap(likes,real)+"%" : '---';
     document.getElementById('shareRate').textContent = real ? pctCap(shares,real)+"%" : '---';
@@ -182,20 +195,27 @@ async function load(){
         }catch(e){}
       }
     }
-    let men=0,women=0,other=0,country={};
+    let men=0,women=0,other=0,country={},ages={},knownCountry=0,knownAge=0,knownGender=0;
     realRows.forEach(x=>{
       let uid=String(x.user_id||'');
       let prof=profileMap[uid]||{};
       let g=String(x.gender||prof.gender||"").toLowerCase();
-      if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else if(g) other++;
+      if(g.startsWith('m')){men++;knownGender++;} else if(g.startsWith('f')){women++;knownGender++;} else if(g){other++;knownGender++;}
       let c=x.country||prof.country||prof.location||"";
-      if(c) country[c]=(country[c]||0)+1;
+      if(c){country[c]=(country[c]||0)+1; knownCountry++;}
+      let ag=x.age_group||prof.age_group||"";
+      if(!ag && prof.dob){ let a=Math.floor((Date.now()-new Date(prof.dob))/31557600000); ag=a<18?'13-17':a<25?'18-24':a<35?'25-34':a<45?'35-44':'45+'; }
+      if(ag){ages[ag]=(ages[ag]||0)+1; knownAge++;}
     });
-    let aud=men+women+other;
-    document.getElementById('genderData').innerHTML = (real>=10 && aud) ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
-    let countryKeys=Object.keys(country);
-    document.getElementById('countryData').innerHTML = (real>=10 && countryKeys.length) ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
-    document.getElementById('audData').innerHTML = real>=10 ? '<div class="row"><span>Followers</span><b>'+pctCap(foll,real)+'%</b></div><div class="bar"><div class="fillBlue" style="width:'+pctCap(foll,real)+'%"></div></div><div class="row"><span>Non-followers</span><b>'+pctCap(real-foll,real)+'%</b></div><div class="bar"><div class="fill" style="width:'+pctCap(real-foll,real)+'%"></div></div>' : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    let ageOrder=['13-17','18-24','25-34','35-44','45+'];
+    document.getElementById('ageData').innerHTML = knownAge>=10 ? ageOrder.filter(k=>ages[k]).map(k=>barRow(k,ages[k],knownAge,true)).join('') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    document.getElementById('genderData').innerHTML = knownGender>=10 ? barRow('Men',men,knownGender,true)+barRow('Women',women,knownGender,false)+(other?barRow('Other',other,knownGender,false):'') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    let countryKeys=Object.keys(country).sort((a,b)=>country[b]-country[a]);
+    let topCountry=countryKeys.slice(0,5), othersCount=knownCountry-topCountry.reduce((s,k)=>s+country[k],0);
+    let countryHtml=topCountry.map(k=>barRow(k,country[k],knownCountry,true)).join('');
+    if(othersCount>0) countryHtml+=barRow('Others',othersCount,knownCountry,false);
+    document.getElementById('countryData').innerHTML = knownCountry>=10 ? countryHtml : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    document.getElementById('audData').innerHTML = real>=10 ? barRow('Followers',foll,real,true)+barRow('Non-followers',real-foll,real,false) : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
   }catch(e){}
 }
 load();
