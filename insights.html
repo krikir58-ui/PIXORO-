@@ -6,71 +6,71 @@
 <title>Reel Insights</title>
 <style>
 body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
-.small{color:#aaa;font-size:13px}
-.card{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:15px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
-.top{display:flex;align-items:center;gap:14px}
-.back{font-size:28px;cursor:pointer;line-height:1;padding:6px 10px}
-.thumbWrap{display:flex;justify-content:center;margin:18px 0}
-.thumbBox{width:170px;height:280px;border-radius:12px;background:#222;overflow:hidden}
+.small{color:#aaa;font-size:12px}
+.card{background:#1a1a1a;padding:12px;border-radius:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px}
+.top{display:flex;align-items:center;gap:12px}
+.back{font-size:24px;cursor:pointer;line-height:1;padding:4px 8px}
+.thumbWrap{display:flex;justify-content:center;margin:14px 0}
+.thumbBox{width:150px;height:250px;border-radius:12px;background:#222;overflow:hidden}
 .thumbBox img,.thumbBox video{width:100%;height:100%;object-fit:cover;display:block}
-.icons{display:flex;justify-content:space-around;text-align:center;margin:8px 0 14px}
+.icons{display:flex;justify-content:space-around;text-align:center;margin:6px 0 12px}
 .icons div{width:25%}
-.icons b{display:block;font-size:13px;font-weight:600;margin-top:3px}
-.icons svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.tabs{display:flex;border-bottom:1px solid #333;margin-bottom:15px}
-.tab{flex:1;text-align:center;padding:12px;color:#888;cursor:pointer}
+.icons b{display:block;font-size:12px;font-weight:500;margin-top:2px;color:#eee}
+.icons svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;border-bottom:1px solid #333;margin-bottom:12px}
+.tab{flex:1;text-align:center;padding:10px;color:#888;cursor:pointer;font-size:13px}
 .tab.on{color:#fff;border-bottom:2px solid #fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.box{background:#222;padding:16px;border-radius:12px}
-.box .label{color:#aaa;font-size:13px}
-.box b{font-size:24px;display:block;margin-top:6px}
-#myGraph{width:100%;height:190px}
-.bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.box{background:#222;padding:12px;border-radius:12px}
+.box .label{color:#999;font-size:12px}
+.box b{font-size:19px;display:block;margin-top:4px}
+#myGraph{width:100%;height:170px}
+.bar{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:5px 0}
 .fill{height:100%;background:#ff2e7d}
 .fillBlue{height:100%;background:#4da3ff}
-h3{display:flex;align-items:center;gap:8px}
+h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:8px 0}
 </style>
 </head>
 <body>
-<div class="top"><span class="back" onclick="goBack()">←</span><h2 style="margin:0">Reel insights</h2></div>
+<div class="top"><span class="back" onclick="goBack()">←</span><h2 style="margin:0;font-size:18px">Reel insights</h2></div>
 <div class="thumbWrap"><div id="thumbBox" class="thumbBox"></div></div>
 <div class="icons">
-  <div><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b id="likeCount">0</b></div>
-  <div><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><b id="commentCount">0</b></div>
-  <div><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><b id="shareCount">0</b></div>
-  <div><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b id="saveCount">0</b></div>
+  <div><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><b id="likeCount">---</b></div>
+  <div><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><b id="commentCount">---</b></div>
+  <div><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><b id="shareCount">---</b></div>
+  <div><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b id="saveCount">---</b></div>
 </div>
 <div class="tabs"><div class="tab on" onclick="showTab(0,this)">Overview</div><div class="tab" onclick="showTab(1,this)">Engagement</div><div class="tab" onclick="showTab(2,this)">Audience</div></div>
 <div id="tab0">
-  <div style="font-size:18px;font-weight:bold">Summary</div><div id="reelLabel" class="small" style="margin-top:4px"></div>
+  <div style="font-size:16px;font-weight:bold">Summary</div><div id="reelLabel" class="small" style="margin-top:4px"></div>
   <div class="grid">
-    <div class="box"><div class="label">Views</div><b id="totalViews">0</b></div>
-    <div class="box"><div class="label">Viewers</div><b id="viewers">0</b></div>
-    <div class="box"><div class="label">Average watch time</div><b id="avgWatch">0s</b></div>
-    <div class="box"><div class="label">Follows</div><b id="follows">0</b></div>
+    <div class="box"><div class="label">Views</div><b id="totalViews">---</b></div>
+    <div class="box"><div class="label">Viewers</div><b id="viewers">---</b></div>
+    <div class="box"><div class="label">Average watch time</div><b id="avgWatch">---</b></div>
+    <div class="box"><div class="label">Follows</div><b id="follows">---</b></div>
   </div>
-  <div class="small" style="margin-top:10px">Real Views: <span id="realViews">0</span> | Skip: <span id="skipViews">0</span></div>
-  <div class="card" style="margin-top:15px"><h3>Views over time</h3><canvas id="myGraph" width="700" height="380"></canvas></div>
+  <div class="small" style="margin-top:8px">Real Views: <span id="realViews">---</span> | Skip: <span id="skipViews">---</span></div>
+  <div class="card" style="margin-top:12px"><h3>Views over time</h3><canvas id="myGraph" width="700" height="380"></canvas></div>
   <div class="card"><h3>What impacts your views</h3>
-    <div class="row"><span>Skip rate</span><b id="skipRate">0%</b></div>
-    <div class="row"><span>Share rate</span><b id="shareRate">0%</b></div>
-    <div class="row"><span>Like rate</span><b id="likeRate">0%</b></div>
-    <div class="row"><span>Save rate</span><b id="saveRate">0%</b></div>
-    <div class="row"><span>Average watch time</span><b id="watchRate">0s</b></div>
+    <div class="row"><span>Skip rate</span><b id="skipRate">---</b></div>
+    <div class="row"><span>Share rate</span><b id="shareRate">---</b></div>
+    <div class="row"><span>Like rate</span><b id="likeRate">---</b></div>
+    <div class="row"><span>Save rate</span><b id="saveRate">---</b></div>
+    <div class="row"><span>Average watch time</span><b id="watchRate">---</b></div>
   </div>
   <div class="card"><h3>Top sources of views</h3><div id="sources"></div></div>
 </div>
 <div id="tab1" style="display:none"><div class="card">
-  <div class="row"><span>Likes</span><b id="likes">0</b></div>
-  <div class="row"><span>Comments</span><b id="comments">0</b></div>
-  <div class="row"><span>Shares</span><b id="shares">0</b></div>
-  <div class="row"><span>Saves</span><b id="saves">0</b></div>
+  <div class="row"><span>Likes</span><b id="likes">---</b></div>
+  <div class="row"><span>Comments</span><b id="comments">---</b></div>
+  <div class="row"><span>Shares</span><b id="shares">---</b></div>
+  <div class="row"><span>Saves</span><b id="saves">---</b></div>
 </div></div>
 <div id="tab2" style="display:none"><div class="card">
   <h3>Country</h3><div id="countryData"></div>
-  <h3 style="margin-top:18px">Men / Women</h3><div id="genderData"></div>
-  <div id="audData" style="margin-top:14px"></div>
+  <h3 style="margin-top:14px">Men / Women</h3><div id="genderData"></div>
+  <div id="audData" style="margin-top:12px"></div>
 </div></div>
 
 <script>
@@ -91,8 +91,8 @@ function drawLine(points){
   let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length) return;
   let max=Math.max(...points.map(p=>p.v),1); x.strokeStyle="#333"; x.lineWidth=1;
   for(let i=0;i<4;i++){ let y=40+i*75; x.beginPath(); x.moveTo(50,y); x.lineTo(680,y); x.stroke(); x.fillStyle="#aaa"; x.fillText(Math.round(max*(3-i)/3),5,y+5); }
-  x.strokeStyle="#ff2e7d"; x.lineWidth=4; x.beginPath();
-  points.forEach((p,i)=>{ let px=60+(620/(points.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0) x.moveTo(px,py); else x.lineTo(px,py); x.fillStyle="#fff"; x.font="18px sans-serif"; x.fillText(p.v,px-10,py-12); x.fillStyle="#aaa"; x.fillText(p.d,px-20,355); });
+  x.strokeStyle="#ff2e7d"; x.lineWidth=3; x.beginPath();
+  points.forEach((p,i)=>{ let px=60+(620/(points.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0) x.moveTo(px,py); else x.lineTo(px,py); x.fillStyle="#fff"; x.font="16px sans-serif"; x.fillText(p.v,px-10,py-12); x.fillStyle="#aaa"; x.fillText(p.d,px-20,355); });
   x.stroke();
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
@@ -131,20 +131,26 @@ async function load(){
     let comments=await countTable('comments',ONLY_POST) ?? num(post.comments,post.comment_count);
     let shares=await countTable('shares',ONLY_POST) ?? num(post.shares,post.share_count);
     let saves=await countTable('saves',ONLY_POST) ?? num(post.saves,post.save_count,post.saved);
-    ['likeCount','likes'].forEach(id=>document.getElementById(id).textContent=likes);
-    ['commentCount','comments'].forEach(id=>document.getElementById(id).textContent=comments);
-    ['shareCount','shares'].forEach(id=>document.getElementById(id).textContent=shares);
-    ['saveCount','saves'].forEach(id=>document.getElementById(id).textContent=saves);
+    ['likeCount','likes'].forEach(id=>document.getElementById(id).textContent=likes||'---');
+    ['commentCount','comments'].forEach(id=>document.getElementById(id).textContent=comments||'---');
+    ['shareCount','shares'].forEach(id=>document.getElementById(id).textContent=shares||'---');
+    ['saveCount','saves'].forEach(id=>document.getElementById(id).textContent=saves||'---');
     let rv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
     let rows=rv.ok?await rv.json():[];
     if(!rows.length){ let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(rv2.ok) rows=await rv2.json(); }
     let realRows=rows.filter(x=>!x.is_skip); let skip=rows.filter(x=>x.is_skip).length; let real=realRows.length; let total=real+skip;
-    document.getElementById('totalViews').textContent=total; document.getElementById('realViews').textContent=real; document.getElementById('skipViews').textContent=skip;
-    document.getElementById('viewers').textContent=new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||real;
-    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||0),0); let avgTxt=real?Math.round(avg/real)+"s":"0s";
+    document.getElementById('totalViews').textContent = real ? total : '---';
+    document.getElementById('realViews').textContent = real ? real : '---';
+    document.getElementById('skipViews').textContent = total ? skip : '---';
+    document.getElementById('viewers').textContent = real ? (new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||real) : '---';
+    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||0),0); let avgTxt=real?Math.round(avg/real)+"s":"---";
     document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
-    let foll=realRows.filter(x=>x.is_follower).length; document.getElementById('follows').textContent=foll;
-    document.getElementById('skipRate').textContent=pct(skip,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,real)+"%"; document.getElementById('shareRate').textContent=pct(shares,real)+"%"; document.getElementById('saveRate').textContent=pct(saves,real)+"%";
+    let foll=realRows.filter(x=>x.is_follower).length;
+    document.getElementById('follows').textContent = real ? foll : '---';
+    document.getElementById('skipRate').textContent = total ? pct(skip,total)+"%" : '---';
+    document.getElementById('likeRate').textContent = real ? pct(likes,real)+"%" : '---';
+    document.getElementById('shareRate').textContent = real ? pct(shares,real)+"%" : '---';
+    document.getElementById('saveRate').textContent = real ? pct(saves,real)+"%" : '---';
     let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
     let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
@@ -172,7 +178,7 @@ async function load(){
     document.getElementById('genderData').innerHTML = aud ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div class="small">No data yet da</div>';
     let countryKeys=Object.keys(country);
     document.getElementById('countryData').innerHTML = countryKeys.length ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div class="small">No country data yet da</div>';
-    document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+pct(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(real-foll,real)+'%</b></div>';
+    document.getElementById('audData').innerHTML = real ? '<div class="row"><span>Followers</span><b>'+pct(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(real-foll,real)+'%</b></div>' : '<div class="small">No data yet da</div>';
   }catch(e){}
 }
 load();
