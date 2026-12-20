@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1376 - REELS ICON NADUVULLA IRUKURA MAARI + 0.4 SEC LONG PRESS da =====
+// ===== PIXORO PROFILE - v1377 - 1ST PHOTO REELS ICON + FAST da =====
 (function cleanStorage(){
   try{
     let del=[];
@@ -171,15 +171,15 @@ window.pixoroToggleAccountSwitcher=pixoroToggleAccountSwitcher;
 async function pixoroSwitchAccount(id){
   if(String(id)===String(ME_ID)){ var sh=document.getElementById('pixoroAccountSheet'); if(sh) sh.style.display='none'; return; }
   var list=pixoroGetAccounts(); var a=list.find(x=>String(x.id)===String(id)); var uname=a?fixId1128(a.username):'';
-  if(pixoroIsMyOwn(id)||a){ try{localStorage.setItem('pixoro_just_switched',uname||'');}catch(e){} pixoroSetActiveId(id); try{localStorage.setItem('pixoro_username',uname||'');}catch(e){} setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1376'; },150); return; }
+  if(pixoroIsMyOwn(id)||a){ try{localStorage.setItem('pixoro_just_switched',uname||'');}catch(e){} pixoroSetActiveId(id); try{localStorage.setItem('pixoro_username',uname||'');}catch(e){} setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1377'; },150); return; }
   showToast('Account kedaikala da');
 }
 window.pixoroSwitchAccount=pixoroSwitchAccount;
 
 function pixoroAddPixoro(){ pixoroEnsureAccountSheets(); var sh=document.getElementById('pixoroAccountSheet'); if(sh) sh.style.display='none'; var s=document.getElementById('pixoroAddSheet'); if(s) s.style.display='flex'; }
 window.pixoroAddPixoro=pixoroAddPixoro;
-async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1376'; } window.pixoroLoginExisting=pixoroLoginExisting;
-async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1376'; } window.pixoroCreateNewAccount=pixoroCreateNewAccount;
+async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1377'; } window.pixoroLoginExisting=pixoroLoginExisting;
+async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1377'; } window.pixoroCreateNewAccount=pixoroCreateNewAccount;
 window.pixoroAddAccount=pixoroAddPixoro;
 
 async function pixoroForgotPassword(){
@@ -229,9 +229,12 @@ window.addEventListener('pixoroFollowChanged',()=>{syncProfileFollow();});
 
 function fixTabsIcon(){
   try{
-    let a=document.getElementById('tabPosts'); if(a&&!a.querySelector('svg')) a.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>';
-    let b=document.getElementById('tabReels'); if(b&&!b.querySelector('svg')) b.innerHTML='<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><polygon points="10 8.5 15.5 12 10 15.5" fill="currentColor" stroke="none"/></svg>';
-    let c=document.getElementById('tabSaved'); if(c&&!c.querySelector('svg')) c.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg>';
+    let a=document.getElementById('tabPosts');
+    if(a) a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>';
+    let b=document.getElementById('tabReels');
+    if(b) b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M2.5 8h19M8 2.5L10.5 8M13 2.5L15.5 8M18 2.5L20.5 8"/><polygon points="10 9.5 16 12.5 10 15.5" fill="currentColor" stroke="none"/></svg>';
+    let c=document.getElementById('tabSaved');
+    if(c) c.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5 H18 V20.5 L12 16.5 L6 20.5 Z"/></svg>';
   }catch(e){}
 }
 window.fixTabsIcon=fixTabsIcon;
@@ -243,7 +246,7 @@ async function init(){
     let supa=pixoroProfileGetSupa(); if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}
     let session=null;
     for(let n=0;n<5;n++){ try{ let sRes=await supa.auth.getSession(); session=sRes.data.session; if(session) break; }catch(e){} try{ let rRes=await supa.auth.refreshSession(); if(rRes.data&&rRes.data.session){session=rRes.data.session;break;} }catch(e){} await new Promise(r=>setTimeout(r,700)); }
-    if(!session){location.href='login.html?v=1376';return;}
+    if(!session){location.href='login.html?v=1377';return;}
     let authId=session.user.id; let effectiveEmail=session.user.email||'';
     let owned=[];
     try{ let r1=await supa.from('profiles').select('*').eq('owner_id',authId); if(r1.data) owned=owned.concat(r1.data); }catch(e){}
@@ -345,11 +348,10 @@ window.unblockUserMain=unblockUserMain;
 async function blockPostUser(postId){ let p=[...myPosts,...savedPosts].find(x=>String(x.id)===String(postId)); if(!p) return; if(window.pixoroBlockUser) window.pixoroBlockUser(p.user_id||'',fixId1128(p.username||'')); }
 window.blockPostUser=blockPostUser;
 
-/* v1376 - VIEWS PLAY OUTLINE + REELS ICON NADUVULLA IRUKURA MAARIYAE MELA da */
+/* v1377 - FAST: interval illa, pxPaintViews call illa, 1ST PHOTO ICON da */
 async function pixoroPaintProfileViews(){
   try{
     var cards=[...document.querySelectorAll('[data-vx-id]')]; if(!cards.length) return;
-    if(window.pxPaintViews){ window.pxPaintViews(); }
     var supa=pixoroProfileGetSupa(); if(!supa) return;
     var ids=[...new Set(cards.map(c=>String(c.dataset.vxId)).filter(pixoroIsUuidLocal))]; if(!ids.length) return;
     var vr=await supa.from('reel_views').select('post_id,user_id,viewer_key').in('post_id',ids);
@@ -362,7 +364,7 @@ async function pixoroPaintProfileViews(){
       if(isReel){
         if(!top){ top=document.createElement('div'); top.className='vxTopReel'; top.style.cssText="position:absolute!important;top:6px!important;right:6px!important;z-index:999!important;pointer-events:none!important;background:transparent!important;display:flex!important"; c.appendChild(top); }
         top.style.display="flex";
-        top.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><polygon points="10 8.5 15.5 12 10 15.5" fill="#fff" stroke="#fff" stroke-linejoin="round"/></svg>';
+        top.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M2.5 8h19M8 2.5L10.5 8M13 2.5L15.5 8M18 2.5L20.5 8"/><polygon points="10 9.5 16 12.5 10 15.5" fill="#fff" stroke="none"/></svg>';
       } else if(top){ top.remove(); }
       var box=c.querySelector('.vxThumbViews');
       if(!box){ box=document.createElement('div'); box.className='vxThumbViews'; box.style.cssText="position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:4px!important;align-items:center!important;background:transparent!important"; c.appendChild(box); }
@@ -372,7 +374,6 @@ async function pixoroPaintProfileViews(){
   }catch(e){}
 }
 window.pixoroPaintProfileViews=pixoroPaintProfileViews;
-setInterval(pixoroPaintProfileViews,1500);
 
 let _PIXORO_GRID_KEY='';
 function renderGrid(list,emptyMsg){
@@ -381,8 +382,8 @@ function renderGrid(list,emptyMsg){
   var newKey=currentTab+'|'+list.map(p=>String(p.id)).join(',');
   if(newKey===_PIXORO_GRID_KEY){ setTimeout(pixoroPaintProfileViews,50); return; }
   _PIXORO_GRID_KEY=newKey;
-  gridEl.innerHTML=list.map(p=>{ var best=getBestMedia(p); var media=best.isVid?'<video src="'+best.url+'" muted playsinline preload="metadata" class="gridMedia"></video>':'<img src="'+best.url+'" loading="lazy" class="gridMedia">'; return '<div class="gridItem" data-vx-id="'+p.id+'" style="position:relative" onclick="openPixoroPost(\''+p.id+'\')">'+media+'</div>'; }).join('');
-  setTimeout(function(){pixoroPaintProfileViews();},50); setTimeout(function(){pixoroPaintProfileViews();},800);
+  gridEl.innerHTML=list.map(p=>{ var best=getBestMedia(p); var vidUrl=best.url.split('#')[0]+'#t=0.5'; var media=best.isVid?'<video src="'+vidUrl+'" muted playsinline preload="metadata" class="gridMedia"></video>':'<img src="'+best.url+'" loading="lazy" class="gridMedia">'; return '<div class="gridItem" data-vx-id="'+p.id+'" style="position:relative" onclick="openPixoroPost(\''+p.id+'\')">'+media+'</div>'; }).join('');
+  setTimeout(function(){pixoroPaintProfileViews();},100);
 }
 window.renderGrid=renderGrid;
 
@@ -409,7 +410,7 @@ function openPixoroPost(id){
   if(currentTab==='saved'&&savedLongPressed){savedLongPressed=false;return;}
   let p=[...myPosts,...savedPosts].find(x=>String(x.id)==String(id)); if(!p) return;
   try{ localStorage.setItem('pixoro_open_post',String(id)); localStorage.setItem('pixoro_open_post_url',p.media_url||p.video_url||''); localStorage.setItem('pixoro_open_post_type',isReelPost(p)?'reel':'photo'); }catch(e){}
-  var dest=(p._from==='reels'||isReelPost(p))?'reels.html?post='+encodeURIComponent(id)+'&v=1376':'index.html?post='+encodeURIComponent(id)+'&v=1376';
+  var dest=(p._from==='reels'||isReelPost(p))?'reels.html?post='+encodeURIComponent(id)+'&v=1377':'index.html?post='+encodeURIComponent(id)+'&v=1377';
   try{ var s2=pixoroProfileGetSupa(); if(s2&&pixoroIsUuidLocal(id)){ s2.from('reel_views').insert({post_id:String(id),user_id:pixoroIsUuidLocal(ME_ID)?ME_ID:null}).then(function(){ location.href=dest; }).catch(function(){ location.href=dest; }); setTimeout(function(){ location.href=dest; },600); return; } }catch(e){}
   location.href=dest;
 }
@@ -439,11 +440,11 @@ function openCreate(){location.href='upload.html';} window.openCreate=openCreate
 function openSettings(){
   try{ let s=document.getElementById('setSheet'); if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); if(window.pixoroRefreshAccounts) window.pixoroRefreshAccounts(); return; }
     if(window.__settingsLoading) return; window.__settingsLoading=true;
-    fetch('settings.html?v=1376').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{ let h=document.getElementById('settingsHolder'); if(h&&html.indexOf('setSheet')!==-1) h.innerHTML=html; window.__settingsLoading=false; let s2=document.getElementById('setSheet'); if(s2) s2.style.display='flex'; }).catch(()=>{ window.__settingsLoading=false; showToast('Setting file illa da'); }); }catch(e){}
+    fetch('settings.html?v=1377').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{ let h=document.getElementById('settingsHolder'); if(h&&html.indexOf('setSheet')!==-1) h.innerHTML=html; window.__settingsLoading=false; let s2=document.getElementById('setSheet'); if(s2) s2.style.display='flex'; }).catch(()=>{ window.__settingsLoading=false; showToast('Setting file illa da'); }); }catch(e){}
 }
 window.openSettings=openSettings;
 
-async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1376'; }
+async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1377'; }
 window.doPixoroLogout=doPixoroLogout;
 
 function shareProfile(){ try{ if(!VIEW_USER) return; navigator.clipboard.writeText(location.origin+'/profile.html?user='+encodeURIComponent(VIEW_USER)); showToast('Link Copy Aayiduchu da'); }catch(e){} }
