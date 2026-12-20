@@ -11,7 +11,6 @@ function vxClient(){
   return null;
 }
 function vxClean(id){return String(id||'').replace(/^reel-/,'').trim();}
-// FIX 1: UUID check remove panniyachu da, number id yum pass aagum da
 function vxUuid(s){return !!String(s||'').trim();}
 function vxUid(){
   try{
@@ -27,7 +26,12 @@ async function vxMyId(s){
     var u=await s.auth.getUser();
     if(u.data&&u.data.user)return String(u.data.user.id);
   }catch(e){}
-  return 'guest_'+Math.random().toString(36).slice(2,9);
+  // FIX: Instagram maari, ore user = ore id dhaan da
+  try{
+    var g=localStorage.getItem('pixoro_guest_id');
+    if(!g){ g='guest_'+Math.random().toString(36).slice(2,9); localStorage.setItem('pixoro_guest_id',g); }
+    return g;
+  }catch(e){ return 'guest_1'; }
 }
 function vxFmt(n){return (Number(n)||0).toLocaleString('en-IN');}
 window._vxReel=null;
