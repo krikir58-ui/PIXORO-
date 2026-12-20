@@ -16,8 +16,8 @@ body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
 .thumbBox img,.thumbBox video{width:100%;height:100%;object-fit:cover;display:block}
 .icons{display:flex;justify-content:space-around;text-align:center;margin:6px 0 12px}
 .icons div{width:25%}
-.icons b{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#fff}
-.icons svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icons b{display:block;font-size:13.5px;font-weight:700;margin-top:3px;color:#fff}
+.icons svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs{display:flex;border-bottom:1px solid #333;margin-bottom:12px}
 .tab{flex:1;text-align:center;padding:10px;color:#888;cursor:pointer;font-size:13.5px;font-weight:600}
 .tab.on{color:#fff;border-bottom:2px solid #fff}
@@ -45,7 +45,7 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
 <div id="tab0">
   <div class="card" style="text-align:center;padding:14px">
     <div style="font-size:12.5px;color:#aaa;font-weight:600">VIRAL SCORE</div>
-    <div id="viralScore" style="font-size:34px;font-weight:800;margin:4px 0">---</div>
+    <div style="margin:4px 0"><span id="viralScore" style="font-size:30px;font-weight:800">---</span><span id="viralPct" style="font-size:13px;color:#aaa;font-weight:600"></span></div>
     <div id="viralText" style="font-size:12.5px;color:#ff2e7d;font-weight:700">No data yet da</div>
     <div id="topBadge" style="font-size:12.5px;color:#4da3ff;font-weight:700;margin-top:4px"></div>
     <div class="bar" style="height:8px;margin-top:8px"><div id="viralBar" class="fill" style="width:0%"></div></div>
@@ -157,6 +157,7 @@ async function load(){
     document.getElementById('follows').textContent = foll>0 ? foll : '---';
     let vs = real ? Math.min(100, Math.round(real*3 + likes*8 + comments*10 + shares*15 + saves*12 + (avg>0?10:0))) : 0;
     document.getElementById('viralScore').textContent = real ? vs : '---';
+    document.getElementById('viralPct').textContent = real ? '%' : '';
     document.getElementById('viralBar').style.width = vs+'%';
     document.getElementById('viralText').textContent = !real ? 'No data yet da' : vs>=70 ? '🔥 MASS da, indha reel pogum da' : vs>=40 ? 'Semma da, innum push pannu da' : 'Start dhaan da, innum views varum da';
     try{
@@ -170,7 +171,7 @@ async function load(){
     let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
     let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
-    document.getElementById('sources').innerHTML=(real>=10 && Object.keys(src).length)?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div class="small">No data yet da</div>';
+    document.getElementById('sources').innerHTML=(real>=10 && Object.keys(src).length)?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
     let userIds=[...new Set(realRows.map(x=>String(x.user_id||'')).filter(Boolean))];
     let profileMap={};
     if(userIds.length){
@@ -191,10 +192,10 @@ async function load(){
       if(c) country[c]=(country[c]||0)+1;
     });
     let aud=men+women+other;
-    document.getElementById('genderData').innerHTML = (real>=10 && aud) ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div class="small">No data yet da</div>';
+    document.getElementById('genderData').innerHTML = (real>=10 && aud) ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
     let countryKeys=Object.keys(country);
-    document.getElementById('countryData').innerHTML = (real>=10 && countryKeys.length) ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div class="small">No country data yet da</div>';
-    document.getElementById('audData').innerHTML = real>=10 ? '<div class="row"><span>Followers</span><b>'+pctCap(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pctCap(real-foll,real)+'%</b></div>' : '<div class="small">No data yet da</div>';
+    document.getElementById('countryData').innerHTML = (real>=10 && countryKeys.length) ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    document.getElementById('audData').innerHTML = real>=10 ? '<div class="row"><span>Followers</span><b>'+pctCap(foll,real)+'%</b></div><div class="bar"><div class="fillBlue" style="width:'+pctCap(foll,real)+'%"></div></div><div class="row"><span>Non-followers</span><b>'+pctCap(real-foll,real)+'%</b></div><div class="bar"><div class="fill" style="width:'+pctCap(real-foll,real)+'%"></div></div>' : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
   }catch(e){}
 }
 load();
