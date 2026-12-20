@@ -86,7 +86,7 @@ let SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL;
 let SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY;
 const RAW_ID=new URLSearchParams(location.search).get('post_id')||new URLSearchParams(location.search).get('reel_id')||new URLSearchParams(location.search).get('id')||null;
 const ONLY_POST=RAW_ID?String(RAW_ID).replace(/^reel-/,'').trim():null;
-function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none'); }
+function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++){ let d=document.getElementById('tab'+k); if(d) d.style.display=(k==i?'block':'none'); } window.scrollTo(0,0); }
 function drawLine(points){
   let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length) return;
   let max=Math.max(...points.map(p=>p.v),1); x.strokeStyle="#333"; x.lineWidth=1;
@@ -97,7 +97,8 @@ function drawLine(points){
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
 function pct(p,t){ return t?Math.round(p/t*100):0; }
-function barRow(l,p,t,b){ let pc=pct(p,t); return '<div class="row"><span>'+l+'</span><b>'+p+' • '+pc+'%</b></div><div class="bar"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div>'; }
+function pctCap(p,t){ return t?Math.min(100,Math.round(p/t*100)):0; }
+function barRow(l,p,t,b){ let pc=pctCap(p,t); return '<div class="row"><span>'+l+'</span><b>'+p+' • '+pc+'%</b></div><div class="bar"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div>'; }
 async function countTable(table,id){
   try{
     let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&post_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
@@ -147,14 +148,14 @@ async function load(){
     document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
     let foll=realRows.filter(x=>x.is_follower).length;
     document.getElementById('follows').textContent = foll>0 ? foll : '---';
-    document.getElementById('skipRate').textContent = total ? pct(skip,total)+"%" : '---';
-    document.getElementById('likeRate').textContent = real ? pct(likes,real)+"%" : '---';
-    document.getElementById('shareRate').textContent = real ? pct(shares,real)+"%" : '---';
-    document.getElementById('saveRate').textContent = real ? pct(saves,real)+"%" : '---';
+    document.getElementById('skipRate').textContent = total ? pctCap(skip,total)+"%" : '---';
+    document.getElementById('likeRate').textContent = real ? pctCap(likes,real)+"%" : '---';
+    document.getElementById('shareRate').textContent = real ? pctCap(shares,real)+"%" : '---';
+    document.getElementById('saveRate').textContent = real ? pctCap(saves,real)+"%" : '---';
     let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
     let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
-    document.getElementById('sources').innerHTML=Object.keys(src).length?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div class="small">No data yet da</div>';
+    document.getElementById('sources').innerHTML=(real>=10 && Object.keys(src).length)?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div class="small">No data yet da</div>';
     let userIds=[...new Set(realRows.map(x=>String(x.user_id||'')).filter(Boolean))];
     let profileMap={};
     if(userIds.length){
@@ -175,10 +176,10 @@ async function load(){
       if(c) country[c]=(country[c]||0)+1;
     });
     let aud=men+women+other;
-    document.getElementById('genderData').innerHTML = aud ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div class="small">No data yet da</div>';
+    document.getElementById('genderData').innerHTML = (real>=10 && aud) ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div class="small">No data yet da</div>';
     let countryKeys=Object.keys(country);
-    document.getElementById('countryData').innerHTML = countryKeys.length ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div class="small">No country data yet da</div>';
-    document.getElementById('audData').innerHTML = real ? '<div class="row"><span>Followers</span><b>'+pct(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(real-foll,real)+'%</b></div>' : '<div class="small">No data yet da</div>';
+    document.getElementById('countryData').innerHTML = (real>=10 && countryKeys.length) ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div class="small">No country data yet da</div>';
+    document.getElementById('audData').innerHTML = real>=10 ? '<div class="row"><span>Followers</span><b>'+pctCap(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pctCap(real-foll,real)+'%</b></div>' : '<div class="small">No data yet da</div>';
   }catch(e){}
 }
 load();
