@@ -1,4 +1,4 @@
-// ===== PIXORO PROFILE - v1379 - INSTANT + PREFETCH ELLA SECRET da =====
+// ===== PIXORO PROFILE - v1380 - INSTANT + PREFETCH + SINGLE PFP FIX da =====
 (function cleanStorage(){
   try{
     let del=[];
@@ -60,6 +60,16 @@ window.pixoroSetAvatarFlipImages=function(frontUrl){
   var front=document.getElementById('pfpImg'); if(front&&frontUrl){ front.src=frontUrl; window.pixoroMyPhotoUrl=frontUrl; }
   var wrap=document.getElementById('profilePfpWrap'); if(wrap){ wrap.style.width='84px';wrap.style.height='84px';wrap.style.borderRadius='50%';wrap.style.overflow='hidden';wrap.style.position='relative';wrap.style.flexShrink='0'; }
   if(front){ front.style.width='100%';front.style.height='100%';front.style.objectFit='cover';front.style.borderRadius='50%';front.style.position='relative';front.style.zIndex='2';front.style.display='block'; }
+  try{
+    var letter=document.getElementById('pfpLetter');
+    if(letter && front && front.src && front.src.indexOf('http')===0) letter.style.display='none';
+    if(wrap){
+      var imgs=wrap.querySelectorAll('img');
+      imgs.forEach(function(im){ if(im!==front) im.remove(); });
+      var behind=wrap.querySelector('#pfpImgBehind,.behindAvatar,.pfpBehind');
+      if(behind) behind.remove();
+    }
+  }catch(e){}
 };
 window.pixoroShowBehindAvatar=function(){}; window.pixoroRenderEditTwoPhotos=function(){};
 window.pixoroProfilePfpClick=function(){
@@ -72,18 +82,24 @@ async function pixoroSendNotification(){return;} window.pixoroSendNotification=p
 
 async function pixoroCleanExpiredStories(supa){
   try{ if(!supa) return; let now=new Date().toISOString(); let old24=new Date(Date.now()-24*60*60*1000).toISOString();
-    try{await supa.from('stories').delete().lt('expires_at',now);}catch(e){}
-    try{await supa.from('stories').delete().lt('created_at',old24);}catch(e){} }catch(e){}
+    try{supa.from('stories').delete().lt('expires_at',now).then(()=>{});}catch(e){}
+    try{supa.from('stories').delete().lt('created_at',old24).then(()=>{});}catch(e){} }catch(e){}
 }
 window.pixoroCleanExpiredStories=pixoroCleanExpiredStories;
 
 async function pixoroLoadBlockedAll(){
   var iBlocked=new Set(), theyBlockedMe=new Set(), allBlocked=new Set();
   try{ var supa=pixoroProfileGetSupa(); if(supa&&ME_ID){
-      try{ var r1=await supa.from('blocked_users').select('blocked_user_id').eq('user_id',ME_ID); (r1.data||[]).forEach(x=>{iBlocked.add(String(x.blocked_user_id));allBlocked.add(String(x.blocked_user_id));}); }catch(e){}
-      try{ var r2=await supa.from('blocked_users').select('user_id').eq('blocked_user_id',ME_ID); (r2.data||[]).forEach(x=>{theyBlockedMe.add(String(x.user_id));allBlocked.add(String(x.user_id));}); }catch(e){}
-      try{ var r3=await supa.from('blocks').select('blocked_id').eq('blocker_id',ME_ID); (r3.data||[]).forEach(x=>{var v=x.blocked_id||x.blocked_user_id; if(v){iBlocked.add(String(v));allBlocked.add(String(v));}}); }catch(e){}
-      try{ var r4=await supa.from('blocks').select('blocker_id').eq('blocked_id',ME_ID); (r4.data||[]).forEach(x=>{theyBlockedMe.add(String(x.blocker_id));allBlocked.add(String(x.blocker_id));}); }catch(e){}
+      var [r1,r2,r3,r4]=await Promise.all([
+        supa.from('blocked_users').select('blocked_user_id').eq('user_id',ME_ID),
+        supa.from('blocked_users').select('user_id').eq('blocked_user_id',ME_ID),
+        supa.from('blocks').select('blocked_id').eq('blocker_id',ME_ID),
+        supa.from('blocks').select('blocker_id').eq('blocked_id',ME_ID)
+      ]);
+      (r1.data||[]).forEach(x=>{iBlocked.add(String(x.blocked_user_id));allBlocked.add(String(x.blocked_user_id));});
+      (r2.data||[]).forEach(x=>{theyBlockedMe.add(String(x.user_id));allBlocked.add(String(x.user_id));});
+      (r3.data||[]).forEach(x=>{var v=x.blocked_id||x.blocked_user_id; if(v){iBlocked.add(String(v));allBlocked.add(String(v));}});
+      (r4.data||[]).forEach(x=>{theyBlockedMe.add(String(x.blocker_id));allBlocked.add(String(x.blocker_id));});
   }}catch(e){}
   blockedUsers=[...iBlocked]; blockedMe=[...theyBlockedMe];
   window.PIXORO_BLOCKED_IDS=[...allBlocked]; window.PIXORO_BLOCKED_USERS=[...iBlocked]; window.PIXORO_BLOCKED_ME=[...theyBlockedMe];
@@ -171,15 +187,15 @@ window.pixoroToggleAccountSwitcher=pixoroToggleAccountSwitcher;
 async function pixoroSwitchAccount(id){
   if(String(id)===String(ME_ID)){ var sh=document.getElementById('pixoroAccountSheet'); if(sh) sh.style.display='none'; return; }
   var list=pixoroGetAccounts(); var a=list.find(x=>String(x.id)===String(id)); var uname=a?fixId1128(a.username):'';
-  if(pixoroIsMyOwn(id)||a){ try{localStorage.setItem('pixoro_just_switched',uname||'');}catch(e){} pixoroSetActiveId(id); try{localStorage.setItem('pixoro_username',uname||'');}catch(e){} setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1379'; },150); return; }
+  if(pixoroIsMyOwn(id)||a){ try{localStorage.setItem('pixoro_just_switched',uname||'');}catch(e){} pixoroSetActiveId(id); try{localStorage.setItem('pixoro_username',uname||'');}catch(e){} setTimeout(function(){ location.href='profile.html?user='+encodeURIComponent(uname||id)+'&v=1380'; },150); return; }
   showToast('Account kedaikala da');
 }
 window.pixoroSwitchAccount=pixoroSwitchAccount;
 
 function pixoroAddPixoro(){ pixoroEnsureAccountSheets(); var sh=document.getElementById('pixoroAccountSheet'); if(sh) sh.style.display='none'; var s=document.getElementById('pixoroAddSheet'); if(s) s.style.display='flex'; }
 window.pixoroAddPixoro=pixoroAddPixoro;
-async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1379'; } window.pixoroLoginExisting=pixoroLoginExisting;
-async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1379'; } window.pixoroCreateNewAccount=pixoroCreateNewAccount;
+async function pixoroLoginExisting(){ location.href='create-new-id.html?v=1380'; } window.pixoroLoginExisting=pixoroLoginExisting;
+async function pixoroCreateNewAccount(){ location.href='create-new-id.html?v=1380'; } window.pixoroCreateNewAccount=pixoroCreateNewAccount;
 window.pixoroAddAccount=pixoroAddPixoro;
 
 async function pixoroForgotPassword(){
@@ -255,7 +271,7 @@ async function init(){
     let supa=pixoroProfileGetSupa(); if(!supa){pixoroShowError('Supa Kedaikala da');_INIT_DONE=false;return;}
     let session=null;
     for(let n=0;n<5;n++){ try{ let sRes=await supa.auth.getSession(); session=sRes.data.session; if(session) break; }catch(e){} try{ let rRes=await supa.auth.refreshSession(); if(rRes.data&&rRes.data.session){session=rRes.data.session;break;} }catch(e){} await new Promise(r=>setTimeout(r,700)); }
-    if(!session){location.href='login.html?v=1379';return;}
+    if(!session){location.href='login.html?v=1380';return;}
     let authId=session.user.id; let effectiveEmail=session.user.email||'';
     let owned=[];
     try{ let r1=await supa.from('profiles').select('*').eq('owner_id',authId); if(r1.data) owned=owned.concat(r1.data); }catch(e){}
@@ -423,7 +439,7 @@ function openPixoroPost(id){
   if(currentTab==='saved'&&savedLongPressed){savedLongPressed=false;return;}
   let p=[...myPosts,...savedPosts].find(x=>String(x.id)==String(id)); if(!p) return;
   try{ localStorage.setItem('pixoro_open_post',String(id)); localStorage.setItem('pixoro_open_post_url',p.media_url||p.video_url||''); localStorage.setItem('pixoro_open_post_type',isReelPost(p)?'reel':'photo'); }catch(e){}
-  var dest=(p._from==='reels'||isReelPost(p))?'reels.html?post='+encodeURIComponent(id)+'&v=1379':'index.html?post='+encodeURIComponent(id)+'&v=1379';
+  var dest=(p._from==='reels'||isReelPost(p))?'reels.html?post='+encodeURIComponent(id)+'&v=1380':'index.html?post='+encodeURIComponent(id)+'&v=1380';
   try{ var s2=pixoroProfileGetSupa(); if(s2&&pixoroIsUuidLocal(id)){ s2.from('reel_views').insert({post_id:String(id),user_id:pixoroIsUuidLocal(ME_ID)?ME_ID:null}).then(function(){ location.href=dest; }).catch(function(){ location.href=dest; }); setTimeout(function(){ location.href=dest; },600); return; } }catch(e){}
   location.href=dest;
 }
@@ -453,11 +469,11 @@ function openCreate(){location.href='upload.html';} window.openCreate=openCreate
 function openSettings(){
   try{ let s=document.getElementById('setSheet'); if(s){ s.style.display='flex'; if(window.updatePrivacyUI) updatePrivacyUI(); if(window.paintAllowBoxes) paintAllowBoxes(); if(window.syncSettingTop) syncSettingTop(); if(window.pixoroRefreshAccounts) window.pixoroRefreshAccounts(); return; }
     if(window.__settingsLoading) return; window.__settingsLoading=true;
-    fetch('settings.html?v=1379').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{ let h=document.getElementById('settingsHolder'); if(h&&html.indexOf('setSheet')!==-1) h.innerHTML=html; window.__settingsLoading=false; let s2=document.getElementById('setSheet'); if(s2) s2.style.display='flex'; }).catch(()=>{ window.__settingsLoading=false; showToast('Setting file illa da'); }); }catch(e){}
+    fetch('settings.html?v=1380').then(r=>{if(!r.ok) throw new Error('404');return r.text();}).then(html=>{ let h=document.getElementById('settingsHolder'); if(h&&html.indexOf('setSheet')!==-1) h.innerHTML=html; window.__settingsLoading=false; let s2=document.getElementById('setSheet'); if(s2) s2.style.display='flex'; }).catch(()=>{ window.__settingsLoading=false; showToast('Setting file illa da'); }); }catch(e){}
 }
 window.openSettings=openSettings;
 
-async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1379'; }
+async function doPixoroLogout(){ try{ let supa=pixoroProfileGetSupa(); if(supa&&supa.auth) await supa.auth.signOut(); }catch(e){} location.href='login.html?v=1380'; }
 window.doPixoroLogout=doPixoroLogout;
 
 function shareProfile(){ try{ if(!VIEW_USER) return; navigator.clipboard.writeText(location.origin+'/profile.html?user='+encodeURIComponent(VIEW_USER)); showToast('Link Copy Aayiduchu da'); }catch(e){} }
