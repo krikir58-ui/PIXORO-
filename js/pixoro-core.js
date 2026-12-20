@@ -1,10 +1,7 @@
-// ===== PIXORO CORE - v1240 CORRECT ADD - LOGIC MATTUM DA =====
-// ✅ CORRECT ADD - Core - getSupa ah Overwrite Panna Koodadhu da - Supabase.js Dhaan Owner da
-// ✅ CORRECT ADD - Loop Illa da - Direct supa ah Paakkum da
+// ===== PIXORO CORE - v1241 FAST CORRECT ADD - LOGIC MATTUM DA =====
 function pixoroGetBase(){ return location.href.split('?')[0].split('#')[0].replace(/\/[^\/]*$/,'/') + ''; }
 window.pixoroGetBase = pixoroGetBase; window.getBase = pixoroGetBase;
 
-// ✅ CORRECT ADD - Idhu Dhaan Main Fix da - Pazhaya Code la Inga Dhaan Loop Aachu da
 if(!window.__pixoroRealGetSupa){
   if(window.PIXORO && typeof window.PIXORO.getSupa === 'function'){
     window.__pixoroRealGetSupa = window.PIXORO.getSupa;
@@ -17,7 +14,6 @@ function pixoroGetSupa(){
   if(typeof window.__pixoroRealGetSupa === 'function'){
     try{ var s0 = window.__pixoroRealGetSupa(); if(s0 && s0.from) return s0; }catch(e){}
   }
-  // ✅ CORRECT ADD - PIXORO.getSupa - Core oda Function Illana Mattum Koopu da
   try{
     if(window.PIXORO && typeof window.PIXORO.getSupa === 'function' && window.PIXORO.getSupa !== pixoroGetSupa){
       var s2 = window.PIXORO.getSupa();
@@ -27,7 +23,6 @@ function pixoroGetSupa(){
   return window.supa || window.__pixoroSupa || null;
 }
 window.pixoroGetSupa = pixoroGetSupa; window.pixoroProfileGetSupa = pixoroGetSupa;
-// ❌ window.getSupa = pixoroGetSupa; - Idha Poda Koodadhu da - Idhu Dhaan Loop ku Kaaranam da
 
 function pixoroGetActiveId(){
   try{
@@ -49,25 +44,32 @@ window.ME_ID = pixoroGetActiveId() || window.ME_ID || null;
 window.ME_RAW = window.ME_RAW || '';
 function pixoroIsUuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s||'')); }
 window.pixoroIsUuid = pixoroIsUuid;
+
+// FAST: Rendu thadava odadha da
+let _fixMePromise=null;
 async function pixoroFixMe(){
-  var active = pixoroGetActiveId();
-  if(active && pixoroIsUuid(active)){
-    window.ME_ID = active;
-    try{ let s = pixoroGetSupa(); if(s){ let {data:pr} = await s.from('profiles').select('username,gmail,email').eq('id', window.ME_ID).maybeSingle(); if(pr){ window.ME_RAW = pixoroCleanNameCore(pr.username); if(pr.gmail||pr.email){ try{ localStorage.setItem('pixoro_gmail', String(pr.gmail||pr.email).toLowerCase()); localStorage.setItem('pixoro_username', window.ME_RAW); }catch(e){} } } } }catch(e){}
-    pixoroLoadFollowing(); return;
-  }
-  if(window.ME_ID && pixoroIsUuid(window.ME_ID)) return;
-  try{
-    let s = pixoroGetSupa(); if(!s) return;
-    let {data:{session}} = await s.auth.getSession();
-    if(session?.user?.id){
-      try{ let {data:owned}=await s.from('profiles').select('id,username,gmail,email').eq('owner_id', session.user.id); if(owned && owned.length){ window.ME_ID = String(owned[0].id); window.ME_RAW = pixoroCleanNameCore(owned[0].username); try{ localStorage.setItem('pixoro_active_id', window.ME_ID); localStorage.setItem('pixoro_auth_id', session.user.id); if(owned[0].gmail||owned[0].email) localStorage.setItem('pixoro_gmail', String(owned[0].gmail||owned[0].email).toLowerCase()); }catch(e){} pixoroLoadFollowing(); return; } }catch(e){}
-      window.ME_ID = session.user.id;
-      try{ localStorage.setItem('pixoro_active_id', window.ME_ID); }catch(e){}
-      let {data:pr} = await s.from('profiles').select('username').eq('id', window.ME_ID).maybeSingle(); if(pr) window.ME_RAW = pixoroCleanNameCore(pr.username);
-      pixoroLoadFollowing();
+  if(_fixMePromise) return _fixMePromise;
+  _fixMePromise=(async()=>{
+    var active = pixoroGetActiveId();
+    if(active && pixoroIsUuid(active)){
+      window.ME_ID = active;
+      try{ let s = pixoroGetSupa(); if(s){ let {data:pr} = await s.from('profiles').select('username,gmail,email').eq('id', window.ME_ID).maybeSingle(); if(pr){ window.ME_RAW = pixoroCleanNameCore(pr.username); if(pr.gmail||pr.email){ try{ localStorage.setItem('pixoro_gmail', String(pr.gmail||pr.email).toLowerCase()); localStorage.setItem('pixoro_username', window.ME_RAW); }catch(e){} } } } }catch(e){}
+      pixoroLoadFollowing(); return;
     }
-  }catch(e){}
+    if(window.ME_ID && pixoroIsUuid(window.ME_ID)){ pixoroLoadFollowing(); return; }
+    try{
+      let s = pixoroGetSupa(); if(!s) return;
+      let {data:{session}} = await s.auth.getSession();
+      if(session?.user?.id){
+        try{ let {data:owned}=await s.from('profiles').select('id,username,gmail,email').eq('owner_id', session.user.id); if(owned && owned.length){ window.ME_ID = String(owned[0].id); window.ME_RAW = pixoroCleanNameCore(owned[0].username); try{ localStorage.setItem('pixoro_active_id', window.ME_ID); localStorage.setItem('pixoro_auth_id', session.user.id); if(owned[0].gmail||owned[0].email) localStorage.setItem('pixoro_gmail', String(owned[0].gmail||owned[0].email).toLowerCase()); }catch(e){} pixoroLoadFollowing(); return; } }catch(e){}
+        window.ME_ID = session.user.id;
+        try{ localStorage.setItem('pixoro_active_id', window.ME_ID); }catch(e){}
+        let {data:pr} = await s.from('profiles').select('username').eq('id', window.ME_ID).maybeSingle(); if(pr) window.ME_RAW = pixoroCleanNameCore(pr.username);
+        pixoroLoadFollowing();
+      }
+    }catch(e){}
+  })();
+  return _fixMePromise;
 }
 window.__PIXORO_STORY_RING_LOCKED = true;
 function pixoroIsStoryAlive(story){ if(!story || !story.expires_at) return false; return new Date(story.expires_at).getTime() > Date.now(); }
@@ -76,25 +78,29 @@ async function pixoroGetStoryRing(userId){
   var uid = String(userId || ''); if(!uid) return 'story-ring-none';
   var s = pixoroGetSupa(); if(!s) return 'story-ring-none';
   try{
+    var cache = window._PIXORO_STORY_RING_CACHE || (window._PIXORO_STORY_RING_CACHE = {});
+    if(cache[uid] && cache[uid+'_t'] && Date.now()-cache[uid+'_t']<30000) return cache[uid];
     var res = await s.from('stories').select('id,expires_at').eq('user_id', uid).order('created_at', {ascending:false}).limit(20);
-    var alive = (res.data || []).filter(pixoroIsStoryAlive); if(alive.length === 0) return 'story-ring-none';
-    var me = window.ME_ID || pixoroGetActiveId(); if(!me) return 'story-ring-unseen';
-    var v = await s.from('story_views').select('story_id').eq('viewer_id', me);
+    var alive = (res.data || []).filter(pixoroIsStoryAlive); if(alive.length === 0){ cache[uid]='story-ring-none'; cache[uid+'_t']=Date.now(); return 'story-ring-none'; }
+    var me = window.ME_ID || pixoroGetActiveId(); if(!me){ cache[uid]='story-ring-unseen'; cache[uid+'_t']=Date.now(); return 'story-ring-unseen'; }
+    var ids = alive.map(x=>String(x.id));
+    var v = await s.from('story_views').select('story_id').eq('viewer_id', me).in('story_id', ids);
     var seenIds = new Set((v.data || []).map(function(x){ return String(x.story_id); }));
     var hasUnseen = alive.some(function(st){ return !seenIds.has(String(st.id)); });
-    if(hasUnseen) return 'story-ring-unseen'; return 'story-ring-seen';
+    var cls = hasUnseen ? 'story-ring-unseen' : 'story-ring-seen';
+    cache[uid]=cls; cache[uid+'_t']=Date.now();
+    return cls;
   }catch(e){ return 'story-ring-none'; }
 }
 async function pixoroGetMyStoryRing(){ var me = window.ME_ID || pixoroGetActiveId(); if(!me) return 'story-ring-none'; return await pixoroGetStoryRing(me); }
 async function pixoroPaintStoryRings(){
   try{
     var els = document.querySelectorAll('[data-story-user-id]'); if(!els.length) return;
-    var cache = window._PIXORO_STORY_RING_CACHE || (window._PIXORO_STORY_RING_CACHE = {});
     var jobs = [];
     els.forEach(function(el){
       var uid = String(el.getAttribute('data-story-user-id') || ''); if(!uid) return;
       jobs.push((async function(){
-        var cls = cache[uid]; if(!cls){ cls = await pixoroGetStoryRing(uid); cache[uid] = cls; }
+        var cls = await pixoroGetStoryRing(uid);
         el.classList.remove('story-ring-none','story-ring-unseen','story-ring-seen'); el.classList.add(cls);
         if(uid === String(window.ME_ID || pixoroGetActiveId()) && cls !== 'story-ring-none'){ el.classList.remove('story-ring-seen'); el.classList.add('story-ring-unseen'); }
       })());
@@ -114,7 +120,7 @@ async function pixoroMarkStorySeen(storyId){
   try{ window._PIXORO_STORY_RING_CACHE = {}; }catch(e){}
   try{ pixoroPaintStoryRings(); }catch(e){}
 }
-async function pixoroCleanOldStories(){ var s = pixoroGetSupa(); if(!s) return; try{ await s.from('stories').delete().lt('expires_at', new Date().toISOString()); }catch(e){} }
+async function pixoroCleanOldStories(){ var s = pixoroGetSupa(); if(!s) return; try{ s.from('stories').delete().lt('expires_at', new Date().toISOString()).then(()=>{}); }catch(e){} }
 window.pixoroIsStoryAlive = pixoroIsStoryAlive; window.pixoroGetStoryRing = pixoroGetStoryRing; window.pixoroGetMyStoryRing = pixoroGetMyStoryRing; window.pixoroPaintStoryRings = pixoroPaintStoryRings; window.pixoroPostStory = pixoroPostStory; window.pixoroMarkStorySeen = pixoroMarkStorySeen; window.pixoroCleanOldStories = pixoroCleanOldStories;
 async function getAllPixoroPosts(){ let s = pixoroGetSupa(); if(!s) return []; let all = []; try{ let r1 = await s.from('posts').select('*').order('created_at',{ascending:false}).limit(100); if(r1.data) all = all.concat(r1.data.map(p=>({...p,_from:'posts'}))); }catch(e){} return all; }
 async function pixoroRemoveFromGrid(postId){ if(!pixoroIsUuid(postId)) return; let s = pixoroGetSupa(); if(!s) return; await s.from('posts').update({is_archived:true}).eq('id',postId); location.reload(); }
@@ -138,10 +144,16 @@ async function pixoroGetMutedIds(){ if(!pixoroIsUuid(window.ME_ID)) return []; l
 async function pixoroGetBlockedIds(){
   if(!pixoroIsUuid(window.ME_ID)) await pixoroFixMe(); if(!pixoroIsUuid(window.ME_ID)) return [];
   let s = pixoroGetSupa(); if(!s) return []; let out = new Set();
-  try{ let {data} = await s.from('blocked_users').select('blocked_user_id').eq('user_id',window.ME_ID); (data||[]).forEach(x=>out.add(String(x.blocked_user_id))); }catch(e){}
-  try{ let {data} = await s.from('blocked_users').select('user_id').eq('blocked_user_id',window.ME_ID); (data||[]).forEach(x=>out.add(String(x.user_id))); }catch(e){}
-  try{ let {data} = await s.from('blocks').select('blocked_id').eq('blocker_id',window.ME_ID); (data||[]).forEach(x=>{ if(x.blocked_id) out.add(String(x.blocked_id)); }); }catch(e){}
-  try{ let {data} = await s.from('blocks').select('blocker_id').eq('blocked_id',window.ME_ID); (data||[]).forEach(x=>{ if(x.blocker_id) out.add(String(x.blocker_id)); }); }catch(e){}
+  let [a,b,c,d]=await Promise.all([
+    s.from('blocked_users').select('blocked_user_id').eq('user_id',window.ME_ID),
+    s.from('blocked_users').select('user_id').eq('blocked_user_id',window.ME_ID),
+    s.from('blocks').select('blocked_id').eq('blocker_id',window.ME_ID),
+    s.from('blocks').select('blocker_id').eq('blocked_id',window.ME_ID)
+  ]);
+  (a.data||[]).forEach(x=>out.add(String(x.blocked_user_id)));
+  (b.data||[]).forEach(x=>out.add(String(x.user_id)));
+  (c.data||[]).forEach(x=>{ if(x.blocked_id) out.add(String(x.blocked_id)); });
+  (d.data||[]).forEach(x=>{ if(x.blocker_id) out.add(String(x.blocker_id)); });
   window.PIXORO_BLOCKED_IDS = [...out]; window.PIXORO_BLOCKED_USERS = [...out]; return [...out];
 }
 async function pixoroLoadBlockedAll(){
@@ -175,15 +187,52 @@ async function pixoroOpenFollowList(type){
   let html = list.map(f=>{ let pid = type==='following' ? f.following_id : f.follower_id; let pr = (profs||[]).find(p=> String(p.id)===String(pid)); let uname = pixoroCleanNameCore(pr?.username || f.following_name || f.follower_name || ''); if(!uname) return ''; let pfp = pr?.avatar_url || ''; let letter = uname.charAt(0).toUpperCase(); return `<div class="followRow"><div class="followRowRing story-ring-none" data-story-user-id="${pid}"><div class="pfp-gap">${pfp ? `<img src="${pfp}">` : `<span class="followLetter">${letter}</span>`}</div></div><b class="followRowName" data-follow-profile="${uname}">${uname}</b><button class="followRowBtn" data-follow-profile="${uname}">View</button></div>`; }).join('') || `<div class="followEmpty">No ${type} yet</div>`;
   let old = document.getElementById('followModal'); if(old) old.remove(); let m = document.createElement('div'); m.id = 'followModal'; m.className = 'followModal'; m.addEventListener('click', (e)=>{ if(e.target===m) m.remove(); }); m.innerHTML = `<div class="followModalBox"><div class="followModalTitle">${type==='following'?'Following':'Followers'} (${list.length})</div>${html}</div>`; document.body.appendChild(m);
   try{ pixoroPaintStoryRings(); }catch(e){}
-  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1240'; }); });
+  m.querySelectorAll('[data-follow-profile]').forEach(el=>{ el.addEventListener('click', ()=>{ location.href='./profile.html?user='+encodeURIComponent(el.dataset.followProfile)+'&v=1241'; }); });
 }
-async function pixoroLoadFollowCounts(){ if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return; let {count: followers} = await s.from('follows').select('*', {count:'exact', head:true}).eq('following_id', window.ME_ID).eq('status','accepted'); let {count: following} = await s.from('follows').select('*', {count:'exact', head:true}).eq('follower_id', window.ME_ID).eq('status','accepted'); followers = followers||0; following = following||0; document.querySelectorAll('#followerCount, .followerCount').forEach(e=>{ if(String(e.innerText)!==String(followers)) e.innerText = followers; }); document.querySelectorAll('#followingCount, .followingCount').forEach(e=>{ if(String(e.innerText)!==String(following)) e.innerText = following; }); return {followers, following}; }
+async function pixoroLoadFollowCounts(){
+  if(!pixoroIsUuid(window.ME_ID)) return; let s = pixoroGetSupa(); if(!s) return;
+  let [r1,r2]=await Promise.all([
+    s.from('follows').select('*', {count:'exact', head:true}).eq('following_id', window.ME_ID).eq('status','accepted'),
+    s.from('follows').select('*', {count:'exact', head:true}).eq('follower_id', window.ME_ID).eq('status','accepted')
+  ]);
+  let followers=r1.count||0, following=r2.count||0;
+  document.querySelectorAll('#followerCount, .followerCount').forEach(e=>{ if(String(e.innerText)!==String(followers)) e.innerText = followers; });
+  document.querySelectorAll('#followingCount, .followingCount').forEach(e=>{ if(String(e.innerText)!==String(following)) e.innerText = following; });
+  return {followers, following};
+}
 window.getPixoroFeed = getPixoroFeed; window.pixoroReelSetup = pixoroReelSetup; window.pixoroSave = pixoroSave; window.pixoroOnDMSent = pixoroOnDMSent; window.getPixoroExplore = getPixoroExplore; window.pixoroSavePost = pixoroSavePost; window.pixoroScore = pixoroScore; window.getAllPixoroPosts = getAllPixoroPosts; window.pixoroRemoveFromGrid = pixoroRemoveFromGrid; window.pixoroUnhidePost = pixoroUnhidePost; window.pixoroMuteUser = pixoroMuteUser; window.pixoroBlockUser = pixoroBlockUser; window.loadProfileRealCount = loadProfileRealCount; window.pixoroOpenFollowList = pixoroOpenFollowList; window.pixoroLoadFollowCounts = pixoroLoadFollowCounts;
 window.PIXORO_FOLLOWING = window.PIXORO_FOLLOWING || new Set(); window.PIXORO_FOLLOWING_NAMES = window.PIXORO_FOLLOWING_NAMES || new Set(); window.PIXORO_ID_TO_NAME = window.PIXORO_ID_TO_NAME || {}; window.PIXORO_NAME_TO_ID = window.PIXORO_NAME_TO_ID || {};
+// CACHE UDAANE KAATTU DA
+try{
+  let _pc=JSON.parse(localStorage.getItem('pixoro_profiles_cache')||'[]');
+  _pc.forEach(p=>{ window.PIXORO_ID_TO_NAME[String(p.id)]=pixoroCleanNameCore(p.username); window.PIXORO_NAME_TO_ID[pixoroCleanNameCore(p.username)]=String(p.id); });
+}catch(e){}
 function pixoroCleanName(n){ return pixoroCleanNameCore(n); }
 function pixoroIsFollowing(check){ check = String(check||''); if(!check) return false; if(window.PIXORO_FOLLOWING.has(check)) return true; if(window.PIXORO_FOLLOWING_NAMES.has(pixoroCleanName(check))) return true; let name = window.PIXORO_ID_TO_NAME[check]; if(name && window.PIXORO_FOLLOWING_NAMES.has(pixoroCleanName(name))) return true; let id = window.PIXORO_NAME_TO_ID[pixoroCleanName(check)]; if(id && window.PIXORO_FOLLOWING.has(String(id))) return true; return false; }
 function pixoroPaintAllFollowBtns(){ document.querySelectorAll('[data-follow-user], .followBtnPost, .followBtnSearch, .followBtnPerusa, .whiteBtn').forEach(btn=>{ let raw = String(btn.dataset.followUser || btn.dataset.followUsername || ''); if(!raw || raw==='null' || raw==='undefined') return; if(btn.classList.contains('whiteBtn') && !btn.dataset.followUser && !btn.dataset.followUsername) return; let isFollowing = pixoroIsFollowing(raw); let wantText = isFollowing ? 'Following' : 'Follow'; let cur = String(btn.innerText||'').replace(/✓|✅|✔/g,'').trim(); if(cur.includes('Following')) cur='Following'; else if(cur.includes('Follow')) cur='Follow'; if(cur !== wantText) btn.innerText = wantText; if(btn.classList.contains('following') !== isFollowing) btn.classList.toggle('following', isFollowing); btn.dataset.followState = isFollowing ? 'following' : 'follow'; }); }
-function pixoroLoadFollowing(){ let s = pixoroGetSupa(); if(!s) return; if(!pixoroIsUuid(window.ME_ID)){ var a = pixoroGetActiveId(); if(a){ window.ME_ID = a; pixoroLoadFollowing(); return; } s.auth.getSession().then(({data:{session}})=>{ if(session?.user?.id){ window.ME_ID=session.user.id; pixoroLoadFollowing(); } }).catch(()=>{}); return; } pixoroPaintAllFollowBtns(); s.from('follows').select('following_id').eq('follower_id', window.ME_ID).eq('status','accepted').then(({data})=>{ window.PIXORO_FOLLOWING = new Set((data||[]).map(x=>String(x.following_id))); pixoroPaintAllFollowBtns(); }).catch(()=>{}); s.from('profiles').select('id,username').limit(200).then(({data})=>{ (data||[]).forEach(p=>{ window.PIXORO_ID_TO_NAME[String(p.id)] = pixoroCleanName(p.username); window.PIXORO_NAME_TO_ID[pixoroCleanName(p.username)] = String(p.id); }); window.PIXORO_FOLLOWING_NAMES = new Set([...window.PIXORO_FOLLOWING].map(id=>pixoroCleanName(window.PIXORO_ID_TO_NAME[id]||'')).filter(Boolean)); pixoroPaintAllFollowBtns(); }).catch(()=>{}); }
+let _followingLoading=false;
+function pixoroLoadFollowing(){
+  if(_followingLoading) return;
+  let s = pixoroGetSupa(); if(!s) return;
+  if(!pixoroIsUuid(window.ME_ID)){
+    var a = pixoroGetActiveId();
+    if(a){ window.ME_ID = a; }
+    else { s.auth.getSession().then(({data:{session}})=>{ if(session?.user?.id){ window.ME_ID=session.user.id; pixoroLoadFollowing(); } }).catch(()=>{}); return; }
+  }
+  _followingLoading=true;
+  pixoroPaintAllFollowBtns();
+  Promise.all([
+    s.from('follows').select('following_id').eq('follower_id', window.ME_ID).eq('status','accepted'),
+    s.from('profiles').select('id,username').limit(200)
+  ]).then(([fRes,pRes])=>{
+    _followingLoading=false;
+    window.PIXORO_FOLLOWING = new Set((fRes.data||[]).map(x=>String(x.following_id)));
+    (pRes.data||[]).forEach(p=>{ window.PIXORO_ID_TO_NAME[String(p.id)] = pixoroCleanName(p.username); window.PIXORO_NAME_TO_ID[pixoroCleanName(p.username)] = String(p.id); });
+    try{ localStorage.setItem('pixoro_profiles_cache', JSON.stringify((pRes.data||[]).slice(0,100))); }catch(e){}
+    window.PIXORO_FOLLOWING_NAMES = new Set([...window.PIXORO_FOLLOWING].map(id=>pixoroCleanName(window.PIXORO_ID_TO_NAME[id]||'')).filter(Boolean));
+    pixoroPaintAllFollowBtns();
+  }).catch(()=>{_followingLoading=false;});
+}
 async function pixoroResolveName(raw){ raw = pixoroCleanName(raw); if(!raw || raw==='null' || raw==='undefined' || raw==='nan') return {id:null, name:null}; if(window.PIXORO_NAME_TO_ID[raw]) return {id: window.PIXORO_NAME_TO_ID[raw], name: raw}; if(pixoroIsUuid(raw) && window.PIXORO_ID_TO_NAME[raw]) return {id: raw, name: pixoroCleanName(window.PIXORO_ID_TO_NAME[raw])}; let s = pixoroGetSupa(); if(!s) return {id:null, name: raw}; try{ let {data} = await s.from('profiles').select('id,username').ilike('username', raw).maybeSingle(); if(data && data.id){ window.PIXORO_ID_TO_NAME[String(data.id)] = pixoroCleanName(data.username); window.PIXORO_NAME_TO_ID[pixoroCleanName(data.username)] = String(data.id); return {id: String(data.id), name: pixoroCleanName(data.username)}; } }catch(e){} try{ let {data} = await s.from('posts').select('user_id,username').ilike('username', raw).limit(1).maybeSingle(); if(data && data.user_id && pixoroIsUuid(data.user_id)){ window.PIXORO_NAME_TO_ID[raw] = String(data.user_id); window.PIXORO_ID_TO_NAME[String(data.user_id)] = raw; return {id: String(data.user_id), name: raw}; } }catch(e){} return {id:null, name: raw}; }
 function pixoroToggleFollow(target, btn){
   let raw = String(target||'').trim(); if(!raw || raw==='null' || raw==='undefined'){ let b = btn || document.activeElement; raw = b?.dataset?.followUsername || b?.dataset?.followUser || ''; } if(!raw || raw==='null' || raw==='undefined'){ return false; }
@@ -193,8 +242,9 @@ function pixoroToggleFollow(target, btn){
 }
 function pixoroSyncFollowBtn(targetId, following){ targetId = String(targetId); let name = window.PIXORO_ID_TO_NAME[targetId] || pixoroCleanName(targetId); if(following){ window.PIXORO_FOLLOWING.add(targetId); window.PIXORO_FOLLOWING_NAMES.add(pixoroCleanName(name)); } else { window.PIXORO_FOLLOWING.delete(targetId); window.PIXORO_FOLLOWING_NAMES.delete(pixoroCleanName(name)); } pixoroPaintAllFollowBtns(); }
 window.pixoroToggleFollow = pixoroToggleFollow; window.toggleFollow = pixoroToggleFollow; window.toggleF = pixoroToggleFollow; window.pixoroLoadFollowing = pixoroLoadFollowing; window.pixoroPaintAllFollowBtns = pixoroPaintAllFollowBtns; window.pixoroSyncFollowBtn = pixoroSyncFollowBtn; window.pixoroIsFollowing = pixoroIsFollowing; window.pixoroResolveId = async (t)=>{ let r = await pixoroResolveName(t); return r.id; };
-document.addEventListener('DOMContentLoaded', ()=>{ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); });
-if(document.readyState !== 'loading'){ pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); }
+let _coreStarted=false;
+function _coreStart(){ if(_coreStarted) return; _coreStarted=true; pixoroFixMe(); pixoroLoadFollowing(); pixoroCleanOldStories(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', _coreStart, {once:true}); else _coreStart();
 window.PIXORO_PHOTO_CONFIG = { maxSize: 5*1024*1024, allowed: ['image/jpeg','image/png','image/webp'], maxCount: 5 };
 async function pixoroCleanPhoto(file){ if(!window.PIXORO_PHOTO_CONFIG.allowed.includes(file.type)) throw new Error('JPG / PNG / WEBP mattum da'); if(file.size > window.PIXORO_PHOTO_CONFIG.maxSize) throw new Error('Photo 5MB ku mela irukka koodathu da'); const bmp = await createImageBitmap(file); const canvas = document.createElement('canvas'); const maxW = 1080; let w=bmp.width, h=bmp.height; if(w>maxW){ h=h*maxW/w; w=maxW; } canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(bmp,0,0,w,h); const blob = await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85)); return new File([blob], 'photo_'+Date.now()+'.jpg', {type:'image/jpeg'}); }
 async function pixoroUploadPhoto(file, chatId){ const clean = await pixoroCleanPhoto(file); const path = `${window.ME_ID}/${chatId}/${Date.now()}_${clean.name}`; let s = pixoroGetSupa(); if(!s) throw new Error('Supabase illa da'); const {error} = await s.storage.from('dms').upload(path, clean, {upsert:false}); if(error) throw error; return path; }
@@ -212,6 +262,6 @@ async function pixoroSavePhoto(mediaPath){ return; }
 function pixoroPreviewText(m){ if(!m) return ''; if(m.type==='image' || m.media_type==='image' || m.media_path) return 'Photo'; if(m.type==='video' || m.media_type==='video') return 'Video'; if(m.type==='voice') return 'Voice'; return 'Message'; }
 window.pixoroCleanPhoto = pixoroCleanPhoto; window.pixoroUploadPhoto = pixoroUploadPhoto; window.pixoroGetPhotoUrl = pixoroGetPhotoUrl; window.pixoroCanSendPhotoTo = pixoroCanSendPhotoTo; window.pixoroUnsendPhoto = pixoroUnsendPhoto; window.pixoroReportPhoto = pixoroReportPhoto; window.pixoroSavePhoto = pixoroSavePhoto; window.pixoroPreviewText = pixoroPreviewText;
 async function pixoroCheckBell(){ try{ let s = pixoroGetSupa(); if(!s) return; if(!window.ME_ID){ let a = pixoroGetActiveId(); if(a) window.ME_ID = a; else { let {data:{session}} = await s.auth.getSession(); if(session?.user?.id) window.ME_ID = session.user.id; else return; } } let {data} = await s.from('notifications').select('id').eq('to_user_id', window.ME_ID).eq('is_read', false).limit(1); let dot = document.getElementById('pixoroBellDot'); if(dot) dot.style.display = (data && data.length) ? 'block' : 'none'; }catch(e){} }
-window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 15000); setTimeout(pixoroCheckBell, 3000);
+window.pixoroCheckBell = pixoroCheckBell; setInterval(pixoroCheckBell, 30000); setTimeout(pixoroCheckBell, 3000);
 window.MY_PFP = window.MY_PFP || '';
-console.log('PIXORO CORE v1240 LOADED - Logic Mattum ❤️ CORRECT ADD');
+console.log('PIXORO CORE v1241 FAST LOADED - Logic Mattum ❤️ CORRECT ADD');
