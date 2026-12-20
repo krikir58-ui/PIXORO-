@@ -1,7 +1,7 @@
-/* PIXORO REAL VIEWS v1302 - FAST + 1ST PHOTO ICON da */
+/* PIXORO REAL VIEWS v1303 - INSIGHTS UDAANE OPEN DA */
 (function(){
 "use strict";
-if(window.__PIXORO_VIEWS_V1302) return;
+if(window.__PIXORO_VIEWS_V1303) return;
 function vxClient(){
   try{
     var clients=[window.pixoroGetSupa,window.getSupa,window.pixoroProfileGetSupa];
@@ -60,22 +60,41 @@ window.pxPaintViews=async function(){
       var box=c.el.querySelector(".vxThumbViews");
       if(!box){ box=document.createElement("div"); box.className="vxThumbViews"; box.style.cssText="position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:4px!important;align-items:center!important;background:transparent!important;border:none!important;padding:0!important"; c.el.appendChild(box); }
       var count=vm[c.id]?vm[c.id].size:0;
+      try{ localStorage.setItem('pixoro_ins_'+c.id, JSON.stringify({total:count})); }catch(e){}
       box.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>'+vxFmt(count)+'</span>';
     });
     if(qId){ var total=vm[qId]?vm[qId].size:0; var t=document.getElementById("totalViews"); if(t)t.innerText=vxFmt(total); var r=document.getElementById("realViews"); if(r)r.innerText=vxFmt(total); }
   }catch(e){console.warn("PIXORO PAINT ERROR:",e.message);}
 };
-window.pxGetViewStats=async function(id){ var s=vxClient(); var rows=[]; id=vxClean(id); if(!s||!id)return{rows:[],viewers:0,totalPlays:0}; try{ var q=await s.from("reel_views").select("*").eq("post_id",id); if(q.error)throw q.error; rows=q.data||[]; }catch(e){} var set=new Set(); rows.forEach(function(x){var k=x.user_id||x.viewer_key; if(k)set.add(String(k));}); return{rows:rows,viewers:set.size,totalPlays:set.size}; };
+window.pxGetViewStats=async function(id){
+  var s=vxClient(); id=vxClean(id); if(!s||!id)return{rows:[],viewers:0,totalPlays:0};
+  try{
+    var q=await s.from("reel_views").select("user_id",{count:"exact",head:true}).eq("post_id",id);
+    var total=q.count||0;
+    return{rows:[],viewers:total,totalPlays:total};
+  }catch(e){ return{rows:[],viewers:0,totalPlays:0}; }
+};
 window.pixoroInsights=async function(){
-  var id=vxClean(window._CUR||""); if(!id)return; var r=null; document.querySelectorAll(".reel[data-id]").forEach(function(el){if(!r&&vxClean(el.dataset.id)===id)r=el;}); if(!r)return;
-  var st=await window.pxGetViewStats(id); var total=st.totalPlays;
+  var id=vxClean(window._CUR||""); if(!id)return;
+  var r=null; document.querySelectorAll(".reel[data-id]").forEach(function(el){if(!r&&vxClean(el.dataset.id)===id)r=el;}); if(!r)return;
   function g(sel){var e=r.querySelector(sel);return e?parseInt((e.textContent||"0").replace(/[^0-9]/g,""))||0:0;}
   var likes=g("[data-like-count]"),comments=g("[data-comment-count]"),shares=g("[data-share-count]"),saves=g("[data-save-count]");
+  var cached=null; try{ cached=JSON.parse(localStorage.getItem('pixoro_ins_'+id)||'null'); }catch(e){}
+  var total=cached?cached.total:0;
   function rate(n){return total?(Math.min(100,n/total*100).toFixed(1)+"%"):"0%";}
   var old=document.getElementById("pixoroViewInsights"); if(old)old.remove();
   var d=document.createElement("div"); d.id="pixoroViewInsights"; d.className="sheet open"; d.style.display="flex";
-  d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>PIXORO real views</p></div><div style="padding:6px 20px 24px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+vxFmt(total)+'</b></div><div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Likes</div><b style="font-size:20px">'+vxFmt(total)+'</b></div></div><div style="color:#fff;font-weight:800;margin:14px 0 8px">Engagement</div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Like rate</span><b>'+rate(likes)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Comment rate</span><b>'+rate(comments)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Share rate</span><b>'+rate(shares)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Save rate</span><b>'+rate(saves)+'</b></div></div></div>';
+  function paint(t){
+    total=t;
+    d.innerHTML='<div class="sheetBox" onclick="event.stopPropagation()"><div class="sheetHandle"></div><div class="pixHead"><b>Reel insights</b><p>PIXORO real views</p></div><div style="padding:6px 20px 24px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Views</div><b style="font-size:20px">'+vxFmt(t)+'</b></div><div style="background:#1a1a1a;border-radius:16px;padding:14px;color:#fff"><div style="color:#888;font-size:12px">Likes</div><b style="font-size:20px">'+vxFmt(likes)+'</b></div></div><div style="color:#fff;font-weight:800;margin:14px 0 8px">Engagement</div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Like rate</span><b>'+rate(likes)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Comment rate</span><b>'+rate(comments)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Share rate</span><b>'+rate(shares)+'</b></div><div style="display:flex;justify-content:space-between;color:#fff;font-size:13px;margin:8px 0"><span>Save rate</span><b>'+rate(saves)+'</b></div></div></div>';
+  }
+  paint(total);
   d.onclick=function(){d.remove();}; document.body.appendChild(d);
+  var st=await window.pxGetViewStats(id);
+  if(st.totalPlays!==total){
+    paint(st.totalPlays);
+    try{ localStorage.setItem('pixoro_ins_'+id, JSON.stringify({total:st.totalPlays})); }catch(e){}
+  }
 };
 var vxSeen=new WeakSet();
 var vxObs=new IntersectionObserver(function(entries){ entries.forEach(function(entry){ var id=vxClean(entry.target.dataset.id||""); if(!entry.isIntersecting){ if(id&&vxTimers[id]){clearTimeout(vxTimers[id]);delete vxTimers[id];} return; } vxLog(entry.target); }); },{threshold:0.6});
@@ -87,7 +106,7 @@ function vxWatch(){
   clearTimeout(vxPaintT); vxPaintT=setTimeout(function(){if(window.pxPaintViews)window.pxPaintViews();},800);
 }
 function vxStart(){
-  if(!document.body||window.__PIXORO_VIEWS_V1302)return; window.__PIXORO_VIEWS_V1302=true;
+  if(!document.body||window.__PIXORO_VIEWS_V1303)return; window.__PIXORO_VIEWS_V1303=true;
   vxObsT=setInterval(vxWatch,3000);
   document.addEventListener('click',function(e){ let el=e.target.closest('[data-owner],[data-user-id]'); if(!el)return; let owner=el.dataset.owner||el.dataset.userId; let reel=el.closest('.reel'); if(!reel||!owner)return; let s=vxClient(); if(!s)return; vxMyId(s).then(my=>{ if(!my||String(my)===String(owner))return; s.from('profile_visits').upsert({post_id:vxClean(reel.dataset.id),user_id:my,owner_id:owner},{onConflict:"post_id,user_id,owner_id",ignoreDuplicates:true}); }); });
   vxWatch();
