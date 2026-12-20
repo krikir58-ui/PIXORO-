@@ -23,13 +23,15 @@ body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
 .tab.on{color:#fff;border-bottom:2px solid #fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .box{background:#222;padding:12px;border-radius:12px}
-.box .label{color:#aaa;font-size:12.5px;font-weight:600}
+.box .label{color:#aaa;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.box .label svg{width:15px;height:15px;stroke:#aaa;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .box b{font-size:20px;font-weight:700;display:block;margin-top:4px}
 #myGraph{width:100%;height:170px}
 .bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:5px 0}
 .fill{height:100%;background:#ff2e7d}
 .fillBlue{height:100%;background:#4da3ff}
 h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:8px 0}
+h3 svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -44,7 +46,7 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
 <div class="tabs"><div class="tab on" onclick="showTab(0,this)">Overview</div><div class="tab" onclick="showTab(1,this)">Engagement</div><div class="tab" onclick="showTab(2,this)">Audience</div></div>
 <div id="tab0">
   <div class="card" style="text-align:center;padding:14px">
-    <div style="font-size:12.5px;color:#aaa;font-weight:600">VIRAL SCORE</div>
+    <div style="font-size:12.5px;color:#aaa;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>VIRAL SCORE</div>
     <div style="margin:4px 0"><span id="viralScore" style="font-size:30px;font-weight:800">---</span><span id="viralPct" style="font-size:13px;color:#aaa;font-weight:600"></span></div>
     <div id="viralText" style="font-size:12.5px;color:#ff2e7d;font-weight:700">No data yet da</div>
     <div id="topBadge" style="font-size:12.5px;color:#4da3ff;font-weight:700;margin-top:4px"></div>
@@ -52,21 +54,21 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
   </div>
   <div style="font-size:16px;font-weight:bold">Summary</div><div id="reelLabel" class="small" style="margin-top:4px"></div>
   <div class="grid">
-    <div class="box"><div class="label">Views</div><b id="totalViews">---</b></div>
-    <div class="box"><div class="label">Viewers</div><b id="viewers">---</b></div>
-    <div class="box"><div class="label">Average watch time</div><b id="avgWatch">---</b></div>
-    <div class="box"><div class="label">Follows</div><b id="follows">---</b></div>
+    <div class="box"><div class="label"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>Views</div><b id="totalViews">---</b></div>
+    <div class="box"><div class="label"><svg viewBox="0 0 24 24"><path d="M6 20v-7M12 20V4M18 20v-11"/></svg>Viewers</div><b id="viewers">---</b></div>
+    <div class="box"><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Average watch time</div><b id="avgWatch">---</b></div>
+    <div class="box"><div class="label"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Follows</div><b id="follows">---</b></div>
   </div>
   <div class="small" style="margin-top:8px">Real Views: <span id="realViews">---</span> | Skip: <span id="skipViews">---</span></div>
-  <div class="card" style="margin-top:12px"><h3>Views over time</h3><canvas id="myGraph" width="700" height="380"></canvas></div>
-  <div class="card"><h3>What impacts your views</h3>
+  <div class="card" style="margin-top:12px"><h3><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Views over time</h3><canvas id="myGraph" width="700" height="380"></canvas></div>
+  <div class="card"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>What impacts your views</h3>
     <div class="row"><span>Skip rate</span><b id="skipRate">---</b></div>
     <div class="row"><span>Share rate</span><b id="shareRate">---</b></div>
     <div class="row"><span>Like rate</span><b id="likeRate">---</b></div>
     <div class="row"><span>Save rate</span><b id="saveRate">---</b></div>
     <div class="row"><span>Average watch time</span><b id="watchRate">---</b></div>
   </div>
-  <div class="card"><h3>Top sources of views</h3><div id="sources"></div></div>
+  <div class="card"><h3><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>Top sources of views</h3><div id="sources"></div></div>
 </div>
 <div id="tab1" style="display:none"><div class="card">
   <div class="row"><span>Likes</span><b id="likes">0</b></div>
@@ -77,9 +79,9 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
   <div class="row"><span>Follows</span><b id="followsTab">---</b></div>
 </div></div>
 <div id="tab2" style="display:none"><div class="card">
-  <h3>Country</h3><div id="countryData"></div>
-  <h3 style="margin-top:14px">Age</h3><div id="ageData"></div>
-  <h3 style="margin-top:14px">Men / Women</h3><div id="genderData"></div>
+  <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Country</h3><div id="countryData"></div>
+  <h3 style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Age</h3><div id="ageData"></div>
+  <h3 style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M6 20v-7M12 20V4M18 20v-11"/></svg>Men / Women</h3><div id="genderData"></div>
   <div id="audData" style="margin-top:12px"></div>
 </div></div>
 
@@ -167,10 +169,10 @@ async function load(){
     document.getElementById('viralScore').textContent = real ? vs : '---';
     document.getElementById('viralPct').textContent = real ? '%' : '';
     document.getElementById('viralBar').style.width = vs+'%';
-    document.getElementById('viralText').textContent = !real ? 'No data yet da' : vs>=70 ? '🔥 MASS da, indha reel pogum da' : vs>=40 ? 'Semma da, innum push pannu da' : 'Start dhaan da, innum views varum da';
+    document.getElementById('viralText').textContent = !real ? 'No data yet da' : vs>=70 ? 'MASS da, indha reel pogum da' : vs>=40 ? 'Semma da, innum push pannu da' : 'Start dhaan da, innum views varum da';
     try{
       let allRv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=post_id&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(allRv.ok){ let all=await allRv.json(); let cnt={}; all.forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1); let maxId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(maxId===ONLY_POST && real>0) document.getElementById('topBadge').textContent='🏆 Un Top Reel da'; }
+      if(allRv.ok){ let all=await allRv.json(); let cnt={}; all.forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1); let maxId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(maxId===ONLY_POST && real>0) document.getElementById('topBadge').textContent='Un Top Reel da'; }
     }catch(e){}
     try{
       let pv=await fetch(SUPA_URL+"/rest/v1/profile_visits?select=id&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
