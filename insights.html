@@ -14,9 +14,10 @@ body{background:#000;color:#fff;font-family:sans-serif;padding:15px;margin:0}
 .thumbWrap{display:flex;justify-content:center;margin:18px 0}
 .thumbBox{width:170px;height:280px;border-radius:12px;background:#222;overflow:hidden}
 .thumbBox img,.thumbBox video{width:100%;height:100%;object-fit:cover;display:block}
-.icons{display:flex;justify-content:space-around;text-align:center;margin:10px 0 18px}
-.icons b{display:block;font-size:16px;margin-top:4px}
-.icons svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icons{display:flex;justify-content:space-around;text-align:center;margin:8px 0 14px}
+.icons div{width:25%}
+.icons b{display:block;font-size:13px;font-weight:600;margin-top:3px}
+.icons svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .tabs{display:flex;border-bottom:1px solid #333;margin-bottom:15px}
 .tab{flex:1;text-align:center;padding:12px;color:#888;cursor:pointer}
 .tab.on{color:#fff;border-bottom:2px solid #fff}
@@ -146,12 +147,8 @@ async function load(){
     document.getElementById('skipRate').textContent=pct(skip,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,real)+"%"; document.getElementById('shareRate').textContent=pct(shares,real)+"%"; document.getElementById('saveRate').textContent=pct(saves,real)+"%";
     let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
-
-    // REAL sources - source illana fake 100% kaatadha da
     let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
     document.getElementById('sources').innerHTML=Object.keys(src).length?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div class="small">No data yet da</div>';
-
-    // REAL country / gender - profile la irundhu edu da, fake Unknown remove da
     let userIds=[...new Set(realRows.map(x=>String(x.user_id||'')).filter(Boolean))];
     let profileMap={};
     if(userIds.length){
