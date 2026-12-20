@@ -83,7 +83,6 @@ function goBack(){ if(window.history.length>1) window.history.back(); else locat
 <script>
 let SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL;
 let SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY;
-// FIX 1: reel- prefix clean pannu da
 const RAW_ID=new URLSearchParams(location.search).get('post_id')||new URLSearchParams(location.search).get('reel_id')||new URLSearchParams(location.search).get('id')||null;
 const ONLY_POST=RAW_ID?String(RAW_ID).replace(/^reel-/,'').trim():null;
 function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++) document.getElementById('tab'+k).style.display=(k==i?'block':'none'); }
@@ -111,7 +110,6 @@ let tries=0;
 async function load(){
   try{
     if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
-    // FIX 2: SUPA_URL varalana 10 vaati wait pannu da, block aagama speed la varum da
     if(!SUPA_URL||!ONLY_POST){ if(tries++<10) setTimeout(load,400); return; }
     let post=null;
     for(let t of ['posts','reels']){
@@ -148,15 +146,35 @@ async function load(){
     document.getElementById('skipRate').textContent=pct(skip,total)+"%"; document.getElementById('likeRate').textContent=pct(likes,real)+"%"; document.getElementById('shareRate').textContent=pct(shares,real)+"%"; document.getElementById('saveRate').textContent=pct(saves,real)+"%";
     let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
     let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
-    let src={}; realRows.forEach(x=>{ let s=x.source||"Reels tab"; src[s]=(src[s]||0)+1; }); document.getElementById('sources').innerHTML=Object.keys(src).map(k=>barRow(k,src[k],real,false)).join('');
+
+    // REAL sources - source illana fake 100% kaatadha da
+    let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
+    document.getElementById('sources').innerHTML=Object.keys(src).length?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div class="small">No data yet da</div>';
+
+    // REAL country / gender - profile la irundhu edu da, fake Unknown remove da
+    let userIds=[...new Set(realRows.map(x=>String(x.user_id||'')).filter(Boolean))];
+    let profileMap={};
+    if(userIds.length){
+      for(let pt of ['profiles','users','pixoro_users']){
+        try{
+          let pr=await fetch(SUPA_URL+"/rest/v1/"+pt+"?select=*&id=in.("+userIds.map(id=>'"'+id+'"').join(',')+")&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+          if(pr.ok){ let pd=await pr.json(); pd.forEach(u=>{ profileMap[String(u.id)]=u; }); if(Object.keys(profileMap).length) break; }
+        }catch(e){}
+      }
+    }
     let men=0,women=0,other=0,country={};
     realRows.forEach(x=>{
-      let g=String(x.gender||"").toLowerCase(); if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else other++;
-      let c=x.country||"Unknown"; country[c]=(country[c]||0)+1;
+      let uid=String(x.user_id||'');
+      let prof=profileMap[uid]||{};
+      let g=String(x.gender||prof.gender||"").toLowerCase();
+      if(g.startsWith('m')) men++; else if(g.startsWith('f')) women++; else if(g) other++;
+      let c=x.country||prof.country||prof.location||"";
+      if(c) country[c]=(country[c]||0)+1;
     });
-    let aud=men+women+other||real;
-    document.getElementById('genderData').innerHTML=barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false);
-    document.getElementById('countryData').innerHTML=Object.keys(country).map(k=>barRow(k,country[k],real,true)).join('');
+    let aud=men+women+other;
+    document.getElementById('genderData').innerHTML = aud ? barRow('Men',men,aud,true)+barRow('Women',women,aud,false)+barRow('Other',other,aud,false) : '<div class="small">No data yet da</div>';
+    let countryKeys=Object.keys(country);
+    document.getElementById('countryData').innerHTML = countryKeys.length ? countryKeys.map(k=>barRow(k,country[k],real,true)).join('') : '<div class="small">No country data yet da</div>';
     document.getElementById('audData').innerHTML='<div class="row"><span>Followers</span><b>'+pct(foll,real)+'%</b></div><div class="row"><span>Non-followers</span><b>'+pct(real-foll,real)+'%</b></div>';
   }catch(e){}
 }
