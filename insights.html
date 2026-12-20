@@ -48,7 +48,7 @@ h3 svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.8;stroke-line
   <div class="card" style="text-align:center;padding:14px">
     <div style="font-size:12.5px;color:#aaa;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>VIRAL SCORE</div>
     <div style="margin:4px 0"><span id="viralScore" style="font-size:30px;font-weight:800">---</span><span id="viralPct" style="font-size:13px;color:#aaa;font-weight:600"></span></div>
-    <div id="viralText" style="font-size:12.5px;color:#ff2e7d;font-weight:700">No data yet da</div>
+    <div id="viralText" style="font-size:12.5px;color:#ff2e7d;font-weight:700">Loading da...</div>
     <div id="topBadge" style="font-size:12.5px;color:#4da3ff;font-weight:700;margin-top:4px"></div>
     <div class="bar" style="height:8px;margin-top:8px"><div id="viralBar" class="fill" style="width:0%"></div></div>
   </div>
@@ -100,133 +100,165 @@ const RAW_ID=new URLSearchParams(location.search).get('post_id')||new URLSearchP
 const ONLY_POST=RAW_ID?String(RAW_ID).replace(/^reel-/,'').trim():null;
 function showTab(i,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); el.classList.add('on'); for(let k=0;k<3;k++){ let d=document.getElementById('tab'+k); if(d) d.style.display=(k==i?'block':'none'); } window.scrollTo(0,0); }
 function drawLine(points){
-  let c=document.getElementById('myGraph'),x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(!points.length)return;
+  let c=document.getElementById('myGraph'); if(!c||!points.length) return; let x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
   let cum=[],s=0; points.forEach(p=>{s+=p.v; cum.push({d:p.d,v:s});});
   let max=Math.max(...cum.map(p=>p.v),1);
   x.strokeStyle="#333"; x.lineWidth=1;
   for(let i=0;i<3;i++){ let y=40+i*110; x.beginPath(); x.moveTo(50,y); x.lineTo(680,y); x.stroke(); x.fillStyle="#aaa"; x.font="15px sans-serif"; x.fillText(i==0?(max>=1000?Math.round(max/100)/10+'K':max):i==1?(max>=2000?Math.round(max/200)/10+'K':Math.round(max/2)):'0',5,y+5); }
   x.strokeStyle="#ff2e7d"; x.lineWidth=3; x.beginPath();
   cum.forEach((p,i)=>{ let px=60+(620/(cum.length-1||1))*i; let py=320-(p.v/max)*260; if(i==0)x.moveTo(px,py); else x.lineTo(px,py); });
-  x.stroke();
-  x.fillStyle="#aaa"; x.font="14px sans-serif";
+  x.stroke(); x.fillStyle="#aaa"; x.font="14px sans-serif";
   if(cum[0])x.fillText(cum[0].d,50,355);
   if(cum[cum.length-1])x.fillText(cum[cum.length-1].d,620,355);
 }
 function num(...vals){ for(let v of vals){ if(v===undefined||v===null||v==="") continue; if(Array.isArray(v)) return v.length; let n=Number(v); if(!isNaN(n)) return n; } return 0; }
 function pctCap(p,t){ return t?Math.min(100,Math.round(p/t*100)):0; }
 function barRow(l,p,t,b){ let pc=pctCap(p,t); return '<div style="margin:10px 0"><div style="font-size:13.5px;font-weight:600">'+l+'</div><div style="display:flex;align-items:center;gap:8px;margin-top:5px"><div class="bar" style="flex:1;height:8px;margin:0"><div class="'+(b?'fillBlue':'fill')+'" style="width:'+pc+'%"></div></div><b style="font-size:12px;color:#aaa;min-width:42px;text-align:right">'+pc+'%</b></div></div>'; }
-async function countTable(table,id){
+function hdr(extra){ return Object.assign({apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY},extra||{}); }
+async function countFast(table,id){
   try{
-    let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&post_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+    let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&post_id=eq."+encodeURIComponent(id)+"&limit=1",{headers:hdr({Prefer:"count=exact"})});
+    let c=r.headers.get("content-range");
+    if(c){ let m=c.match(/\/(\d+)$/); if(m) return Number(m[1]); }
     if(r.ok){ let d=await r.json(); if(d.length) return d.length; }
-    let r2=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=id&reel_id=eq."+encodeURIComponent(id)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-    if(r2.ok){ let d=await r2.json(); if(d.length) return d.length; }
   }catch(e){}
   return null;
+}
+function paintAll(o){
+  if(!o) return;
+  if(o.thumb){
+    let box=document.getElementById('thumbBox');
+    if(!box.dataset.done){
+      box.dataset.done="1";
+      let thumb=o.thumb;
+      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb.split('#')[0]+'#t=0.5" muted playsinline preload="metadata"></video>'; }
+      else box.innerHTML='<img src="'+thumb+'">';
+      let top=document.createElement("div");
+      top.style.cssText="position:absolute;top:8px;right:8px;z-index:5;pointer-events:none;background:transparent";
+      top.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M2.5 8h19M8 2.5L10.5 8M13 2.5L15.5 8M18 2.5L20.5 8"/><polygon points="10 9.5 16 12.5 10 15.5" fill="#fff" stroke="none"/></svg>';
+      box.appendChild(top);
+      let vw=document.createElement("div"); vw.id="thumbViews";
+      vw.style.cssText="position:absolute;left:8px;bottom:8px;z-index:5;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.9);display:flex;gap:4px;align-items:center;background:transparent;pointer-events:none";
+      vw.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>'+(o.real||'---')+'</span>';
+      box.appendChild(vw);
+    } else {
+      let tv=document.querySelector("#thumbViews span"); if(tv) tv.textContent=o.real||'---';
+    }
+  }
+  if(o.label) document.getElementById('reelLabel').textContent=o.label;
+  ['likeCount','likes'].forEach(id=>{let e=document.getElementById(id); if(e&&o.likes!=null)e.textContent=o.likes;});
+  ['commentCount','comments'].forEach(id=>{let e=document.getElementById(id); if(e&&o.comments!=null)e.textContent=o.comments;});
+  ['shareCount','shares'].forEach(id=>{let e=document.getElementById(id); if(e&&o.shares!=null)e.textContent=o.shares;});
+  ['saveCount','saves'].forEach(id=>{let e=document.getElementById(id); if(e&&o.saves!=null)e.textContent=o.saves;});
+  if(o.total!=null) document.getElementById('totalViews').textContent=o.total||'---';
+  if(o.real!=null) document.getElementById('realViews').textContent=o.real||'---';
+  if(o.skip!=null) document.getElementById('skipViews').textContent=o.skip||'---';
+  if(o.viewers!=null) document.getElementById('viewers').textContent=o.viewers||'---';
+  if(o.avgTxt) { document.getElementById('avgWatch').textContent=o.avgTxt; document.getElementById('watchRate').textContent=o.avgTxt; }
+  if(o.follows!=null){ document.getElementById('follows').textContent=o.follows>0?o.follows:'---'; document.getElementById('followsTab').textContent=o.follows>0?o.follows:'---'; }
+  if(o.vs!=null){
+    document.getElementById('viralScore').textContent=o.real?o.vs:'---';
+    document.getElementById('viralPct').textContent=o.real?'%':'';
+    document.getElementById('viralBar').style.width=o.vs+'%';
+    document.getElementById('viralText').textContent=!o.real?'No data yet da':o.vs>=70?'MASS da, indha reel pogum da':o.vs>=40?'Semma da, innum push pannu da':'Start dhaan da, innum views varum da';
+  }
+  if(o.skipRate!=null) document.getElementById('skipRate').textContent=o.total?o.skipRate+'%':'---';
+  if(o.likeRate!=null) document.getElementById('likeRate').textContent=o.real?o.likeRate+'%':'---';
+  if(o.shareRate!=null) document.getElementById('shareRate').textContent=o.real?o.shareRate+'%':'---';
+  if(o.saveRate!=null) document.getElementById('saveRate').textContent=o.real?o.saveRate+'%':'---';
+  if(o.profileVisits!=null) document.getElementById('profileVisits').textContent=o.profileVisits>0?o.profileVisits:'---';
+  if(o.points&&o.points.length) drawLine(o.points);
+  if(o.sourcesHtml) document.getElementById('sources').innerHTML=o.sourcesHtml;
+  if(o.ageHtml) document.getElementById('ageData').innerHTML=o.ageHtml;
+  if(o.genderHtml) document.getElementById('genderData').innerHTML=o.genderHtml;
+  if(o.countryHtml) document.getElementById('countryData').innerHTML=o.countryHtml;
+  if(o.audHtml) document.getElementById('audData').innerHTML=o.audHtml;
 }
 let tries=0;
 async function load(){
   try{
     if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
-    if(!SUPA_URL||!ONLY_POST){ if(tries++<10) setTimeout(load,400); return; }
-    let post=null;
-    for(let t of ['posts','reels']){
-      let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(r.ok){ let d=await r.json(); if(d.length){ post=d[0]; break; } }
-      let r2=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(r2.ok){ let d=await r2.json(); if(d.length){ post=d[0]; break; } }
-    }
-    if(!post) return;
-    let thumb=post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||post.file_url||"";
-    let box=document.getElementById('thumbBox');
-    if(thumb){
-      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb+'" muted playsinline preload="metadata"></video>'; let v=box.querySelector('video'); v.addEventListener('loadedmetadata',function(){ try{v.currentTime=1;}catch(e){} }); }
-      else box.innerHTML='<img src="'+thumb+'">';
-      let top=document.createElement("div");
-      top.style.cssText="position:absolute;top:8px;right:8px;z-index:5;pointer-events:none;background:transparent";
-      top.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M13 3l3 5"/><polygon points="10 10.5 15.5 13.5 10 16.5 10 10.5" fill="#fff" stroke="none"/></svg>';
-      box.appendChild(top);
-      let vw=document.createElement("div"); vw.id="thumbViews";
-      vw.style.cssText="position:absolute;left:8px;bottom:8px;z-index:5;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.9);display:flex;gap:4px;align-items:center;background:transparent;pointer-events:none";
-      vw.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>---</span>';
-      box.appendChild(vw);
-    }
-    document.getElementById('reelLabel').textContent=post.title||post.caption||post.text||"";
-    let likes=await countTable('likes',ONLY_POST) ?? num(post.likes,post.like_count);
-    let comments=await countTable('comments',ONLY_POST) ?? num(post.comments,post.comment_count);
-    let shares=await countTable('shares',ONLY_POST) ?? num(post.shares,post.share_count);
-    let saves=await countTable('saves',ONLY_POST) ?? num(post.saves,post.save_count,post.saved);
-    ['likeCount','likes'].forEach(id=>document.getElementById(id).textContent=likes);
-    ['commentCount','comments'].forEach(id=>document.getElementById(id).textContent=comments);
-    ['shareCount','shares'].forEach(id=>document.getElementById(id).textContent=shares);
-    ['saveCount','saves'].forEach(id=>document.getElementById(id).textContent=saves);
-    let rv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-    let rows=rv.ok?await rv.json():[];
-    if(!rows.length){ let rv2=await fetch(SUPA_URL+"/rest/v1/reel_views?select=*&reel_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}}); if(rv2.ok) rows=await rv2.json(); }
-    let realRows=rows.filter(x=>!x.is_skip); let skip=rows.filter(x=>x.is_skip).length; let real=realRows.length; let total=real+skip;
-    document.getElementById('totalViews').textContent = real ? total : '---';
-    document.getElementById('realViews').textContent = real ? real : '---';
-    document.getElementById('skipViews').textContent = total ? skip : '---';
-    let tv=document.querySelector("#thumbViews span"); if(tv) tv.textContent=real?real:'---';
-    document.getElementById('viewers').textContent = real ? (new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||real) : '---';
-    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||0),0); let avgTxt=avg>0?Math.round(avg/real)+"s":"---";
-    document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
-    let foll=realRows.filter(x=>x.is_follower).length;
-    document.getElementById('follows').textContent = foll>0 ? foll : '---';
-    document.getElementById('followsTab').textContent = foll>0 ? foll : '---';
-    let vs = real ? Math.min(100, Math.round(real*3 + likes*8 + comments*10 + shares*15 + saves*12 + (avg>0?10:0))) : 0;
-    document.getElementById('viralScore').textContent = real ? vs : '---';
-    document.getElementById('viralPct').textContent = real ? '%' : '';
-    document.getElementById('viralBar').style.width = vs+'%';
-    document.getElementById('viralText').textContent = !real ? 'No data yet da' : vs>=70 ? 'MASS da, indha reel pogum da' : vs>=40 ? 'Semma da, innum push pannu da' : 'Start dhaan da, innum views varum da';
+    if(!SUPA_URL||!ONLY_POST){ if(tries++<20) setTimeout(load,300); return; }
+
+    // 1. CACHE UDAANE KAATTU DA
     try{
-      let allRv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=post_id&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      if(allRv.ok){ let all=await allRv.json(); let cnt={}; all.forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1); let maxId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(maxId===ONLY_POST && real>0) document.getElementById('topBadge').textContent='Un Top Reel da'; }
+      let cached=JSON.parse(localStorage.getItem('pixoro_insights_'+ONLY_POST)||'null');
+      if(cached) paintAll(cached);
     }catch(e){}
-    try{
-      let pv=await fetch(SUPA_URL+"/rest/v1/profile_visits?select=id&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-      let pvCount=pv.ok?(await pv.json()).length:0;
-      document.getElementById('profileVisits').textContent = pvCount>0 ? pvCount : '---';
-    }catch(e){ document.getElementById('profileVisits').textContent='---'; }
-    document.getElementById('skipRate').textContent = total ? pctCap(skip,total)+"%" : '---';
-    document.getElementById('likeRate').textContent = real ? pctCap(likes,real)+"%" : '---';
-    document.getElementById('shareRate').textContent = real ? pctCap(shares,real)+"%" : '---';
-    document.getElementById('saveRate').textContent = real ? pctCap(saves,real)+"%" : '---';
-    let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
-    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}]; drawLine(points);
-    let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
-    document.getElementById('sources').innerHTML=(real>=10 && Object.keys(src).length)?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
-    let userIds=[...new Set(realRows.map(x=>String(x.user_id||'')).filter(Boolean))];
-    let profileMap={};
-    if(userIds.length){
-      for(let pt of ['profiles','users','pixoro_users']){
+
+    // 2. ELLAM OREY TIME LA EDUKKU DA
+    let postP=(async()=>{
+      for(let t of ['posts','reels']){
         try{
-          let pr=await fetch(SUPA_URL+"/rest/v1/"+pt+"?select=*&id=in.("+userIds.map(id=>'"'+id+'"').join(',')+")&limit=1000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
-          if(pr.ok){ let pd=await pr.json(); pd.forEach(u=>{ profileMap[String(u.id)]=u; }); if(Object.keys(profileMap).length) break; }
+          let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:hdr()});
+          if(r.ok){ let d=await r.json(); if(d.length) return d[0]; }
         }catch(e){}
       }
-    }
+      return null;
+    })();
+
+    let countsP=Promise.all([countFast('likes',ONLY_POST),countFast('comments',ONLY_POST),countFast('shares',ONLY_POST),countFast('saves',ONLY_POST)]);
+
+    let viewsP=(async()=>{
+      try{
+        let r=await fetch(SUPA_URL+"/rest/v1/reel_views?select=user_id,viewer_key,is_skip,watched_sec,created_at,source,country,gender,age_group,is_follower&post_id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1000",{headers:hdr()});
+        if(r.ok){ let d=await r.json(); if(d.length) return d; }
+      }catch(e){}
+      return [];
+    })();
+
+    let pvP=countFast('profile_visits',ONLY_POST);
+
+    let [post,counts,rows,pvCount]=await Promise.all([postP,countsP,viewsP,pvP]);
+    if(!post && !rows.length) return;
+
+    let likes=counts[0] ?? num(post?.likes,post?.like_count);
+    let comments=counts[1] ?? num(post?.comments,post?.comment_count);
+    let shares=counts[2] ?? num(post?.shares,post?.share_count);
+    let saves=counts[3] ?? num(post?.saves,post?.save_count,post?.saved);
+
+    let realRows=rows.filter(x=>!x.is_skip); let skip=rows.filter(x=>x.is_skip).length; let real=realRows.length; let total=real+skip;
+    let avg=realRows.reduce((s,x)=>s+Number(x.watched_sec||0),0); let avgTxt=avg>0&&real?Math.round(avg/real)+"s":"---";
+    let foll=realRows.filter(x=>x.is_follower).length;
+    let vs=real?Math.min(100,Math.round(real*3+likes*8+comments*10+shares*15+saves*12+(avg>0?10:0))):0;
+
+    let byDay={}; realRows.forEach(x=>{ let d=(x.created_at||"").slice(0,10)||"Today"; byDay[d]=(byDay[d]||0)+1; });
+    let points=Object.keys(byDay).sort().map(d=>({d:d.slice(5),v:byDay[d]})); if(!points.length) points=[{d:"Today",v:real}];
+
+    let src={}; realRows.forEach(x=>{ if(x.source) src[x.source]=(src[x.source]||0)+1; });
+    let sourcesHtml=(real>=10&&Object.keys(src).length)?Object.keys(src).map(k=>barRow(k,src[k],real,false)).join(''):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+
     let men=0,women=0,other=0,country={},ages={},knownCountry=0,knownAge=0,knownGender=0;
     realRows.forEach(x=>{
-      let uid=String(x.user_id||'');
-      let prof=profileMap[uid]||{};
-      let g=String(x.gender||prof.gender||"").toLowerCase();
+      let g=String(x.gender||"").toLowerCase();
       if(g.startsWith('m')){men++;knownGender++;} else if(g.startsWith('f')){women++;knownGender++;} else if(g){other++;knownGender++;}
-      let c=x.country||prof.country||prof.location||"";
-      if(c){country[c]=(country[c]||0)+1; knownCountry++;}
-      let ag=x.age_group||prof.age_group||"";
-      if(!ag && prof.dob){ let a=Math.floor((Date.now()-new Date(prof.dob))/31557600000); ag=a<18?'13-17':a<25?'18-24':a<35?'25-34':a<45?'35-44':'45+'; }
-      if(ag){ages[ag]=(ages[ag]||0)+1; knownAge++;}
+      let c=x.country||""; if(c){country[c]=(country[c]||0)+1; knownCountry++;}
+      let ag=x.age_group||""; if(ag){ages[ag]=(ages[ag]||0)+1; knownAge++;}
     });
     let ageOrder=['13-17','18-24','25-34','35-44','45+'];
-    document.getElementById('ageData').innerHTML = knownAge>=10 ? ageOrder.filter(k=>ages[k]).map(k=>barRow(k,ages[k],knownAge,true)).join('') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
-    document.getElementById('genderData').innerHTML = knownGender>=10 ? barRow('Men',men,knownGender,true)+barRow('Women',women,knownGender,false)+(other?barRow('Other',other,knownGender,false):'') : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    let ageHtml=knownAge>=10?ageOrder.filter(k=>ages[k]).map(k=>barRow(k,ages[k],knownAge,true)).join(''):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    let genderHtml=knownGender>=10?barRow('Men',men,knownGender,true)+barRow('Women',women,knownGender,false)+(other?barRow('Other',other,knownGender,false):''):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
     let countryKeys=Object.keys(country).sort((a,b)=>country[b]-country[a]);
     let topCountry=countryKeys.slice(0,5), othersCount=knownCountry-topCountry.reduce((s,k)=>s+country[k],0);
     let countryHtml=topCountry.map(k=>barRow(k,country[k],knownCountry,true)).join('');
     if(othersCount>0) countryHtml+=barRow('Others',othersCount,knownCountry,false);
-    document.getElementById('countryData').innerHTML = knownCountry>=10 ? countryHtml : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
-    document.getElementById('audData').innerHTML = real>=10 ? barRow('Followers',foll,real,true)+barRow('Non-followers',real-foll,real,false) : '<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    if(knownCountry<10) countryHtml='<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+    let audHtml=real>=10?barRow('Followers',foll,real,true)+barRow('Non-followers',real-foll,real,false):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
+
+    let thumb=post?(post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||post.file_url||""):"";
+    let data={
+      thumb:thumb,
+      label:post?(post.title||post.caption||post.text||""):"",
+      likes:likes,comments:comments,shares:shares,saves:saves,
+      total:total,real:real,skip:skip,
+      viewers:real?(new Set(realRows.map(x=>x.user_id||x.viewer_id||x.id)).size||real):0,
+      avgTxt:avgTxt,follows:foll,vs:vs,
+      skipRate:pctCap(skip,total),likeRate:pctCap(likes,real),shareRate:pctCap(shares,real),saveRate:pctCap(saves,real),
+      profileVisits:pvCount||0,points:points,
+      sourcesHtml:sourcesHtml,ageHtml:ageHtml,genderHtml:genderHtml,countryHtml:countryHtml,audHtml:audHtml
+    };
+    paintAll(data);
+    try{ localStorage.setItem('pixoro_insights_'+ONLY_POST, JSON.stringify(data)); }catch(e){}
   }catch(e){}
 }
 load();
