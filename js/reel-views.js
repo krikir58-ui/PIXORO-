@@ -81,10 +81,24 @@ window.pxPaintViews=async function(){
     var vm={};
     (result.data||[]).forEach(function(x){ var key=x.user_id||x.viewer_key; if(!key)return; var post=String(x.post_id); if(!vm[post])vm[post]=new Set(); vm[post].add(String(key)); });
     cards.forEach(function(c){
+      if(getComputedStyle(c.el).position==="static")c.el.style.position="relative";
+      // MELA RIGHT - Reel icon outline, background illa
+      var top=c.el.querySelector(".vxTopReel");
+      if(!top){
+        top=document.createElement("div"); top.className="vxTopReel";
+        top.style.cssText="position:absolute!important;top:6px!important;right:6px!important;z-index:999!important;pointer-events:none!important;display:flex!important;background:transparent!important";
+        c.el.appendChild(top);
+      }
+      top.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M13 3l3 5"/><polygon points="10 10.5 15.5 13.5 10 16.5 10 10.5" fill="#fff" stroke="none"/></svg>';
+      // KEELA LEFT - Views icon outline, background illa
       var box=c.el.querySelector(".vxThumbViews");
-      if(!box){ if(getComputedStyle(c.el).position==="static")c.el.style.position="relative"; box=document.createElement("div"); box.className="vxThumbViews"; box.style.cssText="position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:11px!important;font-weight:600!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important;pointer-events:none!important;display:flex!important;gap:3px!important;align-items:center!important"; c.el.appendChild(box); }
+      if(!box){
+        box=document.createElement("div"); box.className="vxThumbViews";
+        box.style.cssText="position:absolute!important;left:6px!important;bottom:6px!important;z-index:999!important;color:#fff!important;font-size:12px!important;font-weight:700!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;pointer-events:none!important;display:flex!important;gap:4px!important;align-items:center!important;background:transparent!important;border:none!important;padding:0!important";
+        c.el.appendChild(box);
+      }
       var count=vm[c.id]?vm[c.id].size:0;
-      box.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>'+vxFmt(count)+'</span>';
+      box.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>'+vxFmt(count)+'</span>';
     });
     if(qId){ var total=vm[qId]?vm[qId].size:0; var t=document.getElementById("totalViews"); if(t)t.innerText=vxFmt(total); var r=document.getElementById("realViews"); if(r)r.innerText=vxFmt(total); }
   }catch(e){console.warn("PIXORO PAINT ERROR:",e.message);}
