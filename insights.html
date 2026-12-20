@@ -43,6 +43,13 @@ h3{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin
 </div>
 <div class="tabs"><div class="tab on" onclick="showTab(0,this)">Overview</div><div class="tab" onclick="showTab(1,this)">Engagement</div><div class="tab" onclick="showTab(2,this)">Audience</div></div>
 <div id="tab0">
+  <div class="card" style="text-align:center;padding:14px">
+    <div style="font-size:12.5px;color:#aaa;font-weight:600">VIRAL SCORE</div>
+    <div id="viralScore" style="font-size:34px;font-weight:800;margin:4px 0">---</div>
+    <div id="viralText" style="font-size:12.5px;color:#ff2e7d;font-weight:700">No data yet da</div>
+    <div id="topBadge" style="font-size:12.5px;color:#4da3ff;font-weight:700;margin-top:4px"></div>
+    <div class="bar" style="height:8px;margin-top:8px"><div id="viralBar" class="fill" style="width:0%"></div></div>
+  </div>
   <div style="font-size:16px;font-weight:bold">Summary</div><div id="reelLabel" class="small" style="margin-top:4px"></div>
   <div class="grid">
     <div class="box"><div class="label">Views</div><b id="totalViews">---</b></div>
@@ -148,6 +155,14 @@ async function load(){
     document.getElementById('avgWatch').textContent=avgTxt; document.getElementById('watchRate').textContent=avgTxt;
     let foll=realRows.filter(x=>x.is_follower).length;
     document.getElementById('follows').textContent = foll>0 ? foll : '---';
+    let vs = real ? Math.min(100, Math.round(real*3 + likes*8 + comments*10 + shares*15 + saves*12 + (avg>0?10:0))) : 0;
+    document.getElementById('viralScore').textContent = real ? vs : '---';
+    document.getElementById('viralBar').style.width = vs+'%';
+    document.getElementById('viralText').textContent = !real ? 'No data yet da' : vs>=70 ? '🔥 MASS da, indha reel pogum da' : vs>=40 ? 'Semma da, innum push pannu da' : 'Start dhaan da, innum views varum da';
+    try{
+      let allRv=await fetch(SUPA_URL+"/rest/v1/reel_views?select=post_id&limit=5000",{headers:{apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY}});
+      if(allRv.ok){ let all=await allRv.json(); let cnt={}; all.forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1); let maxId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]; if(maxId===ONLY_POST && real>0) document.getElementById('topBadge').textContent='🏆 Un Top Reel da'; }
+    }catch(e){}
     document.getElementById('skipRate').textContent = total ? pctCap(skip,total)+"%" : '---';
     document.getElementById('likeRate').textContent = real ? pctCap(likes,real)+"%" : '---';
     document.getElementById('shareRate').textContent = real ? pctCap(shares,real)+"%" : '---';
