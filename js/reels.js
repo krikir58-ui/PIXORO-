@@ -17,7 +17,7 @@ function pickAvatar(pr,po){let a='';if(pr)a=pr.avatar_url||pr.photo_url||pr.avat
 function getAvatar(o,pr,po,my){if(my&&String(o)===String(my))return safeURL(getMyPhoto()||pickAvatar(pr,po));return safeURL(pickAvatar(pr,po));}
 window.closeSheet=function(id){let e=document.getElementById(id);if(e){e.classList.remove('open','show');e.style.display='none';}};
 window.openSheet=function(id){let e=document.getElementById(id);if(e){e.classList.add('open','show');e.style.display='flex';}};
-window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1370';};
+window.openFriendProfile=function(u){if(u)location.href='profile.html?user='+encodeURIComponent(u)+'&v=1379';};
 window.goInsights=function(id){let c=cleanId(id);if(!c)return;location.href='insights.html?id='+c;};
 function showCenter(reel,show){if(!reel)return;let c=reel.querySelector('.centerCtrl');if(!c)return;if(show){c.innerHTML='<div class="centerIcon" style="background:transparent!important;box-shadow:none!important"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div>';c.classList.add('show');}else c.classList.remove('show');}
 function playOnlyOne(a){document.querySelectorAll('.reel video').forEach(v=>{let r=v.closest('.reel');if(r===a){v.loop=true;v.muted=!!window._MUTED;v.playsInline=true;v.disablePictureInPicture=true;let p=v.play();if(p)p.catch(()=>{v.muted=true;setTimeout(()=>{v.muted=!!window._MUTED;v.play().catch(()=>{});},200);});showCenter(r,false);}else{v.pause();v.muted=true;}});}
@@ -39,8 +39,14 @@ async function loadReels(){
 let wrap=document.getElementById('reelWrap');if(!wrap||loading)return;if(wrap.dataset.rendered==='1')return;let supa=getClient();if(!supa){wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Database ready illa da</div>';return;}loading=true;
 try{
 let MY_ID=getActiveId();if(!MY_ID){try{let s=await supa.auth.getSession();if(s.data&&s.data.session)MY_ID=s.data.session.user.id;}catch(e){}}window.MY_ID=MY_ID;window.ME_ID=MY_ID;
-let pr=await supa.from('posts').select('*').order('created_at',{ascending:false}).limit(50);if(pr.error)throw pr.error;let posts=pr.data||[];
-try{let rr=await supa.from('reels').select('*').order('created_at',{ascending:false}).limit(50);if(!rr.error&&rr.data){let ex=new Set(posts.map(p=>String(p.video_url||p.media_url||'')));rr.data.forEach(r=>{let m=r.video_url||r.media_url||'';if(!m||ex.has(String(m)))return;posts.push({id:r.id,user_id:r.user_id,username:r.username,avatar_url:r.avatar_url,caption:r.caption,video_url:m,media_url:m,media_type:'video',created_at:r.created_at,likes_count:r.likes_count||0,comments_count:r.comments_count||0,shares_count:r.shares_count||0,saves_count:r.saves_count||0,audio_url:r.audio_url||r.music_url||'',audio_name:r.audio_name||r.music_name||'',hide_like_count:r.hide_like_count||r.hide_likes||false,hide_comments:r.hide_comments||false,hide_share:r.hide_share||false});ex.add(String(m));});}}catch(e){}
+// FAST: rendu perum orey time la da
+let [pr,rr]=await Promise.all([
+  supa.from('posts').select('*').order('created_at',{ascending:false}).limit(50),
+  supa.from('reels').select('*').order('created_at',{ascending:false}).limit(50).then(r=>r).catch(()=>({data:[]}))
+]);
+if(pr.error)throw pr.error;let posts=pr.data||[];
+try{if(rr.data){let ex=new Set(posts.map(p=>String(p.video_url||p.media_url||'')));rr.data.forEach(r=>{let m=r.video_url||r.media_url||'';if(!m||ex.has(String(m)))return;posts.push({id:r.id,user_id:r.user_id,username:r.username,avatar_url:r.avatar_url,caption:r.caption,video_url:m,media_url:m,media_type:'video',created_at:r.created_at,likes_count:r.likes_count||0,comments_count:r.comments_count||0,shares_count:r.shares_count||0,saves_count:r.saves_count||0,audio_url:r.audio_url||r.music_url||'',audio_name:r.audio_name||r.music_name||'',hide_like_count:r.hide_like_count||r.hide_likes||false,hide_comments:r.hide_comments||false,hide_share:r.hide_share||false});ex.add(String(m));});}}catch(e){}
+try{localStorage.setItem('pixoro_reels_cache',JSON.stringify(posts.slice(0,20)));}catch(e){}
 let videos=posts.filter(p=>p.is_archived!==true&&p.visibility!=='private_share'&&cleanName(p.username)!=='pixoro'&&isVideo(p)&&(p.video_url||p.media_url));
 videos.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));videos=sortToOpenPost(videos);
 if(!videos.length){wrap.innerHTML='<div style="color:#fff;text-align:center;padding-top:40vh">Innum Reels Illa da</div>';loading=false;return;}
@@ -66,8 +72,24 @@ let fol=isMine?'':'<button class="followBtnPerusa" data-action="follow" data-use
 let btmInsights=isMine?'<button class="btmInsightsBtn btmSideBtn" onclick="event.stopPropagation();event.preventDefault();window.goInsights(this.closest(\'.reel\').dataset.id)"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>Insights</button>':'';
 return '<div class="reel" data-id="'+id+'" data-owner="'+owner+'" data-username="'+username+'" data-audio="'+audUrl+'" data-audioname="'+audName+'"><video class="reel-main" src="'+esc(media)+'" playsinline loop preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback"></video><div class="watchCount"></div><div class="reelProg"><div><div class="reelProgFill"></div></div></div><div class="centerCtrl"><div class="centerIcon"></div></div><div class="btm"><div style="display:flex;align-items:center;gap:8px"><div class="reel-pfp-wrap story-ring-none" data-profile="'+username+'"><div class="pfp-gap">'+avHtml+'</div></div><span class="reel-username" data-profile="'+username+'">'+username+'</span>'+fol+btmInsights+'</div><div class="reel-caption">'+caption+'</div></div><div class="vBar" style="color:#fff"><div class="vBtn" data-action="like"><span class="vIcon">'+heartSvg+'</span><span class="rCount" data-like-count="'+id+'"'+(hideLike?' style="display:none"':'')+'>'+(Number(post.likes_count)||0)+'</span></div>'+(hideComment?'':'<div class="vBtn" data-action="comments" onclick="event.stopPropagation();event.preventDefault();window.openReelComments(this.closest(\'.reel\').dataset.id)">'+commentSvg+'<span data-comment-count="'+id+'">'+(Number(post.comments_count)||0)+'</span></div>')+(hideShare?'':'<div class="vBtn pixoro-share-btn" data-action="share">'+shareSvg+'<span class="rCount" data-share-count="'+id+'">'+(Number(post.shares_count||0))+'</span></div>')+'<div class="vBtn" data-action="save" onclick="event.stopPropagation();event.preventDefault();window.pixoroSaveReal(this.closest(\'.reel\').dataset.id,this)">'+saveSvg+'<span class="rCount" data-save-count="'+id+'">'+(Number(post.saves_count)||0)+'</span></div><div class="vBtn tildeBtn" data-action="more"><button class="pixoroMenuLine" type="button"><span class="pixoroLine pixoroLine1"></span><span class="pixoroLine pixoroLine2"></span></button></div><div class="vBtn audioWrap" data-action="audio" style="cursor:pointer"><div class="audioDiscInBar"><div class="pfp-gap">'+(avatar?'<img src="'+esc(avatar)+'">':letter)+'</div></div></div></div></div>';
 }).join('');
-reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);});},{threshold:0.6});
+// PREFETCH SECRET DA - ADUTHA REEL READY DA
+function preloadNext(){
+  try{
+    let reels=[...wrap.querySelectorAll('.reel')];
+    let cur=reels.findIndex(r=>{let b=r.getBoundingClientRect();return b.top>-20&&b.top<window.innerHeight;});
+    if(cur<0)cur=0;
+    for(let i=cur+1;i<Math.min(cur+3,reels.length);i++){
+      let v=reels[i].querySelector('video');
+      if(v&&!v.dataset.preloaded){v.dataset.preloaded="1";v.preload='auto';try{v.load();}catch(e){}}
+    }
+  }catch(e){}
+}
+window.pixoroPreloadNext=preloadNext;
+reelObserver=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;window._CUR=cleanId(en.target.dataset.id);playOnlyOne(en.target);preloadNext();});},{threshold:0.6});
 wrap.querySelectorAll('.reel').forEach(i=>reelObserver.observe(i));
+preloadNext();
+setTimeout(preloadNext,1200);
+window.addEventListener('scroll',preloadNext,{passive:true});
 wrap.querySelectorAll('.reel').forEach(r=>{
 let v=r.querySelector('video'),fill=r.querySelector('.reelProgFill'),bar=r.querySelector('.reelProg');
 let tm=document.createElement('div');tm.className='reelTime';tm.textContent='0:00';r.appendChild(tm);
@@ -76,7 +98,7 @@ function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+Strin
 let scrub=false;
 function dur(){if(!v)return 0;let d=v.duration;if(d&&isFinite(d)&&d>0)return d;return 0;}
 function upd(){if(!v||!fill||scrub)return;let d=dur();if(d>0){fill.style.transform='scaleX('+(v.currentTime/d)+')';tm.textContent=fmt(v.currentTime);tmR.textContent=fmt(d);}}
-if(v)v.addEventListener('timeupdate',upd);if(v)v.addEventListener('loadedmetadata',upd);setInterval(upd,200);upd();
+if(v){v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);upd();}
 function seekTo(e){let d=dur();if(!v||!d)return;let b=bar.firstElementChild.getBoundingClientRect();let x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));v.currentTime=x*d;fill.style.transform='scaleX('+x+')';}
 if(bar&&v){bar.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();scrub=true;try{bar.setPointerCapture(e.pointerId)}catch(err){}seekTo(e);});bar.addEventListener('pointermove',e=>{if(scrub)seekTo(e);});bar.addEventListener('pointerup',()=>{scrub=false;});}
 });
