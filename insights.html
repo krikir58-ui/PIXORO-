@@ -131,7 +131,8 @@ function paintAll(o){
     if(!box.dataset.done){
       box.dataset.done="1";
       let thumb=o.thumb;
-      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb.split('#')[0]+'#t=0.5" muted playsinline preload="metadata"></video>'; }
+      let poster=o.poster||"";
+      if(/\.(mp4|webm|mov)(\?|$)/i.test(thumb)){ box.innerHTML='<video src="'+thumb.split('#')[0]+'#t=0.5" '+(poster?'poster="'+poster+'"':'')+' muted playsinline preload="metadata"></video>'; }
       else box.innerHTML='<img src="'+thumb+'">';
       let top=document.createElement("div");
       top.style.cssText="position:absolute;top:8px;right:8px;z-index:5;pointer-events:none;background:transparent";
@@ -174,28 +175,29 @@ function paintAll(o){
   if(o.countryHtml) document.getElementById('countryData').innerHTML=o.countryHtml;
   if(o.audHtml) document.getElementById('audData').innerHTML=o.audHtml;
 }
+function paintCacheNow(){
+  if(!ONLY_POST) return;
+  try{
+    let cached=JSON.parse(localStorage.getItem('pixoro_insights_'+ONLY_POST)||'null');
+    if(cached) paintAll(cached);
+  }catch(e){}
+}
+paintCacheNow();
 let tries=0;
 async function load(){
   try{
+    paintCacheNow();
     if(!SUPA_URL){ SUPA_URL=window.PIXORO?.SUPA_URL||window.SUPA_URL; SUPA_KEY=window.PIXORO?.SUPA_KEY||window.SUPA_KEY; }
     if(!SUPA_URL||!ONLY_POST){ if(tries++<20) setTimeout(load,300); return; }
 
-    // 1. CACHE UDAANE KAATTU DA
-    try{
-      let cached=JSON.parse(localStorage.getItem('pixoro_insights_'+ONLY_POST)||'null');
-      if(cached) paintAll(cached);
-    }catch(e){}
-
-    // 2. ELLAM OREY TIME LA EDUKKU DA
-    let postP=(async()=>{
-      for(let t of ['posts','reels']){
-        try{
-          let r=await fetch(SUPA_URL+"/rest/v1/"+t+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:hdr()});
-          if(r.ok){ let d=await r.json(); if(d.length) return d[0]; }
-        }catch(e){}
-      }
+    async function fetchOne(table){
+      try{
+        let r=await fetch(SUPA_URL+"/rest/v1/"+table+"?select=*&id=eq."+encodeURIComponent(ONLY_POST)+"&limit=1",{headers:hdr()});
+        if(r.ok){ let d=await r.json(); if(d.length) return d[0]; }
+      }catch(e){}
       return null;
-    })();
+    }
+    let postP=Promise.all([fetchOne('posts'),fetchOne('reels')]).then(a=>a[0]||a[1]);
 
     let countsP=Promise.all([countFast('likes',ONLY_POST),countFast('comments',ONLY_POST),countFast('shares',ONLY_POST),countFast('saves',ONLY_POST)]);
 
@@ -211,6 +213,14 @@ async function load(){
 
     let [post,counts,rows,pvCount]=await Promise.all([postP,countsP,viewsP,pvP]);
     if(!post && !rows.length) return;
+
+    if(post){
+      paintAll({
+        label:post.title||post.caption||post.text||"",
+        likes:num(post.likes,post.like_count),comments:num(post.comments,post.comment_count),
+        shares:num(post.shares,post.share_count),saves:num(post.saves,post.save_count,post.saved)
+      });
+    }
 
     let likes=counts[0] ?? num(post?.likes,post?.like_count);
     let comments=counts[1] ?? num(post?.comments,post?.comment_count);
@@ -245,9 +255,10 @@ async function load(){
     if(knownCountry<10) countryHtml='<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
     let audHtml=real>=10?barRow('Followers',foll,real,true)+barRow('Non-followers',real-foll,real,false):'<div style="text-align:center;color:#555;font-size:13px;padding:6px 0">---</div>';
 
-    let thumb=post?(post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.media_url||post.photo||post.video_url||post.video||post.url||post.file_url||""):"";
+    let posterImg=post?(post.thumbnail||post.image_url||post.poster||post.cover||post.image||post.photo||""):"";
+    let thumb=post?(posterImg||post.media_url||post.video_url||post.video||post.url||post.file_url||""):"";
     let data={
-      thumb:thumb,
+      thumb:thumb,poster:posterImg,
       label:post?(post.title||post.caption||post.text||""):"",
       likes:likes,comments:comments,shares:shares,saves:saves,
       total:total,real:real,skip:skip,
