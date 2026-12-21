@@ -17,12 +17,10 @@ let _STARTED=false;
       if(k.indexOf('pixoro_avatar')===0){
         let v=localStorage.getItem(k)||'';
         if(v.indexOf('data:image')===0) del.push(k);
-        if(v.length>500) del.push(k);
       }
       if(k==='pixoro_pfp'||k==='my_avatar'){
         let v=localStorage.getItem(k)||'';
         if(v.indexOf('data:image')===0) del.push(k);
-        if(v.length>500) del.push(k);
       }
     }
     del.forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
@@ -31,6 +29,7 @@ let _STARTED=false;
 
 function getClient(){
   try{ if(window.pixoroProfileGetSupa){ let s=window.pixoroProfileGetSupa(); if(s&&s.auth) return s; } }catch(e){}
+  try{ if(window.pixoroGetSupa){ let s=window.pixoroGetSupa(); if(s&&s.auth) return s; } }catch(e){}
   if(window.getSupa) return window.getSupa();
   return window.supa||window.supabaseClient||null;
 }
@@ -48,9 +47,14 @@ function safeURL(v){
 }
 function getMyPhoto(){
   try{
-    if(window.MY_PFP&&window.MY_PFP.indexOf('data:image')!==0&&window.MY_PFP.length<500) return window.MY_PFP;
+    if(window.MY_PFP&&window.MY_PFP.indexOf('data:image')!==0) return window.MY_PFP;
     let id=getActiveId();
-    if(id){ let p=localStorage.getItem('pixoro_avatar_'+id)||''; if(p&&p.indexOf('data:image')===0||p.length>=500) p=''; if(p) return p; }
+    if(id){ let p=localStorage.getItem('pixoro_avatar_'+id)||''; if(p&&p.indexOf('data:image')===0) p=''; if(p) return p; }
+    try{
+      let accs=JSON.parse(localStorage.getItem('pixoro_accounts')||'[]');
+      let me=accs.find(a=>String(a.id)===String(id));
+      if(me) return me.avatar_url||me.avatar||'';
+    }catch(e){}
   }catch(e){}
   return '';
 }
@@ -59,13 +63,38 @@ function pickAvatar(profile,post){
   if(profile) a=profile.avatar_url||profile.photo_url||profile.avatar||profile.profile_pic||'';
   if(!a&&post) a=post.avatar_url||post.photo_url||post.avatar||'';
   if(a&&a.indexOf('data:image')===0) return '';
-  if(a&&a.length>500) return '';
   return a||'';
 }
 function getAvatar(owner,profile,post,myId){
   if(myId&&String(owner)===String(myId)) return safeURL(getMyPhoto()||pickAvatar(profile,post));
   return safeURL(pickAvatar(profile,post));
 }
+
+// INSTANT STORY CIRCLE DA - Supabase varradhukku wait pannaadha da
+function instantMyStory(){
+  try{
+    var av=getMyPhoto();
+    var wrap=document.getElementById('myStoryRing')||document.querySelector('.sAddWrap')||document.querySelector('#storyBar .sRing');
+    if(!wrap) return;
+    var img=document.getElementById('myStoryImg')||wrap.querySelector('img.sAddImg,img');
+    var letter=wrap.querySelector('.avaLetterHome,.sLetter,.sLetter2,.feedPfpLetter,#myStoryLetter');
+    if(av&&av.indexOf('http')===0){
+      if(!img){ img=document.createElement('img'); img.className='sAddImg'; img.id='myStoryImg'; wrap.appendChild(img); }
+      if(img.src!==av) img.src=av;
+      img.style.display='block';
+      if(letter) letter.style.display='none';
+    } else if(letter){
+      letter.style.display='grid';
+    }
+    wrap.style.visibility='visible'; wrap.style.opacity='1';
+    wrap.style.width='74px'; wrap.style.height='74px'; wrap.style.flexShrink='0';
+  }catch(e){}
+}
+window.pixoroInstantMyStory=instantMyStory;
+instantMyStory();
+setTimeout(instantMyStory,300);
+setTimeout(instantMyStory,1000);
+
 async function getBlockedAll(myId){
   let blocked=new Set(), blockedMe=new Set();
   try{
@@ -103,6 +132,7 @@ async function isStoryAlive(supa,userId){
 }
 window.pixoroIsStoryAlive=isStoryAlive;
 async function syncMyAvatar(myId){
+  instantMyStory();
   let supa=getClient(); if(!supa||!myId) return;
   try{
     let r=await supa.from('profiles').select('*').eq('id',myId).single();
@@ -110,16 +140,17 @@ async function syncMyAvatar(myId){
     let photo=pickAvatar(r.data,{})||getMyPhoto();
     if(!photo) return;
     if(photo.indexOf('data:image')===0) return;
-    if(photo.length>500) return;
     window.MY_PFP=photo;
     try{localStorage.setItem('pixoro_avatar_'+myId,photo);}catch(e){}
     document.querySelectorAll('.myPfp,#navPfp,#myStoryImg').forEach(img=>{ if(img.tagName==='IMG'){img.src=photo;img.style.display='block';} });
     let letter=document.getElementById('myStoryLetter'); if(letter) letter.style.display='none';
+    instantMyStory();
+    try{ if(window.pixoroPaintStoryRings) window.pixoroPaintStoryRings(); }catch(e){}
   }catch(e){}
 }
 window.pixoroSyncMyAvatar=syncMyAvatar;
 function showEmpty(feed){
-  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1379\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
+  feed.innerHTML='<div style="color:#fff;text-align:center;padding:45px 20px"><b>Innum Post Illa da</b><br><button onclick="location.href=\'./create.html?v=1380\'" style="background:#fff;color:#000;border:0;border-radius:25px;padding:12px 25px;font-weight:800;margin-top:12px">+ Create Post</button></div>';
 }
 let shareSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3 H18 Q21.5 3 20 6.5 L13.5 19.5 Q12 22 10.5 19 L8 14 Q7.5 13 6.5 12 L3 8 Q1 5 4 3 Z"/><path d="M8 14 L15.5 7.5"/></svg>';
 let heartSvg='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
@@ -187,7 +218,7 @@ function bindFeed(feed){
   });
   feed.querySelectorAll('[data-profile-owner]').forEach(el=>{
     if(el.dataset.bound) return; el.dataset.bound="1";
-    el.addEventListener('click',()=>{ let uname=el.dataset.profileUsername||el.dataset.profileOwner||''; if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1379'; });
+    el.addEventListener('click',()=>{ let uname=el.dataset.profileUsername||el.dataset.profileOwner||''; if(uname) location.href='./profile.html?user='+encodeURIComponent(uname)+'&v=1380'; });
   });
   feed.querySelectorAll('.like-count').forEach(cnt=>{
     if(cnt.dataset.bound) return; cnt.dataset.bound="1";
@@ -206,6 +237,7 @@ function prefetchFeedImages(){
 async function loadPixoroFeed(isMore){
   let feed=document.getElementById('feed');
   if(!feed||loading) return;
+  instantMyStory();
   let supa=getClient();
   if(!supa){
     retryCount++;
@@ -213,8 +245,6 @@ async function loadPixoroFeed(isMore){
     feed.innerHTML='<div style="color:#fff;text-align:center;padding:40px">Connection failed da</div>';
     return;
   }
-
-  // 1. CACHE UDAANE KAATTU DA
   if(!isMore){
     try{
       let cached=JSON.parse(localStorage.getItem('pixoro_feed_cache')||'[]');
@@ -225,11 +255,11 @@ async function loadPixoroFeed(isMore){
       }
     }catch(e){}
   }
-
   loading=true;
   try{
     cleanExpiredStories(supa);
     let myId=getActiveId();
+    if(myId) syncMyAvatar(myId);
     if(!myId){
       for(let t=0;t<3;t++){
         try{
@@ -241,13 +271,12 @@ async function loadPixoroFeed(isMore){
         }catch(e){}
         await new Promise(r=>setTimeout(r,700));
       }
+      if(myId) syncMyAvatar(myId);
     }
     if(myId&&!isMore) window.ME_ID=myId;
     if(!isMore) FEED_PAGE=0;
     let from=FEED_PAGE*FEED_PAGE_SIZE, to=from+FEED_PAGE_SIZE-1;
     let mode=window.PIXORO_FEED_MODE||'foryou';
-
-    // 2. ELLAM OREY TIME LA DA
     let postsP=supa.from('posts').select('*').order('created_at',{ascending:false}).range(from,to);
     let blockedP=getBlockedAll(myId);
     let followsP=(mode==='following'&&myId&&!isMore)?supa.from('follows').select('following_id').eq('follower_id',myId).eq('status','accepted'):Promise.resolve({data:null});
@@ -274,7 +303,6 @@ async function loadPixoroFeed(isMore){
     window.__pixoroPosts=window.PIXORO_FEED_POSTS;
     window.pixoroPosts=window.PIXORO_FEED_POSTS;
     if(!isMore){ try{localStorage.setItem('pixoro_feed_cache',JSON.stringify(clean.slice(0,20)));}catch(e){} }
-
     let allIds=clean.map(p=>String(p.id));
     let userIds=[...new Set(clean.map(p=>p.user_id).filter(Boolean))];
     let [cr,pr]=await Promise.all([
@@ -287,14 +315,13 @@ async function loadPixoroFeed(isMore){
     let profileMap={};
     if(pr&&!pr.error){ (pr.data||[]).forEach(p=>{profileMap[String(p.id)]=p;}); }
     window.profileMap=Object.assign(window.profileMap||{},profileMap);
-
     let html=buildHtml(clean,profileMap,myId);
     if(isMore) feed.insertAdjacentHTML('beforeend',html);
     else feed.innerHTML=html;
     bindFeed(feed);
+    instantMyStory();
     prefetchFeedImages();
     setTimeout(prefetchFeedImages,1200);
-
     let moreBtn=document.getElementById('pixoroLoadMore');
     if(!moreBtn){
       moreBtn=document.createElement('button');
@@ -305,14 +332,12 @@ async function loadPixoroFeed(isMore){
       feed.parentNode.insertBefore(moreBtn,feed.nextSibling);
     }
     moreBtn.style.display=clean.length<FEED_PAGE_SIZE?'none':'block';
-
     setTimeout(()=>{
       if(window.pixoroPaintAllLikes) window.pixoroPaintAllLikes();
       if(window.pixoroSyncLikes) window.pixoroSyncLikes();
       if(window.pixoroLoadAvatars) window.pixoroLoadAvatars();
       if(window.pixoroPaintAllFollowBtns) window.pixoroPaintAllFollowBtns();
       if(window.pixoroCheckBell) window.pixoroCheckBell();
-      if(myId&&!isMore) syncMyAvatar(myId);
     },300);
     window.dispatchEvent(new Event('pixoro-feed-rendered'));
     retryCount=0;
@@ -324,7 +349,6 @@ async function loadPixoroFeed(isMore){
   }finally{ loading=false; }
 }
 window.loadPixoroFeed=loadPixoroFeed;
-
 window.openComment=function(id){
   id=String(id); window._CUR=id; window.CURRENT_COMMENT_POST=id;
   if(window.openComments) return window.openComments(id);
@@ -360,7 +384,7 @@ window.setFeedMode=function(mode){
   if(el) el.classList.add('active');
   loadPixoroFeed(false);
 };
-function startOnce(){ if(_STARTED) return; _STARTED=true; loadPixoroFeed(false); }
+function startOnce(){ if(_STARTED) return; _STARTED=true; instantMyStory(); loadPixoroFeed(false); }
 window.addEventListener('pixoro-supa-ready',()=>{ retryCount=0; startOnce(); });
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',startOnce,{once:true}); }else{ startOnce(); }
 })();
