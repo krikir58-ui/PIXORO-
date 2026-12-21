@@ -174,5 +174,9 @@
 <script src="js/supabase.js?v=1383"></script>
 <script src="js/pixoro-core.js?v=1383"></script>
 <script src="js/create.js?v=1383"></script>
+<script>
+document.getElementById('pvEmpty')?.addEventListener('click',function(){document.getElementById('fileMulti')?.click();});
+document.querySelectorAll('#modePill button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#modePill button').forEach(x=>x.classList.remove('on'));b.classList.add('on');let t=document.getElementById('homeTitle');if(t)t.innerText=b.dataset.mode==='story'?'New story':b.dataset.mode==='reels'?'New reel':'New post';});});
+</script>
 </body>
 </html>
