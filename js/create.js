@@ -90,7 +90,7 @@ async function shareStory(mode){
     localStorage.removeItem('pixoro_stories_cache');
     window._PIXORO_STORY_RING_CACHE={};
     toast('Story Uploaded 🔥'); uploading=false;
-    setTimeout(()=>location.href='./index.html?v=1382',800);
+    setTimeout(()=>location.href='./index.html?v=1383',800);
   }catch(e){ uploading=false; toast('Story Error: '+e.message); }
 }
 async function saveToServer(isDraft){
@@ -173,25 +173,24 @@ async function saveToServer(isDraft){
   return true;
 }
 async function startLive(){let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return;}let MEID=pixoroMeId(session);let ME=await pixoroMeName2(session);let {error}=await supa.from('live_sessions').insert({user_id:MEID,username:ME,title:'Live',privacy:'Everyone',status:'live'});if(error){let r2=await supa.from('live_sessions').insert({user_id:MEID,username:ME,title:'Live',status:'live'});if(r2.error)toast('Live Start Aagala');else toast('Live Started');}else toast('Live Started');}
-async function sharePost(){if(uploading)return;if(!file||!url){toast('Photo Add Pannu');return;}uploading=true;let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}let st=document.getElementById('status');if(st)st.innerText='Uploading...';try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');uploading=false;setTimeout(()=>location.href='./index.html?v=1382',1200);}catch(e){if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
+async function sharePost(){if(uploading)return;if(!file||!url){toast('Photo Add Pannu');return;}uploading=true;let btn=document.getElementById('shareBtnPost');if(btn){btn.innerText='Uploading...';btn.disabled=true;}let st=document.getElementById('status');if(st)st.innerText='Uploading...';try{await saveToServer(false);let sb=document.getElementById('successBox');if(sb)sb.classList.add('show');if(st)st.innerText='Server la Save aayiduchu!';if(btn)btn.innerText='Uploaded';toast('Uploaded');uploading=false;setTimeout(()=>location.href='./index.html?v=1383',1200);}catch(e){if(st)st.innerText='Error: '+e.message;if(btn){btn.innerText='Upload Post';btn.disabled=false;}uploading=false;toast('Error - Try Again');}}
 async function saveDraftAndBack(){try{await saveToServer(true);toast('Draft Saved');}catch(e){toast('Draft Error: '+e.message);}showPage('pageHome');}
 function cleanCreatePage(){
-  document.querySelectorAll('#pageHome *').forEach(el=>{
-    let t=(el.innerText||'').trim();
-    if(t==='Recents ∨'||t==='Recents'||t==='Drafts'||t==='Select'){
-      let row=el.closest('div');
-      if(row && row.children.length<5) row.style.display='none';
-    }
-  });
+  document.querySelectorAll('.galTop,.galTabs,.bottomNav').forEach(el=>el.style.display='none');
   let live=document.querySelector('#modePill button[data-mode="live"]');
   if(live) live.style.display='none';
+  let pv=document.getElementById('pvEmpty');
+  if(pv){ pv.style.cursor='pointer'; pv.onclick=()=>document.getElementById('fileMulti')?.click(); }
+  let stage=document.getElementById('pvStage');
+  if(stage && !stage._tapBound){ stage._tapBound=true; stage.addEventListener('click',()=>{ if(!url) document.getElementById('fileMulti')?.click(); }); }
 }
 (function(){
   if(window._PIXORO_CREATE_INIT) return; window._PIXORO_CREATE_INIT=true;
   (async()=>{let supa=getSupa();if(!supa)return;let {data:{session}}=await supa.auth.getSession();if(!session)location.href='./login.html';})();
   _pushHist();
   showPage('pageHome');renderMedia();renderQuickBar();setMode('post');updatePreview();
+  cleanCreatePage();
   setTimeout(cleanCreatePage,300);
-  setTimeout(cleanCreatePage,1000);
+  setTimeout(()=>{ cleanCreatePage(); try{ setMode(type); }catch(e){} },800);
 })();
-console.log('PIXORO CREATE v1382 LOADED ❤️');
+console.log('PIXORO CREATE v1383 LOADED ❤️');
