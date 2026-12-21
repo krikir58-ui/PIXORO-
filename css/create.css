@@ -1,7 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1211 - CREATE PAGE MATTUM da - THANI FILE da ===== */
-/* ✅ CSS Mattum da - Logic Illa da - HTML / JS la Kai Vekkaadha da */
-/* ✅ Colour + Size - Inga Mattum da - Create Page ku Mattum da */
-
+/* ===== PIXORO CREATE.CSS - v1382 - CLEAN da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -23,16 +20,16 @@ svg path[fill="black"],svg path[fill="#000"]{fill:none !important}
 .page{display:none;height:100dvh;background:#000;overflow:hidden;flex-direction:column;position:relative;z-index:1}
 .page.on{display:flex}
 .top{height:52px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 8px;background:#000;z-index:20}
-.top b{font-size:17px;flex:1;text-align:center}
+.top b{font-size:16px;font-weight:700;flex:1;text-align:center}
 .top .back{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .top .back:active{background:#222}
 .top .back svg{width:22px;height:22px}
 .top .done{font-size:15px;font-weight:700;color:#0095f6;cursor:pointer;min-width:52px;text-align:right;padding-right:6px;display:flex;gap:4px;align-items:center;justify-content:flex-end}
 #pageHome .top{display:none !important}
-#pageHome .galScroll{padding-top:6px !important}
-.galScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:140px !important}
+#pageHome .galScroll{padding-top:0 !important}
+.galScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:90px !important}
 .galPreview{position:relative;background:#000;overflow:hidden;touch-action:none;flex-shrink:0}
-.galPreview.post,.galPreview.reels,.galPreview.story,.galPreview.live{aspect-ratio:auto !important;height:calc(100dvh - 210px) !important;width:100%}
+.galPreview.post,.galPreview.reels,.galPreview.story,.galPreview.live{aspect-ratio:auto !important;height:56dvh !important;width:100%}
 .pvStage{position:absolute;inset:0;overflow:hidden}
 .pvStage img,.pvStage video{width:100%;height:100%;object-fit:cover;object-position:center center;position:absolute;inset:0;will-change:transform;transform-origin:center center}
 .pvStage.dragging img,.pvStage.dragging video{transition:none!important}
@@ -59,38 +56,37 @@ svg path[fill="black"],svg path[fill="#000"]{fill:none !important}
 #soundOnIcon svg,#soundOffIcon svg,#soundOnIconEdit svg,#soundOffIconEdit svg,#soundOnIcon2 svg,#soundOffIcon2 svg{width:20px;height:20px}
 .tlBar .soundBtn{width:32px;height:32px;flex-shrink:0}
 .tlBar .soundBtn svg{width:18px;height:18px}
-.galTop{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#000;flex-shrink:0}
-.galTop button{background:#1a1a1a;color:#fff;border:0;padding:6px 12px;border-radius:999px;font-size:12px}
-.galTabs{display:flex;gap:6px;padding:6px 14px;background:#000;flex-shrink:0}
-.galTabs button{background:#1a1a1a;color:#aaa;border:0;padding:7px 14px;border-radius:999px;font-size:12px}
-.galTabs button.sel{background:#fff;color:#000;font-weight:700}
+
+/* KILLA KASU KASU ELLAM REMOVE DA */
+.galTop{display:none !important}
+.galTabs{display:none !important}
+.galleryBtn{display:none !important}
+.nextBtn{display:none !important}
+.bottomNav{display:none !important}
+.modePill button[data-mode="live"]{display:none !important}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;padding-bottom:10px}
 .grid .tile{aspect-ratio:1;position:relative;overflow:hidden;background:#222;cursor:pointer}
 .grid .tile img,.grid .tile video{width:100%;height:100%;object-fit:cover}
 .grid .tile .tick{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:rgba(0,0,0,.5);font-size:12px}
 .grid .tile.sel .tick{background:#fff;color:#000}
 .grid .tile .dur{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:999px;font-size:10px}
-.galleryBtn{grid-column:1/-1;height:110px;background:#111;border:1px dashed #444;display:grid;place-items:center;text-align:center;cursor:pointer;margin:6px;margin-bottom:10px}
-.nextBtn{position:fixed;bottom:120px;right:14px;background:#fff;color:#000;border:0;padding:12px 18px;border-radius:999px;font-weight:800;z-index:30;display:none}
-.nextBtn.show{display:block}
-.modeWrap{position:fixed;left:0;right:0;bottom:66px;display:flex;justify-content:center;z-index:45;pointer-events:none;transition:opacity .25s,transform .25s}
+
+/* VERUM POST / STORY / REEL MATTUM */
+.modeWrap{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;z-index:45;pointer-events:none}
 .modePill{pointer-events:auto;display:flex;background:rgba(20,20,20,.95);border:1px solid #333;border-radius:999px;padding:4px;position:relative;overflow:hidden;touch-action:pan-x}
 .modePill .ind{position:absolute;top:4px;bottom:4px;border-radius:999px;background:#fff;transition:transform .35s cubic-bezier(.32,.72,0,1),width .35s cubic-bezier(.32,.72,0,1);z-index:0}
-.modePill button{position:relative;z-index:1;background:transparent;border:0;color:#aaa;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.modePill button{position:relative;z-index:1;background:transparent;border:0;color:#aaa;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .modePill button.on{color:#000}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #222;z-index:40;transition:transform .25s}
-.bottomNav div{text-align:center;font-size:10px;color:#888;cursor:pointer}
-.bottomNav div.on{color:#fff}
-.bottomNav .plus{width:38px;height:38px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;margin:0 auto 2px;font-size:22px;font-weight:800}
 body.hideChrome .modeWrap{opacity:0;transform:translateY(20px);pointer-events:none}
-body.hideChrome .bottomNav{transform:translateY(110%)}
 body.hideChrome .nextBtn{bottom:20px}
+
 .createSheet{position:fixed;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:20px 20px 0 0;padding:8px 14px 22px;z-index:400;transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease,visibility .45s}
 .createSheet.show{transform:translateY(0);opacity:1;visibility:visible}
 .createSheet .bar{width:40px;height:4px;background:#444;border-radius:999px;margin:6px auto 12px}
 .createSheet .optRow{display:flex;gap:12px;align-items:center;padding:12px 6px;border-radius:14px;cursor:pointer}
 .createSheet .optRow .icon{width:48px;height:48px;border-radius:14px;background:#fff;color:#000 !important;display:grid;place-items:center;flex-shrink:0;font-size:13px;font-weight:800}
-.createSheet .optRow .icon.alt{background:#222;border:1px solid #333;color:#fff !important}
+.createSheet .optRow .icon.alt{background:#222;border:1px solid #333;color:#fff !important;display:grid;place-items:center}
 .createSheet .optRow b{display:block;font-size:15px;color:#fff}
 .createSheet .optRow span{font-size:12px;color:#aaa}
 .createSheet .optRow .arrow{margin-left:auto;font-size:20px;color:#888}
@@ -104,7 +100,7 @@ body.hideChrome .nextBtn{bottom:20px}
 #pageEdit .quickBar{display:none !important}
 .editPreview .ovText{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:900;text-shadow:0 2px 8px #000;text-align:center;white-space:nowrap;z-index:80 !important;cursor:grab;touch-action:none !important}
 .editPreview .ovStick{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);z-index:80 !important;cursor:grab;touch-action:none !important;line-height:1}
-.editPreview .ovStick img{width:90px !important;height:90px !important;object-fit:contain !important;border:0 !important;border-radius:0 !important;background:transparent !important;display:block;pointer-events:none;position:relative}
+.editPreview .ovStick img{width:90px !important;height:90px !important;object-fit:contain;border:0 !important;border-radius:0 !important;background:transparent !important;display:block;pointer-events:none;position:relative}
 .editPreview .ovStick .stSvg{width:80px;height:80px;display:grid;place-items:center}
 .editPreview .ovStick .stSvg img{width:80px;height:80px;object-fit:contain}
 .editPreview .ovStick .stSvg svg{width:56px;height:56px}
@@ -193,7 +189,7 @@ body.hideChrome .nextBtn{bottom:20px}
 .stickGrid button img{width:44px;height:44px;object-fit:contain}
 .stickGrid button svg{width:28px;height:28px}
 .stickGrid button:active{background:#333}
-.toast{position:fixed;left:50%;bottom:130px;transform:translate(-50%,20px);background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .popup{display:none !important}
 .uploadScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
