@@ -4,17 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <title>Pixoro - Create</title>
-<link rel="stylesheet" href="css/variables.css?v=1382">
-<link rel="stylesheet" href="css/base.css?v=1382">
-<link rel="stylesheet" href="css/create.css?v=1382">
-<style>
-#pageHome .top{display:flex !important}
-#homeTitle{font-size:16px !important;font-weight:700 !important}
-.galTop,.galTabs,.bottomNav{display:none !important}
-.modePill button[data-mode="live"]{display:none !important}
-.modeWrap{bottom:18px !important}
-.galPreview.post,.galPreview.reels,.galPreview.story,.galPreview.live{height:56dvh !important}
-</style>
+<link rel="stylesheet" href="css/variables.css?v=1383">
+<link rel="stylesheet" href="css/base.css?v=1383">
+<link rel="stylesheet" href="css/create.css?v=1383">
 </head>
 <body>
 <div class="page on" id="pageHome">
@@ -22,7 +14,7 @@
 <div class="galScroll">
 <div class="galPreview post" id="galPreview">
 <div class="pvStage" id="pvStage"><img id="pvImg" style="display:none"><video id="pvVid" style="display:none" loop playsinline preload="metadata"></video></div>
-<div class="pvEmpty" id="pvEmpty"><div><div class="eBox"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18l3-3 2 2 3-4 2 3"/></svg></div><b>Photo Select Pannu</b><span>Gallery la irunthu Photo / Video Edu</span></div></div>
+<div class="pvEmpty" id="pvEmpty" onclick="document.getElementById('fileMulti').click()"><div><div class="eBox"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18l3-3 2 2 3-4 2 3"/></svg></div><b>Photo Select Pannu</b><span>Gallery la irunthu Photo / Video Edu</span></div></div>
 <div class="pvTop" id="pvTop" style="display:none"><span class="pvChip"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18l3-3 2 2 3-4 2 3"/></svg> <span id="pvChipTxt">1:1 - Drag to adjust</span></span>
 <span class="soundBtn" id="soundBtn" onclick="toggleSound(event)"><span id="soundOffIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></span><span id="soundOnIcon" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></span></div>
 <div class="playBig" id="pvPlay" style="display:none" onclick="togglePreviewPlay(event)"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M8 5l11 7-11 7V5z"/></svg></div>
@@ -179,8 +171,8 @@
 <div class="toast" id="toast"></div>
 <input type="file" id="file" accept="image/*,video/*"><input type="file" id="fileMulti" accept="image/*,video/*" multiple><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1382"></script>
-<script src="js/pixoro-core.js?v=1382"></script>
-<script src="js/create.js?v=1382"></script>
+<script src="js/supabase.js?v=1383"></script>
+<script src="js/pixoro-core.js?v=1383"></script>
+<script src="js/create.js?v=1383"></script>
 </body>
 </html>
