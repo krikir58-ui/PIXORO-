@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1382 - CLEAN da ===== */
+/* ===== PIXORO CREATE.CSS - v1383 - CLEAN + WORK da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -25,7 +25,8 @@ svg path[fill="black"],svg path[fill="#000"]{fill:none !important}
 .top .back:active{background:#222}
 .top .back svg{width:22px;height:22px}
 .top .done{font-size:15px;font-weight:700;color:#0095f6;cursor:pointer;min-width:52px;text-align:right;padding-right:6px;display:flex;gap:4px;align-items:center;justify-content:flex-end}
-#pageHome .top{display:none !important}
+#pageHome .top{display:flex !important}
+#homeTitle{font-size:16px !important;font-weight:700 !important}
 #pageHome .galScroll{padding-top:0 !important}
 .galScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:90px !important}
 .galPreview{position:relative;background:#000;overflow:hidden;touch-action:none;flex-shrink:0}
@@ -33,10 +34,10 @@ svg path[fill="black"],svg path[fill="#000"]{fill:none !important}
 .pvStage{position:absolute;inset:0;overflow:hidden}
 .pvStage img,.pvStage video{width:100%;height:100%;object-fit:cover;object-position:center center;position:absolute;inset:0;will-change:transform;transform-origin:center center}
 .pvStage.dragging img,.pvStage.dragging video{transition:none!important}
-.pvEmpty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#111;z-index:2}
-.pvEmpty .eBox{width:64px;height:64px;border-radius:50%;background:#222;display:grid;place-items:center;margin:0 auto 10px}
-.pvEmpty b{display:block;font-size:15px}
-.pvEmpty span{font-size:12px;color:#888}
+.pvEmpty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#111;z-index:20;cursor:pointer;pointer-events:auto}
+.pvEmpty .eBox{width:64px;height:64px;border-radius:50%;background:#222;display:grid;place-items:center;margin:0 auto 10px;pointer-events:none}
+.pvEmpty b{display:block;font-size:15px;pointer-events:none}
+.pvEmpty span{font-size:12px;color:#888;pointer-events:none}
 .galPreview .pvTop{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
 .galPreview .pvTop>*{pointer-events:auto}
 .galPreview .pvChip{background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;font-size:11px;display:flex;gap:6px;align-items:center;white-space:nowrap}
@@ -56,31 +57,25 @@ svg path[fill="black"],svg path[fill="#000"]{fill:none !important}
 #soundOnIcon svg,#soundOffIcon svg,#soundOnIconEdit svg,#soundOffIconEdit svg,#soundOnIcon2 svg,#soundOffIcon2 svg{width:20px;height:20px}
 .tlBar .soundBtn{width:32px;height:32px;flex-shrink:0}
 .tlBar .soundBtn svg{width:18px;height:18px}
-
-/* KILLA KASU KASU ELLAM REMOVE DA */
 .galTop{display:none !important}
 .galTabs{display:none !important}
 .galleryBtn{display:none !important}
 .nextBtn{display:none !important}
 .bottomNav{display:none !important}
 .modePill button[data-mode="live"]{display:none !important}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;padding-bottom:10px;min-height:140px}
 .grid .tile{aspect-ratio:1;position:relative;overflow:hidden;background:#222;cursor:pointer}
 .grid .tile img,.grid .tile video{width:100%;height:100%;object-fit:cover}
 .grid .tile .tick{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:rgba(0,0,0,.5);font-size:12px}
 .grid .tile.sel .tick{background:#fff;color:#000}
 .grid .tile .dur{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:999px;font-size:10px}
-
-/* VERUM POST / STORY / REEL MATTUM */
 .modeWrap{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;z-index:45;pointer-events:none}
 .modePill{pointer-events:auto;display:flex;background:rgba(20,20,20,.95);border:1px solid #333;border-radius:999px;padding:4px;position:relative;overflow:hidden;touch-action:pan-x}
-.modePill .ind{position:absolute;top:4px;bottom:4px;border-radius:999px;background:#fff;transition:transform .35s cubic-bezier(.32,.72,0,1),width .35s cubic-bezier(.32,.72,0,1);z-index:0}
+.modePill .ind{position:absolute;top:4px;bottom:4px;border-radius:999px;background:#fff !important;transition:transform .35s cubic-bezier(.32,.72,0,1),width .35s cubic-bezier(.32,.72,0,1);z-index:0}
 .modePill button{position:relative;z-index:1;background:transparent;border:0;color:#aaa;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-.modePill button.on{color:#000}
+.modePill button.on{color:#000 !important}
 body.hideChrome .modeWrap{opacity:0;transform:translateY(20px);pointer-events:none}
 body.hideChrome .nextBtn{bottom:20px}
-
 .createSheet{position:fixed;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:20px 20px 0 0;padding:8px 14px 22px;z-index:400;transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease,visibility .45s}
 .createSheet.show{transform:translateY(0);opacity:1;visibility:visible}
 .createSheet .bar{width:40px;height:4px;background:#444;border-radius:999px;margin:6px auto 12px}
@@ -210,7 +205,7 @@ body.hideChrome .nextBtn{bottom:20px}
 #file,#fileMulti,#fileImage,#fileAdd,#fileReplace,#fileSticker{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #pageHome.storySelect .galPreview{display:none !important}
 #pageHome.storySelect .galTabs{display:none !important}
-#pageHome.storySelect .galTop{display:flex !important}
+#pageHome.storySelect .galTop{display:none !important}
 #pageHome.storySelect .grid .tile{aspect-ratio:3/4 !important}
 #pageHome.storySelect .galleryBtn{display:none !important}
 .storyTopRow{display:none !important}
