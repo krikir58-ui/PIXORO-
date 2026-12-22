@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <title>Pixoro - Create</title>
-<link rel="stylesheet" href="css/variables.css?v=1392">
-<link rel="stylesheet" href="css/base.css?v=1392">
-<link rel="stylesheet" href="css/create.css?v=1392">
+<link rel="stylesheet" href="css/variables.css?v=1393">
+<link rel="stylesheet" href="css/base.css?v=1393">
+<link rel="stylesheet" href="css/create.css?v=1393">
 </head>
 <body>
 <div class="page on" id="pageHome">
@@ -112,7 +112,12 @@
 <div onclick="openFull('pageVoiceFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div><span>Captions</span></div>
 <div onclick="openFull('pageStickerFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></div><span>Stickers</span></div>
-<div onclick="openFull('pageFilterFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><span>Adjust</span></div>
+<div onclick="openFull('pageFilterFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></div><span>Filter</span></div>
+<div onclick="openFull('pageFilterFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><span>Adjust</span></div>
+<div onclick="openFull('pageEditVideoFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div><span>Trim</span></div>
+<div onclick="openFull('pageEditVideoFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 14l4-4"/><path d="M3.5 17a9 9 0 1 1 17 0"/><circle cx="12" cy="14" r="1"/></svg></div><span>Speed</span></div>
+<div onclick="toggleSound(event)"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div><span>Volume</span></div>
+<div onclick="openFull('pageEditVideoFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4-7 7"/></svg></div><span>Cover</span></div>
 </div>
 <div class="pixoroBottom"><button class="editBtn" onclick="openFull('pageEditVideoFull')">Edit video</button><button class="nextBtn2" onclick="handleStoryNext()">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
@@ -178,7 +183,7 @@
 </div>
 </div>
 
-<div id="ratioSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Crop</b><div style="display:flex;gap:10px;overflow-x:auto;padding:14px 0"><button class="cropBtn sel" onclick="setCrop('4/5',this)">4:5 Post</button><button class="cropBtn" onclick="setCrop('1/1',this)">1:1 Square</button><button class="cropBtn" onclick="setCrop('9/16',this)">9:16 Reels</button><button class="cropBtn" onclick="setCrop('free',this)">Free</button></div><div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">Zoom</span><input type="range" id="zoomRange" min="100" max="300" value="100" style="flex:1;accent-color:#0095f6" oninput="applyCrop()"><span id="zoomVal" style="color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;gap:10px;margin-top:14px"><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
+<div id="ratioSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Crop</b><div style="display:flex;gap:10px;overflow-x:auto;padding:14px 0"><button class="cropBtn sel" onclick="setCrop('4/5',this)">4:5 Post</button><button class="cropBtn" onclick="setCrop('1/1',this)">1:1 Square</button><button class="cropBtn" onclick="setCrop('9/16',this)">9:16 Reels</button><button class="cropBtn" onclick="setCrop('free',this)">Free</button></div><div style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">Zoom</span><input type="range" id="zoomRange2" min="100" max="300" value="100" style="flex:1;accent-color:#0095f6" oninput="applyCrop()"><span id="zoomVal2" style="color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;gap:10px;margin-top:14px"><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
 
 <div id="editSheet" class="iSheet"><div class="iHandle"></div><div id="adjRow" style="display:flex;gap:14px;overflow-x:auto;padding:10px 0"></div><div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span id="adjName2" style="font-weight:800;width:90px">Brightness</span><input type="range" id="adjRange2" min="50" max="180" value="100" style="flex:1;accent-color:#0095f6" oninput="applyAdjust2(this.value)"><span id="adjVal2" style="color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;gap:10px;margin-top:10px"><button onclick="closeSheet('editSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('editSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
 
@@ -191,8 +196,8 @@
 <div class="toast" id="toast"></div>
 <input type="file" id="file" accept="image/*,video/*"><input type="file" id="fileMulti" accept="image/*,video/*" multiple><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1392"></script>
-<script src="js/pixoro-core.js?v=1392"></script>
-<script src="js/create.js?v=1392"></script>
+<script src="js/supabase.js?v=1393"></script>
+<script src="js/pixoro-core.js?v=1393"></script>
+<script src="js/create.js?v=1393"></script>
 </body>
 </html>
