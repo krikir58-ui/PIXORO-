@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <title>Pixoro - Create</title>
-<link rel="stylesheet" href="css/variables.css?v=1385">
-<link rel="stylesheet" href="css/base.css?v=1385">
-<link rel="stylesheet" href="css/create.css?v=1385">
+<link rel="stylesheet" href="css/variables.css?v=1386">
+<link rel="stylesheet" href="css/base.css?v=1386">
+<link rel="stylesheet" href="css/create.css?v=1386">
 </head>
 <body>
 <div class="page on" id="pageHome">
@@ -25,6 +25,7 @@
 <div class="storyTopRow" id="storyTopRow"><button onclick="openFull('pageFilterFull')">Templates</button><button onclick="openFull('pageStickerFull')">Effects</button><button onclick="openFull('pageAudioFull')">Music</button><button onclick="openFull('pageEditVideoFull')">Collage</button></div>
 <div class="grid" id="mediaGridHome"></div>
 </div>
+<div class="modeWrap"><div class="modePill" id="modePill" style="position:relative;z-index:9999"><div class="ind" id="modeInd"></div><button data-mode="post" class="on" onclick="setMode('post');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New post'">POST</button><button data-mode="story" onclick="setMode('story');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New story'">STORY</button><button data-mode="reels" onclick="setMode('reels');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New reel'">REEL</button></div></div>
 </div>
 <div class="page" id="pageEdit">
 <div class="top"><span class="back" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b id="editTitle">Edit Photo</b><span class="done" onclick="handleStoryNext()">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0095f6" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
@@ -39,7 +40,7 @@
 <div class="pixoroTools">
 <div onclick="openFull('pageAudioFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><span style="font-size:18px;font-weight:400">Aa</span></div><span>Text</span></div>
-<div onclick="openFull('pageVoiceFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
+<div onclick="openFull('pageVoiceFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div><span>Captions</span></div>
 <div onclick="openFull('pageStickerFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></div><span>Stickers</span></div>
 <div onclick="openFull('pageFilterFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><span>Adjust</span></div>
@@ -168,13 +169,12 @@
 <div class="optRow" onclick="pickCreate('reels')"><div class="icon alt">Reels</div><div><b>Create Reels</b><span>Show your moments</span></div><span class="arrow">›</span></div>
 <div class="optRow" onclick="pickCreate('story')"><div class="icon alt">Story</div><div><b>Create Story</b><span>Let them see your day</span></div><span class="arrow">›</span></div>
 </div>
-<div class="modeWrap"><div class="modePill" id="modePill" style="position:relative;z-index:9999"><div class="ind" id="modeInd"></div><button data-mode="post" class="on" onclick="setMode('post');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New post'">POST</button><button data-mode="story" onclick="setMode('story');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New story'">STORY</button><button data-mode="reels" onclick="setMode('reels');this.parentNode.querySelectorAll('button').forEach(b=>{b.style.background='#222';b.style.color='#fff'});this.style.background='#fff';this.style.color='#000';document.getElementById('homeTitle').innerText='New reel'">REEL</button></div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="file" accept="image/*,video/*"><input type="file" id="fileMulti" accept="image/*,video/*" multiple><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1385"></script>
-<script src="js/pixoro-core.js?v=1385"></script>
-<script src="js/create.js?v=1385"></script>
+<script src="js/supabase.js?v=1386"></script>
+<script src="js/pixoro-core.js?v=1386"></script>
+<script src="js/create.js?v=1386"></script>
 <script>
 document.getElementById('pvEmpty')?.addEventListener('click',function(){document.getElementById('fileMulti')?.click();});
 </script>
