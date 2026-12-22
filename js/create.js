@@ -13,6 +13,21 @@ const ICO={
   thermo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.5"/></svg>',
   circle:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>'
 };
+const STICK_SVG={
+  heart:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>',
+  star:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+  fire:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2c1 3-2 5-2 8a4 4 0 0 0 8 0c0-1-.5-2-1-3 2 1 3 3 3 5a8 8 0 1 1-16 0c0-5 5-7 8-10z"/></svg>',
+  smile:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg>',
+  crown:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg>',
+  laugh:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg>',
+  love:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>',
+  party:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M5 21L3 3l18 2-3 7-7 3zM5 21l5-8M15 12l2-5"/></svg>',
+  hundred:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7 16l3-6 2 4 2-2 3 4"/></svg>',
+  cool:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><rect x="5" y="9" width="14" height="5" rx="2"/><path d="M8 17c1 1 2.5 1.5 4 1.5S15 18 16 17"/></svg>',
+  cry:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 17c1-1.5 2.5-2 4-2s3 .5 4 2M12 3c-1 2-2 3-2 4"/></svg>',
+  angry:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7 9l3 2M17 9l-3 2M8 17c1-1 2.5-1.5 4-1.5S15 16 16 17"/></svg>',
+  kiss:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 15c2 1.5 4 1.5 6 0M12 10c-1 1-1 2 0 3 1-1 1-2 0-3z"/></svg>'
+};
 
 const FILTERS=[
   {name:'Normal', f:'none'},
@@ -52,7 +67,6 @@ function setMode(m){
   if(pe){pe.classList.toggle('storyMode',m==='story'); pe.classList.toggle('reelsMode',m==='reels');}
   if(ph)ph.classList.toggle('reelsMode',m==='reels');
   if(m==='post'){
-    cropRatio = cropRatio==='9/16' && type!=='reels' ? '4/5' : cropRatio;
     if(cropRatio!=='4/5' && cropRatio!=='1/1' && cropRatio!=='free') cropRatio='4/5';
     if(prev)prev.style.aspectRatio=cropRatio==='free'?'auto':cropRatio;
     let chip=document.getElementById('pvChipTxt'); if(chip)chip.innerText=cropRatio+' - Drag to adjust';
@@ -71,7 +85,6 @@ function setMode(m){
     if(row)row.style.display='none'; if(tools)tools.style.display='none'; if(side)side.style.display='none'; if(bottom)bottom.style.display='none'; if(pt)pt.style.display='none'; if(ps)ps.style.display='none'; if(pb)pb.style.display='none';
     if(upT)upT.innerText='New reel'; if(shareBtn)shareBtn.innerText='Share reel';
     let et=document.getElementById('editTitle'); if(et)et.innerText='New reel';
-    // REELS HOME PAGE REMOVE - direct ah gallery ku poirum da
     setTimeout(()=>document.getElementById('fileMulti')?.click(),50);
   }
   let ptBox=document.getElementById('postTools');
@@ -94,10 +107,18 @@ function openRatioSheet(){openSheet('ratioSheet');showCropGrid();}
 function showCropGrid(){let g=document.getElementById('cropGrid');if(g)g.style.display='block';}
 function hideCropGrid(){let g=document.getElementById('cropGrid');if(g)g.style.display='none';}
 
+function setPlayUI(playing){
+  let prev=document.getElementById('editPreview');
+  if(prev){prev.classList.toggle('playing',playing);prev.classList.toggle('paused',!playing);}
+  let btn=document.getElementById('centerPlay');
+  if(btn)btn.style.display=playing?'none':'grid';
+  let icon=document.getElementById('centerPlayIcon');
+  if(icon)icon.innerHTML=playing?'<path d="M8 5v14M16 5v14"/>':'<path d="M8 5l11 7-11 7V5z"/>';
+}
 function onlyOnePlay(activeId){
   ['pvVid','editVid','upVidPost','auVid','evVid','voVid','tfVid'].forEach(id=>{
     let v=document.getElementById(id); if(!v)return;
-    if(id===activeId){v.muted=true; v.play().catch(()=>{});}
+    if(id===activeId){v.muted=true; v.play().catch(()=>{}); if(id==='editVid')setPlayUI(true);}
     else{try{v.pause();}catch(e){}}
   });
 }
@@ -115,11 +136,46 @@ function toggleSound(e){
   let usb=document.getElementById('uploadSoundBtn'); if(usb)usb.innerHTML=nowMuted?ICO.volOff:ICO.volOn;
 }
 function toggleUploadSound(e){toggleSound(e);}
-function togglePreviewPlay(e){e?.stopPropagation();}
-function tapPreviewPlay(e){}
-function togglePlay(e){e?.stopPropagation();let v=document.getElementById('editVid');if(v&&v.paused)v.play();else if(v)v.pause();}
+function togglePreviewPlay(e){e?.stopPropagation();togglePlay(e);}
+function tapPreviewPlay(e){
+  if(e?.target?.closest('.pixoroTools,.pixoroBottom,.top,.editSound,.ovText,.ovStick'))return;
+  togglePlay(e);
+}
+function togglePlay(e){
+  e?.stopPropagation();
+  let v=document.getElementById('editVid');
+  if(!v||!v.src)return;
+  if(v.paused){v.muted=true;v.play().catch(()=>{});setPlayUI(true);}
+  else{v.pause();setPlayUI(false);}
+}
 function tapOvText(e){e?.stopPropagation();openFull('pageTextFull');}
 function tapSticker(e){e?.stopPropagation();}
+
+// DRAG TO DELETE - kaiya vachu killa eluthu vitta delete varum da
+function makeDragDelete(el){
+  if(!el||el.dataset.dragInit)return; el.dataset.dragInit='1';
+  let sx=0,sy=0,drag=false;
+  el.addEventListener('touchstart',e=>{let t=e.touches[0];sx=t.clientX;sy=t.clientY;drag=true;el.classList.add('dragging');},{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(!drag)return; let t=e.touches[0];
+    el.style.transform=`translate(calc(-50% + ${t.clientX-sx}px), calc(-50% + ${t.clientY-sy}px))`;
+    let bin=document.getElementById('dragDelete');
+    if(bin){bin.classList.add('show');bin.classList.toggle('hot',t.clientY>window.innerHeight-160);}
+    e.preventDefault();
+  },{passive:false});
+  el.addEventListener('touchend',e=>{
+    drag=false; el.classList.remove('dragging');
+    let bin=document.getElementById('dragDelete');
+    let t=e.changedTouches[0];
+    let hot=t&&t.clientY>window.innerHeight-160;
+    if(bin)bin.classList.remove('show','hot');
+    if(hot){
+      if(el.id==='ovText'){text='';el.innerText='';el.style.display='none';let i=document.getElementById('tfInput');if(i)i.value='';}
+      if(el.id==='ovStick'){el.innerHTML='';el.style.display='none';activeStickers=[];}
+    }else{el.style.transform='translate(-50%,-50%)';}
+  });
+}
+
 function renderMedia(){let g=document.getElementById('mediaGridHome');if(g)g.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#888;padding:20px;font-size:13px">Photo Select Pannu da</div>';}
 function renderQuickBar(){}
 function updatePreview(){applyAllFilters();}
@@ -235,7 +291,14 @@ function showPostPhoto(i){
   if(empty)empty.style.display='none';
   let top=document.getElementById('pvTop');if(top)top.style.display='flex';
   let eImg=document.getElementById('editImg');if(eImg){if(kind==='image'){eImg.style.display='block';eImg.src=url;}else eImg.style.display='none';}
-  let eVid=document.getElementById('editVid');if(eVid){if(kind==='video'){eVid.style.display='block';eVid.src=url;eVid.muted=true;}else eVid.style.display='none';}
+  let eVid=document.getElementById('editVid');
+  if(eVid){
+    if(kind==='video'){eVid.style.display='block';eVid.src=url;eVid.muted=true;eVid.loop=true;eVid.playsInline=true;}
+    else eVid.style.display='none';
+    eVid.onplay=()=>setPlayUI(true);
+    eVid.onpause=()=>setPlayUI(false);
+    eVid.onwaiting=()=>setPlayUI(false);
+  }
   let up=document.getElementById('upImgPost');if(up&&kind==='image')up.src=url;
   let uv=document.getElementById('upVidPost');if(uv&&kind==='video'){uv.src=url;uv.muted=true;}
   let usb=document.getElementById('uploadSoundBtn'); if(usb){usb.style.display=kind==='video'?'grid':'none'; usb.innerHTML=ICO.volOff;}
@@ -244,7 +307,13 @@ function showPostPhoto(i){
   let cb=document.getElementById('cropBar'); if(cb)cb.style.display=isPost?'block':'none';
   let bb=document.getElementById('postBottomBar'); if(bb)bb.style.display=isPost?'block':'none';
   let bt=document.getElementById('barThumb'); if(bt&&url)bt.src=url;
-  if(kind==='video')onlyOnePlay(type==='reels'?'editVid':'pvVid');
+  if(kind==='video'){
+    onlyOnePlay(type==='reels'?'editVid':'pvVid');
+    if(type==='reels')setPlayUI(true); else setPlayUI(false);
+  }else{
+    setPlayUI(false);
+    let cp=document.getElementById('centerPlay'); if(cp)cp.style.display='none';
+  }
   applyAllFilters(); renderPostThumbs(); renderFilterThumbs(); renderFilterThumbs2(); applyCrop();
 }
 function setPostFilter(f,btn){
@@ -274,9 +343,15 @@ function applyAdjust(v){
 function setBg(c){bgColor=c;applyAllFilters();}
 
 function searchSong(v){}
-function confirmTextFull(){text=document.getElementById('tfInput')?.value||'';let o=document.getElementById('ovText');if(o){o.innerText=text;o.style.display=text?'block':'none';}closeFull();}
+function confirmTextFull(){
+  text=document.getElementById('tfInput')?.value||'';
+  let o=document.getElementById('ovText');
+  if(o){o.innerText=text;o.style.display=text?'block':'none';o.style.transform='translate(-50%,-50%)';}
+  closeFull();
+  makeDragDelete(document.getElementById('ovText'));
+}
 function removeTextFull(){text='';let o=document.getElementById('ovText');if(o)o.style.display='none';closeFull();}
-function removeText(){activeStickers=[];}
+function removeText(){activeStickers=[];let o=document.getElementById('ovStick');if(o){o.innerHTML='';o.style.display='none';}}
 function setTFFont(f,b){fontF=f;}
 function setTFSize(v){let i=document.getElementById('tfInput');if(i)i.style.fontSize=v+'px';let s=document.getElementById('tfSizeVal');if(s)s.innerText=v+'px';}
 function setTFAlign(a,b){}
@@ -291,7 +366,16 @@ function startVoice(b){}
 function stopVoice(){}
 function searchRealSticker(v){}
 function addRealSticker(t){}
-function pickSticker(t){}
+function pickSticker(t){
+  let el=document.getElementById('ovStick');
+  if(!el)return;
+  el.innerHTML=`<div class="stSvg">${STICK_SVG[t]||STICK_SVG.smile}</div>`;
+  el.style.display='block';
+  el.style.transform='translate(-50%,-50%)';
+  activeStickers=[t];
+  makeDragDelete(el);
+  closeFull();
+}
 function seekVideo(v){}
 function cutAtCurrent(){}
 function splitClip(){}
@@ -356,7 +440,7 @@ async function shareStory(mode){
     let {error}=await supa.from('stories').insert({user_id:MEID,username:ME,media_url:publicUrl,image_url:publicUrl,media_type:kind,caption:captionVal||'',expires_at:expires});
     if(error)throw new Error(error.message);
     uploading=false;
-    location.href='./index.html?v=1393';
+    location.href='./index.html?v=1394';
   }catch(e){uploading=false;}
 }
 
@@ -408,7 +492,7 @@ async function sharePost(){
   try{
     await saveToServer(false);
     clearInterval(int); if(bar)bar.style.width='100%'; if(txt)txt.innerText='100%';
-    location.href='./index.html?v=1393';
+    location.href='./index.html?v=1394';
   }catch(e){clearInterval(int);}
   uploading=false;
 }
@@ -428,6 +512,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('panRange')?.addEventListener('input',applyCrop);
   document.getElementById('adjRange2')?.addEventListener('input',e=>applyAdjust2(e.target.value));
   document.getElementById('pvEmpty')?.addEventListener('click',()=>document.getElementById('fileMulti')?.click());
+  makeDragDelete(document.getElementById('ovText'));
+  makeDragDelete(document.getElementById('ovStick'));
   _pushHist();showPage('pageHome');renderMedia();setMode('post');cleanCreatePage();
 });
-console.log('PIXORO CREATE v1393 REELS FULLSCREEN LOADED');
+console.log('PIXORO CREATE v1394 PLAYFIX DRAGDELETE LOADED');
