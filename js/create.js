@@ -27,7 +27,20 @@ const FILTERS=[
 
 function toast(m){ return; }
 
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id)?.classList.add('on');window.scrollTo(0,0);let pill=document.querySelector('.modeWrap');if(pill)pill.style.display=(id==='pageHome')?'block':'none';let pe=document.getElementById('pageEdit');if(pe&&id==='pageEdit')pe.classList.toggle('storyMode',type==='story');}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id)?.classList.add('on');
+  window.scrollTo(0,0);
+  let pill=document.querySelector('.modeWrap');
+  if(pill)pill.style.display=(id==='pageHome')?'block':'none';
+  let pe=document.getElementById('pageEdit');
+  if(pe&&id==='pageEdit'){
+    pe.classList.toggle('storyMode',type==='story');
+    pe.classList.toggle('reelsMode',type==='reels');
+  }
+  let ph=document.getElementById('pageHome');
+  if(ph)ph.classList.toggle('reelsMode',type==='reels');
+}
 function goBack(){let o=document.querySelector('.fullPage.on');if(o){o.classList.remove('on');return;}if(document.getElementById('pageEdit')?.classList.contains('on')){showPage('pageHome');return;}if(document.getElementById('pageUpload')?.classList.contains('on')){showPage(type==='post'?'pageHome':'pageEdit');return;}history.back();}
 function _pushHist(){try{history.pushState(null,'');}catch(e){}}
 
@@ -35,14 +48,38 @@ function setMode(m){
   type=m;
   document.querySelectorAll('#modePill button').forEach(b=>{let on=b.dataset.mode===m;b.classList.toggle('on',on);b.style.background=on?'#fff':'#222';b.style.color=on?'#000':'#fff';});
   let t=document.getElementById('homeTitle');if(t)t.innerText=m==='story'?'New story':m==='reels'?'New reel':'New post';
-  let prev=document.getElementById('galPreview');let row=document.getElementById('storyTopRow');let tools=document.querySelector('.pixoroTools');let side=document.getElementById('storySide');let bottom=document.getElementById('storyBottom');let upT=document.getElementById('uploadTitle');let shareBtn=document.getElementById('shareBtnPost');let pt=document.getElementById('pixoroStoryTop');let ps=document.getElementById('pixoroStorySide');let pb=document.getElementById('pixoroStoryBottom');let pe=document.getElementById('pageEdit');
-  if(pe)pe.classList.toggle('storyMode',m==='story');
-  if(m==='post'){if(prev)prev.style.aspectRatio=cropRatio==='free'?'auto':cropRatio;if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New post';if(shareBtn)shareBtn.innerText='Share';}
-  if(m==='story'){cropRatio='9/16';if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='flex';if(tools)tools.style.display='none';if(side)side.style.display='flex';if(bottom)bottom.style.display='flex';if(pt)pt.style.display='flex';if(ps)ps.style.display='flex';if(pb)pb.style.display='flex';if(upT)upT.innerText='Your story';if(shareBtn)shareBtn.innerText='Your story';}
-  if(m==='reels'){cropRatio='9/16';if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New reel';if(shareBtn)shareBtn.innerText='Share reel';}
-  let ptBox=document.getElementById('postTools'); if(ptBox) ptBox.style.display = (m==='post' && postFiles.length)?'block':'none';
-  let cb=document.getElementById('cropBar'); if(cb) cb.style.display = postFiles.length?'block':'none';
-  let bb=document.getElementById('postBottomBar'); if(bb) bb.style.display = (m==='post' && postFiles.length)?'block':'none';
+  let prev=document.getElementById('galPreview');let row=document.getElementById('storyTopRow');let tools=document.querySelector('.pixoroTools');let side=document.getElementById('storySide');let bottom=document.getElementById('storyBottom');let upT=document.getElementById('uploadTitle');let shareBtn=document.getElementById('shareBtnPost');let pt=document.getElementById('pixoroStoryTop');let ps=document.getElementById('pixoroStorySide');let pb=document.getElementById('pixoroStoryBottom');let pe=document.getElementById('pageEdit');let ph=document.getElementById('pageHome');
+  if(pe){pe.classList.toggle('storyMode',m==='story'); pe.classList.toggle('reelsMode',m==='reels');}
+  if(ph)ph.classList.toggle('reelsMode',m==='reels');
+  if(m==='post'){
+    cropRatio = cropRatio==='9/16' && type!=='reels' ? '4/5' : cropRatio;
+    if(cropRatio!=='4/5' && cropRatio!=='1/1' && cropRatio!=='free') cropRatio='4/5';
+    if(prev)prev.style.aspectRatio=cropRatio==='free'?'auto':cropRatio;
+    let chip=document.getElementById('pvChipTxt'); if(chip)chip.innerText=cropRatio+' - Drag to adjust';
+    if(row)row.style.display='none'; if(tools)tools.style.display='flex'; if(side)side.style.display='none'; if(bottom)bottom.style.display='none'; if(pt)pt.style.display='none'; if(ps)ps.style.display='none'; if(pb)pb.style.display='none'; if(upT)upT.innerText='New post'; if(shareBtn)shareBtn.innerText='Share';
+  }
+  if(m==='story'){
+    cropRatio='9/16';
+    if(prev)prev.style.aspectRatio='9/16';
+    let chip=document.getElementById('pvChipTxt'); if(chip)chip.innerText='9:16 - Drag to adjust';
+    if(row)row.style.display='flex'; if(tools)tools.style.display='none'; if(side)side.style.display='flex'; if(bottom)bottom.style.display='flex'; if(pt)pt.style.display='flex'; if(ps)ps.style.display='flex'; if(pb)pb.style.display='flex'; if(upT)upT.innerText='Your story'; if(shareBtn)shareBtn.innerText='Your story';
+  }
+  if(m==='reels'){
+    cropRatio='9/16';
+    if(prev)prev.style.aspectRatio='9/16';
+    let chip=document.getElementById('pvChipTxt'); if(chip)chip.innerText='9:16 - Drag to adjust';
+    if(row)row.style.display='none'; if(tools)tools.style.display='none'; if(side)side.style.display='none'; if(bottom)bottom.style.display='none'; if(pt)pt.style.display='none'; if(ps)ps.style.display='none'; if(pb)pb.style.display='none';
+    if(upT)upT.innerText='New reel'; if(shareBtn)shareBtn.innerText='Share reel';
+    let et=document.getElementById('editTitle'); if(et)et.innerText='New reel';
+    // REELS HOME PAGE REMOVE - direct ah gallery ku poirum da
+    setTimeout(()=>document.getElementById('fileMulti')?.click(),50);
+  }
+  let ptBox=document.getElementById('postTools');
+  if(ptBox) ptBox.style.display = (m==='post' && postFiles.length)?'block':'none';
+  let cb=document.getElementById('cropBar');
+  if(cb) cb.style.display = (m==='post' && postFiles.length)?'block':'none';
+  let bb=document.getElementById('postBottomBar');
+  if(bb) bb.style.display = (m==='post' && postFiles.length)?'block':'none';
 }
 
 function goSelectNext(){if(!file && !postFiles.length){document.getElementById('fileMulti')?.click();return;}syncCap();if(type==='post')showPage('pageUpload');else showPage('pageEdit');}
@@ -171,6 +208,14 @@ function handleFiles(files){
   if(!files||!files.length)return;
   Array.from(files).forEach(f=>postFiles.push(f));
   showPostPhoto(postFiles.length-1);
+  if(type==='reels'){
+    let pt=document.getElementById('postTools'); if(pt)pt.style.display='none';
+    let cb=document.getElementById('cropBar'); if(cb)cb.style.display='none';
+    let bb=document.getElementById('postBottomBar'); if(bb)bb.style.display='none';
+    let et=document.getElementById('editTitle'); if(et)et.innerText='New reel';
+    document.getElementById('pageEdit')?.classList.add('reelsMode');
+    showPage('pageEdit');
+  }
 }
 function renderPostThumbs(){
   let box=document.getElementById('postThumbs'); if(!box)return;
@@ -189,16 +234,17 @@ function showPostPhoto(i){
   else{if(vid)vid.style.display='none';if(img){img.style.display='block';img.src=url;}}
   if(empty)empty.style.display='none';
   let top=document.getElementById('pvTop');if(top)top.style.display='flex';
-  let eImg=document.getElementById('editImg');if(eImg&&kind==='image')eImg.src=url;
-  let eVid=document.getElementById('editVid');if(eVid&&kind==='video'){eVid.src=url;eVid.muted=true;}
+  let eImg=document.getElementById('editImg');if(eImg){if(kind==='image'){eImg.style.display='block';eImg.src=url;}else eImg.style.display='none';}
+  let eVid=document.getElementById('editVid');if(eVid){if(kind==='video'){eVid.style.display='block';eVid.src=url;eVid.muted=true;}else eVid.style.display='none';}
   let up=document.getElementById('upImgPost');if(up&&kind==='image')up.src=url;
   let uv=document.getElementById('upVidPost');if(uv&&kind==='video'){uv.src=url;uv.muted=true;}
   let usb=document.getElementById('uploadSoundBtn'); if(usb){usb.style.display=kind==='video'?'grid':'none'; usb.innerHTML=ICO.volOff;}
-  let tools=document.getElementById('postTools'); if(tools)tools.style.display='block';
-  let cb=document.getElementById('cropBar'); if(cb)cb.style.display='block';
-  let bb=document.getElementById('postBottomBar'); if(bb)bb.style.display='block';
+  let isPost = type==='post';
+  let tools=document.getElementById('postTools'); if(tools)tools.style.display=isPost?'block':'none';
+  let cb=document.getElementById('cropBar'); if(cb)cb.style.display=isPost?'block':'none';
+  let bb=document.getElementById('postBottomBar'); if(bb)bb.style.display=isPost?'block':'none';
   let bt=document.getElementById('barThumb'); if(bt&&url)bt.src=url;
-  if(kind==='video')onlyOnePlay('pvVid');
+  if(kind==='video')onlyOnePlay(type==='reels'?'editVid':'pvVid');
   applyAllFilters(); renderPostThumbs(); renderFilterThumbs(); renderFilterThumbs2(); applyCrop();
 }
 function setPostFilter(f,btn){
@@ -310,7 +356,7 @@ async function shareStory(mode){
     let {error}=await supa.from('stories').insert({user_id:MEID,username:ME,media_url:publicUrl,image_url:publicUrl,media_type:kind,caption:captionVal||'',expires_at:expires});
     if(error)throw new Error(error.message);
     uploading=false;
-    location.href='./index.html?v=1392';
+    location.href='./index.html?v=1393';
   }catch(e){uploading=false;}
 }
 
@@ -362,7 +408,7 @@ async function sharePost(){
   try{
     await saveToServer(false);
     clearInterval(int); if(bar)bar.style.width='100%'; if(txt)txt.innerText='100%';
-    location.href='./index.html?v=1392';
+    location.href='./index.html?v=1393';
   }catch(e){clearInterval(int);}
   uploading=false;
 }
@@ -384,4 +430,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('pvEmpty')?.addEventListener('click',()=>document.getElementById('fileMulti')?.click());
   _pushHist();showPage('pageHome');renderMedia();setMode('post');cleanCreatePage();
 });
-console.log('PIXORO CREATE v1392 OUTLINE SVG LOADED');
+console.log('PIXORO CREATE v1393 REELS FULLSCREEN LOADED');
