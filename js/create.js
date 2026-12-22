@@ -4,17 +4,29 @@ let uploading=false, activeStickers=[], stickerImgUrl='';
 let adj={brightness:100,contrast:100,saturate:100};
 let postFiles=[], postIdx=0, curFilter='none', curBright=100, curFace=0, curBody=100, bgColor='#000', curMode='bright', cropRatio='4/5';
 
+const ICO={
+  volOff:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+  volOn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  sun:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  contrast:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>',
+  drop:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg>',
+  thermo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.5"/></svg>',
+  circle:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>'
+};
+
 const FILTERS=[
   {name:'Normal', f:'none'},
+  {name:'Paris', f:'brightness(1.1) saturate(1.2) contrast(1.05)'},
+  {name:'Los Angeles', f:'sepia(.3) brightness(1.05) contrast(1.1)'},
   {name:'Vivid', f:'brightness(1.15) saturate(1.5) contrast(1.1)'},
   {name:'Warm', f:'sepia(.5) contrast(1.1) brightness(1.05)'},
   {name:'Cool', f:'hue-rotate(15deg) saturate(1.2) brightness(1.05)'},
   {name:'B&W', f:'grayscale(1) contrast(1.2)'},
   {name:'Vintage', f:'sepia(.8) contrast(.9) brightness(.95)'},
-  {name:'Pop', f:'saturate(2) contrast(1.2)'},
 ];
 
-function toast(m){let t=document.getElementById('toast');if(!t)return;t.innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function toast(m){ return; }
+
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id)?.classList.add('on');window.scrollTo(0,0);let pill=document.querySelector('.modeWrap');if(pill)pill.style.display=(id==='pageHome')?'block':'none';let pe=document.getElementById('pageEdit');if(pe&&id==='pageEdit')pe.classList.toggle('storyMode',type==='story');}
 function goBack(){let o=document.querySelector('.fullPage.on');if(o){o.classList.remove('on');return;}if(document.getElementById('pageEdit')?.classList.contains('on')){showPage('pageHome');return;}if(document.getElementById('pageUpload')?.classList.contains('on')){showPage(type==='post'?'pageHome':'pageEdit');return;}history.back();}
 function _pushHist(){try{history.pushState(null,'');}catch(e){}}
@@ -30,12 +42,28 @@ function setMode(m){
   if(m==='reels'){cropRatio='9/16';if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New reel';if(shareBtn)shareBtn.innerText='Share reel';}
   let ptBox=document.getElementById('postTools'); if(ptBox) ptBox.style.display = (m==='post' && postFiles.length)?'block':'none';
   let cb=document.getElementById('cropBar'); if(cb) cb.style.display = postFiles.length?'block':'none';
+  let bb=document.getElementById('postBottomBar'); if(bb) bb.style.display = (m==='post' && postFiles.length)?'block':'none';
 }
 
-function goSelectNext(){if(!file && !postFiles.length){toast('Photo Select Pannu da');document.getElementById('fileMulti')?.click();return;}syncCap();if(type==='post')showPage('pageUpload');else showPage('pageEdit');}
-function handleStoryNext(){if(!file){toast('Photo Select Pannu da');return;}syncCap();if(type==='story')shareStory('story');else showPage('pageUpload');}
+function goSelectNext(){if(!file && !postFiles.length){document.getElementById('fileMulti')?.click();return;}syncCap();if(type==='post')showPage('pageUpload');else showPage('pageEdit');}
+function handleStoryNext(){if(!file){return;}syncCap();if(type==='story')shareStory('story');else showPage('pageUpload');}
 function openFull(id){document.getElementById(id)?.classList.add('on');}
 function closeFull(){document.querySelectorAll('.fullPage.on').forEach(p=>p.classList.remove('on'));}
+
+function openSheet(id){document.getElementById(id)?.classList.add('show');let bg=document.getElementById('sheetBg2');if(bg)bg.style.display='block';}
+function closeSheet(id){document.getElementById(id)?.classList.remove('show');let bg=document.getElementById('sheetBg2');if(bg)bg.style.display='none';hideCropGrid();}
+function closeAllSheets(){document.querySelectorAll('.iSheet').forEach(s=>s.classList.remove('show'));let bg=document.getElementById('sheetBg2');if(bg)bg.style.display='none';hideCropGrid();}
+function openRatioSheet(){openSheet('ratioSheet');showCropGrid();}
+function showCropGrid(){let g=document.getElementById('cropGrid');if(g)g.style.display='block';}
+function hideCropGrid(){let g=document.getElementById('cropGrid');if(g)g.style.display='none';}
+
+function onlyOnePlay(activeId){
+  ['pvVid','editVid','upVidPost','auVid','evVid','voVid','tfVid'].forEach(id=>{
+    let v=document.getElementById(id); if(!v)return;
+    if(id===activeId){v.muted=true; v.play().catch(()=>{});}
+    else{try{v.pause();}catch(e){}}
+  });
+}
 
 function toggleSound(e){
   e?.stopPropagation();
@@ -47,8 +75,7 @@ function toggleSound(e){
   if(on)on.style.display=nowMuted?'none':'grid'; if(off)off.style.display=nowMuted?'grid':'none';
   let on2=document.getElementById('soundOnIconEdit'), off2=document.getElementById('soundOffIconEdit');
   if(on2)on2.style.display=nowMuted?'none':'grid'; if(off2)off2.style.display=nowMuted?'grid':'none';
-  let usb=document.getElementById('uploadSoundBtn'); if(usb)usb.innerText=nowMuted?'🔇':'🔊';
-  toast(nowMuted?'Muted':'Unmuted 🔊');
+  let usb=document.getElementById('uploadSoundBtn'); if(usb)usb.innerHTML=nowMuted?ICO.volOff:ICO.volOn;
 }
 function toggleUploadSound(e){toggleSound(e);}
 function togglePreviewPlay(e){e?.stopPropagation();}
@@ -71,9 +98,8 @@ function applyAllFilters(){
   ['pvImg','editImg','upImgPost'].forEach(id=>{let el=document.getElementById(id);if(el)el.style.filter=f;});
   let st=document.getElementById('pvStage'); if(st)st.style.background=bgColor;
 }
-function setFilter(f){curFilter=f==='none'?'none':f;applyAllFilters();renderFilterThumbs();}
+function setFilter(f){curFilter=f==='none'?'none':f;applyAllFilters();renderFilterThumbs();renderFilterThumbs2();}
 
-// CROP - 2 size + zoom/move
 function setCrop(r,btn){
   cropRatio=r;
   document.querySelectorAll('.cropBtn').forEach(b=>b.classList.remove('sel'));
@@ -91,15 +117,21 @@ function applyCrop(){
   ['pvImg','editImg'].forEach(id=>{let el=document.getElementById(id);if(el)el.style.transform=`scale(${zoom}) translateX(${p/5}px)`;});
 }
 
-// FILTER THUMBS - Photo oda kaatum da
 function renderFilterThumbs(){
   let box=document.getElementById('filterThumbs'); if(!box||!url)return;
   box.innerHTML=FILTERS.map((item,i)=>`
     <div class="fThumb ${item.f===curFilter?'sel':''}" onclick="pickFilter(${i},this)">
-      <img src="${url}" style="filter:${item.f}">
-      <span>${item.name}</span>
+      <img src="${url}" style="filter:${item.f}"><span>${item.name}</span>
     </div>`).join('');
 }
+function renderFilterThumbs2(){
+  let box=document.getElementById('filterThumbs2'); if(!box||!url)return;
+  box.innerHTML=FILTERS.map((item,i)=>`
+    <div class="fThumb ${item.f===curFilter?'sel':''}" onclick="pickFilter(${i},this)">
+      <img src="${url}" style="filter:${item.f}"><span>${item.name}</span>
+    </div>`).join('');
+}
+function openFilterSheet(){openSheet('filterSheet');renderFilterThumbs2();}
 function pickFilter(i,el){
   curFilter=FILTERS[i].f;
   document.querySelectorAll('.fThumb').forEach(b=>b.classList.remove('sel'));
@@ -108,12 +140,37 @@ function pickFilter(i,el){
   applyAllFilters();
 }
 
-// MULTI PHOTO
+const ADJS=[
+  {name:'Brightness',icon:ICO.sun,mode:'bright'},
+  {name:'Contrast',icon:ICO.contrast,mode:'contrast'},
+  {name:'Saturation',icon:ICO.drop,mode:'body'},
+  {name:'Warmth',icon:ICO.thermo,mode:'warm'},
+  {name:'Vignette',icon:ICO.circle,mode:'face'},
+];
+let curAdjMode='bright';
+function openEditSheet(){
+  openSheet('editSheet');
+  let box=document.getElementById('adjRow'); if(!box)return;
+  box.innerHTML=ADJS.map(a=>`<div class="adjCirc ${a.mode===curAdjMode?'sel':''}" onclick="pickAdj('${a.mode}','${a.name}',this)"><div class="c">${a.icon}</div><span>${a.name}</span></div>`).join('');
+}
+function pickAdj(m,name,el){
+  curAdjMode=m;
+  document.querySelectorAll('.adjCirc').forEach(b=>b.classList.remove('sel')); if(el)el.classList.add('sel');
+  let n=document.getElementById('adjName2'); if(n)n.innerText=name;
+  let r=document.getElementById('adjRange2'); if(r){r.value=m==='bright'?curBright:m==='body'?curBody:100; let v=document.getElementById('adjVal2'); if(v)v.innerText=r.value+'%';}
+}
+function applyAdjust2(v){
+  v=+v; let el=document.getElementById('adjVal2'); if(el)el.innerText=v+'%';
+  if(curAdjMode==='bright')curBright=v;
+  if(curAdjMode==='body')curBody=v;
+  if(curAdjMode==='contrast')curFilter=`contrast(${v}%)`;
+  applyAllFilters();
+}
+
 function handleFiles(files){
   if(!files||!files.length)return;
   Array.from(files).forEach(f=>postFiles.push(f));
   showPostPhoto(postFiles.length-1);
-  toast(postFiles.length+' Photo vandhuduchu da 🔥');
 }
 function renderPostThumbs(){
   let box=document.getElementById('postThumbs'); if(!box)return;
@@ -128,24 +185,27 @@ function showPostPhoto(i){
   postIdx=i; file=postFiles[i]; kind=file.type.startsWith('video')?'video':'image';
   if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(file);
   let img=document.getElementById('pvImg'),vid=document.getElementById('pvVid'),empty=document.getElementById('pvEmpty');
-  if(kind==='video'){if(img)img.style.display='none';if(vid){vid.style.display='block';vid.src=url;vid.muted=true;vid.play().catch(()=>{});}}
+  if(kind==='video'){if(img)img.style.display='none';if(vid){vid.style.display='block';vid.src=url;vid.muted=true;}}
   else{if(vid)vid.style.display='none';if(img){img.style.display='block';img.src=url;}}
   if(empty)empty.style.display='none';
   let top=document.getElementById('pvTop');if(top)top.style.display='flex';
   let eImg=document.getElementById('editImg');if(eImg&&kind==='image')eImg.src=url;
-  let eVid=document.getElementById('editVid');if(eVid&&kind==='video'){eVid.src=url;eVid.muted=true;eVid.play().catch(()=>{});}
+  let eVid=document.getElementById('editVid');if(eVid&&kind==='video'){eVid.src=url;eVid.muted=true;}
   let up=document.getElementById('upImgPost');if(up&&kind==='image')up.src=url;
-  let uv=document.getElementById('upVidPost');if(uv&&kind==='video'){uv.src=url;uv.muted=true;uv.play().catch(()=>{});}
-  let usb=document.getElementById('uploadSoundBtn'); if(usb){usb.style.display=kind==='video'?'grid':'none'; usb.innerText='🔇';}
+  let uv=document.getElementById('upVidPost');if(uv&&kind==='video'){uv.src=url;uv.muted=true;}
+  let usb=document.getElementById('uploadSoundBtn'); if(usb){usb.style.display=kind==='video'?'grid':'none'; usb.innerHTML=ICO.volOff;}
   let tools=document.getElementById('postTools'); if(tools)tools.style.display='block';
   let cb=document.getElementById('cropBar'); if(cb)cb.style.display='block';
-  applyAllFilters(); renderPostThumbs(); renderFilterThumbs(); applyCrop();
+  let bb=document.getElementById('postBottomBar'); if(bb)bb.style.display='block';
+  let bt=document.getElementById('barThumb'); if(bt&&url)bt.src=url;
+  if(kind==='video')onlyOnePlay('pvVid');
+  applyAllFilters(); renderPostThumbs(); renderFilterThumbs(); renderFilterThumbs2(); applyCrop();
 }
 function setPostFilter(f,btn){
   curFilter=f;
   document.querySelectorAll('.fBtn').forEach(b=>b.classList.remove('sel'));
   if(btn)btn.classList.add('sel');
-  applyAllFilters(); renderFilterThumbs();
+  applyAllFilters(); renderFilterThumbs(); renderFilterThumbs2();
 }
 function showAdjust(mode){
   curMode=mode;
@@ -165,7 +225,7 @@ function applyAdjust(v){
   if(curMode==='body')curBody=v;
   applyAllFilters();
 }
-function setBg(c){bgColor=c;applyAllFilters();toast('Background maariyachu da');}
+function setBg(c){bgColor=c;applyAllFilters();}
 
 function searchSong(v){}
 function confirmTextFull(){text=document.getElementById('tfInput')?.value||'';let o=document.getElementById('ovText');if(o){o.innerText=text;o.style.display=text?'block':'none';}closeFull();}
@@ -181,18 +241,18 @@ function setTFOpacity(v){}
 function setTFRotate(v){}
 function setTFEffect(e,b){}
 function setTFColor(c,b){tfColor=c;}
-function startVoice(b){toast('Recording...');}
-function stopVoice(){toast('Voice stopped');}
+function startVoice(b){}
+function stopVoice(){}
 function searchRealSticker(v){}
-function addRealSticker(t){toast(t);}
-function pickSticker(t){toast(t);}
+function addRealSticker(t){}
+function pickSticker(t){}
 function seekVideo(v){}
-function cutAtCurrent(){toast('Cut');}
-function splitClip(){toast('Split');}
-function deleteClip(){toast('Delete');}
-function promptLoc(){let el=document.getElementById('locInput');if(el){el.focus();el.select();}else{toast('Location type pannu da');}}
+function cutAtCurrent(){}
+function splitClip(){}
+function deleteClip(){}
+function promptLoc(){let el=document.getElementById('locInput');if(el){el.focus();el.select();}}
 function clearLoc(e){e?.stopPropagation();loc='';let a=document.getElementById('locVal');if(a)a.innerText='';let b=document.getElementById('locInput');if(b)b.value='';}
-function promptTag(){let el=document.getElementById('tagInput');if(el){el.focus();el.select();}else{toast('Tag type pannu da');}}
+function promptTag(){let el=document.getElementById('tagInput');if(el){el.focus();el.select();}}
 function clearTag(e){e?.stopPropagation();tag='';let a=document.getElementById('tagVal');if(a)a.innerText='';let b=document.getElementById('tagInput');if(b)b.value='';}
 function toggleAud(){aud=aud==='Everyone'?'Close Friends':'Everyone';let el=document.getElementById('audVal');if(el)el.innerText=aud;}
 function syncCap(){captionVal=document.getElementById('captionPost')?.value||''; loc=document.getElementById('locInput')?.value||''; tag=document.getElementById('tagInput')?.value||'';}
@@ -233,13 +293,13 @@ function makeBlobFor(srcUrl,srcFile){
 async function makeCompressedBlob(){if(kind==='video')return file;return makeBlobFor(url,file);}
 
 async function shareStory(mode){
-  if(!url||!file){toast('Photo / Video Select Pannu');return;}
-  if(uploading)return;uploading=true;toast('Story Uploading...');
+  if(!url||!file)return;
+  if(uploading)return; uploading=true;
   try{
-    let supa=getSupa();if(!supa)throw new Error('Supabase connect aagala');
-    let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return;}
-    let MEID=pixoroMeId(session);let ME=await pixoroMeName2(session);
-    let blob=file;if(kind!=='video')blob=await makeCompressedBlob();
+    let supa=getSupa(); if(!supa)throw new Error('Supabase connect aagala');
+    let {data:{session}}=await supa.auth.getSession(); if(!session){location.href='./login.html';return;}
+    let MEID=pixoroMeId(session); let ME=await pixoroMeName2(session);
+    let blob=file; if(kind!=='video')blob=await makeCompressedBlob();
     let ext=kind==='video'?'mp4':'jpg'; let ctype=kind==='video'?'video/mp4':'image/jpeg';
     let fn=MEID+'/'+Date.now()+'.'+ext;
     let up=await supa.storage.from('stories').upload(fn,blob,{contentType:ctype});
@@ -249,15 +309,15 @@ async function shareStory(mode){
     let expires=new Date(Date.now()+86400000).toISOString();
     let {error}=await supa.from('stories').insert({user_id:MEID,username:ME,media_url:publicUrl,image_url:publicUrl,media_type:kind,caption:captionVal||'',expires_at:expires});
     if(error)throw new Error(error.message);
-    toast('Story Uploaded 🔥');uploading=false;
-    setTimeout(()=>location.href='./index.html?v=1390',800);
-  }catch(e){uploading=false;toast('Story Error: '+e.message);}
+    uploading=false;
+    location.href='./index.html?v=1392';
+  }catch(e){uploading=false;}
 }
 
 async function saveToServer(isDraft){
-  let supa=getSupa();if(!supa)throw new Error('Supabase connect aagala');
-  let {data:{session}}=await supa.auth.getSession();if(!session){location.href='./login.html';return false;}
-  let MEID=pixoroMeId(session);let ME=await pixoroMeName2(session);
+  let supa=getSupa(); if(!supa)throw new Error('Supabase connect aagala');
+  let {data:{session}}=await supa.auth.getSession(); if(!session){location.href='./login.html';return false;}
+  let MEID=pixoroMeId(session); let ME=await pixoroMeName2(session);
   syncCap();
   let filesToUpload = postFiles.length?postFiles:[file];
   let folder=type==='story'?'stories':type==='reels'?'reels':'posts';
@@ -293,7 +353,7 @@ async function saveToServer(isDraft){
 
 async function sharePost(){
   if(uploading)return;
-  if(!file && !postFiles.length){toast('Photo Add Pannu');return;}
+  if(!file && !postFiles.length){return;}
   uploading=true;
   let bar=document.getElementById('progressBar'), box=document.getElementById('progressBox'), txt=document.getElementById('progressText');
   if(box)box.style.display='block'; if(txt)txt.style.display='block';
@@ -302,12 +362,12 @@ async function sharePost(){
   try{
     await saveToServer(false);
     clearInterval(int); if(bar)bar.style.width='100%'; if(txt)txt.innerText='100%';
-    toast('Uploaded 🔥'); setTimeout(()=>location.href='./index.html?v=1390',900);
-  }catch(e){clearInterval(int);toast('Error: '+e.message);}
+    location.href='./index.html?v=1392';
+  }catch(e){clearInterval(int);}
   uploading=false;
 }
 
-async function saveDraftAndBack(){try{await saveToServer(true);toast('Draft Saved');}catch(e){toast('Draft Error: '+e.message);}showPage('pageHome');}
+async function saveDraftAndBack(){try{await saveToServer(true);}catch(e){}showPage('pageHome');}
 function cleanCreatePage(){let pv=document.getElementById('pvEmpty');if(pv)pv.onclick=()=>document.getElementById('fileMulti')?.click();}
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -320,7 +380,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('adjustRange')?.addEventListener('input',e=>applyAdjust(e.target.value));
   document.getElementById('zoomRange')?.addEventListener('input',applyCrop);
   document.getElementById('panRange')?.addEventListener('input',applyCrop);
+  document.getElementById('adjRange2')?.addEventListener('input',e=>applyAdjust2(e.target.value));
   document.getElementById('pvEmpty')?.addEventListener('click',()=>document.getElementById('fileMulti')?.click());
   _pushHist();showPage('pageHome');renderMedia();setMode('post');cleanCreatePage();
 });
-console.log('PIXORO CREATE v1390 CORRECT LOADED');
+console.log('PIXORO CREATE v1392 OUTLINE SVG LOADED');
