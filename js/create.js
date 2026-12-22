@@ -2,7 +2,17 @@ let type='post', kind='image', file=null, url='', zoom=1, panX=0, panY=0;
 let text='', fontF='cursive', tfColor='#fff', song='', loc='', tag='', aud='Everyone', captionVal='';
 let uploading=false, activeStickers=[], stickerImgUrl='';
 let adj={brightness:100,contrast:100,saturate:100};
-let postFiles=[], postIdx=0, curFilter='none', curBright=100, curFace=0, curBody=100, bgColor='#000', curMode='bright';
+let postFiles=[], postIdx=0, curFilter='none', curBright=100, curFace=0, curBody=100, bgColor='#000', curMode='bright', cropRatio='4/5';
+
+const FILTERS=[
+  {name:'Normal', f:'none'},
+  {name:'Vivid', f:'brightness(1.15) saturate(1.5) contrast(1.1)'},
+  {name:'Warm', f:'sepia(.5) contrast(1.1) brightness(1.05)'},
+  {name:'Cool', f:'hue-rotate(15deg) saturate(1.2) brightness(1.05)'},
+  {name:'B&W', f:'grayscale(1) contrast(1.2)'},
+  {name:'Vintage', f:'sepia(.8) contrast(.9) brightness(.95)'},
+  {name:'Pop', f:'saturate(2) contrast(1.2)'},
+];
 
 function toast(m){let t=document.getElementById('toast');if(!t)return;t.innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id)?.classList.add('on');window.scrollTo(0,0);let pill=document.querySelector('.modeWrap');if(pill)pill.style.display=(id==='pageHome')?'block':'none';let pe=document.getElementById('pageEdit');if(pe&&id==='pageEdit')pe.classList.toggle('storyMode',type==='story');}
@@ -15,10 +25,11 @@ function setMode(m){
   let t=document.getElementById('homeTitle');if(t)t.innerText=m==='story'?'New story':m==='reels'?'New reel':'New post';
   let prev=document.getElementById('galPreview');let row=document.getElementById('storyTopRow');let tools=document.querySelector('.pixoroTools');let side=document.getElementById('storySide');let bottom=document.getElementById('storyBottom');let upT=document.getElementById('uploadTitle');let shareBtn=document.getElementById('shareBtnPost');let pt=document.getElementById('pixoroStoryTop');let ps=document.getElementById('pixoroStorySide');let pb=document.getElementById('pixoroStoryBottom');let pe=document.getElementById('pageEdit');
   if(pe)pe.classList.toggle('storyMode',m==='story');
-  if(m==='post'){if(prev)prev.style.aspectRatio='4/5';if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New post';if(shareBtn)shareBtn.innerText='Share';}
-  if(m==='story'){if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='flex';if(tools)tools.style.display='none';if(side)side.style.display='flex';if(bottom)bottom.style.display='flex';if(pt)pt.style.display='flex';if(ps)ps.style.display='flex';if(pb)pb.style.display='flex';if(upT)upT.innerText='Your story';if(shareBtn)shareBtn.innerText='Your story';}
-  if(m==='reels'){if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New reel';if(shareBtn)shareBtn.innerText='Share reel';}
+  if(m==='post'){if(prev)prev.style.aspectRatio=cropRatio==='free'?'auto':cropRatio;if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New post';if(shareBtn)shareBtn.innerText='Share';}
+  if(m==='story'){cropRatio='9/16';if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='flex';if(tools)tools.style.display='none';if(side)side.style.display='flex';if(bottom)bottom.style.display='flex';if(pt)pt.style.display='flex';if(ps)ps.style.display='flex';if(pb)pb.style.display='flex';if(upT)upT.innerText='Your story';if(shareBtn)shareBtn.innerText='Your story';}
+  if(m==='reels'){cropRatio='9/16';if(prev)prev.style.aspectRatio='9/16';if(row)row.style.display='none';if(tools)tools.style.display='flex';if(side)side.style.display='none';if(bottom)bottom.style.display='none';if(pt)pt.style.display='none';if(ps)ps.style.display='none';if(pb)pb.style.display='none';if(upT)upT.innerText='New reel';if(shareBtn)shareBtn.innerText='Share reel';}
   let ptBox=document.getElementById('postTools'); if(ptBox) ptBox.style.display = (m==='post' && postFiles.length)?'block':'none';
+  let cb=document.getElementById('cropBar'); if(cb) cb.style.display = postFiles.length?'block':'none';
 }
 
 function goSelectNext(){if(!file && !postFiles.length){toast('Photo Select Pannu da');document.getElementById('fileMulti')?.click();return;}syncCap();if(type==='post')showPage('pageUpload');else showPage('pageEdit');}
@@ -26,7 +37,6 @@ function handleStoryNext(){if(!file){toast('Photo Select Pannu da');return;}sync
 function openFull(id){document.getElementById(id)?.classList.add('on');}
 function closeFull(){document.querySelectorAll('.fullPage.on').forEach(p=>p.classList.remove('on'));}
 
-// REAL SOUND
 function toggleSound(e){
   e?.stopPropagation();
   let vids=['pvVid','editVid','upVidPost'].map(id=>document.getElementById(id)).filter(Boolean);
@@ -61,10 +71,41 @@ function applyAllFilters(){
   ['pvImg','editImg','upImgPost'].forEach(id=>{let el=document.getElementById(id);if(el)el.style.filter=f;});
   let st=document.getElementById('pvStage'); if(st)st.style.background=bgColor;
 }
-function setFilter(f){
-  // old filter page ku
-  curFilter = f==='none'?'none':f;
-  applyAllFilters(); toast('Filter');
+function setFilter(f){curFilter=f==='none'?'none':f;applyAllFilters();renderFilterThumbs();}
+
+// CROP - 2 size + zoom/move
+function setCrop(r,btn){
+  cropRatio=r;
+  document.querySelectorAll('.cropBtn').forEach(b=>b.classList.remove('sel'));
+  if(btn)btn.classList.add('sel');
+  let prev=document.getElementById('galPreview');
+  if(prev){prev.style.aspectRatio=r==='free'?'auto':r; prev.style.height=r==='free'?'56dvh':'auto';}
+  let chip=document.getElementById('pvChipTxt'); if(chip)chip.innerText=r==='free'?'Free - Drag to adjust':r+' - Drag to adjust';
+  applyCrop();
+}
+function applyCrop(){
+  let z=+document.getElementById('zoomRange')?.value||100;
+  let p=+document.getElementById('panRange')?.value||0;
+  zoom=z/100; panX=p;
+  let zv=document.getElementById('zoomVal'); if(zv)zv.innerText=z+'%';
+  ['pvImg','editImg'].forEach(id=>{let el=document.getElementById(id);if(el)el.style.transform=`scale(${zoom}) translateX(${p/5}px)`;});
+}
+
+// FILTER THUMBS - Photo oda kaatum da
+function renderFilterThumbs(){
+  let box=document.getElementById('filterThumbs'); if(!box||!url)return;
+  box.innerHTML=FILTERS.map((item,i)=>`
+    <div class="fThumb ${item.f===curFilter?'sel':''}" onclick="pickFilter(${i},this)">
+      <img src="${url}" style="filter:${item.f}">
+      <span>${item.name}</span>
+    </div>`).join('');
+}
+function pickFilter(i,el){
+  curFilter=FILTERS[i].f;
+  document.querySelectorAll('.fThumb').forEach(b=>b.classList.remove('sel'));
+  if(el)el.classList.add('sel');
+  document.querySelectorAll('.fBtn').forEach(b=>b.classList.remove('sel'));
+  applyAllFilters();
 }
 
 // MULTI PHOTO
@@ -72,7 +113,6 @@ function handleFiles(files){
   if(!files||!files.length)return;
   Array.from(files).forEach(f=>postFiles.push(f));
   showPostPhoto(postFiles.length-1);
-  let tools=document.getElementById('postTools'); if(tools)tools.style.display='block';
   toast(postFiles.length+' Photo vandhuduchu da 🔥');
 }
 function renderPostThumbs(){
@@ -98,13 +138,14 @@ function showPostPhoto(i){
   let uv=document.getElementById('upVidPost');if(uv&&kind==='video'){uv.src=url;uv.muted=true;uv.play().catch(()=>{});}
   let usb=document.getElementById('uploadSoundBtn'); if(usb){usb.style.display=kind==='video'?'grid':'none'; usb.innerText='🔇';}
   let tools=document.getElementById('postTools'); if(tools)tools.style.display='block';
-  applyAllFilters(); renderPostThumbs();
+  let cb=document.getElementById('cropBar'); if(cb)cb.style.display='block';
+  applyAllFilters(); renderPostThumbs(); renderFilterThumbs(); applyCrop();
 }
 function setPostFilter(f,btn){
   curFilter=f;
   document.querySelectorAll('.fBtn').forEach(b=>b.classList.remove('sel'));
   if(btn)btn.classList.add('sel');
-  applyAllFilters();
+  applyAllFilters(); renderFilterThumbs();
 }
 function showAdjust(mode){
   curMode=mode;
@@ -172,7 +213,10 @@ function makeBlobFor(srcUrl,srcFile){
   return new Promise(res=>{
     let img=new Image();
     img.onload=()=>{
-      let W=1080,H=(type==='reels'||type==='story')?1920:1350;
+      let W=1080,H=1350;
+      if(cropRatio==='1/1')H=1080;
+      else if(cropRatio==='9/16'||type==='reels'||type==='story')H=1920;
+      else if(cropRatio==='4/5')H=1350;
       let cc=document.createElement('canvas');cc.width=W;cc.height=H;
       let ctx=cc.getContext('2d');ctx.fillStyle=bgColor;ctx.fillRect(0,0,W,H);
       ctx.filter=buildFilter();
@@ -186,10 +230,7 @@ function makeBlobFor(srcUrl,srcFile){
     img.onerror=()=>res(srcFile); img.src=srcUrl;
   });
 }
-async function makeCompressedBlob(){
-  if(kind==='video')return file;
-  return makeBlobFor(url,file);
-}
+async function makeCompressedBlob(){if(kind==='video')return file;return makeBlobFor(url,file);}
 
 async function shareStory(mode){
   if(!url||!file){toast('Photo / Video Select Pannu');return;}
@@ -204,13 +245,12 @@ async function shareStory(mode){
     let up=await supa.storage.from('stories').upload(fn,blob,{contentType:ctype});
     if(up.error)up=await supa.storage.from('posts').upload(fn,blob,{contentType:ctype});
     if(up.error)throw new Error(up.error.message);
-    let bucket='stories';
-    let publicUrl=supa.storage.from(bucket).getPublicUrl(fn).data.publicUrl;
+    let publicUrl=supa.storage.from('stories').getPublicUrl(fn).data.publicUrl;
     let expires=new Date(Date.now()+86400000).toISOString();
     let {error}=await supa.from('stories').insert({user_id:MEID,username:ME,media_url:publicUrl,image_url:publicUrl,media_type:kind,caption:captionVal||'',expires_at:expires});
     if(error)throw new Error(error.message);
     toast('Story Uploaded 🔥');uploading=false;
-    setTimeout(()=>location.href='./index.html?v=1389',800);
+    setTimeout(()=>location.href='./index.html?v=1390',800);
   }catch(e){uploading=false;toast('Story Error: '+e.message);}
 }
 
@@ -225,11 +265,7 @@ async function saveToServer(isDraft){
   for(let f of filesToUpload){
     let isVid=f.type.startsWith('video');
     let blob=f;
-    if(!isVid){
-      let u=URL.createObjectURL(f);
-      blob=await makeBlobFor(u,f);
-      URL.revokeObjectURL(u);
-    }
+    if(!isVid){let u=URL.createObjectURL(f);blob=await makeBlobFor(u,f);URL.revokeObjectURL(u);}
     let ext=isVid?'mp4':'jpg'; let ctype=isVid?'video/mp4':'image/jpeg';
     let fn=MEID+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+(isDraft?'-draft':'')+'.'+ext;
     let up=await supa.storage.from(folder).upload(fn,blob,{contentType:ctype});
@@ -243,18 +279,16 @@ async function saveToServer(isDraft){
     await supa.from('stories').insert({user_id:MEID,username:ME,media_url:publicUrl,image_url:publicUrl,media_type:kind,caption:captionVal||'',expires_at:expires});
     return true;
   }
-  let isReel=type==='reels';
-  let properType=kind==='video'?'video':'image';
-  let payload={user_id:MEID,username:ME,media_url:publicUrl,image_url:kind==='image'?publicUrl:null,video_url:kind==='video'?publicUrl:null,media_type:properType,is_reel:isReel,caption:captionVal||'',location:loc||'',tagged_users:tag||'',song:song||'',privacy:aud};
-  if(urls.length>1) payload.media_urls=urls;
-  let {error}=await supa.from('posts').insert(payload);
-  if(error){
-    // media_urls column illana first photo mattum podu da
-    delete payload.media_urls;
-    let r2=await supa.from('posts').insert(payload);
-    if(r2.error)throw new Error(r2.error.message);
+  let properType = type==='reels' ? 'reel' : (kind==='video'?'video':'image');
+  let payload={user_id:MEID,username:ME,media_url:publicUrl,image_url:kind==='image'?publicUrl:null,video_url:kind==='video'?publicUrl:null,media_type:properType,caption:captionVal||'',location:loc||'',tagged_users:tag||'',song:song||'',privacy:aud};
+  for(let i=0;i<6;i++){
+    let {error}=await supa.from('posts').insert(payload);
+    if(!error)return true;
+    let m=(error.message||'').match(/'([^']+)' column/);
+    if(m && payload.hasOwnProperty(m[1])){delete payload[m[1]];continue;}
+    throw new Error(error.message);
   }
-  return true;
+  throw new Error('Post save aagala da');
 }
 
 async function sharePost(){
@@ -268,7 +302,7 @@ async function sharePost(){
   try{
     await saveToServer(false);
     clearInterval(int); if(bar)bar.style.width='100%'; if(txt)txt.innerText='100%';
-    toast('Uploaded 🔥'); setTimeout(()=>location.href='./index.html?v=1389',900);
+    toast('Uploaded 🔥'); setTimeout(()=>location.href='./index.html?v=1390',900);
   }catch(e){clearInterval(int);toast('Error: '+e.message);}
   uploading=false;
 }
@@ -284,7 +318,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('locInput')?.addEventListener('input',e=>loc=e.target.value);
   document.getElementById('tagInput')?.addEventListener('input',e=>tag=e.target.value);
   document.getElementById('adjustRange')?.addEventListener('input',e=>applyAdjust(e.target.value));
+  document.getElementById('zoomRange')?.addEventListener('input',applyCrop);
+  document.getElementById('panRange')?.addEventListener('input',applyCrop);
   document.getElementById('pvEmpty')?.addEventListener('click',()=>document.getElementById('fileMulti')?.click());
   _pushHist();showPage('pageHome');renderMedia();setMode('post');cleanCreatePage();
 });
-console.log('PIXORO CREATE v1389 CORRECT LOADED');
+console.log('PIXORO CREATE v1390 CORRECT LOADED');
