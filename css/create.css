@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1392 CORRECT FULL da ===== */
+/* ===== PIXORO CREATE.CSS - v1394 CORRECT FULL da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -93,22 +93,22 @@ body.hideChrome .nextBtn{bottom:20px}
 #pageEdit .editPreview{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;flex:none !important;min-height:0 !important;background:#000;overflow:hidden;z-index:1;display:block;touch-action:none !important}
 #pageEdit .editPreview img,#pageEdit .editPreview video{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center center !important;display:block;position:absolute;inset:0}
 #pageEdit .quickBar{display:none !important}
-.editPreview .ovText{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:900;text-shadow:0 2px 8px #000;text-align:center;white-space:nowrap;z-index:80 !important;cursor:grab;touch-action:none !important;color:#fff}
-.editPreview .ovStick{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);z-index:80 !important;cursor:grab;touch-action:none !important;line-height:1}
+.editPreview .ovText{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:32px;font-weight:900;text-shadow:0 2px 8px #000;text-align:center;white-space:nowrap;z-index:80 !important;cursor:grab;touch-action:none !important;color:#fff;will-change:transform}
+.editPreview .ovStick{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);z-index:80 !important;cursor:grab;touch-action:none !important;line-height:1;will-change:transform}
 .editPreview .ovStick img{width:90px !important;height:90px !important;object-fit:contain;border:0 !important;border-radius:0 !important;background:transparent !important;display:block;pointer-events:none;position:relative}
 .editPreview .ovStick .stSvg{width:80px;height:80px;display:grid;place-items:center}
 .editPreview .ovStick .stSvg img{width:80px;height:80px;object-fit:contain}
-.editPreview .ovStick .stSvg svg{width:56px;height:56px}
-.editPreview .centerPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;z-index:50;cursor:pointer;color:#fff}
+.editPreview .ovStick .stSvg svg{width:56px;height:56px;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
+.editPreview .centerPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;z-index:55;cursor:pointer;color:#fff;transition:opacity .25s ease,transform .25s ease}
 .editSound{position:absolute;top:66px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;cursor:pointer;z-index:50;color:#fff}
 .editSound.on{border-color:#00c853;background:rgba(0,200,83,.3)}
 .editSound:active{transform:scale(.95)}
 .editSound svg{width:20px;height:20px}
-#pageEdit .dragDelete,.editPreview .dragDelete{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;height:110px !important;background:transparent !important;display:none !important;flex-direction:column !important;align-items:center !important;justify-content:flex-end !important;padding-bottom:14px !important;z-index:100 !important;pointer-events:none !important}
+#pageEdit .dragDelete,.editPreview .dragDelete{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;height:140px !important;background:linear-gradient(to top,rgba(0,0,0,.85),transparent) !important;display:none !important;flex-direction:column !important;align-items:center !important;justify-content:flex-end !important;padding-bottom:18px !important;z-index:120 !important;pointer-events:none !important}
 #pageEdit .dragDelete.show,.editPreview .dragDelete.show{display:flex !important}
-#pageEdit .dragDelete .bin,.editPreview .dragDelete .bin{width:52px !important;height:52px !important;border-radius:50% !important;background:rgba(255,255,255,0.15) !important;backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,0.7) !important;display:grid !important;place-items:center !important;transition:.15s !important;color:#fff}
-#pageEdit .dragDelete.hot .bin,.editPreview .dragDelete.hot .bin{background:rgba(255,255,255,0.35) !important;border-color:#fff !important;transform:scale(1.15) !important}
-#pageEdit .dragDelete span,.editPreview .dragDelete span{font-size:11px !important;margin-top:6px !important;color:rgba(255,255,255,.8) !important}
+#pageEdit .dragDelete .bin,.editPreview .dragDelete .bin{width:56px !important;height:56px !important;border-radius:50% !important;background:rgba(255,255,255,0.15) !important;backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,0.7) !important;display:grid !important;place-items:center !important;transition:.15s !important;color:#fff}
+#pageEdit .dragDelete.hot .bin,.editPreview .dragDelete.hot .bin{background:#ff2d55 !important;border-color:#fff !important;transform:scale(1.2) !important}
+#pageEdit .dragDelete span,.editPreview .dragDelete span{font-size:12px !important;font-weight:700 !important;margin-top:6px !important;color:rgba(255,255,255,.9) !important}
 .ovText,.ovStick{touch-action:none !important;pointer-events:auto !important}
 .ovStick img{pointer-events:none !important}
 .quickBar{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#000;flex-shrink:0}
@@ -118,7 +118,7 @@ body.hideChrome .nextBtn{bottom:20px}
 #pageEdit .pixoroTools .c{width:40px !important;height:40px !important;border-radius:12px !important;background:#1a1a1a;display:grid;place-items:center;margin:0 auto;color:#fff}
 #pageEdit .pixoroTools .c svg{width:18px !important;height:18px !important}
 #pageEdit .pixoroTools span{font-size:10px !important;margin-top:2px !important;display:block;color:#ddd}
-#pageEdit .pixoroBottom{position:absolute !important;left:0;right:0;bottom:0 !important;z-index:41;background:transparent !important;padding:8px 10px calc(8px + env(safe-area-inset-bottom)) !important;gap:8px !important}
+#pageEdit .pixoroBottom{position:absolute !important;left:0;right:0;bottom:0 !important;z-index:41;background:linear-gradient(to top,rgba(0,0,0,.9),transparent) !important;padding:8px 10px calc(8px + env(safe-area-inset-bottom)) !important;gap:8px !important}
 #pageEdit .pixoroBottom .editBtn{flex:1;background:#1a1a1a;border:1px solid #333;color:#fff;padding:10px !important;border-radius:999px;font-weight:700;font-size:13px}
 #pageEdit .pixoroBottom .nextBtn2{flex:1;background:#0095f6;color:#fff;border:0;padding:10px !important;border-radius:999px;font-weight:800;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px}
 .pixoroTools{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#000;flex-shrink:0}
@@ -182,7 +182,7 @@ body.hideChrome .nextBtn{bottom:20px}
 .stickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stickGrid button{height:64px;background:#222;border:1px solid #333;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:#fff}
 .stickGrid button img{width:44px;height:44px;object-fit:contain}
-.stickGrid button svg{width:28px;height:28px}
+.stickGrid button svg{width:28px;height:28px;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
 .stickGrid button:active{background:#333}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap;display:none !important}
 .toast.show{opacity:0 !important;transform:translate(-50%,20px) !important}
@@ -307,17 +307,27 @@ body.hideChrome .nextBtn{bottom:20px}
 .fTile .fName{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:800;text-align:center;padding:6px 4px;border-radius:8px}
 .fCat{font-size:15px;font-weight:700;color:#888;cursor:pointer;padding-bottom:6px}
 .fCat.sel{color:#fff;border-bottom:3px solid #0095f6}
-/* ===== v1392 ADD - REELS FULL SCREEN da ===== */
+/* ===== v1392 REELS FULL SCREEN da ===== */
 #pageHome.reelsMode .galPreview,#pageHome.reelsMode #postTools,#pageHome.reelsMode #postBottomBar,#pageHome.reelsMode #cropBar{display:none !important}
 #pageEdit.reelsMode .editPreview{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;background:#000 !important}
 #pageEdit.reelsMode .editPreview img,#pageEdit.reelsMode .editPreview video{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center center !important;display:block !important;position:absolute !important;inset:0 !important}
-#pageEdit.reelsMode .pixoroTools{position:absolute !important;left:0 !important;right:0 !important;bottom:62px !important;z-index:40 !important;background:linear-gradient(to top,rgba(0,0,0,.9),transparent) !important;padding:8px 8px 2px !important;display:flex !important}
+#pageEdit.reelsMode .pixoroTools{position:absolute !important;left:0 !important;right:0 !important;bottom:70px !important;z-index:40 !important;background:linear-gradient(to top,rgba(0,0,0,.9),transparent) !important;padding:8px 8px 2px !important;display:flex !important}
 #pageEdit.reelsMode .pixoroTools .c{width:42px !important;height:42px !important;border-radius:12px !important;background:#1a1a1a !important;display:grid !important;place-items:center !important;color:#fff !important}
 #pageEdit.reelsMode .pixoroTools .c svg{width:20px !important;height:20px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
 #pageEdit.reelsMode .pixoroTools span{font-size:11px !important;font-weight:700 !important;color:#fff !important}
-#pageEdit.reelsMode .pixoroBottom{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:41 !important;display:flex !important}
+#pageEdit.reelsMode .pixoroBottom{position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:41 !important;display:flex !important;background:linear-gradient(to top,rgba(0,0,0,.9),transparent) !important}
 #pageEdit.reelsMode .top{background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent) !important}
 .pixoroTools .c svg,.adjCirc .c svg,.aBtn svg,.uName svg{width:20px;height:20px;flex-shrink:0}
 .pixoroTools .c svg *,.adjCirc .c svg *,.aBtn svg *,.uName svg *{fill:none !important;stroke:currentColor !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
 .aBtn{display:inline-flex !important;align-items:center !important;gap:6px !important}
 .uName{display:inline-flex !important;align-items:center !important;gap:8px !important}
+/* ===== v1394 ADD - PLAY FIX + TEXT NAME DELETE + DRAG DELETE da ===== */
+.editPreview.playing .centerPlay{opacity:0 !important;pointer-events:none !important;transform:translate(-50%,-50%) scale(.8) !important}
+.editPreview.paused .centerPlay{opacity:1 !important;pointer-events:auto !important}
+.tfLabel{display:none !important}
+#tfFontRow button{font-size:0 !important;width:44px !important;height:44px !important;border-radius:50% !important;display:grid !important;place-items:center !important;padding:0 !important}
+#tfFontRow button::after{content:'Aa';font-size:16px;font-weight:800;color:#fff}
+#tfFontRow button.sel::after{color:#000}
+.tfRow button{font-size:12px}
+.stickGrid button svg{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
+.ovText.dragging,.ovStick.dragging{transition:none !important;z-index:130 !important}
