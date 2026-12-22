@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1388 CORRECT da ===== */
+/* ===== PIXORO CREATE.CSS - v1389 CORRECT FULL da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -29,7 +29,6 @@ svg path,svg circle,svg rect,svg line,svg polyline{fill:none !important;stroke:c
 #pageHome .galScroll{padding-top:0 !important}
 .galScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:90px !important}
 .galPreview{position:relative;background:#000;overflow:hidden;touch-action:none;flex-shrink:0}
-/* CORRECTION: Post 4:5, Reels/Story 9:16 */
 .galPreview.post{aspect-ratio:4/5 !important;height:auto !important;max-height:56dvh;width:100%}
 .galPreview.reels,.galPreview.story,.galPreview.live{aspect-ratio:9/16 !important;height:auto !important;max-height:62dvh;width:100%}
 .pvStage{position:absolute;inset:0;overflow:hidden}
@@ -189,16 +188,17 @@ body.hideChrome .nextBtn{bottom:20px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .popup{display:none !important}
 .uploadScroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-/* CORRECTION: 4/4.2 -> 4/5 */
 .uploadBox{margin:12px;border-radius:14px;overflow:hidden;position:relative;background:#111;aspect-ratio:4/5;flex-shrink:0}
 .uploadBox.reels{aspect-ratio:9/16;max-height:420px}
 .uploadBox img,.uploadBox video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
-.uploadBox .closeX{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;z-index:5;cursor:pointer}
+.uploadBox .closeX{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;z-index:5;cursor:pointer;font-size:14px}
 .uploadBox .closeX svg{width:18px;height:18px;color:#000}
-.uploadBox .change{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);border:1px solid #555;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;z-index:5;cursor:pointer;display:flex;gap:6px;align-items:center}
+.uploadBox .change{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);border:1px solid #555;color:#fff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;z-index:5;cursor:pointer;display:flex;gap:6px;align-items:center}
 .uField{margin:0 12px 10px;background:#1a1a1a;border:1px solid #222;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;color:#fff}
-.uField input,.uField textarea{flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:14px;resize:none}
-.uField .val{font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;max-width:120px;text-overflow:ellipsis;background:#000;padding:6px 10px;border-radius:999px;border:1px solid #333}
+.uField .uLabel{font-size:15px;font-weight:600;color:#fff;flex-shrink:0;min-width:92px}
+.uField input,.uField textarea{flex:1;background:transparent;border:0;color:#fff;outline:none;font-size:15px;font-weight:500;resize:none}
+.uField input::placeholder,.uField textarea::placeholder{color:#888;font-size:15px}
+.uField .val{font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;max-width:140px;text-overflow:ellipsis;background:#000;padding:7px 12px;border-radius:999px;border:1px solid #333}
 .uField .clearX{width:22px;height:22px;border-radius:50%;background:#333;display:grid;place-items:center;font-size:12px;cursor:pointer;flex-shrink:0;color:#fff}
 .uploadBtn{margin:12px;width:calc(100% - 24px);background:#0095f6;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:800;font-size:15px;display:flex;gap:8px;justify-content:center;align-items:center;flex-shrink:0}
 .uploadBtn:active{transform:scale(.98);opacity:.9}
@@ -255,7 +255,28 @@ body.hideChrome .nextBtn{bottom:20px}
 .sendArrowBtn{width:54px;height:54px;border-radius:50%;background:#fff;color:#000;border:0;font-size:22px;font-weight:900;flex-shrink:0}
 .pixoroStorySide svg,.storySide svg,.pixoroStoryTop svg,.top svg,.pixoroTools svg,.soundBtn svg,.editSound svg{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;width:22px;height:22px}
 .uploadBox .closeX svg{stroke:#000 !important}
-/* ===== NEW: Progress Bar v1388 ===== */
 #progressBox{margin:12px;height:10px;background:#222;border:1px solid #333;border-radius:999px;overflow:hidden;display:none}
 #progressBar{height:100%;width:0%;background:#0095f6;border-radius:999px;transition:width .2s ease}
-#progressText{display:none;text-align:center;font-size:12px;color:#0095f6;margin-top:6px;font-weight:700}
+#progressText{display:none;text-align:center;font-size:13px;color:#0095f6;margin-top:6px;font-weight:700}
+/* ===== NEW v1389: POST MULTI + FILTERS + ADJUST da ===== */
+#postTools{background:#000;padding:12px;border-top:1px solid #222}
+#postThumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+#postThumbs::-webkit-scrollbar{display:none}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;border:2px solid transparent;flex-shrink:0;cursor:pointer;background:#222}
+.thumb.sel{border-color:#0095f6}
+.addMore{width:64px;height:64px;border-radius:12px;background:#1a1a1a;color:#fff;border:1.5px dashed #555;display:grid;place-items:center;font-size:28px;font-weight:300;flex-shrink:0;cursor:pointer}
+.addMore:active{background:#333;transform:scale(.95)}
+#filterBar,#adjustBar{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+#filterBar::-webkit-scrollbar,#adjustBar::-webkit-scrollbar{display:none}
+.fBtn,.aBtn{background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.fBtn.sel{background:#fff;color:#000;border-color:#fff;font-weight:800}
+.fBtn:active,.aBtn:active{transform:scale(.96)}
+#adjustPanel{margin-top:8px;background:#111;border:1px solid #222;border-radius:14px;padding:12px}
+#adjustName{font-size:14px;font-weight:700;color:#fff}
+#adjustVal{font-size:13px;color:#0095f6;font-weight:700}
+#adjustRange{width:100%;margin-top:10px;accent-color:#0095f6;height:28px}
+#bgColors{display:none;gap:10px;margin-top:12px;flex-wrap:wrap}
+#bgColors div{width:38px;height:38px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.3);flex-shrink:0}
+#bgColors div:active{transform:scale(.9)}
+#uploadSoundBtn{position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);color:#fff;display:none;place-items:center;font-size:17px;z-index:6;cursor:pointer}
+#uploadSoundBtn:active{transform:scale(.92)}
