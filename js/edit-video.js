@@ -1,6 +1,6 @@
-/* PIXORO EDIT-VIDEO.JS - v1405 FINAL FULL da
+/* PIXORO EDIT-VIDEO.JS - v1407 FINAL FULL da
    Pixoro style: naduvula chinna video, keela timeline thumbs left pogum,
-   nadu line fix, kaiya vachu left-right thallalam da */
+   nadu line fix, mela chinna time ruler, kaiya vachu thallalam da */
 let trimStart=0, trimEnd=15, trimDur=15, curSpeed=1, curVol=1;
 let trimClips=[];
 
@@ -18,20 +18,41 @@ function setPlayBtn(){
   let v=evVideo();
   let b=document.getElementById('evPlayBtn');
   if(!b||!v)return;
-  if(v.paused){ b.classList.remove('playing'); b.innerHTML='▶'; }
-  else{ b.classList.add('playing'); b.innerHTML='❚❚'; }
+  if(v.paused){
+    b.classList.remove('playing');
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4 L19 12 L7 20 Z"/></svg>';
+  } else {
+    b.classList.add('playing');
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4 V20"/><path d="M17 4 V20"/></svg>';
+  }
+}
+
+function buildEvRuler(){
+  let inner=document.getElementById('evRulerInner');
+  let strip=document.getElementById('trimStrip');
+  if(!inner||!strip||!trimDur)return;
+  inner.innerHTML='';
+  let totalW=strip.scrollWidth||strip.clientWidth||300;
+  for(let t=0;t<=trimDur;t+=2.5){
+    let s=document.createElement('span');
+    s.innerText=(t%1===0?t.toFixed(0):t)+'s';
+    s.style.left=((t/trimDur)*totalW)+'px';
+    inner.appendChild(s);
+  }
+  inner.style.width=totalW+'px';
 }
 
 function updateTrimUI(){
   let strip=document.getElementById('trimStrip'); if(!strip)return;
   if(!trimDur||trimDur<=0)trimDur=15;
   let v=evVideo();
-  // LINE FIX AH NADUVULA NIKUM DA - THUMBS DHAAN LEFT KU POGUM DA
   if(v && strip.scrollWidth>strip.clientWidth){
     let max=strip.scrollWidth-strip.clientWidth;
     let want=(v.currentTime||0)/trimDur*max;
     if(!v.paused || strip.dataset.drag!=='1') strip.scrollLeft=want;
   }
+  let ruler=document.getElementById('evRulerInner');
+  if(ruler&&strip) ruler.style.transform='translateX('+(-strip.scrollLeft)+'px)';
   let a=document.getElementById('trimStartTxt'), b=document.getElementById('trimEndTxt'), c=document.getElementById('trimDurTxt');
   if(a)a.innerText=fmtT(trimStart);
   if(b)b.innerText=fmtT(trimEnd);
@@ -46,8 +67,9 @@ function updateTrimUI(){
 
 function initTrimDrag(){
   let strip=document.getElementById('trimStrip'); if(!strip||strip.dataset.init)return; strip.dataset.init='1';
-  // KAIYA VACHU LEFT-RIGHT THALLINA VIDEO SEEK AAGUM DA
   strip.addEventListener('scroll',()=>{
+    let ruler=document.getElementById('evRulerInner');
+    if(ruler) ruler.style.transform='translateX('+(-strip.scrollLeft)+'px)';
     if(strip.dataset.drag!=='1')return;
     let v=evVideo(); if(!v)return;
     let max=strip.scrollWidth-strip.clientWidth;
@@ -74,6 +96,7 @@ function onTrimReady(dur){
     v.onpause=setPlayBtn;
   }
   buildEvThumbs();
+  setTimeout(buildEvRuler,300);
 }
 
 /* ===== PIXORO TIMELINE THUMBS da ===== */
@@ -109,7 +132,7 @@ function buildEvThumbs(){
     }catch(e){}
     i++;
     if(i<frames.length){ tv.currentTime=tv.duration*frames[i]; }
-    else { tv.removeAttribute('src'); tv.load(); updateTrimUI(); }
+    else { tv.removeAttribute('src'); tv.load(); updateTrimUI(); buildEvRuler(); }
   };
 }
 
@@ -193,7 +216,7 @@ function openInnerEdit(){
     evVid.play().catch(()=>{ evVid.muted=true; evVid.play().catch(()=>{}); let b=document.getElementById('innerSoundBtn'); if(b)b.classList.remove('on'); });
   }
   if(typeof openFull==='function')openFull('pageEditVideoFull');
-  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); captureTrimThumb(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); buildEvThumbs(); setPlayBtn(); },80);
+  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); captureTrimThumb(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); buildEvThumbs(); setPlayBtn(); buildEvRuler(); },80);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -207,4 +230,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.addEventListener('resize',updateTrimUI);
 });
-console.log('PIXORO EDIT-VIDEO v1405 FINAL LOADED');
+console.log('PIXORO EDIT-VIDEO v1407 FINAL LOADED');
