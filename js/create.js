@@ -316,9 +316,9 @@ function showPostPhoto(i){
   eVid.onpause=()=>setPlayUI(false);
  }
  const up=document.getElementById('upImgPost');
- if(up&&kind==='image'){up.src=url;up.style.display='block';}
- const uv=document.getElementById('upVidPost');
- if(uv&&kind==='video'){uv.src=url;uv.style.display='block';}
+const uv=document.getElementById('upVidPost');
+if(up&&kind==='image'){up.src=url;up.style.display='block';if(uv)uv.style.display='none';}
+if(uv&&kind==='video'){uv.src=url;uv.style.display='block';if(up)up.style.display='none';}
  const usb=document.getElementById('uploadSoundBtn');
  if(usb){usb.style.display=kind==='video'?'grid':'none';usb.innerHTML=ICO.volOff;}
  const isPost=type==='post';
