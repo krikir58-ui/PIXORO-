@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1398 CORRECT FULL da ===== */
+/* ===== PIXORO CREATE.CSS - v1399 FINAL FULL da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -328,9 +328,6 @@ body.hideChrome .nextBtn{bottom:20px}
 .ovText.dragging,.ovStick.dragging{transition:none !important;z-index:130 !important}
 #mainPixoroTools{left:12px !important;right:12px !important;bottom:70px !important;background:rgba(0,0,0,.55) !important;border:1px solid rgba(255,255,255,.15) !important;border-radius:18px !important;backdrop-filter:blur(10px) !important;display:flex !important}
 #mainPixoroTools>div{flex:1 !important;min-width:0 !important}
-#mainPixoroTools>div:nth-child(n+5){display:none !important}
-#pageEdit .pixoroTools>div:nth-child(n+5){display:none !important}
-#pageEditVideoFull .pixoroTools{display:flex !important;position:relative !important;bottom:auto !important;background:#000 !important}
 #trimStrip{position:relative;height:56px;background:#111;border-radius:12px;overflow:hidden;touch-action:none;flex-shrink:0}
 #trimStrip img{width:100% !important;height:100% !important;object-fit:cover !important;display:block}
 #trimHandleL,#trimHandleR{position:absolute;top:0;bottom:0;width:28px;background:rgba(255,255,255,.15);z-index:3;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;cursor:grab;touch-action:none}
@@ -343,12 +340,16 @@ body.hideChrome .nextBtn{bottom:20px}
 .editPreview.paused .centerPlay{opacity:1 !important;pointer-events:auto !important;visibility:visible !important}
 #centerPlay{display:grid !important;opacity:1 !important;visibility:visible !important}
 #centerPlayIcon{fill:none !important;stroke:#fff !important;stroke-width:2 !important}
-/* ===== v1398 ADD da - MELLA FULL SCREEN VIDEO, KEELA ICON EDIT OPTION da ===== */
+/* ===== v1399 FINAL da - MELLA FULL SCREEN, KEELA PERUSA ROUND ICON SIDE SCROLL da ===== */
 .evVideoWrap{flex:1 !important;min-height:0 !important;width:100% !important;position:relative !important;background:#000 !important;overflow:hidden !important}
 .evVideoWrap img,.evVideoWrap video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
 #pageEditVideoFull .fpMini{height:auto !important;flex:1 !important;min-height:0 !important;margin:0 !important;border-radius:0 !important}
 #pageEditVideoFull .fpMini img,#pageEditVideoFull .fpMini video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
-#pageEditVideoFull .pixoroTools span{display:none !important}
-#pageEditVideoFull .pixoroTools{padding:10px 12px calc(12px + env(safe-area-inset-bottom)) !important;gap:10px !important}
-#pageEditVideoFull .pixoroTools .c,.evIcon{width:48px !important;height:48px !important;border-radius:14px !important;background:#1a1a1a !important;display:grid !important;place-items:center !important}
-#pageEditVideoFull .pixoroTools svg,.evIcon svg{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;width:22px !important;height:22px !important}
+.pixoroTools,#pageEdit .pixoroTools,#pageEditVideoFull .pixoroTools,#mainPixoroTools{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;gap:12px !important;padding:12px 14px calc(14px + env(safe-area-inset-bottom)) !important;background:#000 !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important}
+.pixoroTools::-webkit-scrollbar{display:none !important}
+.pixoroTools>div,#pageEdit .pixoroTools>div,#mainPixoroTools>div{display:block !important;flex:0 0 auto !important;min-width:66px !important;width:66px !important}
+.pixoroTools>div:nth-child(n+5),#mainPixoroTools>div:nth-child(n+5),#pageEdit .pixoroTools>div:nth-child(n+5){display:block !important}
+.pixoroTools .c,.evIcon,#pageEdit .pixoroTools .c,#pageEditVideoFull .pixoroTools .c,#pageEdit.reelsMode .pixoroTools .c{width:66px !important;height:66px !important;min-width:66px !important;border-radius:50% !important;background:#1a1a1a !important;border:1px solid #333 !important;display:grid !important;place-items:center !important;margin:0 !important;flex-shrink:0 !important}
+.pixoroTools .c svg,.evIcon svg,#pageEditVideoFull .pixoroTools svg{width:28px !important;height:28px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
+.pixoroTools span{display:none !important}
+.pixoroTools .c:active{transform:scale(.92) !important;background:#333 !important}
