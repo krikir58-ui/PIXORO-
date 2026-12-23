@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1399 FINAL FULL da ===== */
+/* ===== PIXORO CREATE.CSS - v1400 FINAL FULL da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -340,16 +340,20 @@ body.hideChrome .nextBtn{bottom:20px}
 .editPreview.paused .centerPlay{opacity:1 !important;pointer-events:auto !important;visibility:visible !important}
 #centerPlay{display:grid !important;opacity:1 !important;visibility:visible !important}
 #centerPlayIcon{fill:none !important;stroke:#fff !important;stroke-width:2 !important}
-/* ===== v1399 FINAL da - MELLA FULL SCREEN, KEELA PERUSA ROUND ICON SIDE SCROLL da ===== */
-.evVideoWrap{flex:1 !important;min-height:0 !important;width:100% !important;position:relative !important;background:#000 !important;overflow:hidden !important}
-.evVideoWrap img,.evVideoWrap video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
-#pageEditVideoFull .fpMini{height:auto !important;flex:1 !important;min-height:0 !important;margin:0 !important;border-radius:0 !important}
-#pageEditVideoFull .fpMini img,#pageEditVideoFull .fpMini video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
-.pixoroTools,#pageEdit .pixoroTools,#pageEditVideoFull .pixoroTools,#mainPixoroTools{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;gap:12px !important;padding:12px 14px calc(14px + env(safe-area-inset-bottom)) !important;background:#000 !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important}
-.pixoroTools::-webkit-scrollbar{display:none !important}
-.pixoroTools>div,#pageEdit .pixoroTools>div,#mainPixoroTools>div{display:block !important;flex:0 0 auto !important;min-width:66px !important;width:66px !important}
-.pixoroTools>div:nth-child(n+5),#mainPixoroTools>div:nth-child(n+5),#pageEdit .pixoroTools>div:nth-child(n+5){display:block !important}
-.pixoroTools .c,.evIcon,#pageEdit .pixoroTools .c,#pageEditVideoFull .pixoroTools .c,#pageEdit.reelsMode .pixoroTools .c{width:66px !important;height:66px !important;min-width:66px !important;border-radius:50% !important;background:#1a1a1a !important;border:1px solid #333 !important;display:grid !important;place-items:center !important;margin:0 !important;flex-shrink:0 !important}
-.pixoroTools .c svg,.evIcon svg,#pageEditVideoFull .pixoroTools svg{width:28px !important;height:28px !important;fill:none !important;stroke:#fff !important;stroke-width:1.8 !important}
-.pixoroTools span{display:none !important}
-.pixoroTools .c:active{transform:scale(.92) !important;background:#333 !important}
+/* ===== v1400 FINAL da - INSTAGRAM EDITS STYLE 2ND PHOTO MARI da ===== */
+.evRound{width:50px;height:50px;border-radius:50%;background:#1f1f1f;border:1px solid #333;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.evTry{background:#1f1f1f;color:#fff;padding:14px 22px;border-radius:18px;font-weight:800;border:1px solid #333}
+.evVideoWrap{flex:none !important;width:78% !important;aspect-ratio:9/16 !important;max-height:44dvh !important;margin:10px auto 6px !important;border-radius:20px !important;overflow:hidden !important;background:#111 !important;position:relative !important}
+.evVideoWrap img,.evVideoWrap video{border-radius:20px !important}
+.evPlayRow{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;flex-shrink:0}
+.evPlayRow .evRound{width:46px;height:46px;background:#fff;color:#000;border:0}
+.evTrack{height:54px;background:#1a1a1a;margin:4px 12px;display:flex;align-items:center;padding:0 14px;gap:10px;color:#fff;font-weight:700;overflow:hidden;flex-shrink:0;border-radius:8px}
+.evTrack.thumbs{gap:2px;padding:0;overflow-x:auto;position:relative}
+.evTrack.thumbs img{height:54px;width:68px;object-fit:cover;flex-shrink:0}
+.evPlayhead{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;z-index:5;border-radius:99px}
+.evRuler{text-align:center;font-size:12px;color:#aaa;padding:2px 0}
+#pageEditVideoFull .pixoroTools{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:10px !important;padding:12px 14px calc(16px + env(safe-area-inset-bottom)) !important;background:#000 !important}
+#pageEditVideoFull .pixoroTools>div{width:auto !important;min-width:72px !important;flex:0 0 auto !important;text-align:center !important}
+#pageEditVideoFull .pixoroTools .c{width:64px !important;height:64px !important;border-radius:18px !important;background:#1f1f1f !important;border:1px solid #333 !important;margin:0 auto !important}
+#pageEditVideoFull .pixoroTools span{display:block !important;font-size:12px !important;font-weight:700 !important;color:#fff !important;margin-top:6px !important}
+#pageEditVideoFull .fpTop{height:auto !important;padding:14px 16px !important;background:#000 !important}
