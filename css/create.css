@@ -340,72 +340,37 @@ body.hideChrome .nextBtn{bottom:20px}
 .editPreview.paused .centerPlay{opacity:1 !important;pointer-events:auto !important;visibility:visible !important}
 #centerPlay{display:grid !important;opacity:1 !important;visibility:visible !important}
 #centerPlayIcon{fill:none !important;stroke:#fff !important;stroke-width:2 !important}
-/* ===== v1400 FINAL da - INSTAGRAM EDITS STYLE 2ND PHOTO MARI da ===== */
-.evRound{width:50px;height:50px;border-radius:50%;background:#1f1f1f;border:1px solid #333;display:grid;place-items:center;color:#fff;flex-shrink:0}
-.evTry{background:#1f1f1f;color:#fff;padding:14px 22px;border-radius:18px;font-weight:800;border:1px solid #333}
-.evVideoWrap{flex:none !important;width:78% !important;aspect-ratio:9/16 !important;max-height:44dvh !important;margin:10px auto 6px !important;border-radius:20px !important;overflow:hidden !important;background:#111 !important;position:relative !important}
-.evVideoWrap img,.evVideoWrap video{border-radius:20px !important}
-.evPlayRow{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;flex-shrink:0}
-.evPlayRow .evRound{width:46px;height:46px;background:#fff;color:#000;border:0}
-.evTrack{height:54px;background:#1a1a1a;margin:4px 12px;display:flex;align-items:center;padding:0 14px;gap:10px;color:#fff;font-weight:700;overflow:hidden;flex-shrink:0;border-radius:8px}
-.evTrack.thumbs{gap:2px;padding:0;overflow-x:auto;position:relative}
-.evTrack.thumbs img{height:54px;width:68px;object-fit:cover;flex-shrink:0}
-.evPlayhead{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;z-index:5;border-radius:99px}
-.evRuler{text-align:center;font-size:12px;color:#aaa;padding:2px 0}
-#pageEditVideoFull .pixoroTools{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;gap:10px !important;padding:12px 14px calc(16px + env(safe-area-inset-bottom)) !important;background:#000 !important}
-#pageEditVideoFull .pixoroTools>div{width:auto !important;min-width:72px !important;flex:0 0 auto !important;text-align:center !important}
-#pageEditVideoFull .pixoroTools .c{width:64px !important;height:64px !important;border-radius:18px !important;background:#1f1f1f !important;border:1px solid #333 !important;margin:0 auto !important}
-#pageEditVideoFull .pixoroTools span{display:block !important;font-size:12px !important;font-weight:700 !important;color:#fff !important;margin-top:6px !important}
-#pageEditVideoFull .fpTop{height:auto !important;padding:14px 16px !important;background:#000 !important}
-/* ===== v1402 ADD da - MELLA CHINNA 9:16 VIDEO, KEELA ELLAM THERIYUM da ===== */
-#pageEditVideoFull{overflow-y:auto !important;-webkit-overflow-scrolling:touch !important}
-#pageEditVideoFull .fpTop{padding:10px 14px !important;height:auto !important}
-.evRound{width:44px !important;height:44px !important;font-size:18px !important}
-.evTry{padding:11px 18px !important;font-size:15px !important;border-radius:14px !important}
-.evVideoWrap{width:58% !important;max-width:250px !important;aspect-ratio:9/16 !important;max-height:34dvh !important;margin:6px auto 4px !important;border-radius:18px !important;background:#000 !important}
-.evVideoWrap video,.evVideoWrap img{width:100% !important;height:100% !important;object-fit:contain !important;background:#000 !important;border-radius:18px !important}
-.evPlayRow{padding:6px 16px !important}
-.evPlayRow .evRound{width:42px !important;height:42px !important}
-.evRuler{padding:0 !important;font-size:11px !important}
-.evTrack{height:46px !important;margin:4px 12px !important;font-size:14px !important}
-.evTrack.thumbs{height:46px !important}
-#trimStrip{height:46px !important}
-#trimStrip img{width:auto !important;height:46px !important;object-fit:cover !important}
-#trimStrip[data-thumbs="1"] #trimThumb{display:none !important}
-#trimStrip img[data-th]{width:62px !important;height:46px !important;flex-shrink:0 !important}
-#pageEditVideoFull .pixoroTools{padding:10px 12px calc(18px + env(safe-area-inset-bottom)) !important}
-#pageEditVideoFull .pixoroTools .c{width:56px !important;height:56px !important}
-/* ===== v1404 FINAL ADD da - ULLA MINI 9:16 BOX da ===== */
+
+/* ===== v1405 FINAL ADD da - ICON CORRECT SIZE, TIMELINE FIX LINE da ===== */
 #pageEditVideoFull{overflow-y:auto !important;padding-bottom:16px !important}
 #pageEditVideoFull .fpTop{padding:8px 14px !important}
 .evRound{width:42px !important;height:42px !important}
 .evTry{padding:10px 16px !important;font-size:14px !important}
 .evVideoWrap{
-  width:168px !important;
-  height:298px !important;
-  aspect-ratio:auto !important;
-  max-width:none !important;
-  max-height:none !important;
-  margin:6px auto 4px !important;
-  flex:none !important;
-  align-self:center !important;
-  border-radius:18px !important;
-  overflow:hidden !important;
-  background:#000 !important;
-  position:relative !important;
+  width:168px !important;height:298px !important;
+  aspect-ratio:auto !important;max-width:none !important;max-height:none !important;
+  margin:6px auto 4px !important;flex:none !important;align-self:center !important;
+  border-radius:18px !important;overflow:hidden !important;
+  background:#000 !important;position:relative !important;
 }
 .evVideoWrap video,.evVideoWrap img{
   position:absolute !important;inset:0 !important;
   width:100% !important;height:100% !important;
-  object-fit:cover !important;
-  background:#000 !important;
+  object-fit:cover !important;background:#000 !important;
 }
 .evPlayRow{padding:6px 16px 2px !important}
-.evPlayRow .evRound{width:42px !important;height:42px !important}
+#evPlayBtn{width:48px !important;height:48px !important;font-size:18px !important}
+#evPlayBtn.playing{background:#1f1f1f !important;color:#fff !important;border:1px solid #333 !important}
 .evRuler{padding:0 !important;font-size:11px !important}
 .evTrack{height:42px !important;margin:4px 12px !important;font-size:14px !important}
-#trimStrip{height:42px !important}
+.evTrack.thumbs{position:relative !important;overflow:hidden !important}
+#trimStrip{height:42px !important;overflow-x:auto !important;overflow-y:hidden !important;display:flex !important;touch-action:pan-x !important}
 #trimStrip #trimThumb{display:none !important}
-#trimStrip img[data-th]{width:58px !important;height:42px !important;flex-shrink:0 !important}
+#trimStrip img[data-th]{width:64px !important;height:42px !important;flex-shrink:0 !important}
+#trimPlayhead{left:50% !important;transform:translateX(-50%) !important;z-index:6 !important}
+#trimHandleL,#trimHandleR,#trimDimL,#trimDimR{display:none !important}
+.evPlayhead{left:50% !important;transform:translateX(-50%) !important}
 #pageEditVideoFull .pixoroTools{padding:8px 12px calc(14px + env(safe-area-inset-bottom)) !important}
-#pageEditVideoFull .pixoroTools .c{width:54px !important;height:54px !important}
+#pageEditVideoFull .pixoroTools>div{min-width:60px !important}
+#pageEditVideoFull .pixoroTools .c{width:48px !important;height:48px !important;border-radius:14px !important}
+#pageEditVideoFull .pixoroTools span{font-size:11px !important}
