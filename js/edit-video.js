@@ -1,5 +1,5 @@
-/* PIXORO EDIT-VIDEO.JS - v1401 FINAL FULL da
-   Instagram Edits style: naduvula video, keela timeline thumbs,
+/* PIXORO EDIT-VIDEO.JS - v1402 FINAL FULL da
+   Pixoro style: naduvula chinna video, keela timeline thumbs,
    Add audio/text track, keela square icon + label da */
 let trimStart=0, trimEnd=15, trimDur=15, curSpeed=1, curVol=1;
 let trimClips=[];
@@ -32,7 +32,6 @@ function updateTrimUI(){
   if(a)a.innerText=fmtT(trimStart);
   if(b)b.innerText=fmtT(trimEnd);
   if(c)c.innerText=fmtT(Math.max(0,trimEnd-trimStart));
-  // Instagram play row time da
   let cur=document.getElementById('evCur'), dur=document.getElementById('evDurTxt2');
   if(v){
     if(cur)cur.innerText=fmtT(v.currentTime||0);
@@ -103,7 +102,7 @@ function onTrimReady(dur){
   buildEvThumbs();
 }
 
-/* ===== INSTAGRAM TIMELINE THUMBS da ===== */
+/* ===== PIXORO TIMELINE THUMBS da ===== */
 function toggleEvPlay(){
   let v=evVideo(); if(!v)return;
   if(v.paused){ v.play().catch(()=>{}); } else { v.pause(); }
@@ -127,7 +126,7 @@ function buildEvThumbs(){
       let img=document.createElement('img');
       img.dataset.th='1';
       img.src=c.toDataURL('image/jpeg',0.7);
-      img.style.cssText='height:54px;width:68px;object-fit:cover;flex-shrink:0';
+      img.style.cssText='height:42px;width:58px;object-fit:cover;flex-shrink:0';
       let old=document.getElementById('trimThumb');
       if(old && old.parentNode===box) box.insertBefore(img, old);
       else box.appendChild(img);
@@ -230,4 +229,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.addEventListener('resize',updateTrimUI);
 });
-console.log('PIXORO EDIT-VIDEO v1401 FINAL LOADED');
+console.log('PIXORO EDIT-VIDEO v1402 FINAL LOADED');
