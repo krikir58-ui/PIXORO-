@@ -374,3 +374,10 @@ body.hideChrome .nextBtn{bottom:20px}
 #pageEditVideoFull .pixoroTools>div{min-width:60px !important}
 #pageEditVideoFull .pixoroTools .c{width:48px !important;height:48px !important;border-radius:14px !important}
 #pageEditVideoFull .pixoroTools span{font-size:11px !important}
+/* ===== v1406 FINAL ADD da - MELA CHINNA TIME RULER, LINE FIX da ===== */
+#evRuler{height:18px;overflow:hidden;margin:2px 12px 0;position:relative;flex-shrink:0}
+#evRulerInner{position:relative;height:18px;white-space:nowrap;will-change:transform}
+#evRulerInner span{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;color:#aaa;font-weight:700;text-align:center}
+#evRulerInner span::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:#666;margin:3px auto 0}
+.evPlayhead{left:50% !important;top:-18px !important;bottom:-92px !important;height:auto !important;transform:translateX(-50%) !important;z-index:20 !important}
+#trimPlayhead{display:none !important}
