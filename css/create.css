@@ -1,4 +1,4 @@
-/* ===== PIXORO CREATE.CSS - v1396 CORRECT FULL da ===== */
+/* ===== PIXORO CREATE.CSS - v1398 CORRECT FULL da ===== */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;height:100dvh;overscroll-behavior:none}
 body{background:#000;color:#fff;font-family:system-ui;overflow:hidden}
@@ -331,16 +331,24 @@ body.hideChrome .nextBtn{bottom:20px}
 #mainPixoroTools>div:nth-child(n+5){display:none !important}
 #pageEdit .pixoroTools>div:nth-child(n+5){display:none !important}
 #pageEditVideoFull .pixoroTools{display:flex !important;position:relative !important;bottom:auto !important;background:#000 !important}
-#trimStrip{position:relative;height:64px;background:#111;border-radius:12px;overflow:hidden;touch-action:none}
-#trimStrip img{width:100%;height:100%;object-fit:cover;display:block}
+#trimStrip{position:relative;height:56px;background:#111;border-radius:12px;overflow:hidden;touch-action:none;flex-shrink:0}
+#trimStrip img{width:100% !important;height:100% !important;object-fit:cover !important;display:block}
 #trimHandleL,#trimHandleR{position:absolute;top:0;bottom:0;width:28px;background:rgba(255,255,255,.15);z-index:3;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;cursor:grab;touch-action:none}
 #trimHandleL{left:0;border-right:3px solid #fff}
 #trimHandleR{right:0;border-left:3px solid #fff}
 #trimDimL{position:absolute;top:0;bottom:0;left:0;background:rgba(0,0,0,.65);z-index:2;pointer-events:none}
 #trimDimR{position:absolute;top:0;bottom:0;right:0;background:rgba(0,0,0,.65);z-index:2;pointer-events:none}
 #trimPlayhead{position:absolute;top:0;bottom:0;left:0;width:3px;background:#0095f6;z-index:4;pointer-events:none}
-/* ===== v1396 FIX da - NADUVULA PAUSE BUTTON + EDIT OPEN da ===== */
 .editPreview.playing .centerPlay{opacity:1 !important;pointer-events:auto !important;visibility:visible !important;transform:translate(-50%,-50%) scale(1) !important}
 .editPreview.paused .centerPlay{opacity:1 !important;pointer-events:auto !important;visibility:visible !important}
 #centerPlay{display:grid !important;opacity:1 !important;visibility:visible !important}
 #centerPlayIcon{fill:none !important;stroke:#fff !important;stroke-width:2 !important}
+/* ===== v1398 ADD da - MELLA FULL SCREEN VIDEO, KEELA ICON EDIT OPTION da ===== */
+.evVideoWrap{flex:1 !important;min-height:0 !important;width:100% !important;position:relative !important;background:#000 !important;overflow:hidden !important}
+.evVideoWrap img,.evVideoWrap video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
+#pageEditVideoFull .fpMini{height:auto !important;flex:1 !important;min-height:0 !important;margin:0 !important;border-radius:0 !important}
+#pageEditVideoFull .fpMini img,#pageEditVideoFull .fpMini video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
+#pageEditVideoFull .pixoroTools span{display:none !important}
+#pageEditVideoFull .pixoroTools{padding:10px 12px calc(12px + env(safe-area-inset-bottom)) !important;gap:10px !important}
+#pageEditVideoFull .pixoroTools .c,.evIcon{width:48px !important;height:48px !important;border-radius:14px !important;background:#1a1a1a !important;display:grid !important;place-items:center !important}
+#pageEditVideoFull .pixoroTools svg,.evIcon svg{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;width:22px !important;height:22px !important}
