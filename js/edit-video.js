@@ -1,6 +1,6 @@
-/* PIXORO EDIT-VIDEO.JS - v1398 da
-   Ulla Edit page ku mattum dhaan da
-   Mela full screen video, keela kaiya vachu trim dhaan da */
+/* PIXORO EDIT-VIDEO.JS - v1399 FINAL FULL da
+   Mela full screen video, keela perusa round icon side scroll,
+   Speed icon kulla dhaan speed popup da */
 let trimStart=0, trimEnd=15, trimDur=15, curSpeed=1, curVol=1;
 let trimClips=[];
 
@@ -95,19 +95,35 @@ function onTrimReady(dur){
   }
 }
 
+/* ===== SPEED ICON KULLA POPUP da ===== */
+function toggleSpeedPop(){
+  let p=document.getElementById('speedPop');
+  let t=document.getElementById('speedTile');
+  if(!p)return;
+  let show=p.style.display!=='flex';
+  p.style.display=show?'flex':'none';
+  if(t)t.classList.toggle('sel',show);
+}
 function setSpeed(s,btn){
   curSpeed=s;
-  document.querySelectorAll('#pageEditVideoFull .fBtn').forEach(b=>{ if((b.innerText||'').includes('x'))b.classList.remove('sel'); });
+  document.querySelectorAll('#speedPop .fBtn').forEach(b=>{
+    b.classList.toggle('sel', parseFloat(b.dataset.speed)===s);
+  });
   if(btn)btn.classList.add('sel');
   let v=evVideo(); if(v)v.playbackRate=s;
+  let p=document.getElementById('speedPop'); if(p)p.style.display='none';
+  let t=document.getElementById('speedTile'); if(t)t.classList.remove('sel');
 }
 function toggleInnerSound(btn){
   let v=evVideo(); if(!v)return;
   v.muted=!v.muted; curVol=v.muted?0:1;
-  if(btn)btn.innerText=v.muted?'Unmute':'Mute';
-  document.querySelectorAll('.soundBtn,.editSound').forEach(b=>b.classList.toggle('on',!v.muted));
+  /* text maathaadha da, icon class mattum dhaan da */
+  document.querySelectorAll('.soundBtn,.editSound,#soundTile').forEach(b=>b.classList.toggle('on',!v.muted));
+  let sb=document.getElementById('innerSoundBtn'); if(sb)sb.classList.toggle('on',!v.muted);
+  if(btn&&btn!==sb)btn.classList.toggle('on',!v.muted);
 }
 function setVol(vv,btn){ toggleInnerSound(btn); }
+
 function setCoverFromTrim(){
   let v=evVideo(); if(!v||!v.videoWidth)return null;
   let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
@@ -137,6 +153,7 @@ function seekVideo(p){
 }
 function closeInnerEdit(){
   let v=evVideo(); if(v)try{v.pause();}catch(e){}
+  let p=document.getElementById('speedPop'); if(p)p.style.display='none';
   closeFull();
   let e=document.getElementById('editVid');
   if(e&&e.src)e.play().catch(()=>{});
@@ -150,11 +167,11 @@ function openInnerEdit(){
   if(evImg&&src&&!isVid){evImg.style.display='block';evImg.src=src; let th=document.getElementById('trimThumb'); if(th)th.src=src;}
   if(evVid&&src&&isVid){
     evVid.style.display='block'; evVid.src=src; evVid.loop=true; evVid.playsInline=true;
-    evVid.muted=false; evVid.volume=1;
-    let sb=document.getElementById('innerSoundBtn'); if(sb)sb.innerText='Mute';
+    evVid.muted=false; evVid.volume=1; evVid.playbackRate=curSpeed;
+    let sb=document.getElementById('innerSoundBtn'); if(sb)sb.classList.add('on');
     evVid.onloadedmetadata=()=>{ onTrimReady(evVid.duration); captureTrimThumb(); };
     evVid.onseeked=()=>captureTrimThumb();
-    evVid.play().catch(()=>{ evVid.muted=true; evVid.play().catch(()=>{}); let b=document.getElementById('innerSoundBtn'); if(b)b.innerText='Unmute'; });
+    evVid.play().catch(()=>{ evVid.muted=true; evVid.play().catch(()=>{}); let b=document.getElementById('innerSoundBtn'); if(b)b.classList.remove('on'); });
   }
   if(typeof openFull==='function')openFull('pageEditVideoFull');
   setTimeout(()=>{ initTrimDrag(); updateTrimUI(); captureTrimThumb(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); },80);
@@ -169,4 +186,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.addEventListener('resize',updateTrimUI);
 });
-console.log('PIXORO EDIT-VIDEO v1398 TRIM DRAG LOADED');
+console.log('PIXORO EDIT-VIDEO v1399 FINAL LOADED');
