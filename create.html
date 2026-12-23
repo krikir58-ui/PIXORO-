@@ -120,8 +120,8 @@
 <div class="sheetBg" id="sheetBg" onclick="closeCreateSheet()"></div>
 <div class="createSheet" id="createSheet"><div class="bar"></div><div class="optRow" onclick="pickCreate('post')"><div class="icon">Post</div><div><b>Create Post</b><span>Share your thoughts</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('reels')"><div class="icon alt">Reels</div><div><b>Create Reels</b><span>Show your moments</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('story')"><div class="icon alt">Story</div><div><b>Create Story</b><span>Let them see your day</span></div><span class="arrow">›</span></div></div>
 <div class="toast" id="toast"></div>
-<input type="file" id="file" accept="image/*,video/*"><input type="file" id="fileMulti" accept="image/*,video/*" multiple><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<input type="file" id="fileMulti" accept="image/*,video/*" multiple hidden onchange="onPick(event)"><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="js/supabase.js?v=1400"></script>
 <script src="js/pixoro-core.js?v=1400"></script>
 <script src="js/create.js?v=1400"></script>
