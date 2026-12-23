@@ -60,18 +60,19 @@
 <div class="fullPage" id="pageEditVideoFull">
 <div class="fpTop" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;flex-shrink:0">
 <div class="evRound" onclick="closeInnerEdit()">⌄</div>
-<div class="evTry">Pixoro &nbsp; Try Edits</div>
+<div class="evTry">Pixoro Studio</div>
 <div class="evRound" style="background:#fff;color:#000" onclick="closeInnerEdit()">→</div>
 </div>
 <div class="evVideoWrap"><img id="evImg"><video id="evVid" loop playsinline></video></div>
 <div class="evPlayRow">
-<div class="evRound" onclick="toggleEvPlay()">▶</div>
+<button id="evPlayBtn" class="evRound" onclick="toggleEvPlay()"></button>
 <span><span id="evCur">0:00</span> / <span id="evDurTxt2">0:00</span></span>
 <span style="font-size:22px">↩ ↪</span>
 </div>
-<div class="evRuler">2.5s</div>
+<div id="evRuler"><div id="evRulerInner"></div></div>
 <div style="position:relative;flex-shrink:0">
-<div class="evTrack thumbs" id="trimStrip"><img id="trimThumb"><div id="trimDimL"></div><div id="trimDimR"></div><div id="trimHandleL">‹</div><div id="trimHandleR">›</div><div id="trimPlayhead"></div><div class="evPlayhead"></div></div>
+<div class="evTrack thumbs" id="trimStrip"><img id="trimThumb"><div id="trimDimL"></div><div id="trimDimR"></div><div id="trimHandleL">‹</div><div id="trimHandleR">›</div></div>
+<div class="evPlayhead"></div>
 <div style="display:flex;justify-content:space-between;padding:2px 14px;font-size:12px;color:#aaa"><span id="trimStartTxt">0:00</span><span id="trimDurTxt">0:00</span><span id="trimEndTxt">0:00</span></div>
 <div class="evTrack" onclick="openFull('pageAudioFull')">＋ Add audio</div>
 <div class="evTrack" onclick="openFull('pageTextFull')">＋ Add text</div>
@@ -95,37 +96,3 @@
 <div onclick="deleteClip()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a5a" stroke-width="1.8"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><span>Delete</span></div>
 </div>
 </div>
-
-<div class="fullPage" id="pageFilterFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Filters</b><span class="done" onclick="goBack()">Done</span></div><div class="fpBody"><div style="display:flex;gap:10px;overflow-x:auto" id="filterRowFull"></div><p style="font-size:12px;color:#888;padding:10px 2px">Filter pudikalana - Back thodu</p><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Brightness</span><input type="range" class="tfSlider" min="50" max="150" value="100" oninput="adj.brightness=this.value;applyFilter()"></div><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Contrast</span><input type="range" class="tfSlider" min="50" max="150" value="100" oninput="adj.contrast=this.value;applyFilter()"></div><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Saturate</span><input type="range" class="tfSlider" min="0" max="200" value="100" oninput="adj.saturate=this.value;applyFilter()"></div></div></div>
-
-<div class="page" id="pageUpload">
-<div class="top"><span class="back" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 5l-7 7 7 7"/></svg></span><b id="uploadTitle">New post</b><span style="width:36px"></span></div>
-<div class="uploadScroll">
-<div class="uploadBox"><img id="upImgPost"><video id="upVidPost" style="display:none" muted loop playsinline></video><div class="closeX" onclick="removeUploadPhoto()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></div><button id="uploadSoundBtn" onclick="toggleUploadSound(event)" style="position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);color:#fff;display:none;place-items:center;font-size:17px;z-index:6"></button><button class="change" onclick="document.getElementById('file').click()">Change</button></div>
-<textarea id="captionPost" rows="2" placeholder="Write a caption..." oninput="syncCap()"></textarea>
-<div class="uRow" onclick="document.getElementById('locInput').focus()"><span class="uName">Location</span><input id="locInput" placeholder="Add location" oninput="loc=this.value"></div>
-<div class="uRow" onclick="document.getElementById('tagInput').focus()"><span class="uName">Tag people</span><input id="tagInput" placeholder="Tag people" oninput="tag=this.value"></div>
-<div class="uRow" onclick="openFull('pageAudioFull')"><span class="uName">Music</span><span class="uVal" id="musicVal">No music</span></div>
-<div class="uRow" onclick="toggleAud()"><span class="uName">Privacy</span><span class="uVal" id="audVal">Everyone</span></div>
-<div id="status"></div><div id="progressBox"><div id="progressBar"></div></div><div id="progressText">0%</div>
-<button class="uploadBtn" id="shareBtnPost" onclick="sharePost()">Share</button>
-<div class="successBox" id="successBox"><span>✓</span><span>Post uploaded - Server la Save aayiduchu!</span></div>
-</div></div>
-
-<div id="ratioSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Crop</b><div style="display:flex;gap:10px;overflow-x:auto;padding:14px 0"><button class="cropBtn sel" onclick="setCrop('4/5',this)">4:5 Post</button><button class="cropBtn" onclick="setCrop('1/1',this)">1:1 Square</button><button class="cropBtn" onclick="setCrop('9/16',this)">9:16 Reels</button><button class="cropBtn" onclick="setCrop('free',this)">Free</button></div><div style="display:flex;gap:10px;margin-top:14px"><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
-<div id="editSheet" class="iSheet"><div class="iHandle"></div><div id="adjRow" style="display:flex;gap:14px;overflow-x:auto;padding:10px 0"></div><div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span id="adjName2" style="font-weight:800;width:90px">Brightness</span><input type="range" id="adjRange2" min="50" max="180" value="100" style="flex:1;accent-color:#0095f6" oninput="applyAdjust2(this.value)"><span id="adjVal2" style="color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;gap:10px;margin-top:10px"><button onclick="closeSheet('editSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('editSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
-<div id="filterSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Filter</b><div id="filterThumbs2"></div><div style="display:flex;gap:10px;margin-top:10px"><button onclick="closeSheet('filterSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('filterSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
-<div id="sheetBg2" onclick="closeAllSheets()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:390"></div>
-<div class="popup" id="draftPopup"><div class="box"><b>Save draft?</b><p>If you go back now, you will lose this draft.</p><button class="red" onclick="startOver()">Start over</button><button onclick="saveDraftAndBack()">Save draft - Server la Save</button><button onclick="closeDraft()">Keep editing</button></div></div>
-<div class="sheetBg" id="sheetBg" onclick="closeCreateSheet()"></div>
-<div class="createSheet" id="createSheet"><div class="bar"></div><div class="optRow" onclick="pickCreate('post')"><div class="icon">Post</div><div><b>Create Post</b><span>Share your thoughts</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('reels')"><div class="icon alt">Reels</div><div><b>Create Reels</b><span>Show your moments</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('story')"><div class="icon alt">Story</div><div><b>Create Story</b><span>Let them see your day</span></div><span class="arrow">›</span></div></div>
-<div class="toast" id="toast"></div>
-<input type="file" id="file" accept="image/*,video/*"><input type="file" id="fileMulti" accept="image/*,video/*" multiple><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
-<script src="js/supabase.js?v=1400"></script>
-<script src="js/pixoro-core.js?v=1400"></script>
-<script src="js/create.js?v=1400"></script>
-<script src="js/edit-video.js?v=1403"></script>
-<script>function toggleEvPlay(){let v=evVideo();if(!v)return;v.paused?v.play().catch(()=>{}):v.pause();}</script>
-</body>
-</html>
