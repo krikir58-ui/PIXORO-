@@ -1,11 +1,17 @@
-/* PIXORO EDIT-VIDEO.JS - v1395 da
+/* PIXORO EDIT-VIDEO.JS - v1396 da
    Ulla Edit page ku mattum dhaan da
    Video Cut / Speed / Volume / Add Reel / Cover - ellaam kaiya vachu dhaan da, slider illa da */
 let trimStart=0, trimEnd=15, trimDur=15, curSpeed=1, curVol=1;
 let trimClips=[];
 
 function fmtT(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-function evVideo(){ return document.getElementById('evVid')||document.getElementById('editVid'); }
+function evVideo(){
+  let v=document.getElementById('evVid');
+  if(v&&v.src)return v;
+  let e=document.getElementById('editVid');
+  if(e&&e.src)return e;
+  return v||e;
+}
 
 function updateTrimUI(){
   let strip=document.getElementById('trimStrip'); if(!strip)return;
@@ -44,7 +50,8 @@ function initTrimDrag(){
     else{ mode='S'; let v=evVideo(); if(v){v.currentTime=posFromEvent(e); updateTrimUI();} }
   },{passive:true});
   strip.addEventListener('touchmove',e=>{
-    if(!mode||mode==='S')return;
+    if(!mode)return;
+    if(mode==='S'){ let v=evVideo(); if(v)v.currentTime=posFromEvent(e); updateTrimUI(); return; }
     e.preventDefault();
     let t=posFromEvent(e);
     if(mode==='L')trimStart=Math.max(0,Math.min(t,trimEnd-0.5));
@@ -57,7 +64,6 @@ function initTrimDrag(){
     mode=null;
     updateTrimUI();
   });
-  // Mouse support um da, laptop la test panna
   strip.addEventListener('mousedown',e=>{
     let hl=document.getElementById('trimHandleL'), hr=document.getElementById('trimHandleR');
     let hlr=hl?hl.getBoundingClientRect():null, hrr=hr?hr.getBoundingClientRect():null;
@@ -92,15 +98,16 @@ function onTrimReady(dur){
 
 function setSpeed(s,btn){
   curSpeed=s;
-  document.querySelectorAll('.fBtn').forEach(b=>{ if((b.innerText||'').includes('x'))b.classList.remove('sel'); });
+  document.querySelectorAll('#pageEditVideoFull .fBtn').forEach(b=>{ if((b.innerText||'').includes('x'))b.classList.remove('sel'); });
   if(btn)btn.classList.add('sel');
   let v=evVideo(); if(v)v.playbackRate=s;
 }
 function setVol(vv,btn){
   curVol=vv;
-  document.querySelectorAll('.fBtn').forEach(b=>{ let t=b.innerText||''; if(t.includes('%')||t==='Mute')b.classList.remove('sel'); });
+  document.querySelectorAll('#pageEditVideoFull .fBtn').forEach(b=>{ let t=b.innerText||''; if(t.includes('%')||t==='Mute')b.classList.remove('sel'); });
   if(btn)btn.classList.add('sel');
   let v=evVideo(); if(v){ v.volume=vv; v.muted=(vv===0); }
+  document.querySelectorAll('.soundBtn,.editSound').forEach(b=>b.classList.toggle('on',vv>0));
 }
 function setCoverFromTrim(){
   let v=evVideo(); if(!v||!v.videoWidth)return null;
@@ -129,21 +136,25 @@ function seekVideo(p){
   v.currentTime=(+p/100)*trimDur;
   updateTrimUI();
 }
+function closeInnerEdit(){ closeFull(); }
 
-// Ulla Edit page open aana udane indha function ah create.js la irundhu koopdum da
 function openInnerEdit(){
   let evImg=document.getElementById('evImg');
   let evVid=document.getElementById('evVid');
-  if(evImg&&typeof url!=='undefined'&&url&&kind==='image'){evImg.style.display='block';evImg.src=url;}
-  if(evVid&&typeof url!=='undefined'&&url&&kind==='video'){
-    evVid.style.display='block'; evVid.src=url; evVid.muted=true; evVid.loop=true; evVid.playsInline=true;
+  let src=(typeof url!=='undefined'&&url)?url:(document.getElementById('editVid')?.src||'');
+  let isVid=(typeof kind!=='undefined'&&kind==='video')||(src&&src.includes('video'));
+  if(evImg&&src&&!isVid){evImg.style.display='block';evImg.src=src;}
+  if(evVid&&src&&isVid){
+    evVid.style.display='block'; evVid.src=src; evVid.loop=true; evVid.playsInline=true;
     evVid.onloadedmetadata=()=>onTrimReady(evVid.duration);
+    evVid.onplay=()=>{ if(typeof setPlayUI==='function')setPlayUI(true); };
+    evVid.onpause=()=>{ if(typeof setPlayUI==='function')setPlayUI(false); };
     evVid.play().catch(()=>{});
   }
   let th=document.getElementById('trimThumb');
-  if(th&&typeof url!=='undefined'&&url)th.src=url;
+  if(th&&src)th.src=src;
   if(typeof openFull==='function')openFull('pageEditVideoFull');
-  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); },80);
+  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); },80);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -155,4 +166,4 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.addEventListener('resize',updateTrimUI);
 });
-console.log('PIXORO EDIT-VIDEO v1395 TRIM DRAG LOADED');
+console.log('PIXORO EDIT-VIDEO v1396 TRIM DRAG LOADED');
