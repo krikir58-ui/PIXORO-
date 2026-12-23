@@ -1,6 +1,6 @@
-/* PIXORO EDIT-VIDEO.JS - v1402 FINAL FULL da
-   Pixoro style: naduvula chinna video, keela timeline thumbs,
-   Add audio/text track, keela square icon + label da */
+/* PIXORO EDIT-VIDEO.JS - v1405 FINAL FULL da
+   Pixoro style: naduvula chinna video, keela timeline thumbs left pogum,
+   nadu line fix, kaiya vachu left-right thallalam da */
 let trimStart=0, trimEnd=15, trimDur=15, curSpeed=1, curVol=1;
 let trimClips=[];
 
@@ -14,20 +14,24 @@ function captureTrimThumb(){
     c.getContext('2d').drawImage(v,0,0,320,180); th.src=c.toDataURL('image/jpeg',0.7); }catch(e){}
 }
 
+function setPlayBtn(){
+  let v=evVideo();
+  let b=document.getElementById('evPlayBtn');
+  if(!b||!v)return;
+  if(v.paused){ b.classList.remove('playing'); b.innerHTML='▶'; }
+  else{ b.classList.add('playing'); b.innerHTML='❚❚'; }
+}
+
 function updateTrimUI(){
   let strip=document.getElementById('trimStrip'); if(!strip)return;
-  let W=strip.clientWidth||300;
   if(!trimDur||trimDur<=0)trimDur=15;
-  let l=(trimStart/trimDur)*W, r=(trimEnd/trimDur)*W;
-  let hl=document.getElementById('trimHandleL'), hr=document.getElementById('trimHandleR');
-  let dl=document.getElementById('trimDimL'), dr=document.getElementById('trimDimR');
-  let ph=document.getElementById('trimPlayhead');
-  if(hl)hl.style.left=l+'px';
-  if(hr)hr.style.right=Math.max(0,W-r)+'px';
-  if(dl)dl.style.width=l+'px';
-  if(dr)dr.style.width=Math.max(0,W-r)+'px';
   let v=evVideo();
-  if(ph&&v)ph.style.left=((v.currentTime||0)/trimDur*W)+'px';
+  // LINE FIX AH NADUVULA NIKUM DA - THUMBS DHAAN LEFT KU POGUM DA
+  if(v && strip.scrollWidth>strip.clientWidth){
+    let max=strip.scrollWidth-strip.clientWidth;
+    let want=(v.currentTime||0)/trimDur*max;
+    if(!v.paused || strip.dataset.drag!=='1') strip.scrollLeft=want;
+  }
   let a=document.getElementById('trimStartTxt'), b=document.getElementById('trimEndTxt'), c=document.getElementById('trimDurTxt');
   if(a)a.innerText=fmtT(trimStart);
   if(b)b.innerText=fmtT(trimEnd);
@@ -37,54 +41,22 @@ function updateTrimUI(){
     if(cur)cur.innerText=fmtT(v.currentTime||0);
     if(dur&&v.duration)dur.innerText=fmtT(v.duration||0);
   }
+  setPlayBtn();
 }
 
 function initTrimDrag(){
   let strip=document.getElementById('trimStrip'); if(!strip||strip.dataset.init)return; strip.dataset.init='1';
-  let mode=null;
-  function posFromEvent(e){
-    let r=strip.getBoundingClientRect();
-    let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
-    x=Math.max(0,Math.min(r.width,x));
-    return x/r.width*trimDur;
-  }
-  strip.addEventListener('touchstart',e=>{
-    let x=e.touches[0].clientX;
-    let hl=document.getElementById('trimHandleL'), hr=document.getElementById('trimHandleR');
-    let hlr=hl?hl.getBoundingClientRect():null, hrr=hr?hr.getBoundingClientRect():null;
-    if(hlr&&Math.abs(x-hlr.left)<40)mode='L';
-    else if(hrr&&Math.abs(x-hrr.left)<40)mode='R';
-    else{ mode='S'; let v=evVideo(); if(v){v.currentTime=posFromEvent(e); updateTrimUI();} }
+  // KAIYA VACHU LEFT-RIGHT THALLINA VIDEO SEEK AAGUM DA
+  strip.addEventListener('scroll',()=>{
+    if(strip.dataset.drag!=='1')return;
+    let v=evVideo(); if(!v)return;
+    let max=strip.scrollWidth-strip.clientWidth;
+    if(max>0) v.currentTime=(strip.scrollLeft/max)*trimDur;
   },{passive:true});
-  strip.addEventListener('touchmove',e=>{
-    if(!mode)return;
-    if(mode==='S'){ let v=evVideo(); if(v)v.currentTime=posFromEvent(e); updateTrimUI(); return; }
-    e.preventDefault();
-    let t=posFromEvent(e);
-    if(mode==='L')trimStart=Math.max(0,Math.min(t,trimEnd-0.5));
-    if(mode==='R')trimEnd=Math.min(trimDur,Math.max(t,trimStart+0.5));
-    updateTrimUI();
-  },{passive:false});
-  strip.addEventListener('touchend',()=>{
-    let v=evVideo();
-    if(v){ v.currentTime=trimStart; v.playbackRate=curSpeed; v.play().catch(()=>{}); }
-    mode=null; updateTrimUI();
-  });
-  strip.addEventListener('mousedown',e=>{
-    let hl=document.getElementById('trimHandleL'), hr=document.getElementById('trimHandleR');
-    let hlr=hl?hl.getBoundingClientRect():null, hrr=hr?hr.getBoundingClientRect():null;
-    if(hlr&&Math.abs(e.clientX-hlr.left)<40)mode='L';
-    else if(hrr&&Math.abs(e.clientX-hrr.left)<40)mode='R';
-    else{mode='S'; let v=evVideo(); if(v)v.currentTime=posFromEvent(e);}
-  });
-  window.addEventListener('mousemove',e=>{
-    if(!mode||mode==='S')return;
-    let t=posFromEvent(e);
-    if(mode==='L')trimStart=Math.max(0,Math.min(t,trimEnd-0.5));
-    if(mode==='R')trimEnd=Math.min(trimDur,Math.max(t,trimStart+0.5));
-    updateTrimUI();
-  });
-  window.addEventListener('mouseup',()=>{mode=null;});
+  strip.addEventListener('touchstart',()=>{ strip.dataset.drag='1'; },{passive:true});
+  strip.addEventListener('touchend',()=>{ strip.dataset.drag=''; updateTrimUI(); });
+  strip.addEventListener('mousedown',()=>{ strip.dataset.drag='1'; });
+  window.addEventListener('mouseup',()=>{ strip.dataset.drag=''; });
 }
 
 function onTrimReady(dur){
@@ -98,6 +70,8 @@ function onTrimReady(dur){
       updateTrimUI();
       if(v.currentTime>=trimEnd){ v.currentTime=trimStart; }
     };
+    v.onplay=setPlayBtn;
+    v.onpause=setPlayBtn;
   }
   buildEvThumbs();
 }
@@ -106,6 +80,7 @@ function onTrimReady(dur){
 function toggleEvPlay(){
   let v=evVideo(); if(!v)return;
   if(v.paused){ v.play().catch(()=>{}); } else { v.pause(); }
+  setTimeout(setPlayBtn,50);
 }
 function buildEvThumbs(){
   let main=evVideo();
@@ -126,7 +101,7 @@ function buildEvThumbs(){
       let img=document.createElement('img');
       img.dataset.th='1';
       img.src=c.toDataURL('image/jpeg',0.7);
-      img.style.cssText='height:42px;width:58px;object-fit:cover;flex-shrink:0';
+      img.style.cssText='height:42px;width:64px;object-fit:cover;flex-shrink:0';
       let old=document.getElementById('trimThumb');
       if(old && old.parentNode===box) box.insertBefore(img, old);
       else box.appendChild(img);
@@ -134,7 +109,7 @@ function buildEvThumbs(){
     }catch(e){}
     i++;
     if(i<frames.length){ tv.currentTime=tv.duration*frames[i]; }
-    else { tv.removeAttribute('src'); tv.load(); }
+    else { tv.removeAttribute('src'); tv.load(); updateTrimUI(); }
   };
 }
 
@@ -204,7 +179,7 @@ function closeInnerEdit(){
 function openInnerEdit(){
   ['editVid','pvVid','upVidPost','auVid','tfVid','voVid'].forEach(id=>{let x=document.getElementById(id); if(x)try{x.pause();}catch(e){}});
   let box=document.getElementById('trimStrip');
-  if(box){ delete box.dataset.thumbs; box.querySelectorAll('img[data-th]').forEach(i=>i.remove()); }
+  if(box){ delete box.dataset.thumbs; box.querySelectorAll('img[data-th]').forEach(i=>i.remove()); box.scrollLeft=0; }
   let evImg=document.getElementById('evImg'), evVid=document.getElementById('evVid');
   let src=(typeof url!=='undefined'&&url)?url:(document.getElementById('editVid')?.src||'');
   let isVid=(typeof kind!=='undefined'&&kind==='video')||(src&&src.includes('video'));
@@ -213,11 +188,12 @@ function openInnerEdit(){
     evVid.style.display='block'; evVid.src=src; evVid.loop=true; evVid.playsInline=true;
     evVid.muted=false; evVid.volume=1; evVid.playbackRate=curSpeed;
     let sb=document.getElementById('innerSoundBtn'); if(sb)sb.classList.add('on');
-    evVid.onloadedmetadata=()=>{ onTrimReady(evVid.duration); captureTrimThumb(); buildEvThumbs(); };
+    evVid.onloadedmetadata=()=>{ onTrimReady(evVid.duration); captureTrimThumb(); buildEvThumbs(); setPlayBtn(); };
+    evVid.onplay=setPlayBtn; evVid.onpause=setPlayBtn;
     evVid.play().catch(()=>{ evVid.muted=true; evVid.play().catch(()=>{}); let b=document.getElementById('innerSoundBtn'); if(b)b.classList.remove('on'); });
   }
   if(typeof openFull==='function')openFull('pageEditVideoFull');
-  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); captureTrimThumb(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); buildEvThumbs(); },80);
+  setTimeout(()=>{ initTrimDrag(); updateTrimUI(); captureTrimThumb(); if(evVid&&evVid.duration)onTrimReady(evVid.duration); buildEvThumbs(); setPlayBtn(); },80);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -226,7 +202,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(v){
     v.addEventListener('loadedmetadata',()=>onTrimReady(v.duration));
     v.addEventListener('timeupdate',updateTrimUI);
+    v.addEventListener('play',setPlayBtn);
+    v.addEventListener('pause',setPlayBtn);
   }
   window.addEventListener('resize',updateTrimUI);
 });
-console.log('PIXORO EDIT-VIDEO v1402 FINAL LOADED');
+console.log('PIXORO EDIT-VIDEO v1405 FINAL LOADED');
