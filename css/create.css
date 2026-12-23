@@ -381,3 +381,19 @@ body.hideChrome .nextBtn{bottom:20px}
 #evRulerInner span::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:#666;margin:3px auto 0}
 .evPlayhead{left:50% !important;top:-18px !important;bottom:-92px !important;height:auto !important;transform:translateX(-50%) !important;z-index:20 !important}
 #trimPlayhead{display:none !important}
+/* ===== v1407 FINAL ADD da - PLAY BUTTON CHINNA OUTLINE, BACKGROUND REMOVE da ===== */
+#evPlayBtn{
+  width:36px !important;height:36px !important;min-width:36px !important;
+  background:transparent !important;background-color:transparent !important;
+  border:1.5px solid rgba(255,255,255,.7) !important;
+  color:#fff !important;border-radius:50% !important;
+  display:grid !important;place-items:center !important;
+  padding:0 !important;margin:0 !important;box-shadow:none !important;
+  font-size:0 !important;line-height:0 !important;flex-shrink:0 !important;
+}
+#evPlayBtn.playing{background:transparent !important;background-color:transparent !important;border-color:rgba(255,255,255,.7) !important}
+#evPlayBtn:active{background:transparent !important;transform:scale(.94)}
+#evPlayBtn svg{width:16px !important;height:16px !important;display:block;pointer-events:none}
+#evPlayBtn svg *{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
+.evPlayRow .evRound{background:transparent !important;border:0 !important}
+.evPlayRow{gap:8px !important}
