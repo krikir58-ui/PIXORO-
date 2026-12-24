@@ -397,3 +397,23 @@ body.hideChrome .nextBtn{bottom:20px}
 #evPlayBtn svg *{fill:none !important;stroke:#fff !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important}
 .evPlayRow .evRound{background:transparent !important;border:0 !important}
 .evPlayRow{gap:8px !important}
+/* ===== PIXORO v1408 FINAL FIX - idha last la podu da ===== */
+/* MELA WHITE BOX + TRY EDITS REMOVE */
+.evTry,.tryEdit{display:none !important}
+.fpTop{background:transparent !important}
+.evRound{background:transparent !important;border:none !important;box-shadow:none !important}
+/* TOAST FIX - un CSS la display:none !important irundhuchu da */
+.toast{display:block !important;opacity:0 !important;pointer-events:none !important;transform:translate(-50%,20px) !important}
+.toast.show{opacity:1 !important;transform:translate(-50%,0) !important}
+/* VIDEO FULL SIZE FIX - 168px chinna box ah maathu da */
+.evVideoWrap{width:100% !important;max-width:360px !important;height:auto !important;aspect-ratio:9/16 !important;margin:6px auto !important}
+/* TRIM STRIP SMOOTH FIX */
+#trimStrip{height:52px !important;overflow-x:auto !important;overflow-y:hidden !important;display:flex !important;gap:4px !important;padding:4px !important;touch-action:pan-x !important}
+#trimStrip img[data-th]{width:64px !important;height:44px !important;flex-shrink:0 !important;border-radius:8px !important}
+#trimThumb{display:none !important}
+.evPlayhead{left:50% !important;transform:translateX(-50%) !important;top:0 !important;bottom:0 !important;width:3px !important;background:#0095f6 !important;display:block !important;z-index:20 !important}
+#trimPlayhead{display:block !important;left:50% !important;transform:translateX(-50%) !important}
+/* KEELA BOX REMOVE - VERUM ICON */
+#pageEditVideoFull .pixoroTools{background:transparent !important;border:none !important}
+#pageEditVideoFull .pixoroTools .c{background:transparent !important;border:none !important;width:48px !important;height:48px !important}
+#evPlayBtn{width:40px !important;height:40px !important;background:rgba(0,0,0,.45) !important;border:1.5px solid rgba(255,255,255,.8) !important}
