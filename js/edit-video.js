@@ -6,6 +6,15 @@ function showToast(m){
 let t=document.getElementById('toast'); if(!t)return;
 t.innerText=m; t.style.display='block';
 setTimeout(()=>t.style.display='none',1500);}
+function openFull(id){let e=document.getElementById(id);if(e)e.style.display='block';}
+function closeFull(){let e=document.getElementById('pageEditVideoFull');if(e)e.style.display='none';}
+function makeDraggable(d){
+let sx=0,sy=0,ox=0,oy=0;
+d.style.touchAction='none';d.style.cursor='grab';
+d.onpointerdown=e=>{sx=e.clientX;sy=e.clientY;ox=d.offsetLeft;oy=d.offsetTop;try{d.setPointerCapture(e.pointerId)}catch(err){}};
+d.onpointermove=e=>{if(!sx)return;d.style.left=(ox+e.clientX-sx)+'px';d.style.top=(oy+e.clientY-sy)+'px';};
+d.onpointerup=()=>{sx=0;};
+d.ondblclick=()=>d.remove();}
 function captureTrimThumb(){
 let v=evVideo(),th=document.getElementById('trimThumb');
 if(!v||!th||!v.videoWidth)return;
@@ -29,6 +38,7 @@ for(let t=0;t<=trimDur;t+=2.5){
 let s=document.createElement('span');
 s.innerText=(t%1===0?t.toFixed(0):t)+'s';
 s.style.left=((t/trimDur)*totalW)+'px';
+s.style.position='absolute';s.style.transform='translateX(-50%)';
 inner.appendChild(s);}
 inner.style.width=totalW+'px';}
 function updateTrimUI(){
@@ -120,14 +130,17 @@ function addTextTool(){
 let t=prompt('Text podu da'); if(!t)return;
 let d=document.createElement('div'); d.innerText=t;
 d.style.cssText='position:absolute;left:20px;top:60px;color:#fff;font-size:22px;font-weight:800;text-shadow:0 2px 8px #000;z-index:99';
-let gp=document.getElementById('galPreview')||document.getElementById('evVid').parentNode;
-gp.appendChild(d);  
+let gp=document.getElementById('galPreview')||(evVideo()?evVideo().parentNode:null);
+if(!gp)return;
+gp.appendChild(d); makeDraggable(d);
 showToast('Text add aayiduchu');}
 function openStickerSheet(){
 let s=prompt('Sticker emoji podu da'); if(!s)return;
 let d=document.createElement('div'); d.innerText=s;
 d.style.cssText='position:absolute;left:60px;top:120px;font-size:40px;z-index:99';
-document.getElementById('galPreview').appendChild(d);}
+let gp=document.getElementById('galPreview')||(evVideo()?evVideo().parentNode:null);
+if(!gp)return;
+gp.appendChild(d); makeDraggable(d);}
 function removeBg(){showToast('Background remove aagudhu...');}
 function startVoice(){showToast('Voice recording start');}
 function setCoverFromTrim(){
@@ -166,7 +179,8 @@ let evImg=document.getElementById('evImg'),evVid=document.getElementById('evVid'
 let src=(typeof url!=='undefined'&&url)?url:'';
 if(!src){let a=document.getElementById('editVid'); if(a)src=a.src;}
 if(!src){let a=document.getElementById('pvVid'); if(a)src=a.src;}
-let isVid=(typeof kind!=='undefined'&&kind==='video')||(src&&src.includes('video'));
+if(!src && evVid && evVid.src) src=evVid.src;
+let isVid=(typeof kind!=='undefined'&&kind==='video')||(src&&src.includes('video'))||(evVid&&evVid.src&&src===evVid.src);
    if(evImg&&src&&!isVid){evImg.style.display='block';evImg.src=src;
 let th=document.getElementById('trimThumb'); if(th)th.src=src;}
 if(evVid&&src&&isVid){
@@ -190,4 +204,3 @@ v.addEventListener('play',setPlayBtn);
 v.addEventListener('pause',setPlayBtn);}
 window.addEventListener('resize',updateTrimUI);});
 console.log('PIXORO EDIT-VIDEO v1407 FINAL LOADED');
-   
