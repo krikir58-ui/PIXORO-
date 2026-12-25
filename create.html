@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1412">
-<link rel="stylesheet" href="css/base.css?v=1412">
-<link rel="stylesheet" href="css/create.css?v=1412">
-<link rel="stylesheet" href="css/text-style.css?v=1412">
-<link rel="stylesheet" href="css/filter.css?v=1412">
-<link rel="stylesheet" href="css/audio.css?v=1412">
-<link rel="stylesheet" href="css/sticker.css?v=1412">
+<link rel="stylesheet" href="css/variables.css?v=1413">
+<link rel="stylesheet" href="css/base.css?v=1413">
+<link rel="stylesheet" href="css/create.css?v=1413">
+<link rel="stylesheet" href="css/text-style.css?v=1413">
+<link rel="stylesheet" href="css/filter.css?v=1413">
+<link rel="stylesheet" href="css/audio.css?v=1413">
+<link rel="stylesheet" href="css/sticker.css?v=1413">
 </head>
 <body>
 
@@ -81,7 +81,8 @@
 <div class="evTrack" onclick="openFull('pageAudioFull')">＋ Add audio</div>
 <div class="evTrack" onclick="openFull('pageTextFull')">＋ Add text</div>
 <div id="speedPop" style="display:none"><button class="fBtn" data-speed="0.5" onclick="setSpeed(0.5,this)">0.5x</button><button class="fBtn sel" data-speed="1" onclick="setSpeed(1,this)">1x</button><button class="fBtn" data-speed="1.5" onclick="setSpeed(1.5,this)">1.5x</button><button class="fBtn" data-speed="2" onclick="setSpeed(2,this)">2x</button></div>
-<div class="pixoroTools">
+
+<div class="pixoroTools" id="normalTools">
 <div id="speedTile" onclick="toggleSpeedPop()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 15l4-6"/><path d="M4 15a8 8 0 1 1 16 0"/></svg></div><span>Speed</span></div>
 <div onclick="openFull('pageAudioFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div><span>Text</span></div>
@@ -92,6 +93,16 @@
 <div onclick="splitClip()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></div><span>Split</span></div>
 <div onclick="deleteClip()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></div><span>Delete</span></div>
 </div>
+
+<div class="pixoroTools" id="clipTools" style="display:none">
+<div onclick="deleteClip()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></div><span>Delete</span></div>
+<div onclick="cutAtCurrent()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20"/></svg></div><span>Cut</span></div>
+<div onclick="toggleInnerSound(this)"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div><span>Volume</span></div>
+<div onclick="toggleSpeedPop()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 15l4-6"/><path d="M4 15a8 8 0 1 1 16 0"/></svg></div><span>Speed</span></div>
+<div onclick="splitClip()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></div><span>Split</span></div>
+<div onclick="deselectClip()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></div><span>Back</span></div>
+</div>
+
 </div>
 
 <div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
@@ -105,9 +116,8 @@
 <div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div class="stickGrid" id="stickGrid"></div></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="js/supabase.js?v=1412"></script>
-<script src="js/pixoro-core.js?v=1412"></script>
-<script src="js/create.js?v=1412"></script>
-<script src="js/edit-video.js?v=1412"></script>
+<script src="js/supabase.js?v=1413"></script>
+<script src="js/pixoro-core.js?v=1413"></script>
+<script src="js/create.js?v=1413"></script>
 </body>
 </html>
