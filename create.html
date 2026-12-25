@@ -1,196 +1,90 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1408">
-<link rel="stylesheet" href="css/base.css?v=1408">
-<link rel="stylesheet" href="css/create.css?v=1408">
-<link rel="stylesheet" href="css/text-style.css?v=1408">
-<link rel="stylesheet" href="css/filter.css?v=1408">
-<link rel="stylesheet" href="css/audio.css?v=1408">
-<link rel="stylesheet" href="css/sticker.css?v=1408">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<title>Pixoro - Create</title>
+<link rel="stylesheet" href="css/variables.css?v=1400">
+<link rel="stylesheet" href="css/base.css?v=1400">
+<link rel="stylesheet" href="css/create.css?v=1403">
 </head>
 <body>
-
 <div class="page on" id="pageHome">
-<div class="top">
-<span style="width:36px"></span>
-<b id="homeTitle">Pixoro</b>
-<span class="done" onclick="openInnerEdit()">Next</span>
-</div>
+<div class="top"><span class="back" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b id="homeTitle">New post</b><span class="done" onclick="goSelectNext()">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0095f6" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
 <div class="galScroll">
-<div class="galPreview reels" id="galPreview">
-<div class="pvStage" id="pvStage">
-<video id="pvVid" playsinline loop></video>
-<img id="pvImg">
-<div class="pvEmpty" id="pvEmpty" onclick="document.getElementById('file').click()">
-<div>
-<div class="eBox">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M12 5v14M5 12h14"/>
-</svg>
+<div class="galPreview post" id="galPreview">
+<div class="pvStage" id="pvStage"><img id="pvImg" style="display:none"><video id="pvVid" style="display:none" loop playsinline preload="metadata"></video></div>
+<div class="cropGrid" id="cropGrid"></div>
+<div class="pvEmpty" id="pvEmpty" onclick="document.getElementById('fileMulti').click()"><div><div class="eBox"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18l3-3 2 2 3-4 2 3"/></svg></div><b>Photo Select Pannu</b><span>Gallery la irunthu Photo / Video Edu</span></div></div>
+<div class="pvTop" id="pvTop" style="display:none"><span class="pvChip"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 18l3-3 2 2 3-4 2 3"/></svg> <span id="pvChipTxt">4:5 - Drag to adjust</span></span><span class="soundBtn" id="soundBtn" onclick="toggleSound(event)"><span id="soundOffIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></span><span id="soundOnIcon" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></span></div>
+<div class="playBig" id="pvPlay" style="display:none" onclick="togglePreviewPlay(event)"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M8 5l11 7-11 7V5z"/></svg></div>
+<div class="cropHint" id="cropHint" style="display:none">Pinch to zoom • Drag to move</div>
+<div class="sugAudio" id="sugAudio" style="display:none"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="marq"><b id="sugTxt">A.R. Rahman - Vaathi En Peggilam</b> • Suggested Audio</span></div>
 </div>
-<b>Video / Photo Podu da</b>
-<span>Tap pannu da</span>
-</div>
-</div>
-<div class="pvTop">
-<span class="pvChip" onclick="document.getElementById('file').click()">＋ Add</span>
-<button class="soundBtn on" id="homeSoundBtn" onclick="toggleHomeSound(this)">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M11 5L6 9H2v6h4l5 4V5z"/>
-</svg>
-</button>
-</div>
-<div class="playBig" id="homePlay" onclick="toggleHomePlay()">▶</div>
-</div>
-</div>
-<div class="grid" id="grid"></div>
-</div>
-<div class="modeWrap">
-<div class="modePill">
-<span class="ind"></span>
-<button class="on" data-mode="reels" onclick="setMode(this)">Reels</button>
-<button data-mode="post" onclick="setMode(this)">Post</button>
-<button data-mode="story" onclick="setMode(this)">Story</button>
-</div>
-</div>
-<input type="file" id="file" accept="video/*,image/*" hidden onchange="loadFromHome(event)">
-<input type="file" id="fileMulti" accept="video/*,image/*" multiple hidden onchange="loadMulti(event)">
-</div>
+<div id="postTools" style="display:none;background:#000;padding:12px;border-top:1px solid #222">
+<div id="postThumbs" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:12px"></div>
+<div id="cropBar" style="display:none;padding-bottom:12px"><div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px"><button onclick="setCrop('4/5',this)" class="cropBtn sel">4:5 Post</button><button onclick="setCrop('1/1',this)" class="cropBtn">1:1 Square</button><button onclick="setCrop('9/16',this)" class="cropBtn">9:16 Reels</button><button onclick="setCrop('free',this)" class="cropBtn">Free</button></div><div style="display:flex;align-items:center;gap:10px"><span style="font-size:14px;font-weight:700">Zoom</span><input type="range" id="zoomRange" min="100" max="300" value="100" style="flex:1;accent-color:#0095f6" oninput="applyCrop()"><span id="zoomVal" style="font-size:13px;color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span style="font-size:14px;font-weight:700">Move</span><input type="range" id="panRange" min="-100" max="100" value="0" style="flex:1;accent-color:#0095f6" oninput="applyCrop()"></div></div>
+<div id="filterThumbs" style="display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px"></div>
+<div id="filterBar" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px"><button onclick="setPostFilter('none',this)" class="fBtn sel">Normal</button><button onclick="setPostFilter('brightness(1.15) saturate(1.4)',this)" class="fBtn">Vivid</button><button onclick="setPostFilter('contrast(1.2) saturate(1.2)',this)" class="fBtn">Contrast</button><button onclick="setPostFilter('sepia(.6) contrast(1.1)',this)" class="fBtn">Warm</button><button onclick="setPostFilter('grayscale(1)',this)" class="fBtn">B&W</button><button onclick="setPostFilter('hue-rotate(20deg) saturate(1.3)',this)" class="fBtn">Colour</button></div>
+<div id="adjustBar" style="display:flex;gap:8px;overflow-x:auto"><button onclick="showAdjust('bright')" class="aBtn">Brightness</button><button onclick="showAdjust('face')" class="aBtn">Face</button><button onclick="showAdjust('body')" class="aBtn">Body</button><button onclick="showAdjust('bg')" class="aBtn">Background</button></div>
+<div id="adjustPanel" style="margin-top:12px;display:none;background:#111;border:1px solid #222;border-radius:14px;padding:12px"><div style="display:flex;justify-content:space-between;font-size:15px"><span id="adjustName" style="font-weight:800">Brightness</span><span id="adjustVal" style="color:#0095f6;font-weight:800">100%</span></div><input type="range" id="adjustRange" min="50" max="180" value="100" style="width:100%;accent-color:#0095f6;height:28px;margin-top:10px" oninput="applyAdjust(this.value)"><div id="bgColors" style="display:none;gap:10px;margin-top:12px;flex-wrap:wrap"><div onclick="setBg('#000')" style="width:38px;height:38px;border-radius:50%;background:#000;border:2px solid #fff"></div><div onclick="setBg('#fff')" style="width:38px;height:38px;border-radius:50%;background:#fff"></div><div onclick="setBg('#ff2d55')" style="width:38px;height:38px;border-radius:50%;background:#ff2d55"></div><div onclick="setBg('#ffcc00')" style="width:38px;height:38px;border-radius:50%;background:#ffcc00"></div><div onclick="setBg('#00c853')" style="width:38px;height:38px;border-radius:50%;background:#00c853"></div><div onclick="setBg('#0095f6')" style="width:38px;height:38px;border-radius:50%;background:#0095f6"></div></div></div></div>
+<div id="postBottomBar" style="display:none;background:#000;padding:10px 12px;border-top:1px solid #222"><div style="display:flex;gap:8px;align-items:center"><img id="barThumb" style="width:44px;height:54px;object-fit:cover;border-radius:10px;background:#222;border:1px solid #333"><div class="pixoroTools" style="flex:1;padding:0;background:transparent"><div onclick="openFull('pageAudioFull')"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div><div onclick="openFull('pageTextFull')"><div class="c"><span style="font-size:17px;font-weight:800">Aa</span></div><span>Text</span></div><div onclick="openFull('pageStickerFull')"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4-7 7"/></svg></div><span>Overlay</span></div><div onclick="openFilterSheet()"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></div><span>Filter</span></div><div onclick="openEditSheet()"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><span>Edit</span></div><div onclick="openRatioSheet()"><div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg></div><span>Ratio</span></div></div><button onclick="goSelectNext()" style="background:#0095f6;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-weight:800;flex-shrink:0">Next</button></div></div>
+<button onclick="document.getElementById('fileMulti').click()" style="width:calc(100% - 24px);margin:12px;background:#fff;color:#000;border:0;padding:14px;border-radius:999px;font-weight:800;font-size:15px">Photo Select Pannu</button>
+<div class="storyTopRow" id="storyTopRow"><button onclick="openFull('pageFilterFull')">Templates</button><button onclick="openFull('pageStickerFull')">Effects</button><button onclick="openFull('pageAudioFull')">Music</button><button onclick="openInnerEdit()">Collage</button></div>
+<div class="grid" id="mediaGridHome"></div></div>
+<div class="modeWrap"><div class="modePill" id="modePill" style="position:relative;z-index:9999"><div class="ind" id="modeInd"></div><button data-mode="post" class="on" onclick="setMode('post')">POST</button><button data-mode="story" onclick="setMode('story')">STORY</button><button data-mode="reels" onclick="setMode('reels')">REEL</button></div></div></div>
 
 <div class="page" id="pageEdit">
-<div class="top">
-<button class="back" onclick="backHome()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</button>
-<b>Pixoro</b>
-<span class="done" onclick="openInnerEdit()">Next →</span>
-</div>
-<div class="editWrap">
-<div class="editPreview" id="editPreview">
-<video id="editVid" playsinline loop></video>
-<img id="editImg">
-<div class="centerPlay" id="centerPlay" onclick="toggleEditPlay(event)">▶</div>
-<button class="editSound" id="editSoundBtn" onclick="toggleEditSound()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M11 5L6 9H2v6h4l5 4V5z"/>
-</svg>
-</button>
-<div class="dragDelete" id="dragDelete">
-<div class="bin">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
-</svg>
-</div>
-<span>Delete panna izhu da</span>
-</div>
-</div>
-</div>
-<div class="pixoroTools" id="mainPixoroTools">
-<div onclick="openFull('pageAudioFull')">
-<div class="c">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M9 18V5l12-2v13"/>
-<circle cx="6" cy="18" r="3"/>
-<circle cx="18" cy="16" r="3"/>
-</svg>
-</div>
-<span>Audio</span>
-</div>
-<div onclick="openFull('pageTextFull')">
-<div class="c">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M5 6V4h14v2M12 4v16M9 20h6"/>
-</svg>
-</div>
-<span>Text</span>
-</div>
-<div onclick="openFull('pageStickerFull')">
-<div class="c">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<circle cx="12" cy="12" r="9"/>
-<path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-<path d="M9 9h.01M15 9h.01"/>
-</svg>
-</div>
-<span>Stickers</span>
-</div>
-<div onclick="openInnerEdit()">
-<div class="c">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M4 8h10M18 8h2M4 16h4M12 16h8"/>
-<circle cx="16" cy="8" r="2"/>
-<circle cx="10" cy="16" r="2"/>
-</svg>
-</div>
-<span>Edit</span>
-</div>
-</div>
-<div class="pixoroBottom">
-<button class="editBtn" onclick="showToast('Edit mode da')">Edit</button>
-<button class="nextBtn2" onclick="openInnerEdit()">Next →</button>
-</div>
-</div>
+<div class="top"><span class="back" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b id="editTitle">Edit Photo</b><span class="done" onclick="handleStoryNext()">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+<div class="editWrap" style="position:relative">
+<div class="quickBar" id="quickBar"></div>
+<div class="editPreview" id="editPreview" onclick="tapPreviewPlay(event)"><img id="editImg" style="object-fit:cover"><video id="editVid" style="display:none;object-fit:cover" muted loop playsinline></video><div class="editSound" id="editSound" onclick="toggleSound(event)"><span id="soundOffIconEdit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></span><span id="soundOnIconEdit" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></div><div class="centerPlay" id="centerPlay" onclick="togglePlay(event)"><svg class="ic-lg" id="centerPlayIcon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M8 5l11 7-11 7V5z"/></svg></div><div class="ovText" id="ovText" onclick="tapOvText(event)"></div><div class="ovStick" id="ovStick" onclick="tapSticker(event)"></div><div class="guideV" id="guideV"></div><div class="guideH" id="guideH"></div><div class="dragDelete" id="dragDelete"><div class="bin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg></div><span>Drag to delete</span></div></div>
+<div class="pixoroStoryTop" id="pixoroStoryTop"><span onclick="goBack()" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b class="pixoroLogo">Pixoro</b><span style="width:22px"></span></div>
+<div class="pixoroStorySide" id="pixoroStorySide"><button onclick="openFull('pageTextFull')">Aa</button><button onclick="openFull('pageStickerFull')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></button><button onclick="openFull('pageAudioFull')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><button onclick="openFull('pageFilterFull')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg></button></div>
+<input class="storyCap" id="storyCap" placeholder="Add a caption..." oninput="captionVal=this.value">
+<div class="pixoroStoryBottom" id="pixoroStoryBottom"><button class="yourStoryBtn" onclick="shareStory('story')">Your story</button><button class="closeFriendsBtn" onclick="shareStory('close')">Close Friends</button><button class="sendArrowBtn" onclick="shareStory('story')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="storySide" id="storySide"><button onclick="openFull('pageTextFull')">Aa</button><button onclick="openFull('pageStickerFull')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></button><button onclick="openFull('pageTextFull')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><button onclick="openFull('pageAudioFull')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><button onclick="openFull('pageFilterFull')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button></div>
+<div class="storyBottom" id="storyBottom"><button class="pill" onclick="shareStory('story')">Your story</button><button class="pill" onclick="shareStory('close')">Close Friends</button><button class="go" onclick="shareStory('story')">›</button></div>
+<div class="pixoroTools" id="mainPixoroTools"><div onclick="openFull('pageAudioFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div><div onclick="openFull('pageTextFull')"><div class="c"><span style="font-size:18px">Aa</span></div><span>Text</span></div><div onclick="openFull('pageStickerFull')"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></div><span>Stickers</span></div><div onclick="openInnerEdit()"><div class="c"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><span>Edit</span></div></div>
+<div class="pixoroBottom"><button class="nextBtn2" style="flex:1" onclick="handleStoryNext()">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div></div>
+
+<div class="fullPage" id="pageAudioFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpMini"><img id="auImg"><video id="auVid" style="display:none" muted loop playsinline></video></div><div class="fpBody"><input class="fpSearch" placeholder="Search..." oninput="searchSong(this.value)"><div class="fpTabs"><button class="sel">For you</button><button>Trending</button><button>Saved</button><button>Original audio</button></div><div id="songListFull"></div><p id="songTxt" style="font-size:12px;color:#ffcc00;padding:8px 2px">Song: Trending Audio</p></div></div>
+
+<div class="fullPage" id="pageTextFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><span></span><span class="done" onclick="confirmTextFull()">Done</span></div><div style="flex:1;position:relative;overflow:hidden;background:#000"><img id="tfImg" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"><video id="tfVid" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0" muted loop playsinline></video><input class="tfInput" id="tfInput" placeholder="Type..." autocomplete="off"></div><div class="tfPanel"><div class="tfRow" id="tfFontRow"><button class="sel" style="font-family:cursive" onclick="setTFFont('cursive',this)">Aa</button><button style="font-family:Georgia,serif" onclick="setTFFont('Georgia,serif',this)">Aa</button><button style="font-family:Impact,sans-serif" onclick="setTFFont('Impact,sans-serif',this)">Aa</button><button style="font-family:monospace" onclick="setTFFont('monospace',this)">Aa</button><button style="font-family:fantasy" onclick="setTFFont('fantasy',this)">Aa</button><button style="font-family:system-ui" onclick="setTFFont('system-ui',this)">Aa</button><button style="font-family:Arial Black,sans-serif" onclick="setTFFont('Arial Black,sans-serif',this)">Aa</button></div><div style="display:flex;gap:10px;align-items:center;padding:8px 0"><span style="font-size:14px;font-weight:800">A-</span><input type="range" class="tfSlider" id="tfSize" min="20" max="80" value="36" oninput="setTFSize(this.value)"><span id="tfSizeVal" style="font-size:12px;color:#aaa;width:42px">36px</span></div><div style="display:flex;gap:8px;padding:6px 0"><button class="tfIconBtn" onclick="setTFAlign('left',this)">L</button><button class="tfIconBtn sel" onclick="setTFAlign('center',this)">C</button><button class="tfIconBtn" onclick="setTFAlign('right',this)">R</button><button class="tfIconBtn" onclick="toggleTFBold(this)">B</button><button class="tfIconBtn" onclick="toggleTFItalic(this)">I</button><button class="tfIconBtn" onclick="toggleTFBg(this)">Bg</button></div><div style="display:flex;gap:10px;align-items:center;padding:4px 0"><input type="range" class="tfSlider" id="tfOpacity" min="30" max="100" value="100" oninput="setTFOpacity(this.value)"><span id="tfOpacityVal" style="font-size:12px;width:38px">100%</span></div><div style="display:flex;gap:10px;align-items:center;padding:4px 0"><input type="range" class="tfSlider" id="tfRotate" min="-30" max="30" value="0" oninput="setTFRotate(this.value)"><span id="tfRotateVal" style="font-size:12px;width:38px">0°</span></div><div class="tfRow"><button class="sel" onclick="setTFEffect('none',this)">None</button><button onclick="setTFEffect('shadow',this)">Shadow</button><button onclick="setTFEffect('neon',this)">Neon</button><button onclick="setTFEffect('halo',this)">Halo</button><button onclick="setTFEffect('outline',this)">Outline</button><button onclick="setTFEffect('glow',this)">Glow</button><button onclick="setTFEffect('3d',this)">3D</button></div><div class="tfColors"><div style="background:#fff" onclick="setTFColor('#fff',this)"></div><div style="background:#000;border:2px solid #fff" onclick="setTFColor('#000',this)"></div><div style="background:#ff2d55" onclick="setTFColor('#ff2d55',this)"></div><div style="background:#ffcc00" onclick="setTFColor('#ffcc00',this)"></div><div style="background:#00c853" onclick="setTFColor('#00c853',this)"></div><div style="background:#0095f6" onclick="setTFColor('#0095f6',this)"></div><div style="background:#a259ff" onclick="setTFColor('#a259ff',this)"></div><div style="background:#ff6b00" onclick="setTFColor('#ff6b00',this)"></div></div><div style="text-align:center;padding:8px"><button style="background:transparent;color:#ff5a5a;border:0;width:100%;padding:10px" onclick="removeTextFull()">Delete</button></div></div></div>
+
+<div class="fullPage" id="pageVoiceFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Voice</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpMini"><img id="voImg"><video id="voVid" style="display:none" muted loop playsinline></video></div><div class="fpBody"><div style="display:flex;gap:10px"><button style="flex:1;background:#fff;color:#000;border:0;padding:14px;border-radius:999px;font-weight:800" onclick="startVoice(this)">Record</button><button style="flex:1;background:#222;color:#fff;border:0;padding:14px;border-radius:999px" onclick="stopVoice()">Stop</button></div><p id="voiceTxt" style="font-size:13px;color:#7dffb0;padding:10px 2px">Voice: No Voice</p></div></div>
+
+<div class="fullPage" id="pageStickerFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody" style="padding:0"><div style="padding:10px 12px 6px;position:sticky;top:0;background:#000;z-index:5"><input id="stickerSearch" placeholder="Search" oninput="searchRealSticker(this.value)" style="width:100%;background:#222;border:0;color:#fff;padding:12px 14px;border-radius:999px;outline:none;font-size:14px"></div><div style="display:flex;gap:8px;flex-wrap:wrap;padding:6px 12px"><button class="stChip" onclick="addRealSticker('location')">Location</button><button class="stChip" onclick="addRealSticker('mention')">Mention</button><button class="stChip" onclick="addRealSticker('music')">Music</button><button class="stChip" onclick="addRealSticker('poll')">Poll</button><button class="stChip" onclick="addRealSticker('link')">Link</button><button class="stChip" onclick="addRealSticker('hashtag')">Hashtag</button><button class="stChip" onclick="addRealSticker('countdown')">Countdown</button><button class="stChip" onclick="addRealSticker('question')">Questions</button><button class="stChip" onclick="addRealSticker('photo')">Photo</button><button class="stChip" onclick="addRealSticker('avatar')">Avatar</button></div><div style="padding:8px 12px 4px;font-size:13px;font-weight:700">Trending on GIPHY</div><div id="giphyGrid"></div><div style="padding:0 12px 8px;font-size:13px;font-weight:700">Your Stickers</div><div id="myStickerList" style="padding:0 12px"></div><div style="display:flex;gap:10px;padding:12px"><button onclick="document.getElementById('fileSticker').click()" style="flex:1;background:#fff;color:#000;font-weight:800;padding:12px;border:0;border-radius:999px">Gallery Sticker</button><button onclick="removeText()" style="flex:1;background:#222;color:#ff5a5a;border:0;padding:12px;border-radius:999px">Remove Sticker</button></div></div></div>
 
 <div class="fullPage" id="pageEditVideoFull">
 <div class="fpTop">
-<div class="evRound" onclick="closeInnerEdit()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
+<div class="evRound" onclick="closeInnerEdit()">⌄</div>
 <b>Pixoro</b>
-<div class="evRound" onclick="closeInnerEdit()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M5 12h14M13 6l6 6-6 6"/>
-</svg>
+<div class="evRound" onclick="closeInnerEdit()">→</div>
 </div>
-</div>
-
 <div class="evVideoWrap" id="evWrap">
 <img id="evImg">
 <video id="evVid" loop playsinline></video>
 </div>
-
 <div class="evPlayRow">
-<button id="evPlayBtn" onclick="toggleEvPlay(event)">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M7 4l13 8-13 8V4z"/>
-</svg>
-</button>
+<button id="evPlayBtn" onclick="toggleEvPlay(event)">▶</button>
 <span id="trimStartTxt">0:00</span>
 <span id="trimDurTxt">0:15</span>
 <span id="trimEndTxt">0:15</span>
-<button id="innerSoundBtn" onclick="toggleInnerSound(this)">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M11 5L6 9H2v6h4l5 4V5z"/>
-<path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-</svg>
-</button>
+<button id="innerSoundBtn" onclick="toggleInnerSound(this)">🔊</button>
 </div>
-
 <label>
 + Video
 <input type="file" accept="video/*" hidden onchange="loadNewVideo(event)">
 </label>
 
-<div id="evRuler">
-<div id="evRulerInner"></div>
-</div>
+<div id="evRuler" style="height:18px;overflow:hidden;margin:2px 12px;position:relative"><div id="evRulerInner" style="position:relative;height:18px;white-space:nowrap"></div></div>
 
-<div style="position:relative">
+<div style="position:relative;margin:0 12px">
 <div class="evPlayhead"></div>
-<div class="evTrack thumbs" id="trimStrip">
-<img id="trimThumb">
+<div class="evTrack thumbs" id="trimStrip"><img id="trimThumb"></div>
 </div>
-</div>
-
-<input type="range" min="0" max="100" value="0" oninput="seekVideo(this.value)">
 
 <div style="display:flex;gap:8px;padding:0 12px">
 <button onclick="cutAtCurrent()">Cut</button>
@@ -204,199 +98,51 @@
 <div id="speedPop" style="display:none">
 <button class="fBtn" data-speed="0.5" onclick="setSpeed(0.5,this)">0.5x</button>
 <button class="fBtn sel" data-speed="1" onclick="setSpeed(1,this)">1x</button>
-<button class="fBtn" data-speed="1.5" onclick="setSpeed(1.5,this)">1.5x</button>
 <button class="fBtn" data-speed="2" onclick="setSpeed(2,this)">2x</button>
 </div>
-
 <div class="pixoroTools">
-<div id="speedTile" onclick="toggleSpeedPop()">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M12 15l4-6"/>
-<path d="M4 15a8 8 0 1 1 16 0"/>
-</svg>
-</div>
-<span>Speed</span>
-</div>
-<div onclick="openFull('pageAudioFull')">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M9 18V5l12-2v13"/>
-<circle cx="6" cy="18" r="3"/>
-<circle cx="18" cy="16" r="3"/>
-</svg>
-</div>
-<span>Audio</span>
-</div>
-<div onclick="openFull('pageTextFull')">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M5 6V4h14v2M12 4v16M9 20h6"/>
-</svg>
-</div>
-<span>Text</span>
-</div>
-<div onclick="openFull('pageVoiceFull')">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
-<path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>
-</svg>
-</div>
-<span>Voice</span>
-</div>
-<div onclick="openFull('pageStickerFull')">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<circle cx="12" cy="12" r="9"/>
-<path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-<path d="M9 9h.01M15 9h.01"/>
-</svg>
-</div>
-<span>Sticker</span>
-</div>
-<div onclick="openFull('pageFilterFull')">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<circle cx="12" cy="12" r="9"/>
-<path d="M12 3a9 9 0 0 1 0 18z"/>
-</svg>
-</div>
-<span>Filters</span>
-</div>
-<div onclick="cutAtCurrent()">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<circle cx="6" cy="6" r="3"/>
-<circle cx="6" cy="18" r="3"/>
-<path d="M20 4L8.5 15.5M14.5 14.5L20 20"/>
-</svg>
-</div>
-<span>Cut</span>
-</div>
-<div onclick="splitClip()">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<rect x="3" y="5" width="8" height="14" rx="2"/>
-<rect x="13" y="5" width="8" height="14" rx="2"/>
-</svg>
-</div>
-<span>Split</span>
-</div>
-<div onclick="deleteClip()">
-<div class="c evIcon">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
-</svg>
-</div>
-<span>Delete</span>
-</div>
+<div id="speedTile" onclick="toggleSpeedPop()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 15l4-6"/><path d="M4 15a8 8 0 1 1 16 0"/><circle cx="12" cy="15" r="1.5"/></svg></div><span>Speed</span></div>
+<div onclick="openFull('pageAudioFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div>
+<div onclick="openFull('pageTextFull')"><div class="c evIcon"><span style="font-size:20px;font-weight:800;color:#fff">Aa</span></div><span>Text</span></div>
+<div onclick="openFull('pageVoiceFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
+<div onclick="openFull('pageStickerFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 14c1 1.5 2 2 4 2s3-.5 4-2"/></svg></div><span>Sticker</span></div>
+<div onclick="openFull('pageFilterFull')"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></div><span>Filters</span></div>
+<div onclick="cutAtCurrent()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20"/></svg></div><span>Cut</span></div>
+<div onclick="splitClip()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></div><span>Split</span></div>
+<div onclick="deleteClip()"><div class="c evIcon"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a5a" stroke-width="1.8"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><span>Delete</span></div>
 </div>
 </div>
 
-<div class="fullPage" id="pageAudioFull">
-<div class="fpTop">
-<div class="x" onclick="closeFull()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
-<b>Add audio</b>
-<span class="done" onclick="closeFull()">Done</span>
-</div>
-<div class="fpBody">
-<input class="fpSearch" placeholder="Search songs da">
-<div class="songRow" onclick="showToast('Song select pannita da');closeFull()">
-<div class="th">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M9 18V5l12-2v13"/>
-<circle cx="6" cy="18" r="3"/>
-</svg>
-</div>
-<div><b>Trending Song</b><br><small>Pixoro Music</small></div>
-</div>
-</div>
-</div>
+<div class="fullPage" id="pageFilterFull"><div class="fpTop"><span class="x" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span><b>Filters</b><span class="done" onclick="goBack()">Done</span></div><div class="fpBody"><div style="display:flex;gap:10px;overflow-x:auto" id="filterRowFull"></div><p style="font-size:12px;color:#888;padding:10px 2px">Filter pudikalana - Back thodu</p><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Brightness</span><input type="range" class="tfSlider" min="50" max="150" value="100" oninput="adj.brightness=this.value;applyFilter()"></div><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Contrast</span><input type="range" class="tfSlider" min="50" max="150" value="100" oninput="adj.contrast=this.value;applyFilter()"></div><div style="display:flex;gap:10px;align-items:center;padding:6px 0"><span style="font-size:12px;width:80px">Saturate</span><input type="range" class="tfSlider" min="0" max="200" value="100" oninput="adj.saturate=this.value;applyFilter()"></div></div></div>
 
-<div class="fullPage" id="pageTextFull">
-<div class="fpTop">
-<div class="x" onclick="closeFull()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
-<b>Add text</b>
-<span class="done" onclick="applyText()">Done</span>
-</div>
-<input id="tfInput" class="tfInput" placeholder="Text podu da">
-<div class="fpBody">
-<div class="tfRow" id="tfFontRow">
-<button class="sel" onclick="setFont(this)">Aa</button>
-<button onclick="setFont(this)">Aa</button>
-<button onclick="setFont(this)">Aa</button>
-</div>
-<div class="tfColors" id="tfColors"></div>
-</div>
-</div>
+<div class="page" id="pageUpload">
+<div class="top"><span class="back" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 5l-7 7 7 7"/></svg></span><b id="uploadTitle">New post</b><span style="width:36px"></span></div>
+<div class="uploadScroll">
+<div class="uploadBox"><img id="upImgPost"><video id="upVidPost" style="display:none" muted loop playsinline></video><div class="closeX" onclick="removeUploadPhoto()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></div><button id="uploadSoundBtn" onclick="toggleUploadSound(event)" style="position:absolute;top:10px;left:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.35);color:#fff;display:none;place-items:center;font-size:17px;z-index:6"></button><button class="change" onclick="document.getElementById('file').click()">Change</button></div>
+<textarea id="captionPost" rows="2" placeholder="Write a caption..." oninput="syncCap()"></textarea>
+<div class="uRow" onclick="document.getElementById('locInput').focus()"><span class="uName">Location</span><input id="locInput" placeholder="Add location" oninput="loc=this.value"></div>
+<div class="uRow" onclick="document.getElementById('tagInput').focus()"><span class="uName">Tag people</span><input id="tagInput" placeholder="Tag people" oninput="tag=this.value"></div>
+<div class="uRow" onclick="openFull('pageAudioFull')"><span class="uName">Music</span><span class="uVal" id="musicVal">No music</span></div>
+<div class="uRow" onclick="toggleAud()"><span class="uName">Privacy</span><span class="uVal" id="audVal">Everyone</span></div>
+<div id="status"></div><div id="progressBox"><div id="progressBar"></div></div><div id="progressText">0%</div>
+<button class="uploadBtn" id="shareBtnPost" onclick="sharePost()">Share</button>
+<div class="successBox" id="successBox"><span>✓</span><span>Post uploaded - Server la Save aayiduchu!</span></div>
+</div></div>
 
-<div class="fullPage" id="pageVoiceFull">
-<div class="fpTop">
-<div class="x" onclick="closeFull()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
-<b>Voice</b>
-<span class="done" onclick="closeFull()">Done</span>
-</div>
-<div class="fpBody" style="text-align:center;padding-top:40px">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" style="width:60px;height:60px">
-<path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
-<path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>
-</svg>
-<p>Voice recording inga varum da</p>
-</div>
-</div>
-
-<div class="fullPage" id="pageFilterFull">
-<div class="fpTop">
-<div class="x" onclick="closeFull()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
-<b>Filters</b>
-<span class="done" onclick="closeFull()">Done</span>
-</div>
-<div class="fpBody">
-<div id="filterRowFull">
-<button class="sel" onclick="setFilter('none',this)">Normal</button>
-<button onclick="setFilter('sepia(0.8)',this)">Sunset</button>
-<button onclick="setFilter('grayscale(1)',this)">B&W</button>
-<button onclick="setFilter('contrast(1.4)',this)">Bright</button>
-</div>
-</div>
-</div>
-
-<div class="fullPage" id="pageStickerFull">
-<div class="fpTop">
-<div class="x" onclick="closeFull()">
-<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
-</svg>
-</div>
-<b>Stickers</b>
-<span class="done" onclick="closeFull()">Done</span>
-</div>
-<div class="fpBody">
-<div class="stickGrid" id="stickGrid"></div>
-</div>
-</div>
-
+<div id="ratioSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Crop</b><div style="display:flex;gap:10px;overflow-x:auto;padding:14px 0"><button class="cropBtn sel" onclick="setCrop('4/5',this)">4:5 Post</button><button class="cropBtn" onclick="setCrop('1/1',this)">1:1 Square</button><button class="cropBtn" onclick="setCrop('9/16',this)">9:16 Reels</button><button class="cropBtn" onclick="setCrop('free',this)">Free</button></div><div style="display:flex;gap:10px;margin-top:14px"><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('ratioSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
+<div id="editSheet" class="iSheet"><div class="iHandle"></div><div id="adjRow" style="display:flex;gap:14px;overflow-x:auto;padding:10px 0"></div><div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span id="adjName2" style="font-weight:800;width:90px">Brightness</span><input type="range" id="adjRange2" min="50" max="180" value="100" style="flex:1;accent-color:#0095f6" oninput="applyAdjust2(this.value)"><span id="adjVal2" style="color:#0095f6;font-weight:800">100%</span></div><div style="display:flex;gap:10px;margin-top:10px"><button onclick="closeSheet('editSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('editSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
+<div id="filterSheet" class="iSheet"><div class="iHandle"></div><b style="font-size:16px;font-weight:800">Filter</b><div id="filterThumbs2"></div><div style="display:flex;gap:10px;margin-top:10px"><button onclick="closeSheet('filterSheet')" style="flex:1;background:#222;color:#fff;border:0;padding:12px;border-radius:999px">Cancel</button><button onclick="closeSheet('filterSheet')" style="flex:1;background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:800">Done</button></div></div>
+<div id="sheetBg2" onclick="closeAllSheets()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:390"></div>
+<div class="popup" id="draftPopup"><div class="box"><b>Save draft?</b><p>If you go back now, you will lose this draft.</p><button class="red" onclick="startOver()">Start over</button><button onclick="saveDraftAndBack()">Save draft - Server la Save</button><button onclick="closeDraft()">Keep editing</button></div></div>
+<div class="sheetBg" id="sheetBg" onclick="closeCreateSheet()"></div>
+<div class="createSheet" id="createSheet"><div class="bar"></div><div class="optRow" onclick="pickCreate('post')"><div class="icon">Post</div><div><b>Create Post</b><span>Share your thoughts</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('reels')"><div class="icon alt">Reels</div><div><b>Create Reels</b><span>Show your moments</span></div><span class="arrow">›</span></div><div class="optRow" onclick="pickCreate('story')"><div class="icon alt">Story</div><div><b>Create Story</b><span>Let them see your day</span></div><span class="arrow">›</span></div></div>
 <div class="toast" id="toast"></div>
-
-<script src="js/supabase.js?v=1408"></script>
-<script src="js/create.js?v=1408"></script>
-<script src="js/edit-video.js?v=1408"></script>
+<input type="file" id="fileMulti" accept="image/*,video/*" multiple hidden onchange="onPick(event)"><input type="file" id="fileImage" accept="image/*"><input type="file" id="fileAdd" accept="image/*,video/*" multiple><input type="file" id="fileReplace" accept="image/*,video/*"><input type="file" id="fileSticker" accept="image/*">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script src="js/supabase.js?v=1400"></script>
+<script src="js/pixoro-core.js?v=1400"></script>
+<script src="js/create.js?v=1400"></script>
+<script src="js/edit-video.js?v=1403"></script>
+<script>function toggleEvPlay(){let v=evVideo();if(!v)return;v.paused?v.play().catch(()=>{}):v.pause();}</script>
 </body>
 </html>
