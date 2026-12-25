@@ -1,9 +1,9 @@
-/* PIXORO EDIT-VIDEO JS v1423 FINAL da */
+/* PIXORO EDIT-VIDEO JS v1424 FINAL da - block fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 let trimStart=0,trimEnd=10,splits=[],selectedClip=-1,clips=[{start:0,end:10}];
-let evGain=null,evCtx=null,isProgrammatic=false,isScrubbing=false;
+let evGain=null,evCtx=null,isDragging=false;
 
 function stopOtherSounds(){
 let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}
@@ -73,54 +73,46 @@ function renderTrimThumbs(){
 let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
 strip.querySelectorAll('img[data-th]').forEach(e=>e.remove());
 let dur=(v&&v.duration)?v.duration:10;
-let count=Math.max(16,Math.ceil(dur*1.5));
-let eimg=evImgEl();
-if(eimg&&eimg.src&&!(v.src||v.currentSrc)){for(let i=0;i<count;i++){let im=document.createElement('img');im.setAttribute('data-th','1');im.src=eimg.src;let idx=i;im.onclick=function(){selectClip(idx,im);};strip.appendChild(im);}return;}
-if(!v||!(v.src||v.currentSrc))return;
-let wasPlaying=!v.paused;v.pause();
-let cap=document.createElement('video');cap.muted=true;cap.playsinline=true;cap.preload='auto';cap.src=v.src||v.currentSrc;
-cap.onloadeddata=function(){
-let canvas=document.createElement('canvas');canvas.width=160;canvas.height=284;let ctx=canvas.getContext('2d');
-let i=0;
-function next(){
-if(i>=count){if(wasPlaying)v.play().catch(()=>{});syncEvPlayhead();return;}
-let im=document.createElement('img');im.setAttribute('data-th','1');im.style.background='#333';strip.appendChild(im);
-let idx=i;im.onclick=function(){selectClip(idx,im);};
-let t=(dur/count)*i+0.1;
-let done=false;
-function grab(){
-if(done)return;done=true;
-try{if(cap.readyState>=2){ctx.drawImage(cap,0,0,160,284);im.src=canvas.toDataURL('image/jpeg',0.75);}}catch(e){}
-cap.removeEventListener('seeked',grab);
-i++;setTimeout(next,40);
-}
-cap.addEventListener('seeked',grab);
-setTimeout(function(){if(!done)grab();},800);
-cap.currentTime=t;
-}
-next();
+let spacer=strip.querySelector('.evTrimSpacer');
+if(!spacer){spacer=document.createElement('div');spacer.className='evTrimSpacer';strip.appendChild(spacer);}
+spacer.style.width=(dur*72)+'px';
+spacer.style.height='56px';
+let drawFrame=function(){
+try{
+if(v.readyState<2)return;
+let c=document.createElement('canvas');c.width=160;c.height=284;
+c.getContext('2d').drawImage(v,0,0,160,284);
+let url=c.toDataURL('image/jpeg',0.8);
+strip.style.backgroundImage='url('+url+')';
+strip.style.backgroundRepeat='repeat-x';
+strip.style.backgroundSize='72px 56px';
+strip.style.backgroundPosition='0 center';
+}catch(e){}
 };
+if(v.readyState>=2)drawFrame();
+else v.addEventListener('loadeddata',drawFrame,{once:true});
+setTimeout(drawFrame,500);
 }
 function bindTrimScroll(){
-let sc=document.getElementById('trimScroll');if(!sc||sc._bound)return;sc._bound=true;
-sc.addEventListener('touchstart',function(){isScrubbing=true;let v=evVideo();if(v)v.pause();},{passive:true});
-sc.addEventListener('touchend',function(){
-isScrubbing=false;
+let box=document.querySelector('.evTrimBox');if(!box||box._bound)return;box._bound=true;
+let sx=0,st=0;
+box.addEventListener('pointerdown',function(e){
+isDragging=true;sx=e.clientX;
+let v=evVideo();if(v){st=v.currentTime;v.pause();}
+try{box.setPointerCapture(e.pointerId);}catch(err){}
+});
+box.addEventListener('pointermove',function(e){
+if(!isDragging)return;
 let v=evVideo();if(!v||!v.duration)return;
-let max=sc.scrollWidth-sc.clientWidth;
-if(max>0)v.currentTime=(sc.scrollLeft/max)*v.duration;
-let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime);
-},{passive:true});
-sc.addEventListener('scroll',function(){
-if(isProgrammatic||!isScrubbing)return;
-let v=evVideo();if(!v||!v.duration)return;
-let max=sc.scrollWidth-sc.clientWidth;
-if(max>0){
-let t=(sc.scrollLeft/max)*v.duration;
+let strip=document.getElementById('trimStrip');
+let max=strip.scrollWidth-box.clientWidth;
+let t=Math.max(0,Math.min(v.duration,st+((sx-e.clientX)/Math.max(1,max))*v.duration));
 v.currentTime=t;
-let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(t);
-}
-},{passive:true});
+let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(t);
+if(max>0)strip.style.transform='translateX(-'+((t/v.duration)*max)+'px)';
+});
+box.addEventListener('pointerup',function(){isDragging=false;});
+box.addEventListener('pointercancel',function(){isDragging=false;});
 }
 function seekVideo(pct){let v=evVideo();if(!v||!v.duration)return;v.currentTime=(pct/100)*v.duration;syncEvPlayhead();}
 function toggleInnerSound(btn){let v=evVideo();if(!v)return;v.muted=!v.muted;if(btn)btn.classList.toggle('on',!v.muted);let b2=document.getElementById('editSoundBtn');if(b2)b2.classList.toggle('on',!v.muted);}
@@ -141,16 +133,12 @@ function cutAtCurrent(){let v=evVideo();if(!v||!v.duration)return;trimStart=v.cu
 function splitClip(){let v=evVideo();if(!v||!v.duration)return;let t=v.currentTime;if(!splits.includes(t))splits.push(t);splits.sort((a,b)=>a-b);if(selectedClip>=0){clips.splice(selectedClip+1,0,{start:t,end:clips[selectedClip].end});clips[selectedClip].end=t;}renderTrimThumbs();}
 function deleteClip(){if(selectedClip>=0){clips.splice(selectedClip,1);}let v=evVideo();if(v)v.pause();deselectClip();renderTrimThumbs();}
 function syncEvPlayhead(){
-let v=evVideo();if(!v||!v.duration)return;
-if(isScrubbing)return;
-let sc=document.getElementById('trimScroll');
-if(sc){
-let max=sc.scrollWidth-sc.clientWidth;
-if(max>0){
-isProgrammatic=true;
-sc.scrollLeft=(v.currentTime/v.duration)*max;
-requestAnimationFrame(function(){isProgrammatic=false;});
-}
+let v=evVideo();if(!v||!v.duration||isDragging)return;
+let strip=document.getElementById('trimStrip');
+let box=document.querySelector('.evTrimBox');
+if(strip&&box){
+let max=strip.scrollWidth-box.clientWidth;
+if(max>0)strip.style.transform='translateX(-'+((v.currentTime/v.duration)*max)+'px)';
 }
 let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime||0);
 let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(v.duration||10);
