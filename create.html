@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1429">
-<link rel="stylesheet" href="css/base.css?v=1429">
-<link rel="stylesheet" href="css/create.css?v=1429">
-<link rel="stylesheet" href="css/text-style.css?v=1429">
-<link rel="stylesheet" href="css/filter.css?v=1429">
-<link rel="stylesheet" href="css/audio.css?v=1429">
-<link rel="stylesheet" href="css/sticker.css?v=1429">
+<link rel="stylesheet" href="css/variables.css?v=1430">
+<link rel="stylesheet" href="css/base.css?v=1430">
+<link rel="stylesheet" href="css/create.css?v=1430">
+<link rel="stylesheet" href="css/text-style.css?v=1430">
+<link rel="stylesheet" href="css/filter.css?v=1430">
+<link rel="stylesheet" href="css/audio.css?v=1430">
+<link rel="stylesheet" href="css/sticker.css?v=1430">
 </head>
 <body>
 
@@ -65,8 +65,8 @@
 <div class="fullPage" id="pageEditVideoFull">
 <div class="fpTop">
 <div class="evRound" onclick="closeInnerEdit()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-<b class="pixoroTitle">Pixoro</b>
-<span class="done" onclick="closeInnerEdit()">Next →</span>
+<b>Try Edits</b>
+<span class="done" onclick="closeInnerEdit()">→</span>
 </div>
 
 <div class="evPreviewMini" id="evWrap"><img id="evImg"><video id="evVid" loop playsinline></video></div>
@@ -78,6 +78,8 @@
 <button onclick="toast('Undo')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button onclick="toast('Redo')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 </div>
+
+<div class="evRuler"><span>•&nbsp; 2.5s</span><span>•&nbsp; 7.5s</span><span>•</span></div>
 
 <div class="evTrimBox">
 <div id="evDurBadge">0:00 / 0:00</div>
@@ -135,9 +137,9 @@
 <div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div class="stickGrid" id="stickGrid"></div></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="js/supabase.js?v=1429"></script>
-<script src="js/pixoro-core.js?v=1429"></script>
-<script src="js/create.js?v=1429"></script>
-<script src="js/edit-video.js?v=1429"></script>
+<script src="js/supabase.js?v=1430"></script>
+<script src="js/pixoro-core.js?v=1430"></script>
+<script src="js/create.js?v=1430"></script>
+<script src="js/edit-video.js?v=1430"></script>
 </body>
 </html>
