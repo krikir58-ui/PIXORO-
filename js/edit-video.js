@@ -1,13 +1,25 @@
-/* PIXORO EDIT-VIDEO JS v1415 FINAL da */
+/* PIXORO EDIT-VIDEO JS v1416 FINAL da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 let trimStart=0,trimEnd=10,splits=[],selectedClip=-1,clips=[{start:0,end:10}];
+let evGain=null,evCtx=null;
 
 function stopOtherSounds(){
 let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}
 let b=document.getElementById('editVid');if(b)b.pause();
 document.querySelectorAll('audio').forEach(x=>x.pause());
+}
+function setEvVolume(v){
+let vid=evVideo();if(!vid)return;
+let g=v/100;
+try{
+if(!evCtx){evCtx=new (window.AudioContext||window.webkitAudioContext)();let src=evCtx.createMediaElementSource(vid);evGain=evCtx.createGain();src.connect(evGain);evGain.connect(evCtx.destination);}
+if(evCtx.state==='suspended')evCtx.resume();
+if(evGain)evGain.gain.value=g;
+vid.volume=Math.min(1,g);
+}catch(e){vid.volume=Math.min(1,g);}
+let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';
 }
 function setBottomMode(mode){
 let normal=document.getElementById('normalTools');
@@ -41,7 +53,7 @@ let src=document.getElementById('editVid'),dst=evVideo(),img=evImgEl(),eimg=docu
 trimStart=0;splits=[];clips=[{start:0,end:10}];
 if(src&&(src.currentSrc||src.src)){dst.src=src.currentSrc||src.src;if(img)img.style.display='none';dst.style.display='block';dst.muted=false;}
 else if(eimg&&eimg.src){if(img){img.src=eimg.src;img.style.display='block';}dst.style.display='none';}
-dst.onloadedmetadata=function(){trimEnd=Math.min(dst.duration||10,10);clips[0].end=trimEnd;updateTimeTxt();renderTrimThumbs();setPlayBtn(false);};
+dst.onloadedmetadata=function(){trimEnd=Math.min(dst.duration||10,10);clips[0].end=trimEnd;updateTimeTxt();renderTrimThumbs();setPlayBtn(false);setEvVolume(100);};
 updateTimeTxt();renderTrimThumbs();setPlayBtn(false);
 }
 function closeInnerEdit(){let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();}
@@ -61,7 +73,7 @@ function renderTrimThumbs(){
 let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
 strip.querySelectorAll('img[data-th]').forEach(e=>e.remove());
 let dur=(v&&v.duration)?Math.min(v.duration,10):10;
-let count=5;
+let count=8;
 let eimg=evImgEl();
 if(eimg&&eimg.src&&!(v.src||v.currentSrc)){for(let i=0;i<count;i++){let im=document.createElement('img');im.setAttribute('data-th','1');im.src=eimg.src;let idx=i;im.onclick=function(){selectClip(idx,im);};strip.appendChild(im);}return;}
 if(!v||!(v.src||v.currentSrc))return;
@@ -70,10 +82,10 @@ cap.onloadedmetadata=function(){
 let canvas=document.createElement('canvas');canvas.width=160;canvas.height=120;let ctx=canvas.getContext('2d');
 for(let i=0;i<count;i++){
 let im=document.createElement('img');im.setAttribute('data-th','1');im.style.background='#222';strip.appendChild(im);
-let t=(dur/count)*i+0.1;let idx=i;
+let t=(dur/count)*i+0.05;let idx=i;
 im.onclick=function(){selectClip(idx,im);};
 let h=function(){try{ctx.drawImage(cap,0,0,160,120);im.src=canvas.toDataURL('image/jpeg',0.75);}catch(e){}cap.removeEventListener('seeked',h);};
-cap.addEventListener('seeked',h);setTimeout(()=>{cap.currentTime=t;},i*180);
+cap.addEventListener('seeked',h);setTimeout(()=>{cap.currentTime=t;},i*150);
 }
 };
 }
@@ -87,9 +99,8 @@ function splitClip(){let v=evVideo();if(!v||!v.duration)return;let t=v.currentTi
 function deleteClip(){if(selectedClip>=0){clips.splice(selectedClip,1);}let v=evVideo();if(v)v.pause();deselectClip();renderTrimThumbs();}
 function syncEvPlayhead(){
 let v=evVideo();if(!v)return;
-let strip=document.getElementById('trimStrip');
 let head=document.querySelector('#pageEditVideoFull .evPlayhead');
-if(strip&&head&&v.duration){let pct=Math.min(v.currentTime,10)/10;head.style.left=(pct*100)+'%';}
+if(head&&v.duration){let pct=Math.min(v.currentTime,10)/10;head.style.left=(pct*100)+'%';}
 let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(Math.min(v.currentTime||0,10));
 if(v.currentTime>=10)v.pause();
 }
