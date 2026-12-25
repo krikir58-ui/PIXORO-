@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1426 FINAL da - smooth drag fix da */
+/* PIXORO EDIT-VIDEO JS v1427 FINAL da - full screen top, keela option da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -17,22 +17,48 @@ function setPlayBtn(p){let b=document.getElementById('evPlayBtn');if(!b)return;b
 function toggleEvPlay(e){if(e)e.stopPropagation();let v=evVideo();if(!v||!(v.src||v.currentSrc))return;if(v.paused)v.play().catch(()=>{});else v.pause();}
 function updateTimeTxt(){let v=evVideo();let dur=(v&&v.duration)?v.duration:10;trimEnd=dur;let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');if(st)st.innerText=evFmt(trimStart);if(en)en.innerText=evFmt(trimEnd);let b=document.getElementById('evDurBadge');if(b)b.innerText='Total '+evFmt(dur)+' • '+Math.round(dur)+' sec';}
 function renderTrimThumbs(){
-let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;strip.innerHTML='';strip.style.transform='translateX(0px)';strip.style.backgroundImage='none';
-let dur=(v&&v.duration)?v.duration:10;let badge=document.getElementById('evDurBadge');if(badge)badge.innerText='Total '+evFmt(dur)+' • '+Math.round(dur)+' sec';
-let eimg=evImgEl();if(eimg&&eimg.src&&!(v.src||v.currentSrc)){for(let i=0;i<Math.min(30,Math.ceil(dur));i++){let im=document.createElement('img');im.setAttribute('data-th','1');im.src=eimg.src;strip.appendChild(im);}return;}
-if(!v||!(v.src||v.currentSrc))return;let wasPlaying=!v.paused;v.pause();
-let cap=document.createElement('video');cap.muted=true;cap.playsinline=true;cap.preload='auto';cap.src=v.src||v.currentSrc;
-let count=Math.min(30,Math.max(8,Math.ceil(dur)));
-cap.onloadeddata=function(){let canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;let ctx=canvas.getContext('2d');let i=0;
-function next(){if(i>=count){syncEvPlayhead();return;}let im=document.createElement('img');im.setAttribute('data-th','1');im.style.background='#2a2a2a';strip.appendChild(im);let t=(dur/count)*i+0.05;let done=false;
-function grab(){if(done)return;done=true;try{if(cap.readyState>=2){ctx.drawImage(cap,0,0,128,128);im.src=canvas.toDataURL('image/jpeg',0.7);}}catch(e){}if(!im.src||im.src===location.href){let e2=evImgEl();if(e2&&e2.src)im.src=e2.src;}i++;setTimeout(next,30);}
-cap.addEventListener('seeked',grab,{once:true});setTimeout(grab,600);cap.currentTime=t;}next();};
+let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
+strip.innerHTML='<div class="evTrimSpacer"></div>';
+let dur=(v&&v.duration)?v.duration:10;
+let spacer=strip.querySelector('.evTrimSpacer');
+spacer.style.width=(dur*64)+'px';spacer.style.height='64px';
+let badge=document.getElementById('evDurBadge');if(badge)badge.innerText='Total '+evFmt(dur)+' • '+Math.round(dur)+' sec';
+if(!v||!(v.src||v.currentSrc))return;
+let tries=[1,2,3,5,0.5];let ti=0;
+function tryDraw(){
+if(ti>=tries.length)return;
+let t=Math.min(tries[ti],Math.max(0.1,dur-0.2));ti++;
+let done=false;
+function grab(){
+if(done)return;done=true;
+try{
+let c=document.createElement('canvas');c.width=144;c.height=256;
+let x=c.getContext('2d');
+let vw=v.videoWidth||9,vh=v.videoHeight||16;
+let s=Math.min(vw/144,vh/256);let sw=144*s,sh=256*s;
+x.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,144,256);
+let d=x.getImageData(0,0,144,256).data;let sum=0;
+for(let i=0;i<d.length;i+=40)sum+=d[i]+d[i+1]+d[i+2];
+let avg=sum/(d.length/40)/3;
+if(avg<8&&ti<tries.length){v.currentTime=tries[ti];setTimeout(tryDraw,300);return;}
+strip.style.backgroundImage='url('+c.toDataURL('image/jpeg',0.85)+')';
+strip.style.backgroundRepeat='repeat-x';
+strip.style.backgroundSize='64px 64px';
+strip.style.backgroundPosition='center';
+}catch(e){}
+}
+v.addEventListener('seeked',grab,{once:true});
+setTimeout(grab,500);
+v.currentTime=t;
+}
+if(v.readyState>=2)tryDraw();
+else v.addEventListener('loadeddata',tryDraw,{once:true});
 }
 function bindTrimScroll(){
 let box=document.querySelector('.evTrimBox');if(!box||box._bound)return;box._bound=true;let sx=0,st=0,moved=0,raf=null;
 box.addEventListener('pointerdown',function(e){isDragging=true;moved=0;sx=e.clientX;let v=evVideo();if(v){st=v.currentTime;v.pause();}try{box.setPointerCapture(e.pointerId);}catch(err){}});
 box.addEventListener('pointermove',function(e){if(!isDragging)return;moved=Math.max(moved,Math.abs(e.clientX-sx));if(raf)return;raf=requestAnimationFrame(function(){raf=null;let v=evVideo();if(!v||!v.duration)return;let strip=document.getElementById('trimStrip');let max=Math.max(0,strip.scrollWidth-box.clientWidth);let t=Math.max(0,Math.min(v.duration,st+((sx-e.clientX)/Math.max(1,max))*v.duration));if(max>0)strip.style.transform='translateX(-'+((t/v.duration)*max)+'px)';let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(t);let b=document.getElementById('evDurBadge');if(b)b.innerText=evFmt(t)+' / '+evFmt(v.duration)+' • '+Math.round(t)+' sec';window._evDragT=t;});});
-box.addEventListener('pointerup',function(e){isDragging=false;let v=evVideo();if(!v)return;if(moved<12){let imgs=document.querySelectorAll('#trimStrip img[data-th]');let strip=document.getElementById('trimStrip');let max=Math.max(0,strip.scrollWidth-box.clientWidth);let ratio=max>0?(-parseFloat((strip.style.transform.match(/-?[\d.]+/)||[0])[0])/max):0;let idx=Math.floor(ratio*Math.min(30,Math.ceil(v.duration||10)));if(imgs[idx])selectClip(idx,imgs[idx]);}if(window._evDragT!=null)v.currentTime=window._evDragT;window._evDragT=null;});
+box.addEventListener('pointerup',function(e){isDragging=false;let v=evVideo();if(!v)return;if(moved<12){let strip=document.getElementById('trimStrip');let max=Math.max(0,strip.scrollWidth-box.clientWidth);let ratio=max>0?(-parseFloat((strip.style.transform.match(/-?[\d.]+/)||[0])[0])/max):0;let idx=Math.floor(ratio*Math.min(30,Math.ceil(v.duration||10)));selectClip(idx,null);}if(window._evDragT!=null)v.currentTime=window._evDragT;window._evDragT=null;});
 box.addEventListener('pointercancel',function(){isDragging=false;});
 }
 function seekVideo(pct){let v=evVideo();if(!v||!v.duration)return;v.currentTime=(pct/100)*v.duration;syncEvPlayhead();}
