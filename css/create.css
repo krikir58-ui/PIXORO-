@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1416 FINAL da */
+/* PIXORO CREATE CSS v1417 FINAL da - CapCut maari da */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100dvh;background:#000;color:#fff}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -77,11 +77,13 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #evPlayBtn svg{width:18px;height:18px}
 #trimStartTxt,#trimEndTxt{font-size:14px;color:#fff}
 .evTrimBox{position:relative;margin:2px 14px 4px;border:3px solid #ff2ea6;border-radius:16px;overflow:hidden;background:#111;flex-shrink:0}
-.evTrack.thumbs{position:relative;overflow:hidden;display:block;height:64px}
-.evPlayhead{position:absolute;left:0%;top:0;bottom:0;width:3px;background:#fff;z-index:20;pointer-events:none}
-#trimStrip{display:flex !important;overflow:hidden !important;height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none}
+.evTrimScroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.evTrimScroll::-webkit-scrollbar{display:none}
+.evTrack.thumbs{position:relative;display:block;height:64px}
+.evPlayhead{position:absolute;left:50% !important;top:0;bottom:0;width:3px;background:#fff;z-index:20;pointer-events:none;transform:translateX(-50%)}
+#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none}
 #trimStrip::-webkit-scrollbar{display:none}
-#trimStrip img[data-th]{flex:1 !important;width:0 !important;height:64px !important;border-radius:0 !important;object-fit:cover;background:#222;outline:none;cursor:pointer}
+#trimStrip img[data-th]{flex:0 0 72px !important;width:72px !important;height:64px !important;border-radius:0 !important;object-fit:cover;background:#222;outline:none;cursor:pointer}
 #trimStrip img.sel{outline:3px solid #ffeb3b !important;outline-offset:-3px}
 #trimThumb{display:none !important}
 .evVolRow{display:flex;align-items:center;gap:12px;padding:8px 16px;color:#fff;flex-shrink:0}
