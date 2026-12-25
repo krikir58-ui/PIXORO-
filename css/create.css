@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1433 FINAL da - 2nd photo mariye full page, Pixoro name da */
+/* PIXORO CREATE CSS v1434 FINAL da - icon chinna, line remove, strip select da */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100dvh;background:#000;color:#fff}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -85,16 +85,17 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:flex;justify-content:space-around;color:#888;font-size:11px;padding:2px 0 0;flex-shrink:0}
-.evTrimBox{position:relative;margin:0 !important;background:#000 !important;flex-shrink:0;height:56px;overflow:visible !important;border:none}
+.evTrimBox{position:relative;margin:0 !important;background:#000 !important;flex-shrink:0;height:56px;overflow:hidden !important;border:none}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 40vw !important;height:56px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:56px}
-.evPlayhead{position:absolute;left:50% !important;top:0;height:340px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
+.evPlayhead{position:absolute;left:50% !important;top:0;height:56px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
 .evPlayhead::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:16px;background:#fff;border-radius:5px}
 .evHandle{position:absolute;top:6px;width:14px;height:44px;background:#fff;color:#000;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:14px;z-index:55;touch-action:none;cursor:ew-resize}
 .evHandle.left{left:0 !important}
 .evHandle.right{right:0 !important}
 #trimStrip{display:flex !important;width:max-content;min-width:100%;height:56px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:56px 56px;background-position:center;border-radius:8px;overflow:hidden}
+#trimStrip.selected{outline:2px solid #fff;outline-offset:2px}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
@@ -114,12 +115,12 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .fBtn{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px}
 .fBtn.sel{background:#fff;color:#000;font-weight:800}
 #pageEditVideoFull .pixoroTools{flex-shrink:0;padding:8px 6px 10px}
-#pageEditVideoFull .pixoroTools .c{width:56px !important;height:56px !important;border-radius:18px !important;background:#1e1e1e !important}
-#pageEditVideoFull .pixoroTools .c svg{width:26px !important;height:26px !important}
-#pageEditVideoFull .pixoroTools span{font-size:15px !important;margin-top:8px !important}
+#pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
+#pageEditVideoFull .pixoroTools .c svg{width:20px !important;height:20px !important}
+#pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
 #clipTools{display:none !important;background:#000 !important;border-top:1px solid #222;padding:10px 10px 14px !important}
 #clipTools.show{display:flex !important}
-#clipTools .c{background:#1e1e1e !important;border:1px solid #333 !important;width:56px !important;height:56px !important;border-radius:18px !important;color:#fff !important}
+#clipTools .c{background:#1e1e1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 .fpBody{flex:1;overflow-y:auto;padding:12px}
 .fpSearch{width:100%;background:#222;border:none;color:#fff;padding:11px 14px;border-radius:999px;margin:6px 0}
 .songRow{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #1a1a1a;cursor:pointer}
