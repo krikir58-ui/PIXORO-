@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1427 FINAL da - mela full screen, keela gap illa da */
+/* PIXORO CREATE CSS v1428 FINAL da - CapCut mari chinna box da */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100dvh;background:#000;color:#fff}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -67,8 +67,8 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evRound svg{width:22px;height:22px}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
-.evPreviewMini{width:100% !important;max-width:none !important;height:auto !important;aspect-ratio:9/16 !important;max-height:46dvh !important;margin:0 !important;border-radius:0 !important;overflow:hidden;position:relative;background:#000;flex-shrink:0}
-.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important}
+.evPreviewMini{width:min(62vw,260px) !important;height:auto !important;aspect-ratio:9/16 !important;max-height:42dvh !important;margin:10px auto 4px !important;border-radius:6px !important;border:2px solid #fff;overflow:hidden;position:relative;background:#111;flex-shrink:0}
+.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:contain !important;position:absolute !important;inset:0 !important;background:#000}
 .evPreviewMini img{display:none !important}
 .evTimeRow{display:flex;align-items:center;gap:10px;padding:6px 16px 2px;flex-shrink:0;margin:0 !important}
 .evTimeRow button{width:38px !important;height:38px !important;border-radius:50%;background:#1c1c1e;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#fff}
@@ -77,8 +77,8 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #evPlayBtn{width:38px !important;height:38px !important;min-width:38px !important;border-radius:50%;background:#1c1c1e;border:1px solid #333;color:#fff;display:grid;place-items:center}
 #evPlayBtn svg{width:16px !important;height:16px !important}
 #trimStartTxt,#trimEndTxt{font-size:14px;color:#fff}
-#evDurBadge{text-align:center;color:#ffeb3b;font-weight:800;font-size:13px;padding:2px 0 2px;flex-shrink:0;margin:0}
-.evTrimBox{position:relative;margin:0 !important;background:#1a1a1a !important;flex-shrink:0;height:64px;overflow:hidden;border-top:1px solid #222;border-bottom:1px solid #222;touch-action:none !important}
+#evDurBadge{position:absolute;left:10px;top:6px;z-index:40;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;pointer-events:none}
+.evTrimBox{position:relative;margin:6px 0 0 !important;background:#1a1a1a !important;flex-shrink:0;height:64px;overflow:hidden;border-top:1px solid #222;border-bottom:1px solid #222;touch-action:none !important}
 .evTrimScroll{overflow:hidden !important;padding:0 !important;height:64px;touch-action:none !important}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:64px}
@@ -87,7 +87,6 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;will-change:transform;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
-#trimStrip img.sel{outline:3px solid #ffeb3b !important;outline-offset:-3px}
 #trimThumb{display:none !important}
 .evTrimSpacer{height:64px}
 .evAddBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#000;font-size:22px;font-weight:900;display:grid;place-items:center;z-index:30}
