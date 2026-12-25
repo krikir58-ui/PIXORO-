@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1409 FULL CORRECT da */
+/* PIXORO CREATE CSS v1410 FULL CORRECT da */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100dvh;background:#000;color:#fff}
 body{font-family:system-ui;overflow:hidden}
@@ -32,9 +32,10 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .grid div{aspect-ratio:1;background:#222;overflow:hidden}
 .grid img,.grid video{width:100%;height:100%;object-fit:cover}
 .modeWrap{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;z-index:45}
-.modePill{display:flex;background:#141414;border:1px solid #333;border-radius:999px;padding:4px}
-.modePill button{background:transparent;border:none;color:#aaa;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700}
-.modePill button.on{background:#fff !important;color:#000 !important}
+.modePill{position:relative;display:flex;background:#141414;border:1px solid #333;border-radius:999px;padding:4px}
+.modePill .ind{position:absolute;top:4px;bottom:4px;left:0;background:#fff;border-radius:999px;transition:transform .3s ease,width .3s ease;pointer-events:none;z-index:0}
+.modePill button{position:relative;z-index:1;background:transparent;border:none;color:#aaa;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:auto}
+.modePill button.on{background:transparent !important;color:#000 !important}
 #pageEdit{position:relative}
 #pageEdit .top{position:absolute;top:0;left:0;right:0;z-index:50;background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent)}
 .editWrap{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
