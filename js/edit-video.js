@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1417 FINAL da - CapCut maari da */
+/* PIXORO EDIT-VIDEO JS v1419 FINAL da - Instagram maari da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -21,6 +21,8 @@ vid.volume=Math.min(1,g);
 }catch(e){vid.volume=Math.min(1,g);}
 let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';
 }
+function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='block';}
+function hideVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='none';}
 function setBottomMode(mode){
 let normal=document.getElementById('normalTools');
 let clip=document.getElementById('clipTools');
@@ -36,8 +38,6 @@ function selectClip(i,el){
 selectedClip=i;
 document.querySelectorAll('#trimStrip img').forEach(im=>im.classList.remove('sel'));
 if(el)el.classList.add('sel');
-let v=evVideo();
-if(v&&clips[i]){v.currentTime=clips[i].start;}
 setBottomMode('clip');
 }
 function deselectClip(){
@@ -73,7 +73,7 @@ function renderTrimThumbs(){
 let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
 strip.querySelectorAll('img[data-th]').forEach(e=>e.remove());
 let dur=(v&&v.duration)?v.duration:10;
-let count=Math.max(8,Math.min(60,Math.ceil(dur*2)));
+let count=Math.max(24,Math.ceil(dur*3));
 let eimg=evImgEl();
 if(eimg&&eimg.src&&!(v.src||v.currentSrc)){for(let i=0;i<count;i++){let im=document.createElement('img');im.setAttribute('data-th','1');im.src=eimg.src;let idx=i;im.onclick=function(){selectClip(idx,im);};strip.appendChild(im);}return;}
 if(!v||!(v.src||v.currentSrc))return;
@@ -85,7 +85,7 @@ let im=document.createElement('img');im.setAttribute('data-th','1');im.style.bac
 let t=(dur/count)*i+0.05;let idx=i;
 im.onclick=function(){selectClip(idx,im);};
 let h=function(){try{ctx.drawImage(cap,0,0,160,120);im.src=canvas.toDataURL('image/jpeg',0.75);}catch(e){}cap.removeEventListener('seeked',h);};
-cap.addEventListener('seeked',h);setTimeout(()=>{cap.currentTime=t;},i*120);
+cap.addEventListener('seeked',h);setTimeout(()=>{cap.currentTime=t;},i*80);
 }
 };
 }
