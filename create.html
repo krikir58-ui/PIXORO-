@@ -4,78 +4,87 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1408">
-<link rel="stylesheet" href="css/base.css?v=1408">
-<link rel="stylesheet" href="css/create.css?v=1408">
-<link rel="stylesheet" href="css/text-style.css?v=1408">
-<link rel="stylesheet" href="css/filter.css?v=1408">
-<link rel="stylesheet" href="css/audio.css?v=1408">
-<link rel="stylesheet" href="css/sticker.css?v=1408">
+<link rel="stylesheet" href="css/variables.css?v=1409">
+<link rel="stylesheet" href="css/base.css?v=1409">
+<link rel="stylesheet" href="css/create.css?v=1409">
+<link rel="stylesheet" href="css/text-style.css?v=1409">
+<link rel="stylesheet" href="css/filter.css?v=1409">
+<link rel="stylesheet" href="css/audio.css?v=1409">
+<link rel="stylesheet" href="css/sticker.css?v=1409">
 </head>
 <body>
 
 <div class="page on" id="pageHome">
 <div class="top">
-<span style="width:36px"></span>
-<b id="homeTitle">Pixoro</b>
-<span class="done" onclick="openInnerEdit()">Next</span>
+<button class="back" onclick="goBack()">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+<path d="M15 6l-6 6 6 6"/>
+</svg>
+</button>
+<b id="homeTitle">New post</b>
+<span class="done" onclick="goSelectNext()">Next</span>
 </div>
+
 <div class="galScroll">
-<div class="galPreview reels" id="galPreview">
+<div class="galPreview post" id="galPreview">
 <div class="pvStage" id="pvStage">
-<video id="pvVid" playsinline loop></video>
 <img id="pvImg">
-<div class="pvEmpty" id="pvEmpty" onclick="document.getElementById('file').click()">
+<video id="pvVid" playsinline loop></video>
+<div class="pvEmpty" id="pvEmpty" onclick="document.getElementById('fileMulti').click()">
 <div>
 <div class="eBox">
 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
 <path d="M12 5v14M5 12h14"/>
 </svg>
 </div>
-<b>Video / Photo Podu da</b>
+<b>Photo / Video Podu da</b>
 <span>Tap pannu da</span>
 </div>
 </div>
 <div class="pvTop">
-<span class="pvChip" onclick="document.getElementById('file').click()">＋ Add</span>
-<button class="soundBtn on" id="homeSoundBtn" onclick="toggleHomeSound(this)">
+<span class="pvChip" onclick="document.getElementById('fileMulti').click()">＋ Add</span>
+<button class="soundBtn on" id="homeSoundBtn" onclick="toggleSound(event)">
 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
 <path d="M11 5L6 9H2v6h4l5 4V5z"/>
 </svg>
 </button>
 </div>
-<div class="playBig" id="homePlay" onclick="toggleHomePlay()">▶</div>
+<div class="playBig" id="homePlay" onclick="togglePreviewPlay(event)">▶</div>
+<div class="cropHint" id="cropHint">Drag pannu da</div>
 </div>
 </div>
 <div class="grid" id="grid"></div>
 </div>
+
 <div class="modeWrap">
 <div class="modePill">
-<button class="on" data-mode="reels" onclick="setMode(this)">Reels</button>
-<button data-mode="post" onclick="setMode(this)">Post</button>
-<button data-mode="story" onclick="setMode(this)">Story</button>
+<div class="ind" id="modeInd"></div>
+<button class="on" data-mode="post" onclick="setMode('post')">Post</button>
+<button data-mode="story" onclick="setMode('story')">Story</button>
+<button data-mode="reels" onclick="setMode('reels')">Reels</button>
 </div>
 </div>
-<input type="file" id="file" accept="video/*,image/*" hidden onchange="loadFromHome(event)">
-<input type="file" id="fileMulti" accept="video/*,image/*" multiple hidden onchange="loadMulti(event)">
+
+<input type="file" id="fileMulti" accept="video/*,image/*" multiple hidden onchange="onPick(event)">
 </div>
 
 <div class="page" id="pageEdit">
 <div class="top">
-<button class="back" onclick="backHome()">
+<button class="back" onclick="goBack()">
 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
-<path d="M6 9l6 6 6-6"/>
+<path d="M15 6l-6 6 6 6"/>
 </svg>
 </button>
 <b>Pixoro</b>
-<span class="done" onclick="openInnerEdit()">Next →</span>
+<span class="done" onclick="goSelectNext()">Next →</span>
 </div>
+
 <div class="editWrap">
 <div class="editPreview" id="editPreview">
-<video id="editVid" playsinline loop></video>
 <img id="editImg">
+<video id="editVid" playsinline loop></video>
 <div class="centerPlay" id="centerPlay" onclick="toggleEditPlay(event)">▶</div>
-<button class="editSound" id="editSoundBtn" onclick="toggleEditSound()">
+<button class="editSound" id="editSoundBtn" onclick="toggleEditSound(event)">
 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
 <path d="M11 5L6 9H2v6h4l5 4V5z"/>
 </svg>
@@ -90,6 +99,7 @@
 </div>
 </div>
 </div>
+
 <div class="pixoroTools" id="mainPixoroTools">
 <div onclick="openFull('pageAudioFull')">
 <div class="c">
@@ -130,9 +140,10 @@
 <span>Edit</span>
 </div>
 </div>
+
 <div class="pixoroBottom">
-<button class="editBtn" onclick="showToast('Edit mode da')">Edit</button>
-<button class="nextBtn2" onclick="openInnerEdit()">Next →</button>
+<button class="editBtn" onclick="openInnerEdit()">Edit</button>
+<button class="nextBtn2" onclick="goSelectNext()">Next →</button>
 </div>
 </div>
 
@@ -150,10 +161,12 @@
 </svg>
 </div>
 </div>
+
 <div class="evVideoWrap" id="evWrap">
 <img id="evImg">
 <video id="evVid" loop playsinline></video>
 </div>
+
 <div class="evPlayRow">
 <button id="evPlayBtn" onclick="toggleEvPlay(event)">
 <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
@@ -169,34 +182,41 @@
 <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
 </svg>
 </button>
-</div>
 <label>
 + Video
 <input type="file" accept="video/*" hidden onchange="loadNewVideo(event)">
 </label>
+</div>
+
 <div id="evRuler">
 <div id="evRulerInner"></div>
 </div>
+
 <div style="position:relative">
 <div class="evPlayhead"></div>
 <div class="evTrack thumbs" id="trimStrip">
 <img id="trimThumb">
 </div>
 </div>
+
 <input type="range" min="0" max="100" value="0" oninput="seekVideo(this.value)">
+
 <div style="display:flex;gap:8px;padding:0 12px">
 <button onclick="cutAtCurrent()">Cut</button>
 <button onclick="splitClip()">Split</button>
 <button onclick="deleteClip()">Delete</button>
 </div>
+
 <div class="evTrack" onclick="openFull('pageAudioFull')">＋ Add audio</div>
 <div class="evTrack" onclick="openFull('pageTextFull')">＋ Add text</div>
+
 <div id="speedPop" style="display:none">
 <button class="fBtn" data-speed="0.5" onclick="setSpeed(0.5,this)">0.5x</button>
 <button class="fBtn sel" data-speed="1" onclick="setSpeed(1,this)">1x</button>
 <button class="fBtn" data-speed="1.5" onclick="setSpeed(1.5,this)">1.5x</button>
 <button class="fBtn" data-speed="2" onclick="setSpeed(2,this)">2x</button>
 </div>
+
 <div class="pixoroTools">
 <div id="speedTile" onclick="toggleSpeedPop()">
 <div class="c evIcon">
@@ -384,9 +404,9 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="js/supabase.js?v=1408"></script>
-<script src="js/pixoro-core.js?v=1408"></script>
-<script src="js/create.js?v=1408"></script>
-<script src="js/edit-video.js?v=1408"></script>
+<script src="js/supabase.js?v=1409"></script>
+<script src="js/pixoro-core.js?v=1409"></script>
+<script src="js/create.js?v=1409"></script>
+<script src="js/edit-video.js?v=1409"></script>
 </body>
 </html>
