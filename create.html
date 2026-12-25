@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1416">
-<link rel="stylesheet" href="css/base.css?v=1416">
-<link rel="stylesheet" href="css/create.css?v=1416">
-<link rel="stylesheet" href="css/text-style.css?v=1416">
-<link rel="stylesheet" href="css/filter.css?v=1416">
-<link rel="stylesheet" href="css/audio.css?v=1416">
-<link rel="stylesheet" href="css/sticker.css?v=1416">
+<link rel="stylesheet" href="css/variables.css?v=1417">
+<link rel="stylesheet" href="css/base.css?v=1417">
+<link rel="stylesheet" href="css/create.css?v=1417">
+<link rel="stylesheet" href="css/text-style.css?v=1417">
+<link rel="stylesheet" href="css/filter.css?v=1417">
+<link rel="stylesheet" href="css/audio.css?v=1417">
+<link rel="stylesheet" href="css/sticker.css?v=1417">
 </head>
 <body>
 
@@ -79,7 +79,12 @@
 <button id="evPlayBtn" onclick="toggleEvPlay(event)"><svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg></button>
 <span><span id="trimStartTxt">0:00</span> / <span id="trimEndTxt">0:10</span></span>
 </div>
-<div class="evTrimBox"><div class="evPlayhead"></div><div class="evTrack thumbs" id="trimStrip"><img id="trimThumb"></div></div>
+<div class="evTrimBox">
+<div class="evTrimScroll" id="trimScroll">
+<div class="evTrack thumbs" id="trimStrip"><img id="trimThumb"></div>
+</div>
+<div class="evPlayhead"></div>
+</div>
 <div class="evVolRow">
 <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
 <input type="range" id="evVol" min="0" max="200" value="100" oninput="setEvVolume(this.value)">
@@ -111,7 +116,7 @@
 
 <div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
 
-<div class="fullPage" id="pageTextFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add text</b><span class="done" onclick="applyText()">Done</span></div><input id="tfInput" class="tfInput" placeholder="Text podu da"><div class="fpBody"><div class="tfRow" id="tfFontRow"><button class="sel" onclick="setFont(this)">Aa</button><button onclick="button onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button></div><div class="tfColors" id="tfColors"></div></div></div>
+<div class="fullPage" id="pageTextFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add text</b><span class="done" onclick="applyText()">Done</span></div><input id="tfInput" class="tfInput" placeholder="Text podu da"><div class="fpBody"><div class="tfRow" id="tfFontRow"><button class="sel" onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button></div><div class="tfColors" id="tfColors"></div></div></div>
 
 <div class="fullPage" id="pageVoiceFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Voice</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody" style="text-align:center;padding-top:40px"><p>Voice recording inga varum da</p></div></div>
 
@@ -120,9 +125,9 @@
 <div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div class="stickGrid" id="stickGrid"></div></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="js/supabase.js?v=1416"></script>
-<script src="js/pixoro-core.js?v=1416"></script>
-<script src="js/create.js?v=1416"></script>
-<script src="js/edit-video.js?v=1416"></script>
+<script src="js/supabase.js?v=1417"></script>
+<script src="js/pixoro-core.js?v=1417"></script>
+<script src="js/create.js?v=1417"></script>
+<script src="js/edit-video.js?v=1417"></script>
 </body>
 </html>
