@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1437 FINAL da - CapCut maari mela video, keela neat gap, strip select da */
+/* PIXORO CREATE CSS v1438 FINAL da - mela + keela white border, naduvulla periya line da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -71,7 +71,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 .evPreviewMini{flex:1 1 auto !important;width:min(74vw,320px) !important;height:auto !important;min-height:0 !important;aspect-ratio:9/16 !important;max-height:none !important;margin:8px auto 4px !important;border-radius:20px !important;border:none !important;overflow:hidden;position:relative;background:#111;touch-action:none}
-.evPreviewMini.selected{outline:none !important}
+.evPreviewMini.selected{outline:3px solid #fff !important;outline-offset:0 !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#111}
 .evPreviewMini img{display:none !important}
 .evTimeRow{display:flex;align-items:center;gap:10px;padding:2px 16px 0 !important;flex-shrink:0;margin:0 !important}
@@ -89,15 +89,15 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 40vw !important;height:64px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:64px}
-.evPlayhead{position:absolute;left:50% !important;top:-24px !important;height:110px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
-.evPlayhead::before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:2px;height:10px;background:#fff;border-radius:0}
+.evPlayhead{position:absolute;left:50% !important;top:-100px !important;height:260px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
+.evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
 .evHandle{position:absolute;top:8px;width:14px;height:48px;background:#fff;color:#000;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:14px;z-index:55;touch-action:none;cursor:ew-resize}
 .evHandle.left{left:0 !important}
 .evHandle.right{right:0 !important}
 #trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:hidden;position:relative}
-#trimStrip.selected{outline:3px solid #fff;outline-offset:2px}
+#trimStrip.selected{outline:3px solid #fff !important;outline-offset:0 !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
