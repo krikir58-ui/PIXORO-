@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1436 FINAL da - mela select illa, keela strip select, split - da */
+/* PIXORO EDIT-VIDEO JS v1438 FINAL da - mela + keela white border, periya line da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -10,13 +10,13 @@ function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style
 function hideVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='none';}
 function setBottomMode(mode){let normal=document.getElementById('normalTools');let clip=document.getElementById('clipTools');if(mode==='clip'){if(normal)normal.style.display='none';if(clip){clip.classList.add('show');clip.style.display='flex';}}else{if(normal)normal.style.display='flex';if(clip){clip.classList.remove('show');clip.style.display='none';}}}
 
-// MELLA SELECT ILLA DA - KEELA STRIP MATTUM SELECT DA
+// CAPCUT MAARI DA - MELLA + KEELA RENDU SELECT DA
 function selectClip(i,el){
   selectedClip = (typeof i === 'number' ? i : 0);
+  let w=document.getElementById('evWrap');
+  if(w) w.classList.add('selected');
   let strip=document.getElementById('trimStrip');
   if(strip) strip.classList.add('selected');
-  let w=document.getElementById('evWrap');
-  if(w) w.classList.remove('selected');
   setBottomMode('clip');
 }
 function deselectClip(){
@@ -37,12 +37,12 @@ function openInnerEdit(){
   else if(eimg&&eimg.src){if(img){img.src=eimg.src;img.style.display='block';}dst.style.display='none';}
   dst.onloadedmetadata=function(){
     trimEnd=dst.duration||(src&&src.duration)||10;clips[0].end=trimEnd;
-    setTimeout(function(){try{dst.currentTime=2;}catch(e){}},300);
+    setTimeout(function(){try{dst.currentTime=0.5;}catch(e){}},300);
     updateTimeTxt();renderTrimThumbs();renderSplitMarks();setPlayBtn(false);bindTrimScroll();bindTrimHandles();
   };
   updateTimeTxt();renderTrimThumbs();renderSplitMarks();setPlayBtn(false);bindTrimScroll();bindTrimHandles();
 
-  // MELLA VIDEO THOTTA - MELLA SELECT AAGAADHU, KEELA STRIP SELECT AAGUM DA
+  // MELLA VIDEO THOTTA - RENDU SELECT AAGUM DA
   let w=document.getElementById('evWrap');
   if(w&&!w._touchBound){
     w._touchBound=true;
@@ -76,10 +76,10 @@ function renderTrimThumbs(){
   if(wasSelected)strip.classList.add('selected');
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:10;
   let spacer=strip.querySelector('.evTrimSpacer');
-  spacer.style.width=(dur*56)+'px';spacer.style.height='56px';
+  spacer.style.width=(dur*64)+'px';spacer.style.height='64px';
   renderSplitMarks();
   if(!v||!(v.src||v.currentSrc))return;
-  let tries=[2,3,5,1,0.5];let ti=0;
+  let tries=[0.5,1,2,3,5];let ti=0;
   function tryDraw(){
     if(ti>=tries.length)return;
     let t=Math.min(tries[ti],Math.max(0.1,dur-0.2));ti++;
@@ -97,7 +97,7 @@ function renderTrimThumbs(){
         let avg=sum/(d.length/40)/3;
         if(avg<8&&ti<tries.length){v.currentTime=tries[ti];setTimeout(tryDraw,300);return;}
         strip.style.backgroundImage='url('+c.toDataURL('image/jpeg',0.85)+')';
-        v.currentTime=2;setTimeout(syncEvPlayhead,50);bindTrimHandles();renderSplitMarks();
+        v.currentTime=0.5;setTimeout(syncEvPlayhead,50);bindTrimHandles();renderSplitMarks();
       }catch(e){}
     }
     v.addEventListener('seeked',grab,{once:true});
