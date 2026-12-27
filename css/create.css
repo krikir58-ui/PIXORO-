@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1439 FINAL da - split box, mela+keela border, periya line da */
+/* PIXORO CREATE CSS v1440 FINAL da - CapCut chinna preview, split box, mela+keela border da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evRound svg{width:20px;height:20px}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
-.evPreviewMini{flex:1 1 auto !important;width:min(74vw,320px) !important;height:auto !important;min-height:0 !important;aspect-ratio:9/16 !important;max-height:none !important;margin:8px auto 4px !important;border-radius:20px !important;border:none !important;overflow:hidden;position:relative;background:#111;touch-action:none}
+.evPreviewMini{flex:0 0 auto !important;width:min(56vw,230px) !important;height:auto !important;min-height:0 !important;aspect-ratio:9/16 !important;max-height:42dvh !important;margin:10px auto 6px !important;border-radius:16px !important;border:none !important;overflow:hidden;position:relative;background:#111;touch-action:none}
 .evPreviewMini.selected{outline:3px solid #fff !important;outline-offset:0 !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#111}
 .evPreviewMini img{display:none !important}
@@ -89,7 +89,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 40vw !important;height:64px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:64px}
-.evPlayhead{position:absolute;left:50% !important;top:-100px !important;height:260px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
+.evPlayhead{position:absolute;left:50% !important;top:-70px !important;height:200px !important;width:2px;background:#fff;z-index:60;pointer-events:none;transform:translateX(-50%)}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
