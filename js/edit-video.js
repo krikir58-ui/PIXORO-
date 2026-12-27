@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1454 FINAL da - play loop sethu pogaadhu, strip smooth, real delete full da */
+/* PIXORO EDIT-VIDEO JS v1455 FINAL da - live scrub mela maarum, tap toggle select/unselect da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -71,10 +71,12 @@ function openInnerEdit(){
   };
   updateTimeTxt();renderTrimThumbs();renderClips();setPlayBtn(false);bindTrimScroll();bindTrimHandles();
   let w=document.getElementById('evWrap');
-  if(w&&!w._touchBound3){
-    w._touchBound3=true;w.style.touchAction='none';
-    w.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
-    w.onclick=function(e){e.stopPropagation();};
+  if(w){
+    w.onclick=function(e){e.stopPropagation();deselectClip();};
+    if(!w._touchBound3){
+      w._touchBound3=true;w.style.touchAction='none';
+      w.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+    }
   }
 }
 function closeInnerEdit(){stopPlayLoop();let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();}
@@ -208,31 +210,49 @@ function renderTrimThumbs(){
   else v.addEventListener('loadeddata',tryDraw,{once:true});
 }
 function bindTrimScroll(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._bound11)return;sc._bound11=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._bound12)return;sc._bound12=true;
+  let downX=0,lastSeek=0;
   sc.addEventListener('pointerdown',function(e){
     if(e.target.classList&&e.target.classList.contains('clipHandle'))return;
-    isDragging=true;
+    isDragging=true;downX=e.clientX;
     let v=evVideo();if(v&&!v.paused)v.pause();
+  });
+  sc.addEventListener('pointermove',function(e){
+    if(!isDragging)return;
+    let now=Date.now();if(now-lastSeek<80)return;lastSeek=now;
+    let v=evVideo();if(!v||!v.duration)return;
+    let tl=sc.scrollLeft/64;
+    let src=timelineToSource(tl);
+    try{v.currentTime=src;}catch(err){}
+    setBubble(tl);
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
   });
   sc.addEventListener('pointerup',function(e){
     isDragging=false;
     let v=evVideo();if(!v||!v.duration)return;
-    let t=getScrollTime();
-    try{v.currentTime=t;}catch(err){}
-    setBubble(sourceToTimeline(t));
-    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(sourceToTimeline(t));
-    let idx=findClipIndex(t+0.01);
-    selectedClip=idx;
-    renderClips();setBottomMode('clip');
+    let tl=sc.scrollLeft/64;
+    let src=timelineToSource(tl);
+    try{v.currentTime=src;}catch(err){}
+    setBubble(tl);
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
+    let moved=Math.abs(e.clientX-downX);
+    let idx=findClipIndex(src+0.01);
+    if(moved<12){
+      if(selectedClip===idx)deselectClip();
+      else{selectedClip=idx;renderClips();setBottomMode('clip');}
+    }else{
+      selectedClip=idx;renderClips();setBottomMode('clip');
+    }
   });
   sc.addEventListener('scroll',function(){
-    if(isProgrammatic)return;
+    if(isProgrammatic||isDragging)return;
     let v=evVideo();if(!v||!v.duration)return;
-    let t=getScrollTime();
-    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(sourceToTimeline(t));
-    setBubble(sourceToTimeline(t));
+    let tl=sc.scrollLeft/64;
+    let src=timelineToSource(tl);
+    setBubble(tl);
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
     clearTimeout(evScrollTimer);
-    evScrollTimer=setTimeout(function(){if(v.paused){try{v.currentTime=t;}catch(e){}}},150);
+    evScrollTimer=setTimeout(function(){try{v.currentTime=src;}catch(e){}},120);
   },{passive:true});
 }
 window.addEventListener('pointerup',function(){isDragging=false;});
@@ -286,8 +306,8 @@ function syncEvPlayhead(){
   let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(tl);
   let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
   setBubble(tl);
-  if(v.paused)return;
-  let sc=document.getElementById('trimScroll');if(!sc||isDragging)return;
+  if(v.paused||isDragging)return;
+  let sc=document.getElementById('trimScroll');if(!sc)return;
   isProgrammatic=true;sc.scrollLeft=tl*64;
 }
 window.addEventListener('load',function(){
