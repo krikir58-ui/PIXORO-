@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1445 FINAL da - 0 la irundhu start, split line, enga vachiyo anga irundhu play da */
+/* PIXORO CREATE CSS v1446 FINAL da - left empty, naduvulla chinna line, play aana strip left pogum da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -86,10 +86,10 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #evDurBadge{display:none !important}
 .evRuler{display:flex;justify-content:space-around;color:#888;font-size:11px;padding:0 !important;flex-shrink:0}
 .evTrimBox{position:relative;margin:2px 0 0 !important;background:#000 !important;flex-shrink:0;height:64px !important;overflow:visible !important;border:none;touch-action:none}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 !important;height:64px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:64px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x !important}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:64px}
-.evPlayhead{position:absolute;left:0 !important;top:0 !important;height:64px !important;width:3px;background:#fff;z-index:65;pointer-events:none;transform:none !important}
+.evPlayhead{position:absolute;left:50% !important;top:-6px !important;height:76px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
