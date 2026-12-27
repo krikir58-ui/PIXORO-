@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1443 FINAL da - keela thotta select, izhutha scroll, play smooth da */
+/* PIXORO EDIT-VIDEO JS v1444 FINAL da - keela thotta select, full strip white border, play smooth da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -16,12 +16,14 @@ function selectClip(i,el){
   if(selectedClip===idx && w && w.classList.contains('selected')){ deselectClip(); return; }
   selectedClip=idx;
   if(w) w.classList.add('selected');
+  let s=document.getElementById('trimStrip'); if(s) s.classList.add('selected');
   renderClips();
   setBottomMode('clip');
 }
 function deselectClip(){
   selectedClip=-1;
   let w=document.getElementById('evWrap'); if(w) w.classList.remove('selected');
+  let s=document.getElementById('trimStrip'); if(s) s.classList.remove('selected');
   renderClips();
   setBottomMode('normal');
 }
@@ -75,8 +77,10 @@ function renderSplitMarks(){ renderClips(); }
 function renderTrimThumbs(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   if(thumbsDone){ renderClips(); return; }
+  let wasSelected=strip.classList.contains('selected');
   wasTimeSaved=v?v.currentTime:0;
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
+  if(wasSelected)strip.classList.add('selected');
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:10;
   let spacer=strip.querySelector('.evTrimSpacer');
   spacer.style.width=(dur*64)+'px';spacer.style.height='64px';
@@ -180,6 +184,7 @@ function splitClip(){
   selectedClip=clips.length-1;
   renderClips();
   let w=document.getElementById('evWrap'); if(w)w.classList.add('selected');
+  let s=document.getElementById('trimStrip'); if(s)s.classList.add('selected');
   setBottomMode('clip');
   toast('Split '+evFmt(t));
 }
