@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1457 FINAL da - PX pinch zoom, Add audio/text track koodave scroll da */
+/* PIXORO EDIT-VIDEO JS v1458 FINAL da - scroll live sec, pinch zoom, Add audio/text track da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -167,6 +167,7 @@ function renderClips(){
   if(tracks)tracks.style.width=(vc.total*PX)+'px';
   let aud=document.getElementById('audioTrack');if(aud)aud.style.width=(vc.total*PX)+'px';
   let txt=document.getElementById('textTrack');if(txt)txt.style.width=(vc.total*PX)+'px';
+  strip.style.backgroundSize=PX+'px 64px';
   vc.list.forEach(function(c){
     let seg=document.createElement('div');
     seg.className='clipSeg'+(c.idx===selectedClip?' sel':'');
@@ -227,7 +228,7 @@ function renderTrimThumbs(){
   else v.addEventListener('loadeddata',tryDraw,{once:true});
 }
 function bindTrimScroll(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._bound14)return;sc._bound14=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._bound15)return;sc._bound15=true;
   let downX=0;
   sc.addEventListener('pointerdown',function(e){
     if(e.target.classList&&e.target.classList.contains('clipHandle'))return;
@@ -235,22 +236,15 @@ function bindTrimScroll(){
     isDragging=true;downX=e.clientX;
     let v=evVideo();if(v&&!v.paused)v.pause();
   });
-  sc.addEventListener('pointermove',function(e){
-    if(!isDragging||e.isPrimary===false)return;
-    let v=evVideo();if(!v||!v.duration)return;
-    let tl=sc.scrollLeft/PX;
-    let src=timelineToSource(tl);
-    try{v.currentTime=src;}catch(err){}
-    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
-    let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
-  });
   sc.addEventListener('pointerup',function(e){
+    let wasDrag=isDragging;
     isDragging=false;
     let v=evVideo();if(!v||!v.duration)return;
     let tl=sc.scrollLeft/PX;
     let src=timelineToSource(tl);
     try{v.currentTime=src;}catch(err){}
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
+    if(!wasDrag)return;
     let moved=Math.abs(e.clientX-downX);
     let idx=findClipIndex(src+0.01);
     if(moved<12){
@@ -261,17 +255,17 @@ function bindTrimScroll(){
     }
   });
   sc.addEventListener('scroll',function(){
-    if(isProgrammatic||isDragging)return;
+    if(isProgrammatic)return;
     let v=evVideo();if(!v||!v.duration)return;
     let tl=sc.scrollLeft/PX;
     let src=timelineToSource(tl);
+    try{v.currentTime=src;}catch(e){}
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
-    clearTimeout(evScrollTimer);
-    evScrollTimer=setTimeout(function(){try{v.currentTime=src;}catch(e){}},120);
+    let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
   },{passive:true});
 }
 function bindPinchZoom(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._pinch2)return;sc._pinch2=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._pinch3)return;sc._pinch3=true;
   let lastDist=0;
   sc.addEventListener('touchstart',function(e){
     if(e.touches.length===2){
