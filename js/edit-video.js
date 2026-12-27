@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1449 FINAL da - play smooth, black fix, split next select right side da */
+/* PIXORO EDIT-VIDEO JS v1450 FINAL da - play smooth, strip left pogum, split next select right side da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -134,7 +134,7 @@ function renderTrimThumbs(){
   else v.addEventListener('loadeddata',tryDraw,{once:true});
 }
 function bindTrimScroll(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._bound7)return;sc._bound7=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._bound8)return;sc._bound8=true;
   sc.addEventListener('pointerdown',function(e){
     isDragging=true;
     let v=evVideo();if(v&&!v.paused)v.pause();
@@ -152,7 +152,7 @@ function bindTrimScroll(){
     if(idx!==selectedClip)selectClip(idx,null);
   });
   sc.addEventListener('scroll',function(){
-    if(isProgrammatic)return;
+    if(isProgrammatic){return;}
     let v=evVideo();if(!v||!v.duration)return;
     let t=getScrollTime();
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(t);
@@ -214,20 +214,23 @@ function deleteClip(){
 function syncEvPlayhead(){
   let v=evVideo();if(!v||!v.duration)return;
   let now=Date.now();
-  if(now-lastSync<120)return;
+  if(now-lastSync<50)return;
   lastSync=now;
-  let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime||0);
-  let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(v.duration||trimEnd||10);
-  setBubble(v.currentTime||0);
-  if(!v.paused)return;
-  if(isDragging)return;
-  let sc=document.getElementById('trimScroll');if(!sc)return;
-  let target=(v.currentTime||0)*64;
-  if(Math.abs(sc.scrollLeft-target)>2){
-    isProgrammatic=true;
-    sc.scrollLeft=target;
-    setTimeout(function(){isProgrammatic=false;},120);
-  }
+  if(syncRaf)return;
+  syncRaf=requestAnimationFrame(function(){
+    syncRaf=0;
+    let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime||0);
+    let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(v.duration||trimEnd||10);
+    setBubble(v.currentTime||0);
+    if(isDragging)return;
+    let sc=document.getElementById('trimScroll');if(!sc)return;
+    let target=(v.currentTime||0)*64;
+    if(Math.abs(sc.scrollLeft-target)>1){
+      isProgrammatic=true;
+      sc.scrollLeft=target;
+      setTimeout(function(){isProgrammatic=false;},30);
+    }
+  });
 }
 window.addEventListener('load',function(){
   let v=evVideo();if(!v)return;
