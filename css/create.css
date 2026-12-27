@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1442 FINAL da - CapCut maari cyan border, selected clip mattum border da */
+/* PIXORO CREATE CSS v1443 FINAL da - keela thikka white border, mela cyan border da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -101,7 +101,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimThumb{display:none !important}
 .evTrimSpacer{height:64px}
 .clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none;z-index:57;background:transparent;box-sizing:border-box}
-.clipSeg.sel{border:2px solid #fff !important;border-radius:6px;background:rgba(255,255,255,.08)}
+.clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.12) !important}
 .splitMark{display:none !important}
 .watermark{display:none !important}
 .evAddBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px !important;height:28px !important;border-radius:50%;background:#fff;color:#000;font-size:18px !important;font-weight:900;display:grid;place-items:center;z-index:30}
