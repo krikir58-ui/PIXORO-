@@ -6,7 +6,7 @@
 <title>Pixoro</title>
 <link rel="stylesheet" href="css/variables.css?v=1449">
 <link rel="stylesheet" href="css/base.css?v=1449">
-<link rel="stylesheet" href="css/create.css?v=1456">
+<link rel="stylesheet" href="css/create.css?v=1457">
 <link rel="stylesheet" href="css/text-style.css?v=1449">
 <link rel="stylesheet" href="css/filter.css?v=1449">
 <link rel="stylesheet" href="css/audio.css?v=1449">
@@ -75,7 +75,7 @@
 <div class="evTimeRow">
 <button id="evPlayBtn" onclick="toggleEvPlay(event)"><svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg></button>
 <span class="evTimeTxt"><span id="trimStartTxt">0:00</span> / <span id="trimEndTxt">0:10</span></span>
-<button onclick="toast('Undo')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button onclick="undoDeleteReal()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button onclick="toast('Redo')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 </div>
 
@@ -85,14 +85,15 @@
 <div id="evDurBadge">0:00 / 0:00</div>
 <div class="evTrimScroll" id="trimScroll">
 <div class="evTrack thumbs" id="trimStrip"><div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div></div>
+<div id="evTracks">
+<div class="trackRow" id="audioTrack" onclick="openFull('pageAudioFull')"><span>+ Add audio</span><div class="trackSegs" id="audioSegs"></div></div>
+<div class="trackRow" id="textTrack" onclick="openFull('pageTextFull')"><span>+ Add text</span><div class="trackSegs" id="textSegs"></div></div>
+</div>
 </div>
 <div class="evPlayhead"><div id="evBubble">0s</div><span>-</span></div>
 <div class="evAddBtn" onclick="document.getElementById('fileClip').click()">+</div>
 </div>
 <input type="file" id="fileClip" accept="video/*" hidden onchange="loadNewVideo(event)">
-
-<div class="evTrackRow" onclick="openFull('pageAudioFull')">＋ Add audio</div>
-<div class="evTrackRow" onclick="openFull('pageTextFull')">＋ Add text</div>
 
 <div class="evVolPanel" id="evVolPanel" style="display:none">
 <div class="evVolHead"><span onclick="hideVolPanel()">Cancel</span><b>Clip audio</b><span onclick="hideVolPanel()">Done</span></div>
@@ -126,7 +127,7 @@
 </div>
 </div>
 
-<div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
+<div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="addAudioBlock('Trending Song',sourceToTimeline(getScrollTime()));closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
 
 <div class="fullPage" id="pageTextFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add text</b><span class="done" onclick="applyText()">Done</span></div><input id="tfInput" class="tfInput" placeholder="Text podu da"><div class="fpBody"><div class="tfRow" id="tfFontRow"><button class="sel" onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button></div><div class="tfColors" id="tfColors"></div></div></div>
 
@@ -140,15 +141,16 @@
 <script src="js/supabase.js?v=1449"></script>
 <script src="js/pixoro-core.js?v=1449"></script>
 <script src="js/create.js?v=1449"></script>
-<script src="js/edit-video.js?v=1456"></script>
+<script src="js/edit-video.js?v=1457"></script>
 <script>
-document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
-document.addEventListener('gesturechange', function(e){ e.preventDefault(); });
+document.addEventListener('gesturestart', function(e){ if(e.target.closest('#trimScroll'))return; e.preventDefault(); });
+document.addEventListener('gesturechange', function(e){ if(e.target.closest('#trimScroll'))return; e.preventDefault(); });
 document.addEventListener('gestureend', function(e){ e.preventDefault(); });
 let lastTouchEnd = 0;
 document.addEventListener('touchend', function(e){
+  if(e.touches.length>1)return;
   let now = Date.now();
-  if(now - lastTouchEnd <= 300){ e.preventDefault(); }
+  if(now - lastTouchEnd <= 300 && !e.target.closest('#trimScroll')){ e.preventDefault(); }
   lastTouchEnd = now;
 }, {passive:false});
 </script>
