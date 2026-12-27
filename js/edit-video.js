@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1462 FINAL da - thumbnail black fix, play from playhead da */
+/* PIXORO EDIT-VIDEO JS v1463 FINAL da - black fix, playhead fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -44,6 +44,17 @@ function clipAtTimeline(tl){
   for(let c of vc.list){if(tl>=c.off&&tl<c.off+(c.end-c.start))return c;}
   return vc.list[vc.list.length-1]||null;
 }
+function activeExtraClip(v){
+  if(!v||!v.dataset.curSrc||v.dataset.curSrc===mainSrc)return null;
+  let vc=visibleClips();
+  for(let c of vc.list){if(c.extra&&c.extra.src===v.dataset.curSrc)return c;}
+  return null;
+}
+function currentTimelinePos(v){
+  let ex=activeExtraClip(v);
+  if(ex)return ex.off+((v.currentTime||0)-ex.extra.start);
+  return sourceToTimeline(v.currentTime||0);
+}
 function fastSeekTo(v,t){
   try{if(v.fastSeek)v.fastSeek(t);else v.currentTime=t;}catch(e){try{v.currentTime=t;}catch(e2){}}
 }
@@ -62,8 +73,9 @@ function applyTimelineClip(tl,force){
     if(v.dataset.curSrc!==c.extra.src){
       v.dataset.curSrc=c.extra.src;
       let wasPaused=v.paused;
+      let wantT=c.extra.start+(tl-c.off);
       v.src=c.extra.src;
-      v.onloadedmetadata=function(){fastSeekTo(v,c.extra.start+(tl-c.off));if(!wasPaused)v.play().catch(()=>{});};
+      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);if(!wasPaused)v.play().catch(()=>{});});
     }else{
       fastSeekTo(v,c.extra.start+(tl-c.off));
     }
@@ -71,8 +83,9 @@ function applyTimelineClip(tl,force){
     if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){
       v.dataset.curSrc=mainSrc;
       let wasPaused=v.paused;
+      let wantT=c.start+(tl-c.off);
       v.src=mainSrc;
-      v.onloadedmetadata=function(){fastSeekTo(v,c.start+(tl-c.off));if(!wasPaused)v.play().catch(()=>{});};
+      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);if(!wasPaused)v.play().catch(()=>{});});
     }else{
       fastSeekTo(v,c.start+(tl-c.off));
     }
@@ -153,15 +166,18 @@ function startPlayLoop(){
   let v=evVideo(),sc=document.getElementById('trimScroll');
   function loop(){
     if(!v||v.paused){playRaf=0;return;}
-    let tl=sourceToTimeline(v.currentTime||0);
+    let tl=currentTimelinePos(v);
     let cur=clipAtTimeline(tl);
-    if(cur&&cur.extra){
-      if(v.dataset.curSrc!==cur.extra.src)applyTimelineClip(tl,true);
-      tl=cur.off+((v.currentTime||0)-cur.extra.start);
-    }else if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){
-      applyTimelineClip(tl,true);
+    let ex=activeExtraClip(v);
+    if(!ex&&cur&&cur.extra){applyTimelineClip(tl,true);tl=currentTimelinePos(v);}
+    if(ex&&v.currentTime>=ex.extra.end-0.05){
+      let nextTl=ex.off+(ex.end-ex.start)+0.05;
+      if(nextTl<visibleClips().total-0.1){
+        progUntil=Date.now()+80;if(sc)sc.scrollLeft=nextTl*PX;
+        applyTimelineClip(nextTl,true);
+      }
     }
-    let del=deletedRanges.find(r=>v.currentTime>=r.start&&v.currentTime<r.end&&!(cur&&cur.extra));
+    let del=deletedRanges.find(r=>v.currentTime>=r.start&&v.currentTime<r.end&&!ex);
     if(del){try{v.currentTime=del.end+0.01;}catch(e){}}
     if(sc&&!isDragging){progUntil=Date.now()+80;sc.scrollLeft=tl*PX;}
     let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(tl);
@@ -195,7 +211,7 @@ function updateTimeTxt(){
   let vc=visibleClips();
   let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');
   let v=evVideo();
-  if(st&&v&&v.paused)st.innerText=evFmt(sourceToTimeline(v.currentTime||0));
+  if(st&&v&&v.paused)st.innerText=evFmt(currentTimelinePos(v));
   if(en)en.innerText=evFmt(vc.total||trimEnd);
 }
 function bindHandleDrag(h,pointIdx,tlPos){
@@ -293,7 +309,7 @@ function renderTrimThumbs(){
   else v.addEventListener('loadeddata',tryDraw,{once:true});
 }
 function bindTrimScroll(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._bound19)return;sc._bound19=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._bound20)return;sc._bound20=true;
   let downX=0;
   sc.addEventListener('pointerdown',function(e){
     if(e.target.classList&&e.target.classList.contains('clipHandle'))return;
@@ -328,7 +344,7 @@ function bindTrimScroll(){
   },{passive:true});
 }
 function bindPinchZoom(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._pinch7)return;sc._pinch7=true;
+  let sc=document.getElementById('trimScroll');if(!sc||sc._pinch8)return;sc._pinch8=true;
   let lastDist=0;
   sc.addEventListener('touchstart',function(e){
     if(e.touches.length===2){
@@ -373,8 +389,7 @@ function loadNewVideo(e){
   tmp.src=url;tmp.preload='metadata';
   tmp.onloadedmetadata=function(){
     extraClips.push({src:url,start:0,end:tmp.duration,insertAt:tlPos});
-    thumbsDone=false;
-    renderClips();updateTimeTxt();renderTrimThumbs();
+    renderClips();updateTimeTxt();
     lastClipKey='';applyTimelineClip(tlPos,true);
     toast('Video andha idathula add aayiduchu da - pazhaya video delete aagala da');
   };
@@ -433,10 +448,8 @@ function syncEvPlayhead(){
   let v=evVideo();if(!v)return;
   let sc=document.getElementById('trimScroll');if(!sc)return;
   let tl=sc.scrollLeft/PX;
-  let cur=clipAtTimeline(tl);
   let dispTl=tl;
-  if(cur&&cur.extra)dispTl=cur.off+((v.currentTime||0)-cur.extra.start);
-  else if(!v.paused)dispTl=sourceToTimeline(v.currentTime||0);
+  if(!v.paused)dispTl=currentTimelinePos(v);
   let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(dispTl);
   let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
   if(v.paused||isDragging)return;
@@ -449,13 +462,13 @@ window.addEventListener('load',function(){
   v.addEventListener('timeupdate',syncEvPlayhead);
   v.addEventListener('ended',function(){
     let sc=document.getElementById('trimScroll');
-    let tl=sc?sc.scrollLeft/PX:0;
+    let tl=currentTimelinePos(v);
     let vc=visibleClips();
     if(tl<vc.total-0.5){
-      let nextTl=tl+0.1;
+      let nextTl=tl+0.15;
       progUntil=Date.now()+80;if(sc)sc.scrollLeft=nextTl*PX;
       applyTimelineClip(nextTl,true);
-      setTimeout(function(){v.play().catch(()=>{});},50);
+      setTimeout(function(){v.play().catch(()=>{});},60);
       return;
     }
     stopPlayLoop();try{v.currentTime=0.1;}catch(e){}v.pause();setPlayBtn(false);if(sc)sc.scrollLeft=0;
