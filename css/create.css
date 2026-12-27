@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1457 FINAL da - Add audio/Add text track, pinch zoom, playhead full da */
+/* PIXORO CREATE CSS v1458 FINAL da - mela 9:16 box fixed, Add audio/text track, pinch zoom da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evRound svg{width:20px;height:20px}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
-.evPreviewMini{flex:0 0 auto !important;width:min(62vw,260px) !important;height:auto !important;min-height:0 !important;aspect-ratio:9/16 !important;max-height:42dvh !important;margin:10px auto 6px !important;border-radius:16px !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#111;touch-action:none !important}
+.evPreviewMini{flex:0 0 auto !important;width:min(64vw,270px) !important;height:auto !important;min-height:340px !important;aspect-ratio:9/16 !important;max-height:46dvh !important;margin:8px auto 4px !important;border-radius:16px !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#111;touch-action:none !important;flex-shrink:0 !important}
 .evPreviewMini.selected{outline:none !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#111}
 .evPreviewMini img{display:none !important}
@@ -88,7 +88,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:14px 0 0 !important;background:#000 !important;flex-shrink:0;height:auto !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:none}
+.evTrimBox{position:relative;margin:14px 0 0 !important;background:#000 !important;flex-shrink:0 !important;height:auto !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:none}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:auto !important;min-height:148px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
