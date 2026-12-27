@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1435">
-<link rel="stylesheet" href="css/base.css?v=1435">
-<link rel="stylesheet" href="css/create.css?v=1435">
-<link rel="stylesheet" href="css/text-style.css?v=1435">
-<link rel="stylesheet" href="css/filter.css?v=1435">
-<link rel="stylesheet" href="css/audio.css?v=1435">
-<link rel="stylesheet" href="css/sticker.css?v=1435">
+<link rel="stylesheet" href="css/variables.css?v=1442">
+<link rel="stylesheet" href="css/base.css?v=1442">
+<link rel="stylesheet" href="css/create.css?v=1442">
+<link rel="stylesheet" href="css/text-style.css?v=1442">
+<link rel="stylesheet" href="css/filter.css?v=1442">
+<link rel="stylesheet" href="css/audio.css?v=1442">
+<link rel="stylesheet" href="css/sticker.css?v=1442">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
 <span class="done" onclick="closeInnerEdit()">→</span>
 </div>
 
-<div class="evPreviewMini" id="evWrap" onclick="selectClip()"><img id="evImg"><video id="evVid" loop playsinline preload="metadata"></video></div>
+<div class="evPreviewMini" id="evWrap"><img id="evImg"><video id="evVid" loop playsinline preload="metadata"></video></div>
 <div class="evVideoWrap" style="display:none"><img id="evImg2"><video id="evVid2" preload="metadata"></video></div>
 
 <div class="evTimeRow">
@@ -84,7 +84,7 @@
 <div class="evTrimBox">
 <div id="evDurBadge">0:00 / 0:00</div>
 <div class="evTrimScroll" id="trimScroll">
-<div class="evTrack thumbs" id="trimStrip" onclick="selectClip()"><div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div></div>
+<div class="evTrack thumbs" id="trimStrip"><div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div></div>
 </div>
 <div class="evPlayhead"><span>-</span></div>
 <div class="evAddBtn" onclick="document.getElementById('fileClip').click()">+</div>
@@ -109,7 +109,7 @@
 <div class="pixoroTools" id="normalTools">
 <div onclick="openFull('pageAudioFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div><span>Text</span></div>
-<div onclick="openFull('pageVoiceFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
+<div onclick="openFull('pageVoiceFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><span>Voice</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h10M7 15h6"/></svg></div><span>Captions</span></div>
 <div onclick="openFull('pageStickerFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div><span>Sticker</span></div>
 <div onclick="openFull('pageFilterFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="2"/><circle cx="15" cy="9" r="2"/><circle cx="12" cy="15" r="2"/></svg></div><span>Filters</span></div>
@@ -130,19 +130,18 @@
 
 <div class="fullPage" id="pageTextFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add text</b><span class="done" onclick="applyText()">Done</span></div><input id="tfInput" class="tfInput" placeholder="Text podu da"><div class="fpBody"><div class="tfRow" id="tfFontRow"><button class="sel" onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button></div><div class="tfColors" id="tfColors"></div></div></div>
 
-<div class="fullPage" id="pageVoiceFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><b>Voice</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody" style="text-align:center;padding-top:40px"><p>Voice recording inga varum da</p></div></div>
+<div class="fullPage" id="pageVoiceFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Voice</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody" style="text-align:center;padding-top:40px"><p>Voice recording inga varum da</p></div></div>
 
 <div class="fullPage" id="pageFilterFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Filters</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div id="filterRowFull"><button class="sel" onclick="setFilter('none',this)">Normal</button><button onclick="setFilter('sepia(0.8)',this)">Sunset</button><button onclick="setFilter('grayscale(1)',this)">B&W</button><button onclick="setFilter('contrast(1.4)',this)">Bright</button></div></div></div>
 
-<div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div class="stickGrid" id="stickGrid"></div></div></div>
+<div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div id="stickGrid"></div></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="js/supabase.js?v=1435"></script>
-<script src="js/pixoro-core.js?v=1435"></script>
-<script src="js/create.js?v=1435"></script>
-<script src="js/edit-video.js?v=1435"></script>
+<script src="js/supabase.js?v=1442"></script>
+<script src="js/pixoro-core.js?v=1442"></script>
+<script src="js/create.js?v=1442"></script>
+<script src="js/edit-video.js?v=1442"></script>
 <script>
-// Zoom stop da - kaiya vachu zoom aagaadhu da
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 document.addEventListener('gesturechange', function(e){ e.preventDefault(); });
 document.addEventListener('gestureend', function(e){ e.preventDefault(); });
@@ -152,24 +151,6 @@ document.addEventListener('touchend', function(e){
   if(now - lastTouchEnd <= 300){ e.preventDefault(); }
   lastTouchEnd = now;
 }, {passive:false});
-
-// Video thotta select aagum da
-function selectClip(){
-  document.getElementById('evWrap').classList.add('selected');
-  document.getElementById('trimStrip').classList.add('selected');
-  let ct = document.getElementById('clipTools');
-  let nt = document.getElementById('normalTools');
-  if(ct) ct.classList.add('show');
-  if(nt) nt.style.display = 'none';
-}
-function deselectClip(){
-  document.getElementById('evWrap').classList.remove('selected');
-  document.getElementById('trimStrip').classList.remove('selected');
-  let ct = document.getElementById('clipTools');
-  let nt = document.getElementById('normalTools');
-  if(ct) ct.classList.remove('show');
-  if(nt) nt.style.display = 'flex';
-}
 </script>
 </body>
 </html>
