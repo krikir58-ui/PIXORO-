@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1441 FINAL da - CapCut secret method da, play stuck illa da */
+/* PIXORO EDIT-VIDEO JS v1442 FINAL da - CapCut maari select, split next clip, mela pudicha scroll illa da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -16,14 +16,13 @@ function selectClip(i,el){
   if(selectedClip===idx && w && w.classList.contains('selected')){ deselectClip(); return; }
   selectedClip=idx;
   if(w) w.classList.add('selected');
-  let s=document.getElementById('trimStrip');
-  if(s) s.classList.add('selected');
+  renderClips();
   setBottomMode('clip');
 }
 function deselectClip(){
   selectedClip=-1;
   let w=document.getElementById('evWrap'); if(w) w.classList.remove('selected');
-  let s=document.getElementById('trimStrip'); if(s) s.classList.remove('selected');
+  renderClips();
   setBottomMode('normal');
 }
 function openInnerEdit(){
@@ -41,7 +40,12 @@ function openInnerEdit(){
   };
   updateTimeTxt();renderTrimThumbs();renderClips();setPlayBtn(false);bindTrimScroll();bindTrimHandles();
   let w=document.getElementById('evWrap');
-  if(w&&!w._touchBound){ w._touchBound=true; w.onclick=function(e){ e.stopPropagation(); selectClip(0,null); }; }
+  if(w&&!w._touchBound){
+    w._touchBound=true;
+    w.style.touchAction='none';
+    w.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+    w.onclick=function(e){ e.stopPropagation(); selectClip(0,null); };
+  }
 }
 function closeInnerEdit(){let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();}
 function setPlayBtn(p){let b=document.getElementById('evPlayBtn');if(!b)return;b.innerHTML=p?'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg>';}
@@ -51,8 +55,7 @@ function updateTimeTxt(){let v=evVideo();let dur=(v&&v.duration&&!isNaN(v.durati
 function renderClips(){
   let strip=document.getElementById('trimStrip'),v=evVideo();
   if(!strip) return;
-  strip.querySelectorAll('.clipSeg').forEach(function(el){el.remove();});
-  strip.querySelectorAll('.splitMark').forEach(function(el){el.remove();});
+  strip.querySelectorAll('.clipSeg,.splitMark').forEach(function(el){el.remove();});
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:trimEnd;
   if(!dur||dur<=0) dur=10;
   let points=[0];
@@ -60,7 +63,7 @@ function renderClips(){
   points.push(dur);
   for(let i=0;i<points.length-1;i++){
     let seg=document.createElement('div');
-    seg.className='clipSeg';
+    seg.className='clipSeg'+(i===selectedClip?' sel':'');
     seg.style.left=(points[i]/dur*100)+'%';
     seg.style.width=((points[i+1]-points[i])/dur*100)+'%';
     seg.innerText=((points[i+1]-points[i]).toFixed(1))+'s';
@@ -69,14 +72,11 @@ function renderClips(){
 }
 function renderSplitMarks(){ renderClips(); }
 
-// SECRET 2 DA - THUMBNAIL ORU THADAVA MATTUM DA, THIRUMBA VARAIYAADHU DA
 function renderTrimThumbs(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   if(thumbsDone){ renderClips(); return; }
-  let wasSelected=strip.classList.contains('selected');
   wasTimeSaved=v?v.currentTime:0;
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
-  if(wasSelected)strip.classList.add('selected');
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:10;
   let spacer=strip.querySelector('.evTrimSpacer');
   spacer.style.width=(dur*64)+'px';spacer.style.height='64px';
@@ -176,13 +176,10 @@ function splitClip(){
   selectedClip=clips.length-1;
   renderClips();
   let w=document.getElementById('evWrap'); if(w)w.classList.add('selected');
-  let s=document.getElementById('trimStrip'); if(s)s.classList.add('selected');
   setBottomMode('clip');
   toast('Split '+evFmt(t));
 }
 function deleteClip(){if(selectedClip>=0){clips.splice(selectedClip,1);}let v=evVideo();if(v)v.pause();deselectClip();toast('Delete clip');}
-
-// SECRET 1 DA - PLAYHEAD FIX, STRIP NAGARUM DA, VIDEO VA SEEK PANNAADHU DA
 function syncEvPlayhead(){
   let v=evVideo();if(!v||!v.duration||isDragging)return;
   let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime||0);
