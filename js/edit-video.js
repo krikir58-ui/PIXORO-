@@ -1,23 +1,19 @@
-/* PIXORO EDIT-VIDEO JS v1440 FINAL da - toggle select, split next clip, play stuck illa da */
+/* PIXORO EDIT-VIDEO JS v1441 FINAL da - CapCut secret method da, play stuck illa da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 let trimStart=0,trimEnd=10,splits=[],selectedClip=-1,clips=[{start:0,end:10}];
-let evGain=null,evCtx=null,isDragging=false,isProgrammatic=false,evScrollTimer=null;
+let evGain=null,evCtx=null,isDragging=false,isProgrammatic=false,evScrollTimer=null,thumbsDone=false,wasTimeSaved=0;
 function stopOtherSounds(){let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}let b=document.getElementById('editVid');if(b)b.pause();document.querySelectorAll('audio').forEach(x=>x.pause());}
 function setEvVolume(v){let vid=evVideo();if(!vid)return;let g=v/100;try{if(!evCtx){evCtx=new (window.AudioContext||window.webkitAudioContext)();let src=evCtx.createMediaElementSource(vid);evGain=evCtx.createGain();src.connect(evGain);evGain.connect(evCtx.destination);}if(evCtx.state==='suspended')evCtx.resume();if(evGain)evGain.gain.value=g;vid.volume=Math.min(1,g);}catch(e){vid.volume=Math.min(1,g);}let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';}
 function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='block';}
 function hideVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='none';}
 function setBottomMode(mode){let normal=document.getElementById('normalTools');let clip=document.getElementById('clipTools');if(mode==='clip'){if(normal)normal.style.display='none';if(clip){clip.classList.add('show');clip.style.display='flex';}}else{if(normal)normal.style.display='flex';if(clip){clip.classList.remove('show');clip.style.display='none';}}}
 
-// CAPCUT MAARI DA - ORU THADAVA THOTTA SELECT, MARUPADIYUM THOTTA DESELECT DA
 function selectClip(i,el){
   let idx=(typeof i==='number'?i:0);
   let w=document.getElementById('evWrap');
-  if(selectedClip===idx && w && w.classList.contains('selected')){
-    deselectClip();
-    return;
-  }
+  if(selectedClip===idx && w && w.classList.contains('selected')){ deselectClip(); return; }
   selectedClip=idx;
   if(w) w.classList.add('selected');
   let s=document.getElementById('trimStrip');
@@ -26,10 +22,8 @@ function selectClip(i,el){
 }
 function deselectClip(){
   selectedClip=-1;
-  let w=document.getElementById('evWrap');
-  if(w) w.classList.remove('selected');
-  let s=document.getElementById('trimStrip');
-  if(s) s.classList.remove('selected');
+  let w=document.getElementById('evWrap'); if(w) w.classList.remove('selected');
+  let s=document.getElementById('trimStrip'); if(s) s.classList.remove('selected');
   setBottomMode('normal');
 }
 function openInnerEdit(){
@@ -37,7 +31,7 @@ function openInnerEdit(){
   let f=document.getElementById('pageEditVideoFull');if(!f)return;
   f.classList.add('show');
   let src=document.getElementById('editVid'),dst=evVideo(),img=evImgEl(),eimg=document.getElementById('editImg');
-  trimStart=0;splits=[];clips=[{start:0,end:10}];
+  trimStart=0;splits=[];clips=[{start:0,end:10}];thumbsDone=false;
   if(src&&(src.currentSrc||src.src)){dst.src=src.currentSrc||src.src;if(img)img.style.display='none';dst.style.display='block';dst.muted=false;}
   else if(eimg&&eimg.src){if(img){img.src=eimg.src;img.style.display='block';}dst.style.display='none';}
   dst.onloadedmetadata=function(){
@@ -47,10 +41,7 @@ function openInnerEdit(){
   };
   updateTimeTxt();renderTrimThumbs();renderClips();setPlayBtn(false);bindTrimScroll();bindTrimHandles();
   let w=document.getElementById('evWrap');
-  if(w&&!w._touchBound){
-    w._touchBound=true;
-    w.onclick=function(e){ e.stopPropagation(); selectClip(0,null); };
-  }
+  if(w&&!w._touchBound){ w._touchBound=true; w.onclick=function(e){ e.stopPropagation(); selectClip(0,null); }; }
 }
 function closeInnerEdit(){let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();}
 function setPlayBtn(p){let b=document.getElementById('evPlayBtn');if(!b)return;b.innerHTML=p?'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg>';}
@@ -65,9 +56,7 @@ function renderClips(){
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:trimEnd;
   if(!dur||dur<=0) dur=10;
   let points=[0];
-  splits.slice().sort(function(a,b){return a-b;}).forEach(function(t){
-    if(t>0.1 && t<dur-0.1) points.push(t);
-  });
+  splits.slice().sort(function(a,b){return a-b;}).forEach(function(t){ if(t>0.1 && t<dur-0.1) points.push(t); });
   points.push(dur);
   for(let i=0;i<points.length-1;i++){
     let seg=document.createElement('div');
@@ -80,10 +69,12 @@ function renderClips(){
 }
 function renderSplitMarks(){ renderClips(); }
 
+// SECRET 2 DA - THUMBNAIL ORU THADAVA MATTUM DA, THIRUMBA VARAIYAADHU DA
 function renderTrimThumbs(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
+  if(thumbsDone){ renderClips(); return; }
   let wasSelected=strip.classList.contains('selected');
-  let wasTime=v?v.currentTime:0;
+  wasTimeSaved=v?v.currentTime:0;
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
   if(wasSelected)strip.classList.add('selected');
   let dur=(v&&v.duration&&!isNaN(v.duration))?v.duration:10;
@@ -109,7 +100,8 @@ function renderTrimThumbs(){
         let avg=sum/(d.length/40)/3;
         if(avg<8&&ti<tries.length){v.currentTime=tries[ti];setTimeout(tryDraw,300);return;}
         strip.style.backgroundImage='url('+c.toDataURL('image/jpeg',0.85)+')';
-        try{v.currentTime=wasTime||0.5;}catch(e){}
+        thumbsDone=true;
+        try{v.currentTime=wasTimeSaved||0.5;}catch(e){}
         setTimeout(syncEvPlayhead,50);bindTrimHandles();renderClips();
       }catch(e){}
     }
@@ -170,7 +162,7 @@ function seekVideo(pct){let v=evVideo();if(!v||!v.duration)return;v.currentTime=
 function toggleInnerSound(btn){let v=evVideo();if(!v)return;v.muted=!v.muted;if(btn)btn.classList.toggle('on',!v.muted);let b2=document.getElementById('editSoundBtn');if(b2)b2.classList.toggle('on',!v.muted);}
 function toggleSpeedPop(){let p=document.getElementById('speedPop');if(!p)return;p.style.display=(p.style.display==='flex')?'none':'flex';p.style.flexWrap='wrap';}
 function setSpeed(s,btn){let v=evVideo();if(v)v.playbackRate=s;document.querySelectorAll('#speedPop .fBtn').forEach(b=>b.classList.remove('sel'));if(btn)btn.classList.add('sel');let p=document.getElementById('speedPop');if(p)p.style.display='none';toast('Speed '+s+'x');}
-function loadNewVideo(e){let f=e.target.files[0];if(!f)return;stopOtherSounds();let v=evVideo(),img=evImgEl();v.src=URL.createObjectURL(f);v.style.display='block';if(img)img.style.display='none';v.onloadedmetadata=function(){trimStart=0;splits=[];clips=[{start:0,end:10}];deselectClip();updateTimeTxt();renderTrimThumbs();renderClips();bindTrimScroll();bindTrimHandles();v.play().catch(()=>{});};}
+function loadNewVideo(e){let f=e.target.files[0];if(!f)return;stopOtherSounds();let v=evVideo(),img=evImgEl();v.src=URL.createObjectURL(f);v.style.display='block';if(img)img.style.display='none';thumbsDone=false;v.onloadedmetadata=function(){trimStart=0;splits=[];clips=[{start:0,end:10}];deselectClip();updateTimeTxt();renderTrimThumbs();renderClips();bindTrimScroll();bindTrimHandles();v.play().catch(()=>{});};}
 function cutAtCurrent(){let v=evVideo();if(!v||!v.duration)return;trimStart=v.currentTime;if(selectedClip>=0)clips[selectedClip].start=trimStart;updateTimeTxt();v.currentTime=trimStart;toast('Cut '+evFmt(trimStart));}
 function splitClip(){
   let v=evVideo();if(!v||!v.duration)return;
@@ -189,16 +181,21 @@ function splitClip(){
   toast('Split '+evFmt(t));
 }
 function deleteClip(){if(selectedClip>=0){clips.splice(selectedClip,1);}let v=evVideo();if(v)v.pause();deselectClip();toast('Delete clip');}
+
+// SECRET 1 DA - PLAYHEAD FIX, STRIP NAGARUM DA, VIDEO VA SEEK PANNAADHU DA
 function syncEvPlayhead(){
   let v=evVideo();if(!v||!v.duration||isDragging)return;
   let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(v.currentTime||0);
   let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(v.duration||trimEnd||10);
-  if(v.paused){
-    let sc=document.getElementById('trimScroll');
-    if(sc){
-      let max=sc.scrollWidth-sc.clientWidth;
-      if(max>0) sc.scrollLeft=(v.currentTime/v.duration)*max;
-    }
+  let sc=document.getElementById('trimScroll');
+  if(!sc) return;
+  let max=sc.scrollWidth-sc.clientWidth;
+  if(max<=0) return;
+  let target=(v.currentTime/v.duration)*max;
+  if(Math.abs(sc.scrollLeft-target)>4){
+    isProgrammatic=true;
+    sc.scrollLeft=target;
+    requestAnimationFrame(function(){ isProgrammatic=false; });
   }
 }
 window.addEventListener('load',function(){
