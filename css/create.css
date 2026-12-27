@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1447 FINAL da - photo maari bubble, handle, ruler da, pazhaya code apdiye da */
+/* PIXORO CREATE CSS v1452 FINAL da - full strip border illa, andha clip ku mattum border, handle drag da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -71,9 +71,12 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 .evPreviewMini{flex:0 0 auto !important;width:min(62vw,260px) !important;height:auto !important;min-height:0 !important;aspect-ratio:9/16 !important;max-height:48dvh !important;margin:10px auto 6px !important;border-radius:16px !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#111;touch-action:none !important}
-.evPreviewMini.selected{outline:2px solid #00e5ff !important;outline-offset:0 !important}
+.evPreviewMini.selected{outline:none !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#111}
 .evPreviewMini img{display:none !important}
+.evOverlayText{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;font-size:28px;text-shadow:0 2px 8px #000;z-index:80;touch-action:none;white-space:nowrap}
+.evOverlaySticker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
+.evOverlayText.sel,.evOverlaySticker.sel{outline:2px solid #00e5ff;outline-offset:4px}
 .evTimeRow{display:flex;align-items:center;gap:10px;padding:2px 16px 0 !important;flex-shrink:0;margin:0 !important}
 .evTimeRow button{width:36px !important;height:36px !important;border-radius:50%;background:#1c1c1e;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#fff}
 .evTimeRow svg{width:16px !important;height:16px !important}
@@ -97,16 +100,17 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #evBubble::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #fff}
 .evHandle{display:none !important}
 #trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:visible !important;position:relative}
-#trimStrip.selected{outline:3px solid #fff !important;outline-offset:0 !important}
+#trimStrip.selected{outline:none !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
 .evTrimSpacer{height:64px}
 .clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none;z-index:57;background:transparent;box-sizing:border-box}
-.clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.12) !important}
+.clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.08) !important}
+.clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .splitMark{display:block !important;position:absolute;top:0;height:100%;width:3px;background:#fff;z-index:58;pointer-events:none}
 .splitMark::after{content:"✂";position:absolute;top:-14px;left:-6px;font-size:12px;color:#fff}
-.clipHandle{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:28px;background:#fff;color:#000;border-radius:5px;display:grid;place-items:center;font-size:14px;font-weight:900;z-index:59;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:none}
+.clipHandle{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:28px;background:#fff;color:#000;border-radius:5px;display:grid;place-items:center;font-size:14px;font-weight:900;z-index:59;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
 .rulerTick{position:absolute;top:-18px;font-size:10px;color:#aaa;transform:translateX(-50%);z-index:55;pointer-events:none;text-align:center}
 .rulerTick::after{content:"•";display:block;color:#666;font-size:12px;line-height:1}
 .watermark{display:none !important}
