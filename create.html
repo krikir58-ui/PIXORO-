@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Pixoro</title>
-<link rel="stylesheet" href="css/variables.css?v=1444">
-<link rel="stylesheet" href="css/base.css?v=1444">
-<link rel="stylesheet" href="css/create.css?v=1446">
-<link rel="stylesheet" href="css/text-style.css?v=1444">
-<link rel="stylesheet" href="css/filter.css?v=1444">
-<link rel="stylesheet" href="css/audio.css?v=1444">
-<link rel="stylesheet" href="css/sticker.css?v=1444">
+<link rel="stylesheet" href="css/variables.css?v=1449">
+<link rel="stylesheet" href="css/base.css?v=1449">
+<link rel="stylesheet" href="css/create.css?v=1449">
+<link rel="stylesheet" href="css/text-style.css?v=1449">
+<link rel="stylesheet" href="css/filter.css?v=1449">
+<link rel="stylesheet" href="css/audio.css?v=1449">
+<link rel="stylesheet" href="css/sticker.css?v=1449">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
 <span class="done" onclick="closeInnerEdit()">→</span>
 </div>
 
-<div class="evPreviewMini" id="evWrap"><img id="evImg"><video id="evVid" loop playsinline preload="metadata"></video></div>
+<div class="evPreviewMini" id="evWrap"><img id="evImg"><video id="evVid" playsinline preload="auto"></video></div>
 <div class="evVideoWrap" style="display:none"><img id="evImg2"><video id="evVid2" preload="metadata"></video></div>
 
 <div class="evTimeRow">
@@ -86,7 +86,7 @@
 <div class="evTrimScroll" id="trimScroll">
 <div class="evTrack thumbs" id="trimStrip"><div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div></div>
 </div>
-<div class="evPlayhead"><span>-</span></div>
+<div class="evPlayhead"><div id="evBubble">0s</div><span>-</span></div>
 <div class="evAddBtn" onclick="document.getElementById('fileClip').click()">+</div>
 </div>
 <input type="file" id="fileClip" accept="video/*" hidden onchange="loadNewVideo(event)">
@@ -137,10 +137,10 @@
 <div class="fullPage" id="pageStickerFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Stickers</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div class="stickGrid" id="stickGrid"></div></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="js/supabase.js?v=1444"></script>
-<script src="js/pixoro-core.js?v=1444"></script>
-<script src="js/create.js?v=1444"></script>
-<script src="js/edit-video.js?v=1446"></script>
+<script src="js/supabase.js?v=1449"></script>
+<script src="js/pixoro-core.js?v=1449"></script>
+<script src="js/create.js?v=1449"></script>
+<script src="js/edit-video.js?v=1449"></script>
 <script>
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 document.addEventListener('gesturechange', function(e){ e.preventDefault(); });
