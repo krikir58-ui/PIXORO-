@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1459 FINAL da - clip pudichu drag, mela 9:16 box, Add audio/text track da */
+/* PIXORO CREATE CSS v1461 FINAL da - scroll fix, mela 9:16 box, Add audio/text track da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -88,7 +88,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:14px 0 0 !important;background:#000 !important;flex-shrink:0 !important;height:auto !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:none}
+.evTrimBox{position:relative;margin:14px 0 0 !important;background:#000 !important;flex-shrink:0 !important;height:auto !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:auto !important;min-height:148px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
@@ -98,7 +98,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evPlayhead span{display:none !important}
 #evBubble{display:none !important}
 .evHandle{display:none !important}
-#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:visible !important;position:relative}
+#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:visible !important;position:relative;touch-action:pan-x pinch-zoom !important}
 #trimStrip.selected{outline:none !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
@@ -110,7 +110,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .trackSegs{position:absolute;inset:0}
 .trackBlock{position:absolute;top:4px;height:30px;background:#0095f6;color:#fff;border-radius:6px;font-size:11px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
-.clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:auto !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none}
+.clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:pan-x pinch-zoom !important}
 .clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.08) !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
