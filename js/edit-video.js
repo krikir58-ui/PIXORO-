@@ -1,12 +1,10 @@
-/* PIXORO EDIT-VIDEO JS v1468 FINAL da - thani room + thumbnail + continue play da */
+/* PIXORO EDIT-VIDEO JS v1469 FINAL da - continue play fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 let trimStart=0,trimEnd=10,splits=[],selectedClip=-1,clips=[{start:0,end:10}];
 let evGain=null,evCtx=null,isDragging=false,evScrollTimer=null,thumbsDone=false,wasTimeSaved=0,lastSync=0,syncRaf=0,playRaf=0,PX=64,progUntil=0,lastApply=0,lastClipKey='',thumbUrl='',lastLiveSeek=0;
 let deletedRanges=[],lastDeleted=null,extraClips=[],mainSrc='',switchingSrc=false,currentProjectId='';
-
-// ✅ SECRET ROOM KEY da - active_id dhaan da key
 function getMyRoomKey(){return localStorage.getItem('pixoro_active_id')||localStorage.getItem('pixoro_auth_id')||'guest';}
 function myProjectKey(){return 'pixoro_'+getMyRoomKey()+'_'+(currentProjectId||'default');}
 function resetMyEditor(){
@@ -20,7 +18,6 @@ function saveMyProject(){
 function loadMyProject(){
   try{let d=JSON.parse(localStorage.getItem(myProjectKey())||'null');if(!d)return;splits=d.splits||[];deletedRanges=d.deletedRanges||[];extraClips=d.extraClips||[];}catch(e){}
 }
-
 function stopOtherSounds(){let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}let b=document.getElementById('editVid');if(b)b.pause();document.querySelectorAll('audio').forEach(x=>x.pause());}
 function setEvVolume(v){let vid=evVideo();if(!vid)return;let g=v/100;try{if(!evCtx){evCtx=new (window.AudioContext||window.webkitAudioContext)();let src=evCtx.createMediaElementSource(vid);evGain=evCtx.createGain();src.connect(evGain);evGain.connect(evCtx.destination);}if(evCtx.state==='suspended')evCtx.resume();if(evGain)evGain.gain.value=g;vid.volume=Math.min(1,g);}catch(e){vid.volume=Math.min(1,g);}let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';}
 function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='block';}
@@ -91,18 +88,30 @@ function openInnerEdit(){
 }
 function closeInnerEdit(){saveMyProject();stopPlayLoop();let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();resetMyEditor();}
 function setPlayBtn(p){let b=document.getElementById('evPlayBtn');if(!b)return;b.innerHTML=p?'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg>';}
+// ✅ v1469 FIX da - Timeline paathu next clip ku pogum da
 function startPlayLoop(){
   cancelAnimationFrame(playRaf);let v=evVideo(),sc=document.getElementById('trimScroll');
   function loop(){
     if(!v||v.paused){playRaf=0;return;}
     if(switchingSrc){playRaf=requestAnimationFrame(loop);return;}
-    let tl=currentTimelinePos(v);let cur=clipAtTimeline(tl);let ex=activeExtraClip(v);
-    let curClip=ex||vcClipForSource(v.currentTime||0);
-    if(curClip&&v.currentTime>=curClip.end-0.08){
-      let vc=visibleClips();let idx=vc.list.indexOf(curClip);let nxt=vc.list[idx+1];
-      if(nxt){let nextTl=nxt.off+0.05;progUntil=Date.now()+300;if(sc)sc.scrollLeft=nextTl*PX;applyTimelineClip(nextTl,true);playRaf=requestAnimationFrame(loop);return;}
+    let tl=currentTimelinePos(v);
+    let vc=visibleClips();
+    let cur=null;
+    for(let c of vc.list){ if(tl>=c.off && tl<c.off+(c.end-c.start)) cur=c; }
+    if(!cur) cur=vc.list[vc.list.length-1];
+    if(cur && tl >= cur.off + (cur.end-cur.start) - 0.08){
+      let idx=vc.list.indexOf(cur); let nxt=vc.list[idx+1];
+      if(nxt){
+        let nextTl=nxt.off+0.05;
+        progUntil=Date.now()+400;
+        if(sc) sc.scrollLeft=nextTl*PX;
+        applyTimelineClip(nextTl,true);
+        setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},80);
+        playRaf=requestAnimationFrame(loop); return;
+      } else { v.pause(); setPlayBtn(false); stopPlayLoop(); return; }
     }
-    if(!ex&&cur&&cur.extra){applyTimelineClip(tl,true);}
+    if(cur && cur.extra && !activeExtraClip(v)){ applyTimelineClip(tl,true); }
+    let ex=activeExtraClip(v);
     let del=deletedRanges.find(r=>v.currentTime>=r.start&&v.currentTime<r.end&&!ex);
     if(del){try{v.currentTime=del.end+0.01;}catch(e){}}
     if(sc&&!isDragging){progUntil=Date.now()+300;sc.scrollLeft=tl*PX;}
@@ -237,11 +246,20 @@ window.addEventListener('load',function(){
   v.addEventListener('play',function(){setPlayBtn(true);startPlayLoop();});
   v.addEventListener('pause',function(){setPlayBtn(false);stopPlayLoop();syncEvPlayhead();});
   v.addEventListener('timeupdate',syncEvPlayhead);
+  // ✅ v1469 FIX da - Ended na 0 ku pogadhu, next clip ku pogum da
   v.addEventListener('ended',function(){
-    if(switchingSrc){setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},200);return;}
-    let sc=document.getElementById('trimScroll');let tl=currentTimelinePos(v);let vc=visibleClips();
-    if(tl<vc.total-0.5){let nextTl=tl+0.15;progUntil=Date.now()+300;if(sc)sc.scrollLeft=nextTl*PX;applyTimelineClip(nextTl,true);setTimeout(function(){v.play().catch(()=>{});},60);return;}
-    stopPlayLoop();try{v.currentTime=0.1;}catch(e){}v.pause();setPlayBtn(false);if(sc)sc.scrollLeft=0;
+    if(switchingSrc){setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},150);return;}
+    let sc=document.getElementById('trimScroll');
+    let tl=currentTimelinePos(v);let vc=visibleClips();
+    let cur=clipAtTimeline(tl);let idx=cur?vc.list.indexOf(cur):-1;let nxt=vc.list[idx+1];
+    if(nxt){
+      let nextTl=nxt.off+0.05;progUntil=Date.now()+400;
+      if(sc)sc.scrollLeft=nextTl*PX;
+      applyTimelineClip(nextTl,true);
+      setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},80);
+      return;
+    }
+    stopPlayLoop();setPlayBtn(false);if(sc)sc.scrollLeft=0;
   });
   v.addEventListener('loadedmetadata',function(){if(switchingSrc)return;updateTimeTxt();renderTrimThumbs();renderClips();bindTrimScroll();bindTrimHandles();bindPinchZoom();});
 });
