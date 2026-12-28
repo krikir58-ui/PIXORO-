@@ -1,6 +1,6 @@
 import { supabase } from './supabase.js'
 
-// ✅ v1170 FINAL da - Ovvoru ID kum thani room key da - Vera user oda video varadhu da
+// ✅ v1171 FULL SECRET da - Pixoro full ah thani thani room da
 export async function signup(email, password, username){
   const { data, error } = await supabase.auth.signUp({ email, password })
   if(error) { alert(error.message); return }
@@ -21,7 +21,6 @@ export async function signup(email, password, username){
     localStorage.setItem('pixoro_active_id', newProfile.id)
     localStorage.setItem('pixoro_username', newProfile.username)
   }
-
   alert('Signup Success da Giri! 🔵')
   location.href = 'feed.html'
 }
@@ -32,7 +31,6 @@ export async function login(email, password){
   const userId = data.user.id
   localStorage.setItem('pixoro_auth_id', userId)
 
-  // ✅ FIX da - Pazhaya active_id vera user oda irundha delete pannu da
   let activeId = localStorage.getItem('pixoro_active_id')
   if(activeId){
     const { data: check } = await supabase.from('profiles').select('id').eq('id', activeId).eq('owner_id', userId).single()
@@ -79,20 +77,32 @@ export async function getRealProfile(){
   return { user, profile }
 }
 
-// ✅ SECRET KEY da - Idha dhaan editor la use pannanum da
+// ✅🔐 FULL SECRET KEYS da - Ellathukum idha dhaan use pannanum da
 export function getMyRoomKey(){
-  return localStorage.getItem('pixoro_active_id') 
-      || localStorage.getItem('pixoro_auth_id') 
-      || 'guest';
+  return localStorage.getItem('pixoro_active_id') || localStorage.getItem('pixoro_auth_id') || 'guest';
+}
+export function getOwnerKey(){
+  return localStorage.getItem('pixoro_auth_id') || 'guest';
 }
 export function myProjectKey(pid){
   return 'pixoro_' + getMyRoomKey() + '_' + pid;
 }
+export function myDraftKey(){
+  return 'pixoro_' + getMyRoomKey() + '_draft';
+}
+export function mySavedKey(){
+  return 'pixoro_' + getMyRoomKey() + '_saved';
+}
 export function myStoragePath(fileName){
   return getMyRoomKey() + '/' + Date.now() + '_' + fileName;
 }
+export function clearMyRoom(){
+  let k = getMyRoomKey();
+  Object.keys(localStorage).filter(x=>x.includes(k)).forEach(x=>localStorage.removeItem(x));
+}
 
 export function pixoroSwitchAccount(profileId){
+  clearMyRoom();
   localStorage.setItem('pixoro_active_id', profileId)
   location.href = 'profile.html'
 }
@@ -118,9 +128,7 @@ export async function getUser(){
 
 export async function logout(){
   await supabase.auth.signOut()
-  localStorage.removeItem('pixoro_active_id')
-  localStorage.removeItem('pixoro_auth_id')
-  localStorage.removeItem('pixoro_username')
+  Object.keys(localStorage).filter(k=>k.startsWith('pixoro_')).forEach(k=>localStorage.removeItem(k));
   location.href = 'index.html'
 }
 
