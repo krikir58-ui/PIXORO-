@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1471 FINAL da - thumbnail + CapCut drag + 2 kai pinch + corner da */
+/* PIXORO EDIT-VIDEO JS v1472 FINAL da - correct ah add panniyachu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -131,6 +131,7 @@ function bindHandleDrag(h,pointIdx,tlPos){
   h.addEventListener('pointerup',function(){drag=false;isDragging=false;});
   h.addEventListener('pointercancel',function(){drag=false;isDragging=false;});
 }
+/* ✅ v1472 FIX da - select ku mattum kuri, split ku line da */
 function renderClips(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   strip.querySelectorAll('.clipSeg,.splitMark,.clipHandle,.rulerTick').forEach(el=>el.remove());
@@ -141,24 +142,30 @@ function renderClips(){
   strip.style.backgroundImage='none';
   vc.list.forEach(function(c){
     let seg=document.createElement('div');seg.className='clipSeg'+(c.idx===selectedClip?' sel':'');seg.style.left=(c.off*PX)+'px';seg.style.width=((c.end-c.start)*PX)+'px';seg.style.background='transparent';seg.innerText='';strip.appendChild(seg);
-    let h=document.createElement('div');h.className='clipHandle';h.innerText='|';h.style.left=(c.off*PX)+'px';strip.appendChild(h);bindHandleDrag(h,c.idx,c.off);
+    if(c.idx===selectedClip){
+      let h=document.createElement('div');h.className='clipHandle';h.innerText='|';h.style.left=(c.off*PX)+'px';strip.appendChild(h);bindHandleDrag(h,c.idx,c.off);
+      let h2=document.createElement('div');h2.className='clipHandle';h2.innerText='|';h2.style.left=((c.off+(c.end-c.start))*PX)+'px';strip.appendChild(h2);bindHandleDrag(h2,c.idx+1,c.off+(c.end-c.start));
+    }
   });
-  let endH=document.createElement('div');endH.className='clipHandle';endH.innerText='|';endH.style.left=(vc.total*PX)+'px';strip.appendChild(endH);bindHandleDrag(endH,vc.pts.length-1,vc.total);
+  splits.slice().sort((a,b)=>a-b).forEach(function(pt){
+    let tlPos=sourceToTimeline(pt);
+    let m=document.createElement('div');m.className='splitMark';m.style.left=(tlPos*PX)+'px';strip.appendChild(m);
+  });
 }
 function renderSplitMarks(){renderClips();}
-// ✅ v1471 THUMBNAIL FIX da - Keela video theriyanum da
 function renderTrimThumbs(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   if(thumbsDone){renderClips();return;}
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
   let spacer=strip.querySelector('.evTrimSpacer');
   spacer.style.width=(visibleClips().total*PX)+'px';spacer.style.height='64px';
-  thumbsDone=true;renderClips();if(!mainSrc)return;
+  thumbsDone=true;renderClips();if(!mainSrc)mainSrc=v?v.currentSrc||v.src||'':'';if(!mainSrc)return;
   let vc=visibleClips();
   vc.list.forEach(function(c){
     let src=c.extra?c.extra.src:mainSrc;
     let count=Math.max(1,Math.floor(c.end-c.start));
     let tv=document.createElement('video');
+    tv.crossOrigin='anonymous';
     tv.muted=true;tv.playsInline=true;tv.preload='auto';tv.src=src;
     let idx=0;
     function doSeek(){
@@ -192,18 +199,18 @@ function renderTrimThumbs(){
 }
 function bindTrimScroll(){
   let sc=document.getElementById('trimScroll');if(!sc||sc._boundCapcut)return;sc._boundCapcut=true;
-  let downX=0,startScroll=0,isDown=false;
+  let downX=0,startScroll=0,isDown=false,moved=0;
   sc.addEventListener('pointerdown',function(e){
     if(e.target.classList&&e.target.classList.contains('clipHandle'))return;
     if(e.isPrimary===false)return;
-    isDown=true;downX=e.clientX;startScroll=sc.scrollLeft;isDragging=true;
+    isDown=true;downX=e.clientX;startScroll=sc.scrollLeft;isDragging=true;moved=0;
     try{sc.setPointerCapture(e.pointerId);}catch(err){}
     let v=evVideo();if(v&&!v.paused)v.pause();
     e.preventDefault();
   });
   sc.addEventListener('pointermove',function(e){
     if(!isDown)return;
-    let dx=e.clientX-downX;
+    let dx=e.clientX-downX;moved=Math.abs(dx);
     sc.scrollLeft=startScroll-dx;
     let tl=sc.scrollLeft/PX;
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
@@ -224,7 +231,6 @@ function bindTrimScroll(){
     let tl=sc.scrollLeft/PX;
     applyTimelineClip(tl,true);
     let idx=findClipIndexByTimeline(tl);
-    let moved=e?Math.abs(e.clientX-downX):0;
     if(moved<10){
       if(selectedClip===idx)deselectClip();
       else{selectedClip=idx;renderClips();setBottomMode('clip');}
@@ -243,7 +249,6 @@ function bindTrimScroll(){
     applyTimelineClip(tl,false);
   },{passive:true});
 }
-// ✅ v1471 PINCH FIX da - 2 kai la pudichu izhutha length maarum da
 function bindPinchZoom(){
   let sc=document.getElementById('trimScroll');if(!sc||sc._pinchCap)return;sc._pinchCap=true;
   let lastDist=0,centerTl=0;
