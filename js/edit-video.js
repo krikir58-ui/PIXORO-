@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1465 FINAL da - next video 0 ku pogadhu da */
+/* PIXORO EDIT-VIDEO JS v1466 FINAL da - next video 0 ku pogadhu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -154,6 +154,8 @@ function openInnerEdit(){
   if(src&&(src.currentSrc||src.src)){mainSrc=src.currentSrc||src.src;dst.dataset.curSrc=mainSrc;dst.removeAttribute('loop');dst.src=mainSrc;if(img)img.style.display='none';dst.style.display='block';dst.muted=false;dst.preload='auto';}
   else if(eimg&&eimg.src){if(img){img.src=eimg.src;img.style.display='block';}dst.style.display='none';}
   dst.onloadedmetadata=function(){
+    if(switchingSrc)return;
+    if(mainSrc&&dst.dataset.curSrc&&dst.dataset.curSrc!==mainSrc)return;
     trimEnd=dst.duration||(src&&src.duration)||10;clips[0].end=trimEnd;
     try{dst.currentTime=0.1;}catch(e){}
     if(sc)sc.scrollLeft=0;
@@ -500,5 +502,8 @@ window.addEventListener('load',function(){
     }
     stopPlayLoop();try{v.currentTime=0.1;}catch(e){}v.pause();setPlayBtn(false);if(sc)sc.scrollLeft=0;
   });
-  v.addEventListener('loadedmetadata',function(){updateTimeTxt();renderTrimThumbs();renderClips();bindTrimScroll();bindTrimHandles();bindPinchZoom();});
+  v.addEventListener('loadedmetadata',function(){
+    if(switchingSrc)return;
+    updateTimeTxt();renderTrimThumbs();renderClips();bindTrimScroll();bindTrimHandles();bindPinchZoom();
+  });
 });
