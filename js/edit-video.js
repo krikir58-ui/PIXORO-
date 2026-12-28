@@ -1,10 +1,10 @@
-/* PIXORO EDIT-VIDEO JS v1464 FINAL da - black fix, playhead fix da */
+/* PIXORO EDIT-VIDEO JS v1465 FINAL da - next video 0 ku pogadhu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
 let trimStart=0,trimEnd=10,splits=[],selectedClip=-1,clips=[{start:0,end:10}];
 let evGain=null,evCtx=null,isDragging=false,evScrollTimer=null,thumbsDone=false,wasTimeSaved=0,lastSync=0,syncRaf=0,playRaf=0,PX=64,progUntil=0,lastApply=0,lastClipKey='',thumbUrl='';
-let deletedRanges=[],lastDeleted=null,extraClips=[],mainSrc='';
+let deletedRanges=[],lastDeleted=null,extraClips=[],mainSrc='',switchingSrc=false;
 function stopOtherSounds(){let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}let b=document.getElementById('editVid');if(b)b.pause();document.querySelectorAll('audio').forEach(x=>x.pause());}
 function setEvVolume(v){let vid=evVideo();if(!vid)return;let g=v/100;try{if(!evCtx){evCtx=new (window.AudioContext||window.webkitAudioContext)();let src=evCtx.createMediaElementSource(vid);evGain=evCtx.createGain();src.connect(evGain);evGain.connect(evCtx.destination);}if(evCtx.state==='suspended')evCtx.resume();if(evGain)evGain.gain.value=g;vid.volume=Math.min(1,g);}catch(e){vid.volume=Math.min(1,g);}let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';}
 function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='block';}
@@ -25,7 +25,13 @@ function visibleClips(){
   extraClips.forEach(function(ec){
     out.push({start:ec.start,end:ec.end,off:ec.insertAt,idx:100+extraClips.indexOf(ec),extra:ec});
   });
-  out.sort((a,b)=>a.off-b.off);
+  out.sort(function(a,b){
+    if(Math.abs(a.off-b.off)<0.001){
+      if(a.extra&&!b.extra)return -1;
+      if(!a.extra&&b.extra)return 1;
+    }
+    return a.off-b.off;
+  });
   let o2=0;out.forEach(function(c){c.off=o2;o2+=c.end-c.start;});
   return {list:out,total:o2,pts:pts,dur:dur};
 }
@@ -71,21 +77,25 @@ function applyTimelineClip(tl,force){
   lastApply=now;lastClipKey=key;
   if(c.extra){
     if(v.dataset.curSrc!==c.extra.src){
+      switchingSrc=true;progUntil=Date.now()+1200;
       v.dataset.curSrc=c.extra.src;
       let wasPaused=v.paused;
       let wantT=c.extra.start+(tl-c.off);
       v.src=c.extra.src;
-      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);if(!wasPaused)v.play().catch(()=>{});});
+      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});
+      setTimeout(function(){switchingSrc=false;},1500);
     }else{
       fastSeekTo(v,c.extra.start+(tl-c.off));
     }
   }else{
     if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){
+      switchingSrc=true;progUntil=Date.now()+1200;
       v.dataset.curSrc=mainSrc;
       let wasPaused=v.paused;
       let wantT=c.start+(tl-c.off);
       v.src=mainSrc;
-      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);if(!wasPaused)v.play().catch(()=>{});});
+      v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});
+      setTimeout(function(){switchingSrc=false;},1500);
     }else{
       fastSeekTo(v,c.start+(tl-c.off));
     }
@@ -137,7 +147,7 @@ function openInnerEdit(){
   let f=document.getElementById('pageEditVideoFull');if(!f)return;
   f.classList.add('show');
   let src=document.getElementById('editVid'),dst=evVideo(),img=evImgEl(),eimg=document.getElementById('editImg');
-  trimStart=0;splits=[];deletedRanges=[];lastDeleted=null;extraClips=[];clips=[{start:0,end:10}];thumbsDone=false;thumbUrl='';PX=64;lastClipKey='';lastApply=0;
+  trimStart=0;splits=[];deletedRanges=[];lastDeleted=null;extraClips=[];clips=[{start:0,end:10}];thumbsDone=false;thumbUrl='';PX=64;lastClipKey='';lastApply=0;switchingSrc=false;
   let as=document.getElementById('audioSegs');if(as)as.innerHTML='';
   let ts=document.getElementById('textSegs');if(ts)ts.innerHTML='';
   let sc=document.getElementById('trimScroll');if(sc)sc.scrollLeft=0;
@@ -166,6 +176,7 @@ function startPlayLoop(){
   let v=evVideo(),sc=document.getElementById('trimScroll');
   function loop(){
     if(!v||v.paused){playRaf=0;return;}
+    if(switchingSrc){playRaf=requestAnimationFrame(loop);return;}
     let tl=currentTimelinePos(v);
     let cur=clipAtTimeline(tl);
     let ex=activeExtraClip(v);
@@ -339,6 +350,7 @@ function bindTrimScroll(){
     }
   });
   sc.addEventListener('scroll',function(){
+    if(switchingSrc)return;
     if(Date.now()<progUntil)return;
     let tl=sc.scrollLeft/PX;
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
@@ -393,9 +405,17 @@ function loadNewVideo(e){
   let tmp=document.createElement('video');
   tmp.src=url;tmp.preload='metadata';
   tmp.onloadedmetadata=function(){
-    extraClips.push({src:url,start:0,end:tmp.duration,insertAt:tlPos});
+    let newClip={src:url,start:0,end:tmp.duration,insertAt:tlPos};
+    extraClips.push(newClip);
     renderClips();updateTimeTxt();
-    lastClipKey='';applyTimelineClip(tlPos,true);
+    lastClipKey='';
+    let vc=visibleClips();
+    let ec=vc.list.find(function(x){return x.extra===newClip;});
+    let goTl=ec?ec.off+0.05:tlPos;
+    switchingSrc=true;progUntil=Date.now()+1200;
+    if(sc)sc.scrollLeft=goTl*PX;
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(goTl);
+    applyTimelineClip(goTl,true);
     toast('Video andha idathula add aayiduchu da - pazhaya video delete aagala da');
   };
 }
@@ -451,6 +471,7 @@ function undoDeleteReal(){
 }
 function syncEvPlayhead(){
   let v=evVideo();if(!v)return;
+  if(switchingSrc)return;
   let sc=document.getElementById('trimScroll');if(!sc)return;
   let tl=sc.scrollLeft/PX;
   let dispTl=tl;
@@ -466,6 +487,7 @@ window.addEventListener('load',function(){
   v.addEventListener('pause',function(){setPlayBtn(false);stopPlayLoop();syncEvPlayhead();});
   v.addEventListener('timeupdate',syncEvPlayhead);
   v.addEventListener('ended',function(){
+    if(switchingSrc)return;
     let sc=document.getElementById('trimScroll');
     let tl=currentTimelinePos(v);
     let vc=visibleClips();
