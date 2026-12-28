@@ -161,3 +161,11 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .stickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stickGrid button{height:64px;background:#222;border:1px solid #333;border-radius:14px;color:#fff}
 .toast{display:none !important}
+/* ✅ v1467 da - mela video perusu, keela chinna da */
+.evPreviewMini{width:92vw !important;max-width:360px !important;max-height:52dvh !important;min-height:0 !important;margin:4px auto 0 !important}
+.evTrimBox{margin-top:4px !important;min-height:84px !important}
+.evTrimScroll{min-height:84px !important}
+.trackRow{height:20px !important}
+.evTrackRow{height:20px !important}
+.clipHandle{height:48px !important;width:14px !important;font-size:18px !important;background:#fff !important;color:#000 !important}
+.splitMark{width:2px !important;background:rgba(255,255,255,.7) !important}
