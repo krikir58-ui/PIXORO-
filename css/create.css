@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1462 FINAL da - CapCut drag fix da - kaiya vachu izhutha live varum da */
+/* PIXORO CREATE CSS v1463 FINAL da - corner ambukuri + CapCut drag da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -88,7 +88,6 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-/* ✅ FIX da - CapCut drag ku touch-action:none dhaan venum da */
 .evTrimBox{position:relative;margin:14px 0 0 !important;background:#000 !important;flex-shrink:0 !important;height:auto !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:none !important}
 .evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:auto !important;min-height:148px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:none !important;cursor:grab}
 .evTrimScroll:active{cursor:grabbing}
@@ -106,7 +105,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
-.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-size:cover;background-position:center;border-radius:8px;overflow:hidden}
+.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-size:cover;background-position:center;border-radius:8px;overflow:hidden;z-index:1}
 .evTrimSpacer{height:64px}
 #evTracks{display:flex;flex-direction:column;gap:6px;margin-top:6px;width:max-content;min-width:100%}
 .trackRow{position:relative;height:38px;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:13px;overflow:hidden;flex-shrink:0}
@@ -115,7 +114,10 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .trackBlock{position:absolute;top:4px;height:30px;background:#0095f6;color:#fff;border-radius:6px;font-size:11px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
-.clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.08) !important}
+.clipSeg.sel{border:3px solid #fff !important;border-radius:8px !important;background:rgba(255,255,255,.08) !important;overflow:visible !important}
+/* ✅ CORNER AMBUKURI da - Nee ketta ◀ ▶ idhu dhaan da */
+.clipSeg.sel::before{content:"◀";position:absolute;left:-4px;top:50%;transform:translateY(-50%);background:#fff;color:#000;width:24px;height:38px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900;z-index:70;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.clipSeg.sel::after{content:"▶";position:absolute;right:-4px;top:50%;transform:translateY(-50%);background:#fff;color:#000;width:24px;height:38px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900;z-index:70;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.6)}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:0;height:100%;width:3px;background:#fff;z-index:58;pointer-events:none}
