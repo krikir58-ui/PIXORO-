@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1469 FINAL da - continue play fix da */
+/* PIXORO EDIT-VIDEO JS v1470 FINAL da - CapCut drag + live + continue play da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -47,10 +47,10 @@ function applyTimelineClip(tl,force){
   if(!force&&key===lastClipKey&&now-lastApply<90){if(c.extra)fastSeekTo(v,c.extra.start+(tl-c.off));else fastSeekTo(v,c.start+(tl-c.off));return;}
   lastApply=now;lastClipKey=key;
   if(c.extra){
-    if(v.dataset.curSrc!==c.extra.src){switchingSrc=true;progUntil=Date.now()+1200;v.dataset.curSrc=c.extra.src;let wasPaused=v.paused;let wantT=c.extra.start+(tl-c.off);v.src=c.extra.src;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},1500);}
+    if(v.dataset.curSrc!==c.extra.src){switchingSrc=true;progUntil=Date.now()+120;v.dataset.curSrc=c.extra.src;let wasPaused=v.paused;let wantT=c.extra.start+(tl-c.off);v.src=c.extra.src;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},400);}
     else{fastSeekTo(v,c.extra.start+(tl-c.off));}
   }else{
-    if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){switchingSrc=true;progUntil=Date.now()+1200;v.dataset.curSrc=mainSrc;let wasPaused=v.paused;let wantT=c.start+(tl-c.off);v.src=mainSrc;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},1500);}
+    if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){switchingSrc=true;progUntil=Date.now()+120;v.dataset.curSrc=mainSrc;let wasPaused=v.paused;let wantT=c.start+(tl-c.off);v.src=mainSrc;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},400);}
     else{fastSeekTo(v,c.start+(tl-c.off));}
   }
 }
@@ -88,33 +88,24 @@ function openInnerEdit(){
 }
 function closeInnerEdit(){saveMyProject();stopPlayLoop();let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');let v=evVideo();if(v)v.pause();setPlayBtn(false);deselectClip();resetMyEditor();}
 function setPlayBtn(p){let b=document.getElementById('evPlayBtn');if(!b)return;b.innerHTML=p?'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.8"><path d="M7 4l13 8-13 8V4z"/></svg>';}
-// ✅ v1469 FIX da - Timeline paathu next clip ku pogum da
 function startPlayLoop(){
   cancelAnimationFrame(playRaf);let v=evVideo(),sc=document.getElementById('trimScroll');
   function loop(){
     if(!v||v.paused){playRaf=0;return;}
     if(switchingSrc){playRaf=requestAnimationFrame(loop);return;}
-    let tl=currentTimelinePos(v);
-    let vc=visibleClips();
-    let cur=null;
+    let tl=currentTimelinePos(v);let vc=visibleClips();let cur=null;
     for(let c of vc.list){ if(tl>=c.off && tl<c.off+(c.end-c.start)) cur=c; }
     if(!cur) cur=vc.list[vc.list.length-1];
     if(cur && tl >= cur.off + (cur.end-cur.start) - 0.08){
       let idx=vc.list.indexOf(cur); let nxt=vc.list[idx+1];
-      if(nxt){
-        let nextTl=nxt.off+0.05;
-        progUntil=Date.now()+400;
-        if(sc) sc.scrollLeft=nextTl*PX;
-        applyTimelineClip(nextTl,true);
-        setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},80);
-        playRaf=requestAnimationFrame(loop); return;
-      } else { v.pause(); setPlayBtn(false); stopPlayLoop(); return; }
+      if(nxt){ let nextTl=nxt.off+0.05; progUntil=Date.now()+120; if(sc) sc.scrollLeft=nextTl*PX; applyTimelineClip(nextTl,true); setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},30); playRaf=requestAnimationFrame(loop); return; }
+      else { v.pause(); setPlayBtn(false); stopPlayLoop(); return; }
     }
     if(cur && cur.extra && !activeExtraClip(v)){ applyTimelineClip(tl,true); }
     let ex=activeExtraClip(v);
     let del=deletedRanges.find(r=>v.currentTime>=r.start&&v.currentTime<r.end&&!ex);
     if(del){try{v.currentTime=del.end+0.01;}catch(e){}}
-    if(sc&&!isDragging){progUntil=Date.now()+300;sc.scrollLeft=tl*PX;}
+    if(sc&&!isDragging){progUntil=Date.now()+120;sc.scrollLeft=tl*PX;}
     let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(tl);
     playRaf=requestAnimationFrame(loop);
   }
@@ -177,16 +168,64 @@ function renderTrimThumbs(){
   });
   setTimeout(syncEvPlayhead,50);bindTrimHandles();
 }
+// ✅ v1470 CAPCUT DRAG da - Kaiya vachu izhutha mela live varum da, wait illa da
 function bindTrimScroll(){
-  let sc=document.getElementById('trimScroll');if(!sc||sc._bound20)return;sc._bound20=true;let downX=0;
-  sc.addEventListener('pointerdown',function(e){if(e.target.classList&&e.target.classList.contains('clipHandle'))return;if(e.isPrimary===false)return;isDragging=true;downX=e.clientX;let v=evVideo();if(v&&!v.paused)v.pause();});
-  sc.addEventListener('pointerup',function(e){let wasDrag=isDragging;isDragging=false;let v=evVideo();if(!v)return;let tl=sc.scrollLeft/PX;applyTimelineClip(tl,true);let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);if(!wasDrag)return;let moved=Math.abs(e.clientX-downX);let idx=findClipIndexByTimeline(tl);if(moved<12){if(selectedClip===idx)deselectClip();else{selectedClip=idx;renderClips();setBottomMode('clip');}}else{selectedClip=idx;renderClips();setBottomMode('clip');}});
-  sc.addEventListener('scroll',function(){if(switchingSrc)return;if(Date.now()<progUntil)return;let tl=sc.scrollLeft/PX;let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);if(isDragging){let now=Date.now();if(now-lastLiveSeek>90){lastLiveSeek=now;applyTimelineClip(tl,false);}return;}let v=evVideo();if(!v)return;applyTimelineClip(tl,false);},{passive:true});
+  let sc=document.getElementById('trimScroll');if(!sc||sc._boundCapcut)return;sc._boundCapcut=true;
+  let downX=0,startScroll=0,isDown=false;
+  sc.addEventListener('pointerdown',function(e){
+    if(e.target.classList&&e.target.classList.contains('clipHandle'))return;
+    if(e.isPrimary===false)return;
+    isDown=true;downX=e.clientX;startScroll=sc.scrollLeft;isDragging=true;
+    try{sc.setPointerCapture(e.pointerId);}catch(err){}
+    let v=evVideo();if(v&&!v.paused)v.pause();
+    e.preventDefault();
+  });
+  sc.addEventListener('pointermove',function(e){
+    if(!isDown)return;
+    let dx=e.clientX-downX;
+    sc.scrollLeft=startScroll-dx;
+    let tl=sc.scrollLeft/PX;
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
+    let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
+    let v=evVideo();if(!v)return;
+    let c=clipAtTimeline(tl);if(!c)return;
+    if(c.extra){
+      if(v.dataset.curSrc!==c.extra.src){v.dataset.curSrc=c.extra.src;v.src=c.extra.src;}
+      fastSeekTo(v,c.extra.start+(tl-c.off));
+    }else{
+      if(mainSrc&&v.dataset.curSrc!==mainSrc){v.dataset.curSrc=mainSrc;v.src=mainSrc;}
+      fastSeekTo(v,timelineToSource(tl));
+    }
+    lastClipKey=c.extra?c.extra.src:'main'+c.idx;
+  });
+  function endDrag(e){
+    if(!isDown)return;isDown=false;isDragging=false;
+    let tl=sc.scrollLeft/PX;
+    applyTimelineClip(tl,true);
+    let idx=findClipIndexByTimeline(tl);
+    let moved=e?Math.abs(e.clientX-downX):0;
+    if(moved<10){
+      if(selectedClip===idx)deselectClip();
+      else{selectedClip=idx;renderClips();setBottomMode('clip');}
+    }else{selectedClip=idx;renderClips();setBottomMode('clip');}
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
+  }
+  sc.addEventListener('pointerup',endDrag);
+  sc.addEventListener('pointercancel',endDrag);
+  sc.addEventListener('scroll',function(){
+    if(isDragging||isDown)return;
+    if(switchingSrc)return;
+    if(Date.now()<progUntil)return;
+    let tl=sc.scrollLeft/PX;
+    let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);
+    let v=evVideo();if(!v)return;
+    applyTimelineClip(tl,false);
+  },{passive:true});
 }
 function bindPinchZoom(){
   let sc=document.getElementById('trimScroll');if(!sc||sc._pinch8)return;sc._pinch8=true;let lastDist=0;
   sc.addEventListener('touchstart',function(e){if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);isDragging=false;}},{passive:true});
-  sc.addEventListener('touchmove',function(e){if(e.touches.length!==2||!lastDist)return;let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(Math.abs(d-lastDist)<6)return;let centerTl=sc.scrollLeft/PX;PX=Math.max(28,Math.min(180,PX*(d/lastDist)));lastDist=d;thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();let sc2=document.getElementById('trimScroll');if(sc2){progUntil=Date.now()+300;sc2.scrollLeft=centerTl*PX;}let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(centerTl);e.preventDefault();},{passive:false});
+  sc.addEventListener('touchmove',function(e){if(e.touches.length!==2||!lastDist)return;let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(Math.abs(d-lastDist)<6)return;let centerTl=sc.scrollLeft/PX;PX=Math.max(28,Math.min(180,PX*(d/lastDist)));lastDist=d;thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();let sc2=document.getElementById('trimScroll');if(sc2){progUntil=Date.now()+120;sc2.scrollLeft=centerTl*PX;}let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(centerTl);e.preventDefault();},{passive:false});
 }
 window.addEventListener('pointerup',function(){isDragging=false;});
 window.addEventListener('pointercancel',function(){isDragging=false;});
@@ -205,7 +244,7 @@ function loadNewVideo(e){
     thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());
     renderClips();renderTrimThumbs();updateTimeTxt();lastClipKey='';
     let vc=visibleClips();let ec=vc.list.find(function(x){return x.extra===newClip;});let goTl=ec?ec.off+0.05:tlPos;
-    switchingSrc=true;progUntil=Date.now()+1200;if(sc)sc.scrollLeft=goTl*PX;
+    switchingSrc=true;progUntil=Date.now()+120;if(sc)sc.scrollLeft=goTl*PX;
     let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(goTl);applyTimelineClip(goTl,true);
     toast('Video andha idathula add aayiduchu da - pazhaya video delete aagala da');
   };
@@ -239,24 +278,23 @@ function syncEvPlayhead(){
   let tl=sc.scrollLeft/PX;let dispTl=tl;if(!v.paused)dispTl=currentTimelinePos(v);
   let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(dispTl);
   let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
-  if(v.paused||isDragging)return;progUntil=Date.now()+300;sc.scrollLeft=dispTl*PX;
+  if(v.paused||isDragging)return;progUntil=Date.now()+120;sc.scrollLeft=dispTl*PX;
 }
 window.addEventListener('load',function(){
   let v=evVideo();if(!v)return;
   v.addEventListener('play',function(){setPlayBtn(true);startPlayLoop();});
   v.addEventListener('pause',function(){setPlayBtn(false);stopPlayLoop();syncEvPlayhead();});
   v.addEventListener('timeupdate',syncEvPlayhead);
-  // ✅ v1469 FIX da - Ended na 0 ku pogadhu, next clip ku pogum da
   v.addEventListener('ended',function(){
-    if(switchingSrc){setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},150);return;}
+    if(switchingSrc){setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},60);return;}
     let sc=document.getElementById('trimScroll');
     let tl=currentTimelinePos(v);let vc=visibleClips();
     let cur=clipAtTimeline(tl);let idx=cur?vc.list.indexOf(cur):-1;let nxt=vc.list[idx+1];
     if(nxt){
-      let nextTl=nxt.off+0.05;progUntil=Date.now()+400;
+      let nextTl=nxt.off+0.05;progUntil=Date.now()+120;
       if(sc)sc.scrollLeft=nextTl*PX;
       applyTimelineClip(nextTl,true);
-      setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},80);
+      setTimeout(function(){try{v.play().catch(()=>{})}catch(e){}},30);
       return;
     }
     stopPlayLoop();setPlayBtn(false);if(sc)sc.scrollLeft=0;
