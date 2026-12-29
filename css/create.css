@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1477 FINAL da - correct ah add panniyachu da */
+/* PIXORO CREATE CSS v1478 FINAL da - correct ah add panniyachu da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -88,30 +88,30 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:auto !important;min-height:0 !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
+.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:148px !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:148px !important;min-height:148px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;bottom:0 !important;height:auto !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;bottom:auto !important;height:148px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
 #evBubble{display:none !important}
 .evHandle{display:none !important}
-#trimStrip{display:flex !important;width:max-content;min-width:100%;height:52px !important;min-height:52px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:52px 52px;background-position:center;border-radius:8px;overflow:visible !important;position:relative;touch-action:pan-x pinch-zoom !important;cursor:grab}
+#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:visible !important;position:relative;touch-action:pan-x pinch-zoom !important;cursor:grab}
 #trimStrip:active{cursor:grabbing}
 #trimStrip.selected{outline:none !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
-.thumbCell{pointer-events:none !important;position:absolute;top:0;height:52px;background-size:cover;background-position:center;border-radius:6px;overflow:hidden;z-index:1}
-.evTrimSpacer{height:52px}
+.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-size:cover;background-position:center;border-radius:6px;overflow:hidden;z-index:1}
+.evTrimSpacer{height:64px !important}
 #evTracks{display:flex;flex-direction:column;gap:4px !important;margin-top:4px !important;width:max-content;min-width:100%}
-.trackRow{position:relative;height:30px !important;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:12px !important;overflow:hidden;flex-shrink:0}
+.trackRow{position:relative;height:38px !important;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:12px !important;overflow:hidden;flex-shrink:0}
 .trackRow>span{position:relative;z-index:2;pointer-events:none}
 .trackSegs{position:absolute;inset:0}
-.trackBlock{position:absolute;top:3px !important;height:24px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.trackBlock{position:absolute;top:4px !important;height:30px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
 .clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;background:rgba(255,255,255,.08) !important;overflow:visible !important}
@@ -121,11 +121,11 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:0;height:100%;width:2px;background:rgba(255,255,255,.7) !important;z-index:58;pointer-events:none}
 .splitMark::after{display:none !important}
-.clipHandle{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px !important;height:52px !important;background:#fff;color:#000;border-radius:5px;display:grid;place-items:center;font-size:18px !important;font-weight:900;z-index:75;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px !important;height:64px !important;background:#fff;color:#000;border-radius:5px;display:grid;place-items:center;font-size:18px !important;font-weight:900;z-index:75;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
 .rulerTick{display:none !important}
 .watermark{display:none !important}
 .evAddBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px !important;height:28px !important;border-radius:50%;background:#fff;color:#000;font-size:18px !important;font-weight:900;display:grid;place-items:center;z-index:30}
-.evTrackRow{margin:0 !important;padding:0 12px !important;height:30px !important;display:flex;align-items:center;justify-content:flex-start;background:#1e1e1e;border-top:1px solid #222;border-radius:0 !important;color:#fff;font-weight:600;font-size:12px !important;flex-shrink:0}
+.evTrackRow{margin:0 !important;padding:0 12px !important;height:38px !important;display:flex;align-items:center;justify-content:flex-start;background:#1e1e1e;border-top:1px solid #222;border-radius:0 !important;color:#fff;font-weight:600;font-size:12px !important;flex-shrink:0}
 .evVolPanel{background:#141414;border-top:1px solid #222;padding:10px 0 12px;flex-shrink:0}
 .evVolHead{display:flex;justify-content:space-between;padding:6px 16px;color:#fff}
 .evVolHead span{color:#0095f6;font-weight:700;cursor:pointer}
