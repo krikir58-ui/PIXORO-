@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1483 da - time left, play naduvula, ella svg perusa thikka da */
+/* PIXORO EDIT CSS v1484 da - time left, play naduvula chinna circle illama, ella svg perusa thikka da */
 #pageEditVideoFull{overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
 .fpTop b{background:#1c1c1e !important;color:#fff !important;-webkit-text-fill-color:#fff !important;padding:8px 18px;border-radius:12px;font-size:14px}
@@ -23,8 +23,8 @@
 .evTimeTxt{order:1 !important;flex:0 0 82px !important;text-align:left !important;font-weight:700;color:#888;font-size:13px}
 .evTimeTxt span{color:#888}
 #trimStartTxt{color:#fff !important}
-#evPlayBtn{order:2 !important;width:48px !important;height:48px !important;min-width:48px !important;margin:0 auto !important;border-radius:50%;background:#1c1c1e;border:2px solid #fff !important;color:#fff;display:grid;place-items:center}
-#evPlayBtn svg{width:21px !important;height:21px !important;stroke-width:2.6 !important}
+#evPlayBtn{order:2 !important;width:36px !important;height:36px !important;min-width:36px !important;margin:0 auto !important;border:none !important;background:transparent !important;box-shadow:none !important;color:#fff;display:grid;place-items:center}
+#evPlayBtn svg{width:18px !important;height:18px !important;stroke-width:2.4 !important}
 .evTimeRow button:not(#evPlayBtn){order:3 !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
