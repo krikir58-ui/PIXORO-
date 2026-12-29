@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1471 FINAL da - correct ah add panniyachu da */
+/* PIXORO CREATE CSS v1473 FINAL da - correct ah add panniyachu da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -60,7 +60,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .pixoroBottom .nextBtn2{flex:1;background:#0095f6;color:#fff;border:none;padding:12px;border-radius:999px;font-weight:800}
 .fullPage{position:fixed;inset:0;background:#000;z-index:150;display:none;flex-direction:column;overflow:hidden;animation:fadeIn .25s ease}
 .fullPage.show{display:flex !important}
-#pageEditVideoFull{overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#000 !important}
+#pageEditVideoFull{overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
 .fpTop b{background:#1c1c1e !important;color:#fff !important;-webkit-text-fill-color:#fff !important;padding:8px 18px;border-radius:12px;font-size:14px}
 .fpTop b.pixoroName{background:linear-gradient(90deg,#0095f6,#ff2e63,#ffeb3b) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;font-weight:900 !important;font-size:17px !important}
@@ -70,14 +70,14 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evRound svg{width:20px;height:20px}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
-.evPreviewMini{flex:0 0 auto !important;width:62vw !important;max-width:280px !important;height:auto !important;aspect-ratio:9/16 !important;max-height:46dvh !important;min-height:0 !important;margin:0 auto !important;border-radius:0 !important;border:1px solid #222 !important;outline:none !important;overflow:hidden;position:relative;background:#111 !important;touch-action:none !important;flex-shrink:0 !important}
+.evPreviewMini{flex:0 0 auto !important;width:62vw !important;max-width:280px !important;height:auto !important;aspect-ratio:9/16 !important;max-height:48dvh !important;min-height:0 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:none !important;flex-shrink:0 !important}
 .evPreviewMini.selected{outline:none !important}
-.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#111;border-radius:0 !important}
+.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important}
 .evPreviewMini img{display:none !important}
 .evOverlayText{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;font-size:28px;text-shadow:0 2px 8px #000;z-index:80;touch-action:none;white-space:nowrap}
 .evOverlaySticker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
 .evOverlayText.sel,.evOverlaySticker.sel{outline:2px solid #00e5ff;outline-offset:4px}
-.evTimeRow{display:flex;align-items:center;gap:10px;padding:2px 16px 0 !important;flex-shrink:0;margin:0 !important}
+.evTimeRow{display:flex;align-items:center;gap:10px;padding:2px 16px 0 !important;flex-shrink:0;margin:0 !important;background:#1e1e1e !important}
 .evTimeRow button{width:36px !important;height:36px !important;border-radius:50%;background:#1c1c1e;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#fff}
 .evTimeRow svg{width:16px !important;height:16px !important}
 .evTimeTxt{flex:1;text-align:center;font-weight:700;color:#888;font-size:13px}
@@ -88,12 +88,12 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:auto 0 0 !important;background:#000 !important;flex-shrink:0 !important;height:140px !important;min-height:140px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:140px !important;min-height:140px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab}
+.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:150px !important;min-height:150px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:150px !important;min-height:150px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;height:140px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;height:150px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
@@ -125,7 +125,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .rulerTick{display:none !important}
 .watermark{display:none !important}
 .evAddBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px !important;height:28px !important;border-radius:50%;background:#fff;color:#000;font-size:18px !important;font-weight:900;display:grid;place-items:center;z-index:30}
-.evTrackRow{margin:0 !important;padding:0 12px !important;height:30px !important;display:flex;align-items:center;justify-content:flex-start;background:#000;border-top:1px solid #222;border-radius:0 !important;color:#fff;font-weight:600;font-size:12px !important;flex-shrink:0}
+.evTrackRow{margin:0 !important;padding:0 12px !important;height:30px !important;display:flex;align-items:center;justify-content:flex-start;background:#1e1e1e;border-top:1px solid #222;border-radius:0 !important;color:#fff;font-weight:600;font-size:12px !important;flex-shrink:0}
 .evVolPanel{background:#141414;border-top:1px solid #222;padding:10px 0 12px;flex-shrink:0}
 .evVolHead{display:flex;justify-content:space-between;padding:6px 16px;color:#fff}
 .evVolHead span{color:#0095f6;font-weight:700;cursor:pointer}
@@ -138,7 +138,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #speedPop{display:none;gap:8px;padding:10px 12px;flex-shrink:0;position:relative;z-index:99;background:#111;border-top:1px solid #222;border-bottom:1px solid #222}
 .fBtn{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px}
 .fBtn.sel{background:#fff;color:#000;font-weight:800}
-#pageEditVideoFull .pixoroTools{flex-shrink:0;padding:10px 6px 12px !important;margin-top:0 !important}
+#pageEditVideoFull .pixoroTools{flex-shrink:0;padding:10px 6px 12px !important;margin-top:auto !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c svg{width:20px !important;height:20px !important}
 #pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
