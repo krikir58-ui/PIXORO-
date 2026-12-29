@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1475 FINAL da - correct ah add panniyachu da */
+/* PIXORO CREATE CSS v1476 FINAL da - correct ah add panniyachu da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -70,7 +70,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .evRound svg{width:20px;height:20px}
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
-.evPreviewMini{flex:0 0 auto !important;width:56vw !important;max-width:250px !important;height:auto !important;aspect-ratio:9/16 !important;max-height:42dvh !important;min-height:0 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:none !important;flex-shrink:0 !important}
+.evPreviewMini{flex:1 1 auto !important;width:auto !important;max-width:300px !important;height:100% !important;aspect-ratio:9/16 !important;max-height:none !important;min-height:200px !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;outline:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:none !important}
 .evPreviewMini.selected{outline:none !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important}
 .evPreviewMini img{display:none !important}
@@ -88,12 +88,12 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:150px !important;min-height:150px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:150px !important;min-height:150px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
+.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:110px !important;min-height:110px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:110px !important;min-height:110px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;height:150px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;height:110px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
@@ -138,7 +138,7 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #speedPop{display:none;gap:8px;padding:10px 12px;flex-shrink:0;position:relative;z-index:99;background:#111;border-top:1px solid #222;border-bottom:1px solid #222}
 .fBtn{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px}
 .fBtn.sel{background:#fff;color:#000;font-weight:800}
-#pageEditVideoFull .pixoroTools{flex-shrink:0;padding:10px 6px 12px !important;margin-top:auto !important;background:#1e1e1e !important}
+#pageEditVideoFull .pixoroTools{flex-shrink:0;padding:10px 6px 12px !important;margin-top:0 !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c svg{width:20px !important;height:20px !important}
 #pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
