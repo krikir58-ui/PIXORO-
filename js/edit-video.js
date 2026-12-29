@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1476 FINAL da - correct ah add panniyachu da */
+/* PIXORO EDIT-VIDEO JS v1477 FINAL da - correct ah add panniyachu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -72,12 +72,12 @@ function renderTrimThumbs(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   if(thumbsDone){renderClips();return;}
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
-  let spacer=strip.querySelector('.evTrimSpacer');spacer.style.width=(visibleClips().total*PX)+'px';spacer.style.height='56px';
+  let spacer=strip.querySelector('.evTrimSpacer');spacer.style.width=(visibleClips().total*PX)+'px';spacer.style.height='52px';
   thumbsDone=true;renderClips();if(!mainSrc)mainSrc=v?v.currentSrc||v.src||'':'';if(!mainSrc)return;
   let vc=visibleClips();
   vc.list.forEach(function(c){
     let src=c.extra?c.extra.src:mainSrc;let count=Math.max(1,Math.floor(c.end-c.start));let tv=document.createElement('video');tv.crossOrigin='anonymous';tv.muted=true;tv.playsInline=true;tv.preload='auto';tv.src=src;let idx=0;
-    function doSeek(){if(idx>=count){tv.src='';return;}let t=c.start+idx+0.4;if(t>c.end-0.2)t=c.end-0.3;if(t<0.1)t=0.1;let curIdx=idx;idx++;let grabbed=false;function grab(){if(grabbed)return;grabbed=true;try{let cv=document.createElement('canvas');cv.width=72;cv.height=128;let x=cv.getContext('2d');let vw=tv.videoWidth||9,vh=tv.videoHeight||16;let s=Math.min(vw/72,vh/128);let sw=72*s,sh=128*s;x.drawImage(tv,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,72,128);let el=document.createElement('div');el.className='thumbCell';el.style.left=((c.off+curIdx)*PX)+'px';el.style.width=PX+'px';el.style.height='56px';el.style.position='absolute';el.style.top='0';el.style.zIndex='1';el.style.backgroundImage='url('+cv.toDataURL('image/jpeg',0.7)+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';strip.appendChild(el);}catch(e){}setTimeout(doSeek,30);}tv.addEventListener('seeked',grab,{once:true});try{tv.currentTime=t;}catch(e){grab();}setTimeout(function(){if(!grabbed)grab();},600);}
+    function doSeek(){if(idx>=count){tv.src='';return;}let t=c.start+idx+0.4;if(t>c.end-0.2)t=c.end-0.3;if(t<0.1)t=0.1;let curIdx=idx;idx++;let grabbed=false;function grab(){if(grabbed)return;grabbed=true;try{let cv=document.createElement('canvas');cv.width=72;cv.height=128;let x=cv.getContext('2d');let vw=tv.videoWidth||9,vh=tv.videoHeight||16;let s=Math.min(vw/72,vh/128);let sw=72*s,sh=128*s;x.drawImage(tv,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,72,128);let el=document.createElement('div');el.className='thumbCell';el.style.left=((c.off+curIdx)*PX)+'px';el.style.width=PX+'px';el.style.height='52px';el.style.position='absolute';el.style.top='0';el.style.zIndex='1';el.style.backgroundImage='url('+cv.toDataURL('image/jpeg',0.7)+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';strip.appendChild(el);}catch(e){}setTimeout(doSeek,30);}tv.addEventListener('seeked',grab,{once:true});try{tv.currentTime=t;}catch(e){grab();}setTimeout(function(){if(!grabbed)grab();},600);}
     tv.addEventListener('loadeddata',function h(){tv.removeEventListener('loadeddata',h);doSeek();},{once:true});setTimeout(function(){if(tv.readyState<2){try{tv.load()}catch(e){}}},100);
   });
   setTimeout(syncEvPlayhead,50);bindTrimHandles();
