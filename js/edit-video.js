@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1481 FINAL da - photo/video select illaama edit page varadhu da */
+/* PIXORO EDIT-VIDEO JS v1482 FINAL da - modha video black aagadhu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -109,7 +109,29 @@ function seekVideo(pct){let v=evVideo();if(!v||!v.duration)return;try{v.currentT
 function toggleInnerSound(btn){let v=evVideo();if(!v)return;v.muted=!v.muted;if(btn)btn.classList.toggle('on',!v.muted);let b2=document.getElementById('editSoundBtn');if(b2)b2.classList.toggle('on',!v.muted);}
 function toggleSpeedPop(){let p=document.getElementById('speedPop');if(!p)return;p.style.display=(p.style.display==='flex')?'none':'flex';p.style.flexWrap='wrap';}
 function setSpeed(s,btn){let v=evVideo();if(v)v.playbackRate=s;document.querySelectorAll('#speedPop .fBtn').forEach(b=>b.classList.remove('sel'));if(btn)btn.classList.add('sel');let p=document.getElementById('speedPop');if(p)p.style.display='none';toast('Speed '+s+'x');}
-function loadNewVideo(e){let f=e.target.files[0];if(!f)return;stopOtherSounds();let url=URL.createObjectURL(f);let sc=document.getElementById('trimScroll');let tlPos=sc?sc.scrollLeft/PX:0;let t=timelineToSource(tlPos);let cur=clipAtTimeline(tlPos);if(cur&&!cur.extra&&t>0.2&&t<trimEnd-0.2&&!splits.some(x=>Math.abs(x-t)<0.15)){splits.push(t);splits.sort((a,b)=>a-b);}let tmp=document.createElement('video');tmp.src=url;tmp.preload='metadata';tmp.onloadedmetadata=function(){let newClip={src:url,start:0,end:tmp.duration,insertAt:tlPos};extraClips.push(newClip);thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();updateTimeTxt();lastClipKey='';let vc=visibleClips();let ec=vc.list.find(function(x){return x.extra===newClip;});let goTl=ec?ec.off+0.05:tlPos;switchingSrc=true;progUntil=Date.now()+120;if(sc)sc.scrollLeft=goTl*PX;let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(goTl);applyTimelineClip(goTl,true);toast('Video andha idathula add aayiduchu da - pazhaya video delete aagala da');};}
+function loadNewVideo(e){
+  let f=e.target.files[0]; if(!f)return;
+  if(!mainSrc){
+    stopOtherSounds();
+    let url=URL.createObjectURL(f);
+    mainSrc=url;
+    let v=evVideo();
+    v.dataset.curSrc=url; v.src=url; v.style.display='block'; v.muted=false; v.preload='auto';
+    let im=evImgEl(); if(im)im.style.display='none';
+    v.onloadedmetadata=function(){
+      trimEnd=v.duration||10; clips=[{start:0,end:trimEnd}];
+      thumbsDone=false;
+      let s=document.getElementById('trimStrip');
+      if(s)s.querySelectorAll('.thumbCell').forEach(el=>el.remove());
+      let sc=document.getElementById('trimScroll'); if(sc)sc.scrollLeft=0;
+      renderTrimThumbs(); renderClips(); updateTimeTxt(); bindTrimScroll(); bindTrimHandles(); bindPinchZoom();
+      try{v.currentTime=0.1;}catch(err){}
+      if(typeof toast==='function')toast('Video vandhuduchu da');
+    };
+    e.target.value='';
+    return;
+  }
+  stopOtherSounds();let url=URL.createObjectURL(f);let sc=document.getElementById('trimScroll');let tlPos=sc?sc.scrollLeft/PX:0;let t=timelineToSource(tlPos);let cur=clipAtTimeline(tlPos);if(cur&&!cur.extra&&t>0.2&&t<trimEnd-0.2&&!splits.some(x=>Math.abs(x-t)<0.15)){splits.push(t);splits.sort((a,b)=>a-b);}let tmp=document.createElement('video');tmp.src=url;tmp.preload='metadata';tmp.onloadedmetadata=function(){let newClip={src:url,start:0,end:tmp.duration,insertAt:tlPos};extraClips.push(newClip);thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();updateTimeTxt();lastClipKey='';let vc=visibleClips();let ec=vc.list.find(function(x){return x.extra===newClip;});let goTl=ec?ec.off+0.05:tlPos;switchingSrc=true;progUntil=Date.now()+120;if(sc)sc.scrollLeft=goTl*PX;let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(goTl);applyTimelineClip(goTl,true);toast('Video andha idathula add aayiduchu da - pazhaya video delete aagala da');};}
 function cutAtCurrent(){let v=evVideo();if(!v||!v.duration)return;let t=getScrollTime();trimStart=t;if(selectedClip>=0&&clips[selectedClip])clips[selectedClip].start=trimStart;updateTimeTxt();try{v.currentTime=trimStart;}catch(e){}toast('Cut '+evFmt(trimStart));}
 function splitClip(){let sc=document.getElementById('trimScroll');if(!sc)return;let tl=sc.scrollLeft/PX;let t=timelineToSource(tl);let cur=clipAtTimeline(tl);if(cur&&cur.extra){toast('Indha pudhu clip la split illa da');return;}if(t<0.2||t>trimEnd-0.2){toast('Naduvulla vachu split pannu da');return;}if(splits.some(x=>Math.abs(x-t)<0.15)){toast('Inga already split iruku da');return;}splits.push(t);splits.sort((a,b)=>a-b);selectedClip=findClipIndexByTimeline(tl+0.1);renderClips();setBottomMode('clip');toast('Split '+evFmt(t)+' - Clip select aayiduchu da');}
 function deleteClip(){if(selectedClip<0){toast('Keela clip ah thodu da');return;}if(selectedClip>=100){let i=selectedClip-100;if(extraClips[i]){lastDeleted={extra:extraClips[i]};extraClips.splice(i,1);}selectedClip=-1;thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();updateTimeTxt();setBottomMode('normal');toast('Clip delete aayiduchu da - Undo thotta thirumba varum da');return;}let dur=trimEnd;let pts=[0,...splits.slice().sort((a,b)=>a-b),dur];let start=pts[selectedClip],end=pts[selectedClip+1];if(start===undefined||end===undefined){toast('Clip select pannu da');return;}deletedRanges.push({start:start,end:end});lastDeleted={start:start,end:end};selectedClip=-1;thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(el=>el.remove());renderClips();renderTrimThumbs();updateTimeTxt();setBottomMode('normal');toast('Real delete aayiduchu da - Undo thotta thirumba varum da');}
