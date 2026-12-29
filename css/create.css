@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1478 FINAL da - correct ah add panniyachu da */
+/* PIXORO CREATE CSS v1479 FINAL da - correct ah add panniyachu da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -88,12 +88,12 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #trimStartTxt,#trimEndTxt{font-size:13px}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:148px !important;min-height:148px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:148px !important;min-height:148px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
+.evTrimBox{position:relative;margin:8px 0 0 !important;background:#1e1e1e !important;flex-shrink:0 !important;height:260px !important;min-height:260px !important;overflow:visible !important;border:none;touch-action:pan-x pinch-zoom !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:260px !important;min-height:260px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom !important;cursor:grab;background:#1e1e1e !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;bottom:auto !important;height:148px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;bottom:auto !important;height:260px !important;width:2px;background:#fff;z-index:65;pointer-events:none;transform:translateX(-50%) !important;overflow:visible !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
