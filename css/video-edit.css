@@ -1,5 +1,6 @@
-/* PIXORO EDIT CSS v1489 da - mela video, keela ella option page kulla da */
-#pageEditVideoFull{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#1e1e1e !important}
+/* PIXORO EDIT CSS v1490 da - gallery mela edit page varadhu da */
+#pageEditVideoFull{display:none !important}
+#pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
 .fpTop b{background:#1c1c1e !important;color:#fff !important;-webkit-text-fill-color:#fff !important;padding:8px 18px;border-radius:12px;font-size:14px}
 .fpTop b.pixoroName{background:linear-gradient(90deg,#0095f6,#ff2e63,#ffeb3b) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;color:transparent !important;font-weight:900 !important;font-size:17px !important}
