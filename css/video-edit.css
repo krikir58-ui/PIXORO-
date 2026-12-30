@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1490 da - gallery mela edit page varadhu da */
+/* PIXORO EDIT CSS v1494 da - block varadhu da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;touch-action:none;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -41,14 +41,14 @@
 .evPlayhead span{display:none !important}
 #evBubble{display:none !important}
 .evHandle{display:none !important}
-#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:#222;background-repeat:repeat-x;background-size:64px 64px;background-position:center;border-radius:8px;overflow:visible !important;position:relative;touch-action:pan-x pinch-zoom !important;cursor:grab}
+#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:transparent !important;background-image:none !important;border-radius:0 !important;overflow:visible !important;position:relative;touch-action:pan-x pinch-zoom !important;cursor:grab}
 #trimStrip:active{cursor:grabbing}
 #trimStrip.selected{outline:none !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
-.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-size:cover;background-position:center;border-radius:6px;overflow:hidden;z-index:1}
-.evTrimSpacer{height:64px !important}
+.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-color:#111 !important;background-size:cover;background-position:center;border-radius:0 !important;overflow:hidden;z-index:1}
+.evTrimSpacer{display:none !important;height:0 !important}
 #evTracks{display:flex;flex-direction:column;gap:4px !important;margin-top:4px !important;width:max-content;min-width:100%}
 .trackRow{position:relative;height:38px !important;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:12px !important;overflow:hidden;flex-shrink:0}
 .trackRow>span{position:relative;z-index:2;pointer-events:none}
@@ -87,6 +87,6 @@
 #pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
 #clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
 #clipTools.show{display:flex !important}
-#clipTools .c{background:#1e1e1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
+#clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 #clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
 .fpTop .x svg{width:22px !important;height:22px !important;stroke-width:2.4 !important}
