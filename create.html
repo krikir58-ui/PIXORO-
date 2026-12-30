@@ -6,8 +6,8 @@
 <title>Pixoro</title>
 <link rel="stylesheet" href="css/variables.css?v=1449">
 <link rel="stylesheet" href="css/base.css?v=1449">
-<link rel="stylesheet" href="css/create.css?v=1480">
-<link rel="stylesheet" href="css/video-edit.css?v=1480">
+<link rel="stylesheet" href="css/create.css?v=1482">
+<link rel="stylesheet" href="css/video-edit.css?v=1489">
 <link rel="stylesheet" href="css/text-style.css?v=1449">
 <link rel="stylesheet" href="css/filter.css?v=1449">
 <link rel="stylesheet" href="css/audio.css?v=1449">
@@ -141,9 +141,21 @@
 <div class="toast" id="toast"></div>
 <script src="js/supabase.js?v=1449"></script>
 <script src="js/pixoro-core.js?v=1449"></script>
-<script src="js/create.js?v=1481"></script>
-<script src="js/edit-video.js?v=1481"></script>
+<script src="js/create.js?v=1482"></script>
+<script src="js/edit-video.js?v=1482"></script>
 <script>
+document.addEventListener('click',function(e){
+  if(e.target.closest('#pageEditVideoFull'))return;
+  let b=e.target.closest('button,span,div,a');
+  if(!b)return;
+  let t=(b.textContent||'').trim();
+  if(t==='+'||t==='＋'){
+    e.preventDefault();e.stopPropagation();
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    let h=document.getElementById('pageHome'); if(h)h.classList.add('on');
+    let f=document.getElementById('pageEditVideoFull'); if(f)f.classList.remove('show');
+  }
+},true);
 document.addEventListener('gesturestart', function(e){ if(e.target.closest('#trimScroll'))return; e.preventDefault(); });
 document.addEventListener('gesturechange', function(e){ if(e.target.closest('#trimScroll'))return; e.preventDefault(); });
 document.addEventListener('gestureend', function(e){ e.preventDefault(); });
