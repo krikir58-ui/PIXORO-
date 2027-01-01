@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1500 da - handle select pannadha varadhu da */
+/* PIXORO EDIT CSS v1501 da - CapCut maari smooth da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -11,7 +11,7 @@
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 #pageEditVideoFull svg{stroke-width:2.4 !important}
-.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;max-height:52dvh !important;width:auto !important;max-width:300px !important;height:auto !important;aspect-ratio:9/16 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:pointer}
+.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;max-height:52dvh !important;width:auto !important;max-width:300px !important;height:auto !important;aspect-ratio:9/16 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:default}
 .evPreviewMini.selected{box-shadow:inset 0 0 0 2px #00e5ff !important;outline:none !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important;pointer-events:none !important}
 .evPreviewMini img{display:none !important}
@@ -31,7 +31,7 @@
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
 .evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:195px !important;min-height:195px !important;overflow:hidden !important;border-top:1px solid #222 !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:195px !important;min-height:195px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y !important;cursor:grab;background:#111 !important}
+.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:195px !important;min-height:195px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important;will-change:scroll-position}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
@@ -41,13 +41,13 @@
 .evPlayhead span{display:none !important}
 #evBubble{display:none !important}
 .evHandle{display:none !important}
-#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:transparent !important;background-image:none !important;border-radius:0 !important;overflow:visible !important;position:relative;touch-action:pan-x pan-y !important;cursor:grab}
+#trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:transparent !important;background-image:none !important;border-radius:0 !important;overflow:visible !important;position:relative;touch-action:none !important;cursor:grab;will-change:transform}
 #trimStrip:active{cursor:grabbing}
 #trimStrip.selected{box-shadow:inset 0 0 0 2px #00e5ff !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
-.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-color:#111 !important;background-size:cover;background-position:center;border-radius:0 !important;overflow:hidden;z-index:1}
+.thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-color:#111 !important;background-size:cover;background-position:center;border-radius:0 !important;border:none !important;overflow:hidden;z-index:1}
 .evTrimSpacer{display:none !important;height:0 !important}
 #evTracks{display:flex;flex-direction:column;gap:4px !important;margin-top:4px !important;width:max-content;min-width:100%}
 .trackRow{position:relative;height:38px !important;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:12px !important;overflow:hidden;flex-shrink:0}
