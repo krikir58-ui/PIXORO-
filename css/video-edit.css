@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1510 da - track move + chinna box + frame da */
+/* PIXORO EDIT CSS v1511 da - chinna tools da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -83,14 +83,15 @@
 #speedPop{display:none;gap:8px;padding:10px 12px;flex-shrink:0;position:relative !important;z-index:99;background:#111;border-top:1px solid #222;border-bottom:1px solid #222;overflow-x:auto;flex-wrap:nowrap}
 .fBtn{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px;flex:0 0 auto}
 .fBtn.sel{background:#fff;color:#000;font-weight:800}
-#pageEditVideoFull .pixoroTools{flex-shrink:0 !important;padding:10px 6px calc(12px + env(safe-area-inset-bottom)) !important;margin-top:0 !important;background:#111 !important;border-top:1px solid #222 !important;overflow-x:auto !important;flex-wrap:nowrap !important}
-#pageEditVideoFull .pixoroTools>div{flex:0 0 62px !important;display:flex !important;flex-direction:column !important;align-items:center !important}
-#pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important;display:grid !important;place-items:center !important}
-#pageEditVideoFull .pixoroTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
-#pageEditVideoFull .pixoroTools span{display:block !important;text-align:center !important;font-size:11px !important;margin-top:4px !important;color:#fff !important}
-#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
+#pageEditVideoFull .pixoroTools{flex-shrink:0 !important;padding:6px 4px calc(8px + env(safe-area-inset-bottom)) !important;margin-top:0 !important;background:#111 !important;border-top:1px solid #222 !important;overflow-x:auto !important;flex-wrap:nowrap !important;gap:4px !important}
+#pageEditVideoFull .pixoroTools>div{flex:0 0 52px !important;display:flex !important;flex-direction:column !important;align-items:center !important}
+#pageEditVideoFull .pixoroTools .c{width:36px !important;height:36px !important;border-radius:10px !important;background:#1e1e1e !important;display:grid !important;place-items:center !important}
+#pageEditVideoFull .pixoroTools .c svg{width:20px !important;height:20px !important;stroke-width:2.4 !important}
+#pageEditVideoFull .pixoroTools span{display:block !important;text-align:center !important;font-size:10px !important;margin-top:3px !important;color:#fff !important}
+#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:6px 8px calc(8px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
 #clipTools.show{display:flex !important}
-#clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
-#clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
+#clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:36px !important;height:36px !important;border-radius:10px !important;color:#fff !important;display:grid !important;place-items:center !important}
+#clipTools .c svg{width:20px !important;height:20px !important;stroke-width:2.4 !important}
+#clipTools span{font-size:10px !important}
 .fpTop .x svg{width:22px !important;height:22px !important;stroke-width:2.4 !important}
-.pixoroTools{display:flex;gap:6px}.pixoroTools>div{display:flex;flex-direction:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
+.pixoroTools{display:flex;gap:4px}.pixoroTools>div{display:flex;flex-direction:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
