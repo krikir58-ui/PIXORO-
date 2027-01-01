@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1496 da - pill remove, verum line da */
+/* PIXORO EDIT CSS v1497 da - handle ella clip kum varum da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -63,8 +63,8 @@
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:0;height:100%;width:2px;background:rgba(255,255,255,.7) !important;z-index:58;pointer-events:none}
 .splitMark::after{display:none !important}
-.clipHandle{display:none !important}
-.clipSeg.sel~.clipHandle{display:grid !important}
+.clipHandle{position:absolute;top:0 !important;transform:translateX(-50%);width:16px !important;height:64px !important;background:#fff !important;color:transparent !important;border-radius:8px !important;display:grid !important;place-items:center;font-size:0 !important;z-index:75;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle::after{content:'';width:3px;height:22px;background:#999;border-radius:99px;display:block}
 .rulerTick{display:none !important}
 .watermark{display:none !important}
 .evAddBtn{position:absolute;right:6px;top:118px !important;width:32px !important;height:32px !important;border-radius:50%;background:#fff;color:#000;font-size:20px !important;font-weight:900;display:grid;place-items:center;z-index:30;border:2px solid #000 !important}
