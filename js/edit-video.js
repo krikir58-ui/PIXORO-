@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1488 FINAL da - keela tap = select da */
+/* PIXORO EDIT-VIDEO JS v1489 FINAL da - handle select pannadha varadhu da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -58,10 +58,7 @@ function renderClips(){
   let txt=document.getElementById('textTrack');if(txt)txt.style.width=(vc.total*PX)+'px';
   strip.style.backgroundImage='none';strip.style.background='transparent';
   vc.list.forEach(function(c){let seg=document.createElement('div');seg.className='clipSeg'+(c.idx===selectedClip?' sel':'');seg.style.left=(c.off*PX)+'px';seg.style.width=((c.end-c.start)*PX)+'px';seg.style.background='transparent';seg.innerText='';strip.appendChild(seg);});
-  if(selectedClip===-1){
-    let h1=document.createElement('div');h1.className='clipHandle';h1.innerText='-';h1.style.left='0px';strip.appendChild(h1);bindHandleDrag(h1,0,0);
-    let h2=document.createElement('div');h2.className='clipHandle';h2.innerText='-';h2.style.left=(vc.total*PX)+'px';strip.appendChild(h2);bindHandleDrag(h2,vc.pts.length-1,vc.total);
-  }else{
+  if(selectedClip!==-1){
     let sel=vc.list.find(function(x){return x.idx===selectedClip;});
     if(sel){
       let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='◀';hl.style.left=(sel.off*PX)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
@@ -70,7 +67,6 @@ function renderClips(){
   }
   splits.slice().sort((a,b)=>a-b).forEach(function(pt){
     let tlPos=sourceToTimeline(pt);
-    let m=document.createElement('div');m.className='clipHandle';m.innerText='-';m.style.left=(tlPos*PX)+'px';strip.appendChild(m);bindHandleDrag(m,splits.indexOf(pt)+1,tlPos);
     let line=document.createElement('div');line.className='splitMark';line.style.left=(tlPos*PX)+'px';strip.appendChild(line);
   });
 }
