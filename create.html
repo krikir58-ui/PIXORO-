@@ -7,11 +7,15 @@
 <link rel="stylesheet" href="css/variables.css?v=1449">
 <link rel="stylesheet" href="css/base.css?v=1449">
 <link rel="stylesheet" href="css/create.css?v=1482">
-<link rel="stylesheet" href="css/video-edit.css?v=1499">
+<link rel="stylesheet" href="css/video-edit.css?v=1512">
 <link rel="stylesheet" href="css/text-style.css?v=1449">
 <link rel="stylesheet" href="css/filter.css?v=1449">
 <link rel="stylesheet" href="css/audio.css?v=1449">
 <link rel="stylesheet" href="css/sticker.css?v=1449">
+<style>
+.fullPage.sheet{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;height:38dvh !important;max-height:38dvh !important;background:#111 !important;z-index:200 !important;border-top:1px solid #333 !important;border-radius:16px 16px 0 0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important}
+#pageEditVideoFull.sheet-open .evPreviewMini{max-height:30dvh !important}
+</style>
 </head>
 <body>
 
@@ -120,7 +124,7 @@
 </div>
 </div>
 
-<div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="addAudioBlock('Trending Song',sourceToTimeline(getScrollTime()));closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
+<div class="fullPage" id="pageAudioFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add audio</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><input class="fpSearch" placeholder="Search songs da"><div class="songRow" onclick="addAudioBlock('Trending Song',TL_OFF);closeFull()"><div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/></svg></div><div><b>Trending Song</b><br><small>Pixoro Music</small></div></div></div></div>
 <div class="fullPage" id="pageTextFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Add text</b><span class="done" onclick="closeFull()">Done</span></div><input id="tfInput" class="tfInput" placeholder="Text podu da"><div class="fpBody"><div class="tfRow" id="tfFontRow"><button class="sel" onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button><button onclick="setFont(this)">Aa</button></div><div class="tfColors" id="tfColors"></div></div></div>
 <div class="fullPage" id="pageVoiceFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Voice</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody" style="text-align:center;padding-top:40px"><p>Voice recording inga varum da</p></div></div>
 <div class="fullPage" id="pageFilterFull"><div class="fpTop"><div class="x" onclick="closeFull()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg></div><b>Filters</b><span class="done" onclick="closeFull()">Done</span></div><div class="fpBody"><div id="filterRowFull"><button class="sel" onclick="setFilter('none',this)">Normal</button><button onclick="setFilter('sepia(0.8)',this)">Sunset</button><button onclick="setFilter('grayscale(1)',this)">B&W</button><button onclick="setFilter('contrast(1.4)',this)">Bright</button></div></div></div>
@@ -130,6 +134,32 @@
 <script src="js/supabase.js?v=1449"></script>
 <script src="js/pixoro-core.js?v=1449"></script>
 <script src="js/create.js?v=1482"></script>
-<script src="js/edit-video.js?v=1499"></script>
+<script src="js/edit-video.js?v=1500"></script>
+<script>
+let _oldOpenFull2=window.openFull;
+window.openFull=function(id){
+  let f=document.getElementById('pageEditVideoFull');
+  let editing=f&&f.classList.contains('show');
+  if(editing&&id!=='pageEditVideoFull'){
+    document.querySelectorAll('.fullPage').forEach(function(p){if(p.id!==id){p.classList.remove('show','sheet');p.style.display='none';}});
+    let el=document.getElementById(id);
+    if(el){el.classList.add('show','sheet');el.style.display='flex';}
+    f.classList.add('sheet-open');
+    return;
+  }
+  if(_oldOpenFull2)_oldOpenFull2(id);
+};
+let _oldCloseFull2=window.closeFull;
+window.closeFull=function(){
+  let sheets=document.querySelectorAll('.fullPage.sheet.show');
+  if(sheets.length){
+    sheets.forEach(function(p){p.classList.remove('show','sheet');p.style.display='none';});
+    let f=document.getElementById('pageEditVideoFull');
+    if(f)f.classList.remove('sheet-open');
+    return;
+  }
+  if(_oldCloseFull2)_oldCloseFull2();
+};
+</script>
 </body>
 </html>
