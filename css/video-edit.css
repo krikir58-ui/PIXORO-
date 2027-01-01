@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1503 da - CapCut vellai border + split kuri da */
+/* PIXORO EDIT CSS v1504 da - chinna vellai pill da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -63,8 +63,8 @@
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:0;height:64px !important;width:2px;background:#fff !important;z-index:90;pointer-events:none}
 .splitMark::after{content:'' !important;position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-radius:3px;display:block !important}
-.clipHandle{position:absolute;top:0 !important;transform:translateX(-50%);width:16px !important;height:64px !important;background:#fff !important;color:transparent !important;border-radius:8px !important;display:none !important;place-items:center;font-size:0 !important;z-index:95;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
-.clipHandle::after{content:'';width:3px;height:22px;background:#999;border-radius:99px;display:block}
+.clipHandle{position:absolute;top:50% !important;transform:translate(-50%,-50%) !important;width:14px !important;height:36px !important;background:#fff !important;color:transparent !important;border-radius:99px !important;display:none !important;place-items:center;font-size:0 !important;z-index:95;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle::after{content:'';width:3px;height:18px;background:#999;border-radius:99px;display:block}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:grid !important}
 .rulerTick{display:none !important}
 .watermark{display:none !important}
@@ -87,7 +87,7 @@
 #pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
 #pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
-#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
+#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(s-area-inset-bottom)) !important;flex-shrink:0 !important}
 #clipTools.show{display:flex !important}
 #clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 #clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
