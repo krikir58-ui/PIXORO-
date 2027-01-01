@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1502 da - spacer fix da */
+/* PIXORO EDIT CSS v1503 da - CapCut vellai border + split kuri da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -43,7 +43,7 @@
 .evHandle{display:none !important}
 #trimStrip{display:flex !important;width:max-content;min-width:100%;height:64px !important;min-height:64px !important;gap:0 !important;padding:0 !important;scrollbar-width:none;background:transparent !important;background-image:none !important;border-radius:0 !important;overflow:visible !important;position:relative;touch-action:none !important;cursor:grab;will-change:transform}
 #trimStrip:active{cursor:grabbing}
-#trimStrip.selected{box-shadow:inset 0 0 0 2px #00e5ff !important}
+#trimStrip.selected{box-shadow:none !important}
 #trimStrip::-webkit-scrollbar{display:none}
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
@@ -55,15 +55,15 @@
 .trackSegs{position:absolute;inset:0}
 .trackBlock{position:absolute;top:4px !important;height:30px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
-.clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
-.clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;background:rgba(255,255,255,.08) !important;overflow:visible !important;z-index:80 !important}
+.clipSeg{position:absolute;top:0;height:64px !important;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
+.clipSeg.sel{border:2px solid #fff !important;border-radius:8px !important;height:64px !important;top:0 !important;background:rgba(255,255,255,.06) !important;overflow:visible !important;z-index:80 !important;box-sizing:border-box !important}
 .clipSeg.sel::before{display:none !important}
 .clipSeg.sel::after{display:none !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
-.splitMark{display:block !important;position:absolute;top:0;height:100%;width:2px;background:rgba(255,255,255,.7) !important;z-index:58;pointer-events:none}
-.splitMark::after{display:none !important}
-.clipHandle{position:absolute;top:0 !important;transform:translateX(-50%);width:16px !important;height:64px !important;background:#fff !important;color:transparent !important;border-radius:8px !important;display:none !important;place-items:center;font-size:0 !important;z-index:75;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.splitMark{display:block !important;position:absolute;top:0;height:64px !important;width:2px;background:#fff !important;z-index:90;pointer-events:none}
+.splitMark::after{content:'' !important;position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-radius:3px;display:block !important}
+.clipHandle{position:absolute;top:0 !important;transform:translateX(-50%);width:16px !important;height:64px !important;background:#fff !important;color:transparent !important;border-radius:8px !important;display:none !important;place-items:center;font-size:0 !important;z-index:95;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
 .clipHandle::after{content:'';width:3px;height:22px;background:#999;border-radius:99px;display:block}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:grid !important}
 .rulerTick{display:none !important}
