@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1491 FINAL da - keela mattum select da */
+/* PIXORO EDIT-VIDEO JS v1492 FINAL da - spacer fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -52,7 +52,8 @@ function bindHandleDrag(h,pointIdx,tlPos){let startX=0,startTl=0,drag=false;h.ad
 function renderClips(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
   strip.querySelectorAll('.clipSeg,.splitMark,.clipHandle,.rulerTick').forEach(el=>el.remove());
-  let vc=visibleClips();let spacer=strip.querySelector('.evTrimSpacer');if(spacer)spacer.style.width=(vc.total*PX)+'px';
+  let vc=visibleClips();let spacer=strip.querySelector('.evTrimSpacer');if(spacer){spacer.style.display='block';spacer.style.width=(vc.total*PX)+'px';}
+  strip.style.width=(vc.total*PX)+'px';strip.style.minWidth=(vc.total*PX)+'px';
   let tracks=document.getElementById('evTracks');if(tracks)tracks.style.width=(vc.total*PX)+'px';
   let aud=document.getElementById('audioTrack');if(aud)aud.style.width=(vc.total*PX)+'px';
   let txt=document.getElementById('textTrack');if(txt)txt.style.width=(vc.total*PX)+'px';
@@ -76,7 +77,8 @@ function renderTrimThumbs(){
   if(thumbsDone){renderClips();return;}
   strip.innerHTML='<div class="evHandle left" id="trimLeft">|</div><div class="evTrimSpacer"></div><div class="evHandle right" id="trimRight">|</div>';
   strip.style.background='transparent';strip.style.backgroundImage='none';
-  let spacer=strip.querySelector('.evTrimSpacer');spacer.style.width=(visibleClips().total*PX)+'px';spacer.style.height='64px';spacer.style.background='transparent';spacer.style.display='none';
+  let spacer=strip.querySelector('.evTrimSpacer');spacer.style.display='block';spacer.style.width=(visibleClips().total*PX)+'px';spacer.style.height='64px';spacer.style.background='transparent';
+  strip.style.width=(visibleClips().total*PX)+'px';strip.style.minWidth=(visibleClips().total*PX)+'px';
   thumbsDone=true;renderClips();if(!mainSrc)mainSrc=v?v.currentSrc||v.src||'':'';if(!mainSrc)return;
   let vc=visibleClips();
   vc.list.forEach(function(c){
