@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1498 FINAL da - track move da */
+/* PIXORO EDIT-VIDEO JS v1499 FINAL da - bottom panel da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -13,9 +13,11 @@ function saveMyProject(){try{localStorage.setItem(myProjectKey(),JSON.stringify(
 function loadMyProject(){try{let d=JSON.parse(localStorage.getItem(myProjectKey())||'null');if(!d)return;splits=d.splits||[];deletedRanges=d.deletedRanges||[];extraClips=d.extraClips||[];}catch(e){}}
 function stopOtherSounds(){let a=document.getElementById('pvVid');if(a){a.pause();a.muted=true;}let b=document.getElementById('editVid');if(b)b.pause();document.querySelectorAll('audio').forEach(x=>x.pause());}
 function setEvVolume(v){let vid=evVideo();if(!vid)return;let g=v/100;try{if(!evCtx){evCtx=new (window.AudioContext||window.webkitAudioContext)();let src=evCtx.createMediaElementSource(vid);evGain=evCtx.createGain();src.connect(evGain);evGain.connect(evCtx.destination);}if(evCtx.state==='suspended')evCtx.resume();if(evGain)evGain.gain.value=g;vid.volume=Math.min(1,g);}catch(e){vid.volume=Math.min(1,g);}let t=document.getElementById('evVolTxt');if(t)t.innerText=v+'%';}
-function showVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='block';}
-function hideVolPanel(){let p=document.getElementById('evVolPanel');if(p)p.style.display='none';}
-function setBottomMode(mode){let normal=document.getElementById('normalTools');let clip=document.getElementById('clipTools');if(mode==='clip'){if(normal)normal.style.display='none';if(clip){clip.classList.add('show');clip.style.display='flex';}}else{if(normal)normal.style.display='flex';if(clip){clip.classList.remove('show');clip.style.display='none';}}}
+function showBottomPanel(el){document.querySelectorAll('#pageVoice,#pageAddText,#pageAudio,.evFullPanel,#evVolPanel,#speedPop').forEach(function(p){if(p.id!=='speedPop')p.style.display='none';});if(el){el.style.display='block';el.scrollIntoView({block:'nearest'});}}
+function hideBottomPanel(){document.querySelectorAll('#pageVoice,#pageAddText,#pageAudio,.evFullPanel,#evVolPanel').forEach(function(p){p.style.display='none';});let sp=document.getElementById('speedPop');if(sp)sp.style.display='none';}
+function showVolPanel(){showBottomPanel(document.getElementById('evVolPanel'));}
+function hideVolPanel(){hideBottomPanel();}
+function setBottomMode(mode){let normal=document.getElementById('normalTools');let clip=document.getElementById('clipTools');if(mode==='clip'){if(normal)normal.style.display='none';if(clip){clip.classList.add('show');clip.style.display='flex';showBottomPanel(clip);}}else{if(normal)normal.style.display='flex';if(clip){clip.classList.remove('show');clip.style.display='none';}}}
 function isDeleted(t){return deletedRanges.some(r=>t>=r.start&&t<r.end);}
 function visibleClips(){let dur=trimEnd;if(!dur||dur<=0)dur=10;let pts=[0];splits.slice().sort((a,b)=>a-b).forEach(x=>{if(x>0.1&&x<dur-0.1)pts.push(x);});pts.push(dur);let out=[],off=0;for(let i=0;i<pts.length-1;i++){let s=pts[i],e=pts[i+1];if(isDeleted((s+e)/2))continue;out.push({start:s,end:e,off:off,idx:i});off+=e-s;}extraClips.forEach(function(ec){out.push({start:ec.start,end:ec.end,off:ec.insertAt,idx:100+extraClips.indexOf(ec),extra:ec});});out.sort(function(a,b){if(Math.abs(a.off-b.off)<0.001){if(a.extra&&!b.extra)return -1;if(!a.extra&&b.extra)return 1;}return a.off-b.off;});let o2=0;out.forEach(function(c){c.off=o2;o2+=c.end-c.start;});return {list:out,total:o2,pts:pts,dur:dur};}
 function sourceToTimeline(src){let vc=visibleClips();for(let c of vc.list){if(src>=c.start&&src<c.end&&!c.extra)return c.off+(src-c.start);if(src<c.start&&!c.extra)return c.off;}return vc.total;}
@@ -34,9 +36,9 @@ function setBubble(t){}
 function findClipIndex(t){let vc=visibleClips();for(let c of vc.list){if(t>=c.start&&t<c.end)return c.idx;}return vc.list.length?vc.list[vc.list.length-1].idx:0;}
 function findClipIndexByTimeline(tl){let c=clipAtTimeline(tl);return c?c.idx:0;}
 function selectClip(i,el){let idx=(typeof i==='number'?i:0);if(selectedClip===idx){deselectClip();return;}selectedClip=idx;let w=document.getElementById('evWrap');if(w){w.classList.add('selected');w.style.boxShadow='inset 0 0 0 2px #00e5ff';}renderClips();setBottomMode('clip');}
-function deselectClip(){selectedClip=-1;let s=document.getElementById('trimStrip');if(s)s.classList.remove('selected');let w=document.getElementById('evWrap');if(w){w.classList.remove('selected');w.style.boxShadow='none';w.style.outline='none';}renderClips();setBottomMode('normal');}
-function addTextBlock(txt,tlPos){let box=document.getElementById('textSegs');if(!box)return;let b=document.createElement('div');b.className='trackBlock txt';b.innerText=txt;b.style.left=(tlPos*PX)+'px';b.style.width='120px';box.appendChild(b);}
-function addAudioBlock(name,tlPos){let box=document.getElementById('audioSegs');if(!box)return;let b=document.createElement('div');b.className='trackBlock';b.innerText=name;b.style.left=(tlPos*PX)+'px';b.style.width='140px';box.appendChild(b);}
+function deselectClip(){selectedClip=-1;let s=document.getElementById('trimStrip');if(s)s.classList.remove('selected');let w=document.getElementById('evWrap');if(w){w.classList.remove('selected');w.style.boxShadow='none';w.style.outline='none';}renderClips();setBottomMode('normal');hideBottomPanel();}
+function addTextBlock(txt,tlPos){if(tlPos===undefined)tlPos=TL_OFF;let box=document.getElementById('textSegs');if(!box)return;let b=document.createElement('div');b.className='trackBlock txt';b.innerText=txt;b.style.left=(tlPos*PX)+'px';b.style.width='120px';box.appendChild(b);}
+function addAudioBlock(name,tlPos){if(tlPos===undefined)tlPos=TL_OFF;let box=document.getElementById('audioSegs');if(!box)return;let b=document.createElement('div');b.className='trackBlock';b.innerText=name;b.style.left=(tlPos*PX)+'px';b.style.width='140px';box.appendChild(b);}
 function openGallery(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));let h=document.getElementById('pageHome');if(h)h.classList.add('on');let f=document.getElementById('pageEditVideoFull');if(f)f.classList.remove('show');}
 function openInnerEdit(){
   let _sv=document.getElementById('editVid');
