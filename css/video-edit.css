@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1501 da - CapCut maari smooth da */
+/* PIXORO EDIT CSS v1502 da - spacer fix da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -48,7 +48,7 @@
 #trimStrip img[data-th]{display:none !important}
 #trimThumb{display:none !important}
 .thumbCell{pointer-events:none !important;position:absolute;top:0;height:64px;background-color:#111 !important;background-size:cover;background-position:center;border-radius:0 !important;border:none !important;overflow:hidden;z-index:1}
-.evTrimSpacer{display:none !important;height:0 !important}
+.evTrimSpacer{display:block !important;height:64px !important;position:relative;flex-shrink:0}
 #evTracks{display:flex;flex-direction:column;gap:4px !important;margin-top:4px !important;width:max-content;min-width:100%}
 .trackRow{position:relative;height:38px !important;background:#141414;border-top:1px solid #222;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#aaa;font-size:12px !important;overflow:hidden;flex-shrink:0}
 .trackRow>span{position:relative;z-index:2;pointer-events:none}
