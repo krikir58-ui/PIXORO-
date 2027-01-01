@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1497 da - handle ella clip kum varum da */
+/* PIXORO EDIT CSS v1498 da - video touch = select da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -11,9 +11,9 @@
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 #pageEditVideoFull svg{stroke-width:2.4 !important}
-.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;max-height:52dvh !important;width:auto !important;max-width:300px !important;height:auto !important;aspect-ratio:9/16 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important}
-.evPreviewMini.selected{outline:2px solid #00e5ff !important;outline-offset:3px !important}
-.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important}
+.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;max-height:52dvh !important;width:auto !important;max-width:300px !important;height:auto !important;aspect-ratio:9/16 !important;margin:6px auto 0 !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:pointer}
+.evPreviewMini.selected{outline:2px solid #00e5ff !important;outline-offset:2px !important}
+.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important;pointer-events:none !important}
 .evPreviewMini img{display:none !important}
 .evOverlayText{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;font-size:28px;text-shadow:0 2px 8px #000;z-index:80;touch-action:none;white-space:nowrap}
 .evOverlaySticker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
@@ -56,7 +56,7 @@
 .trackBlock{position:absolute;top:4px !important;height:30px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:100%;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
-.clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;background:rgba(255,255,255,.08) !important;overflow:visible !important}
+.clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;background:rgba(255,255,255,.08) !important;overflow:visible !important;z-index:80 !important}
 .clipSeg.sel::before{display:none !important}
 .clipSeg.sel::after{display:none !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
