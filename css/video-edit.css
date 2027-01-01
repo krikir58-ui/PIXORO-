@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1508 da - CapCut border pill da */
+/* PIXORO EDIT CSS v1509 da - white line + tools name keela da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -35,7 +35,7 @@
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:54px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:185px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
@@ -84,13 +84,13 @@
 .fBtn{background:#222;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px;flex:0 0 auto}
 .fBtn.sel{background:#fff;color:#000;font-weight:800}
 #pageEditVideoFull .pixoroTools{flex-shrink:0 !important;padding:10px 6px calc(12px + env(safe-area-inset-bottom)) !important;margin-top:0 !important;background:#111 !important;border-top:1px solid #222 !important;overflow-x:auto !important;flex-wrap:nowrap !important}
-#pageEditVideoFull .pixoroTools>div{flex:0 0 62px !important}
-#pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
+#pageEditVideoFull .pixoroTools>div{flex:0 0 62px !important;display:flex !important;flex-direction:column !important;align-items:center !important}
+#pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important;display:grid !important;place-items:center !important}
 #pageEditVideoFull .pixoroTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
-#pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
+#pageEditVideoFull .pixoroTools span{display:block !important;text-align:center !important;font-size:11px !important;margin-top:4px !important;color:#fff !important}
 #clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
 #clipTools.show{display:flex !important}
 #clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 #clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
 .fpTop .x svg{width:22px !important;height:22px !important;stroke-width:2.4 !important}
-.pixoroTools{display:flex;gap:6px}.pixoroTools>div{display:flex;flex-depth:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
+.pixoroTools{display:flex;gap:6px}.pixoroTools>div{display:flex;flex-direction:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
