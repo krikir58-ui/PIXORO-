@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1504 da - chinna vellai pill da */
+/* PIXORO EDIT CSS v1506 da - split kuri photo maari da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -16,7 +16,7 @@
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:cover !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important;pointer-events:none !important}
 .evPreviewMini img{display:none !important}
 .evOverlayText{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;font-size:28px;text-shadow:0 2px 8px #000;z-index:80;touch-action:none;white-space:nowrap}
-.evOverlaySticker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
+.evOverlaySticker{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
 .evOverlayText.sel,.evOverlaySticker.sel{outline:2px solid #00e5ff;outline-offset:4px}
 .evTimeRow{display:flex !important;align-items:center !important;gap:10px;padding:8px 16px 4px !important;flex-shrink:0 !important;margin:0 !important;background:#111 !important;border-top:1px solid #222 !important}
 .evTimeRow button{width:40px !important;height:40px !important;border-radius:50%;background:#1c1c1e;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#fff}
@@ -31,7 +31,7 @@
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
 .evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:195px !important;min-height:195px !important;overflow:hidden !important;border-top:1px solid #222 !important}
-.evTrimScroll{overflow-x:auto !important;overflow-y:hidden !important;padding:0 50vw !important;height:195px !important;min-height:195px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important;will-change:scroll-position}
+.evTrimScroll{overflow:hidden !important;padding:0 !important;height:195px !important;min-height:195px !important;scrollbar-width:none;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
@@ -61,10 +61,10 @@
 .clipSeg.sel::after{display:none !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
-.splitMark{display:block !important;position:absolute;top:0;height:64px !important;width:2px;background:#fff !important;z-index:90;pointer-events:none}
-.splitMark::after{content:'' !important;position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;background:#fff;border-radius:3px;display:block !important}
-.clipHandle{position:absolute;top:50% !important;transform:translate(-50%,-50%) !important;width:14px !important;height:36px !important;background:#fff !important;color:transparent !important;border-radius:99px !important;display:none !important;place-items:center;font-size:0 !important;z-index:95;box-shadow:0 1px 5px rgba(0,0,0,.6);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
-.clipHandle::after{content:'';width:3px;height:18px;background:#999;border-radius:99px;display:block}
+.splitMark{display:block !important;position:absolute;top:50% !important;width:26px !important;height:36px !important;background:#fff !important;border-radius:8px !important;transform:translate(-50%,-50%) !important;box-shadow:0 2px 8px rgba(0,0,0,.5) !important;z-index:95;pointer-events:none}
+.splitMark::after{content:'' !important;position:absolute;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:4px !important;height:18px !important;background:#000 !important;border-radius:99px !important;display:block !important}
+.clipHandle{position:absolute;top:50% !important;transform:translate(-50%,-50%) !important;width:26px !important;height:36px !important;background:#fff !important;color:transparent !important;border-radius:8px !important;display:none !important;place-items:center;font-size:0 !important;z-index:96;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle::after{content:'';width:4px;height:18px;background:#000;border-radius:99px;display:block}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:grid !important}
 .rulerTick{display:none !important}
 .watermark{display:none !important}
@@ -87,7 +87,7 @@
 #pageEditVideoFull .pixoroTools .c{width:44px !important;height:44px !important;border-radius:12px !important;background:#1e1e1e !important}
 #pageEditVideoFull .pixoroTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
 #pageEditVideoFull .pixoroTools span{font-size:11px !important;margin-top:4px !important}
-#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(s-area-inset-bottom)) !important;flex-shrink:0 !important}
+#clipTools{display:none !important;background:#111 !important;border-top:1px solid #222;padding:10px 10px calc(14px + env(safe-area-inset-bottom)) !important;flex-shrink:0 !important}
 #clipTools.show{display:flex !important}
 #clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 #clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
