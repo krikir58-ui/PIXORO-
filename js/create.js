@@ -1,4 +1,4 @@
-/* CUTNOW JS v1485 FULL - ONE FILE NAVIGATION da */
+/* CUTNOW JS v1486 FULL - ONE FILE NAVIGATION + FILTER SYNC da */
 function showToast(m){let t=document.getElementById('toast');if(t){t.innerText=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);}}
 function toast(m){showToast(m);}
 let curMode='post';
@@ -139,8 +139,14 @@ function openFull(id){
   let isUpload=low.indexOf('upload')>-1||low.indexOf('share')>-1||low.indexOf('publish')>-1||low.indexOf('caption')>-1||low.indexOf('post')>-1;
   if(isUpload){goUploadPage();return;}
   if(id==='pageEditVideoFull'){goEditPage();return;}
+  let isSheet=['pageaudiofull','pagetextfull','pagevoicefull','pagestickerfull','pagefilterfull','evvolpanel'].includes(low);
   let f=document.getElementById('pageEditVideoFull');
   let editing=f&&(f.classList.contains('show')||f.style.display==='flex');
+  if(isSheet&&!editing){
+    goEditPage();
+    setTimeout(function(){if(typeof openBottomSheet==='function')openBottomSheet(id);},380);
+    return;
+  }
   if(editing&&typeof openBottomSheet==='function'){openBottomSheet(id);return;}
   let p=document.getElementById(id);if(p)p.classList.add('show');
 }
@@ -170,8 +176,14 @@ function goUploadPage(){
   if(up&&up.classList.contains('show'))return;
   stopAllSound();
   let ev=document.getElementById('editVid');if(ev)ev.pause();
+  let evv=document.getElementById('evVid');if(evv)evv.pause();
   navStack=navStack.filter(function(x){return x!=='editFull';});
   if(!up){showPage('home');toast('Upload page illa da - HTML la pageUpload id anuppu da');return;}
+  /* v1486 FIX da - filter Reels ku apdiye pogum da, thappana B&W aagadhu da */
+  let _curF='';
+  let _src=document.getElementById('evVid')||document.getElementById('editVid');
+  if(_src)_curF=_src.style.filter||'';
+  let _upVid=up.querySelector('video'); if(_upVid&&_curF)_upVid.style.filter=_curF;
   pushNav('upload');showPage('upload');
   toast('Upload page vandhuduchu da');
 }
@@ -180,7 +192,12 @@ window.goUploadPage=goUploadPage;
 window.goBack=goBack;
 window.showPage=showPage;
 window.showPageEdit=showPageEdit;
-function setFilter(f,btn){let v=document.getElementById('editVid');let img=document.getElementById('editImg');if(v)v.style.filter=f;if(img)img.style.filter=f;document.querySelectorAll('#filterRowFull button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
+function setFilter(f,btn){
+  /* v1486 FIX da - veliya, ulla, rendu video kum ore filter dhaan da */
+  ['editVid','editImg','evVid','evImg'].forEach(function(id){let e=document.getElementById(id);if(e)e.style.filter=f;});
+  document.querySelectorAll('#filterRowFull button').forEach(function(b){b.classList.remove('sel');});
+  if(btn)btn.classList.add('sel');
+}
 function setFont(btn){document.querySelectorAll('#tfFontRow button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
 function applyText(){closeFull();}
 function searchSong(q){stopAllSound();}
