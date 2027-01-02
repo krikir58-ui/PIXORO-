@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1511 FINAL da - CapCut preview contain fix da */
+/* PIXORO EDIT-VIDEO JS v1512 FINAL da - kuti trim handle (|) fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -130,7 +130,7 @@ function toggleEvPlay(e){
 function updateTimeTxt(){let vc=visibleClips();let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');let v=evVideo();if(st&&v&&v.paused)st.innerText=evFmt(TL_OFF);if(en)en.innerText=evFmt(vc.total||trimEnd);}
 function bindHandleDrag(h,pointIdx,tlPos){
   let startX=0,startTl=0,drag=false,origEnd=trimEnd;
-  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;isDragging=true;try{h.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();e.stopPropagation();});
+  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;isDragging=true;h.classList.add('dragging');try{h.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();e.stopPropagation();});
   h.addEventListener('pointermove',function(e){
     if(!drag)return;
     let tl=startTl+(e.clientX-startX)/PX;
@@ -150,7 +150,7 @@ function bindHandleDrag(h,pointIdx,tlPos){
       h.style.left=(tl*PX)+'px';
     }
   });
-  function up(){if(!drag)return;drag=false;isDragging=false;thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(function(el){el.remove();});renderTrimThumbs();renderClips();updateTimeTxt();saveMyProject();}
+  function up(){if(!drag)return;drag=false;isDragging=false;h.classList.remove('dragging');thumbsDone=false;let strip=document.getElementById('trimStrip');if(strip)strip.querySelectorAll('.thumbCell').forEach(function(el){el.remove();});renderTrimThumbs();renderClips();updateTimeTxt();saveMyProject();}
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
 }
 function renderClips(){
@@ -167,8 +167,8 @@ function renderClips(){
     let sel=vc.list.find(function(x){return x.idx===selectedClip;});
     if(sel){
       let dur=document.createElement('div');dur.className='clipDur';dur.innerText=(sel.end-sel.start).toFixed(1)+'s';dur.style.left=((sel.off*PX)+10)+'px';strip.appendChild(dur);
-      let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='◀';hl.style.left=(sel.off*PX)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
-      let hr=document.createElement('div');hr.className='clipHandle';hr.innerText='▶';hr.style.left=((sel.off+(sel.end-sel.start))*PX)+'px';strip.appendChild(hr);bindHandleDrag(hr,sel.idx+1,sel.off+(sel.end-sel.start));
+      let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='|';hl.style.left=(sel.off*PX)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
+      let hr=document.createElement('div');hr.className='clipHandle';hr.innerText='|';hr.style.left=((sel.off+(sel.end-sel.start))*PX)+'px';strip.appendChild(hr);bindHandleDrag(hr,sel.idx+1,sel.off+(sel.end-sel.start));
     }
   }
   splits.slice().sort((a,b)=>a-b).forEach(function(pt){
