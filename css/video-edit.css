@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1514 da - edit page varum da */
+/* PIXORO EDIT CSS v1515 da - CapCut white box varum da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important;position:fixed !important;inset:0 !important;left:0 !important;top:0 !important;transform:none !important;translate:none !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;z-index:999 !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -57,14 +57,14 @@
 .trackBlock{position:absolute;top:4px !important;height:30px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:54px !important;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
-.clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;height:54px !important;top:0 !important;background:transparent !important;overflow:visible !important;z-index:90 !important;box-sizing:border-box !important}
-.clipSeg.sel::before{display:none !important}
-.clipSeg.sel::after{display:none !important}
+.clipSeg.sel{border:2px solid #fff !important;border-radius:8px !important;height:54px !important;top:0 !important;background:rgba(255,255,255,.08) !important;overflow:visible !important;z-index:90 !important;box-sizing:border-box !important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000 !important}
+.clipSeg.sel::before{content:'' !important;display:block !important;position:absolute;left:-2px;top:-2px;width:16px;height:16px;border-left:4px solid #fff !important;border-top:4px solid #fff !important;border-top-left-radius:8px;pointer-events:none}
+.clipSeg.sel::after{content:'' !important;display:block !important;position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-right:4px solid #fff !important;border-bottom:4px solid #fff !important;border-bottom-right-radius:8px;pointer-events:none}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:50% !important;width:26px !important;height:36px !important;background:#fff !important;border-radius:8px !important;transform:translate(-50%,-50%) !important;box-shadow:0 2px 8px rgba(0,0,0,.5) !important;z-index:95;pointer-events:none}
 .splitMark::after{content:'' !important;position:absolute;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:4px !important;height:18px !important;background:#000 !important;border-radius:99px !important;display:block !important}
-.clipHandle{position:absolute;top:50% !important;transform:translate(-50%,-50%) !important;width:6px !important;height:28px !important;background:#ddd !important;color:transparent !important;border-radius:99px !important;display:none !important;place-items:center;font-size:0 !important;z-index:100;box-shadow:none !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle{position:absolute;top:50% !important;transform:translate(-50%,-50%) !important;width:10px !important;height:34px !important;background:#fff !important;color:transparent !important;border-radius:99px !important;display:none !important;place-items:center;font-size:0 !important;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.6) !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none}
 .clipHandle::after{display:none !important}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:block !important}
 .clipDur{position:absolute;top:4px;left:10px;z-index:97;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px #000;pointer-events:none}
