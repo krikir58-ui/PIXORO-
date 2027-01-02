@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1520 FINAL da - box izhutha video maarum da */
+/* PIXORO EDIT-VIDEO JS v1521 FINAL da - box izhutha video maarum da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -165,7 +165,12 @@ function bindHandleDrag(h,pointIdx,tlPos){
       h.style.left=(pointIdx===0?hx-22:hx)+'px';
     }
     let pv=evVideo();
-    if(pv)fastSeekTo(pv,nt);
+    if(pv){
+      pv.pause();
+      try{pv.currentTime=Math.max(0,Math.min((pv.duration||nt)-0.05,nt));}catch(err){}
+      pv.play().then(function(){setTimeout(function(){pv.pause();},60);}).catch(function(){});
+      let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(nt);
+    }
   });
   function up(e){if(e)e.stopPropagation();if(!drag)return;drag=false;isDragging=false;h.classList.remove('dragging');renderClips();updateTimeTxt();saveMyProject();}
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
