@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1519 FINAL da - box veliya + live trim da */
+/* PIXORO EDIT-VIDEO JS v1520 FINAL da - box izhutha video maarum da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -130,17 +130,16 @@ function toggleEvPlay(e){
 }
 function updateTimeTxt(){let vc=visibleClips();let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');let v=evVideo();if(st&&v&&v.paused)st.innerText=evFmt(TL_OFF);if(en)en.innerText=evFmt(vc.total||trimEnd);}
 function bindHandleDrag(h,pointIdx,tlPos){
-  let startX=0,startTl=0,drag=false,origEnd=trimEnd,selStartPx=0,selEndPx=0;
-  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;isDragging=true;h.classList.add('dragging');let seg0=document.querySelector('.clipSeg.sel');if(seg0){selStartPx=parseFloat(seg0.style.left)||0;selEndPx=selStartPx+(parseFloat(seg0.style.width)||0);}else{selStartPx=tlPos*PX;selEndPx=selStartPx+PX;}try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
+  let startX=0,startTl=0,drag=false,origEnd=trimEnd,selStartPx=0,selEndPx=0,selStartSrc=0,selEndSrc=0,origDur=trimEnd;
+  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;origDur=trimEnd;isDragging=true;h.classList.add('dragging');let sel0=visibleClips().list.find(function(x){return x.idx===selectedClip;});selStartSrc=sel0?sel0.start:0;selEndSrc=sel0?sel0.end:trimEnd;let seg0=document.querySelector('.clipSeg.sel');if(seg0){selStartPx=parseFloat(seg0.style.left)||0;selEndPx=selStartPx+(parseFloat(seg0.style.width)||0);}else{selStartPx=tlPos*PX;selEndPx=selStartPx+PX;}try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
   h.addEventListener('pointermove',function(e){
     e.stopPropagation();
     if(!drag)return;
-    let tl=startTl+(e.clientX-startX)/PX;
-    tl=Math.max(0,Math.min((visibleClips().total||trimEnd),tl));
-    let nt=timelineToSource(Math.max(0,tl));nt=Math.max(0,Math.min(trimEnd,nt));
+    let startSrc=(pointIdx===0?selStartSrc:selEndSrc);
+    let nt=Math.max(0,Math.min(origDur,startSrc+(e.clientX-startX)/PX));
     let hx=Math.max(0,Math.min(selEndPx,startTl*PX+(e.clientX-startX)));
     if(pointIdx===0){
-      nt=Math.max(0.2,Math.min(trimEnd-0.2,nt));
+      nt=Math.max(0.2,Math.min(origDur-0.2,nt));
       let ex=deletedRanges.find(function(r){return r.start===0;});
       if(nt>0.25){if(ex)ex.end=nt;else deletedRanges.push({start:0,end:nt});}
       else{deletedRanges=deletedRanges.filter(function(r){return r.start!==0;});}
@@ -149,7 +148,7 @@ function bindHandleDrag(h,pointIdx,tlPos){
       if(newEnd<origEnd-0.05){trimEnd=newEnd;}
       hx=Math.max(selStartPx,Math.min(selEndPx,startTl*PX+(e.clientX-startX)));
     }else if(pointIdx>0&&pointIdx<splits.length+1){
-      nt=Math.max(0.2,Math.min(trimEnd-0.2,nt));
+      nt=Math.max(0.2,Math.min(origDur-0.2,nt));
       splits[pointIdx-1]=nt;splits.sort((a,b)=>a-b);
     }
     let s=document.querySelector('.clipSeg.sel');
