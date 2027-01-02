@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1518 FINAL da - box izhutha video varum da */
+/* PIXORO EDIT-VIDEO JS v1519 FINAL da - box veliya + live trim da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -130,37 +130,40 @@ function toggleEvPlay(e){
 }
 function updateTimeTxt(){let vc=visibleClips();let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');let v=evVideo();if(st&&v&&v.paused)st.innerText=evFmt(TL_OFF);if(en)en.innerText=evFmt(vc.total||trimEnd);}
 function bindHandleDrag(h,pointIdx,tlPos){
-  let startX=0,startTl=0,drag=false,origEnd=trimEnd;
-  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;isDragging=true;h.classList.add('dragging');try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
+  let startX=0,startTl=0,drag=false,origEnd=trimEnd,selStartPx=0,selEndPx=0;
+  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;isDragging=true;h.classList.add('dragging');let seg0=document.querySelector('.clipSeg.sel');if(seg0){selStartPx=parseFloat(seg0.style.left)||0;selEndPx=selStartPx+(parseFloat(seg0.style.width)||0);}else{selStartPx=tlPos*PX;selEndPx=selStartPx+PX;}try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
   h.addEventListener('pointermove',function(e){
     e.stopPropagation();
     if(!drag)return;
     let tl=startTl+(e.clientX-startX)/PX;
     tl=Math.max(0,Math.min((visibleClips().total||trimEnd),tl));
     let nt=timelineToSource(Math.max(0,tl));nt=Math.max(0,Math.min(trimEnd,nt));
+    let hx=Math.max(0,Math.min(selEndPx,startTl*PX+(e.clientX-startX)));
     if(pointIdx===0){
       nt=Math.max(0.2,Math.min(trimEnd-0.2,nt));
       let ex=deletedRanges.find(function(r){return r.start===0;});
       if(nt>0.25){if(ex)ex.end=nt;else deletedRanges.push({start:0,end:nt});}
       else{deletedRanges=deletedRanges.filter(function(r){return r.start!==0;});}
-      h.style.left=(tl*PX)+'px';
     }else if(pointIdx===splits.length+1){
       let newEnd=Math.max(0.4,Math.min(origEnd,nt));
-      if(newEnd<origEnd-0.05){trimEnd=newEnd;h.style.left=((tl*PX)-16)+'px';}
+      if(newEnd<origEnd-0.05){trimEnd=newEnd;}
+      hx=Math.max(selStartPx,Math.min(selEndPx,startTl*PX+(e.clientX-startX)));
     }else if(pointIdx>0&&pointIdx<splits.length+1){
       nt=Math.max(0.2,Math.min(trimEnd-0.2,nt));
       splits[pointIdx-1]=nt;splits.sort((a,b)=>a-b);
-      h.style.left=(tl*PX)+'px';
     }
     let s=document.querySelector('.clipSeg.sel');
     if(s){
-      let vc2=visibleClips();
-      let sel2=vc2.list.find(function(x){return x.idx===selectedClip;});
-      if(sel2){
-        s.style.left=(sel2.off*PX)+'px';
-        s.style.width=((sel2.end-sel2.start)*PX)+'px';
-        h.style.left=(pointIdx===0?sel2.off*PX:(sel2.off+(sel2.end-sel2.start))*PX-16)+'px';
+      if(pointIdx===0){
+        s.style.left=hx+'px';
+        s.style.width=Math.max(20,selEndPx-hx)+'px';
+        h.style.left=(hx-22)+'px';
+      }else{
+        s.style.width=Math.max(20,hx-selStartPx)+'px';
+        h.style.left=hx+'px';
       }
+    }else{
+      h.style.left=(pointIdx===0?hx-22:hx)+'px';
     }
     let pv=evVideo();
     if(pv)fastSeekTo(pv,nt);
@@ -182,8 +185,8 @@ function renderClips(){
     let sel=vc.list.find(function(x){return x.idx===selectedClip;});
     if(sel){
       let dur=document.createElement('div');dur.className='clipDur';dur.innerText=(sel.end-sel.start).toFixed(1)+'s';dur.style.left=((sel.off*PX)+18)+'px';strip.appendChild(dur);
-      let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='|';hl.style.left=(sel.off*PX)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
-      let hr=document.createElement('div');hr.className='clipHandle';hr.innerText='|';hr.style.left=((sel.off+(sel.end-sel.start))*PX-16)+'px';strip.appendChild(hr);bindHandleDrag(hr,sel.idx+1,sel.off+(sel.end-sel.start));
+      let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='|';hl.style.left=((sel.off*PX)-22)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
+      let hr=document.createElement('div');hr.className='clipHandle';hr.innerText='|';hr.style.left=((sel.off+(sel.end-sel.start))*PX)+'px';strip.appendChild(hr);bindHandleDrag(hr,sel.idx+1,sel.off+(sel.end-sel.start));
     }
   }
   splits.slice().sort((a,b)=>a-b).forEach(function(pt){
