@@ -1,9 +1,23 @@
-/* CUTNOW JS v1483 FULL - Edit thotta edit page, Next thotta upload page da */
+/* CUTNOW JS v1484 FULL - Instagram back stack da */
 function showToast(m){let t=document.getElementById('toast');if(t){t.innerText=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);}}
 function toast(m){showToast(m);}
 let curMode='post';
 let homeMuted=true;
 let editMuted=false;
+let navStack=[],navLock=false;
+function pushNav(n){if(navStack[navStack.length-1]!==n)navStack.push(n);}
+function showPageEdit(){
+  let hp=document.getElementById('pageHome');
+  let ep=document.getElementById('pageEdit');
+  if(hp)hp.classList.remove('on');
+  if(ep){ep.classList.add('on');ep.scrollTop=0;}
+}
+function showHome(){
+  let hp=document.getElementById('pageHome');
+  let ep=document.getElementById('pageEdit');
+  if(ep)ep.classList.remove('on');
+  if(hp)hp.classList.add('on');
+}
 function stopAllSound(){
   let hv=document.getElementById('pvVid');
   if(hv){hv.pause();hv.muted=true;}
@@ -24,14 +38,21 @@ function setMode(m){
 }
 function goBack(){
   stopAllSound();
-  let open=document.querySelector('.fullPage.sheet.show');
-  if(open){open.classList.remove('show');open.style.display='none';return;}
+  let sheet=document.querySelector('.fullPage.sheet.show');
+  if(sheet){sheet.classList.remove('show','sheet');sheet.style.display='none';return;}
+  let cur=navStack.pop();
+  let up=findUploadPage();
+  if(cur==='upload'||(up&&up.classList.contains('show'))){
+    if(up){up.classList.remove('show');up.style.display='none';}
+    navStack=[];pushNav('pageEdit');showPageEdit();return;
+  }
   let f=document.getElementById('pageEditVideoFull');
-  if(f&&f.classList.contains('show')){if(typeof closeInnerEdit==='function')closeInnerEdit();return;}
-  let ep=document.getElementById('pageEdit');
-  let hp=document.getElementById('pageHome');
-  if(ep&&ep.classList.contains('on')){ep.classList.remove('on');if(hp)hp.classList.add('on');return;}
-  document.querySelectorAll('.fullPage.show').forEach(function(p){p.classList.remove('show');});
+  if(cur==='editFull'||(f&&f.classList.contains('show'))){
+    if(typeof closeInnerEdit==='function')closeInnerEdit();
+    else{f.classList.remove('show');f.style.display='none';navStack=[];pushNav('pageEdit');showPageEdit();}
+    return;
+  }
+  navStack=[];showHome();
 }
 function goSelectNext(){
   let hp=document.getElementById('pageHome');
@@ -58,6 +79,7 @@ function goSelectNext(){
     return;
   }
   stopAllSound();
+  navStack=[];pushNav('pageEdit');
   if(hp)hp.classList.remove('on');
   if(ep)ep.classList.add('on');
   if(ep)ep.scrollTop=0;
@@ -112,9 +134,22 @@ function togglePreviewPlay(e){if(e)e.stopPropagation();let v=document.getElement
 function toggleEditPlay(e){if(e)e.stopPropagation();let v=document.getElementById('editVid');if(!v||!v.src)return;if(v.paused){v.play().catch(()=>{});}else{v.pause();}}
 function toggleEditSound(e){if(e)e.stopPropagation();editMuted=!editMuted;let v=document.getElementById('editVid');if(v)v.muted=editMuted;let b=document.getElementById('editSoundBtn');if(b)b.classList.toggle('on',!editMuted);}
 function openFull(id){let f=document.getElementById(id);if(f)f.classList.add('show');}
-function closeFull(){document.querySelectorAll('.fullPage.show').forEach(function(f){f.classList.remove('show');f.style.display='';});}
+function closeFull(){
+  let sheets=document.querySelectorAll('.fullPage.sheet.show');
+  if(sheets.length){sheets.forEach(function(p){p.classList.remove('show','sheet');p.style.display='none';});return;}
+  let f=document.getElementById('pageEditVideoFull');
+  if(f&&f.classList.contains('show')){goBack();return;}
+  let up=findUploadPage();
+  if(up&&up.classList.contains('show')){goBack();return;}
+  document.querySelectorAll('.fullPage.show').forEach(function(p){p.classList.remove('show');p.style.display='';});
+}
 function goEditPage(){
+  if(navLock)return;navLock=true;setTimeout(function(){navLock=false;},700);
+  let f=document.getElementById('pageEditVideoFull');
+  if(f&&f.classList.contains('show'))return;
+  pushNav('editFull');
   if(typeof openInnerEdit==='function'){openInnerEdit();return;}
+  navStack.pop();
   toast('Edit page varala da');
 }
 function findUploadPage(){
@@ -128,19 +163,25 @@ function findUploadPage(){
   return null;
 }
 function goUploadPage(){
+  if(navLock)return;navLock=true;setTimeout(function(){navLock=false;},700);
+  let up=findUploadPage();
+  if(up&&up.classList.contains('show'))return;
   stopAllSound();
   let ev=document.getElementById('editVid');if(ev)ev.pause();
   let f=document.getElementById('pageEditVideoFull');
   if(f){f.classList.remove('show','sheet-open');f.style.display='none';}
   document.querySelectorAll('.fullPage.sheet.show').forEach(function(p){p.classList.remove('show','sheet');p.style.display='none';});
+  navStack=navStack.filter(function(x){return x!=='editFull';});
+  if(!up){showHome();toast('Upload page illa da - HTML la pageUpload id anuppu da');return;}
+  pushNav('upload');
+  document.querySelectorAll('.fullPage.show').forEach(function(p){if(p!==up)p.classList.remove('show');});
   let ep=document.getElementById('pageEdit');if(ep)ep.classList.remove('on');
-  let up=findUploadPage();
-  if(up){up.classList.add('show');up.style.display='flex';toast('Upload page vandhuduchu da');return;}
-  let hp=document.getElementById('pageHome');if(hp)hp.classList.add('on');
-  toast('Upload page illa da - HTML la pageUpload id anuppu da');
+  up.classList.add('show');up.style.display='flex';
+  toast('Upload page vandhuduchu da');
 }
 window.goEditPage=goEditPage;
 window.goUploadPage=goUploadPage;
+window.goBack=goBack;
 function setFilter(f,btn){let v=document.getElementById('editVid');let img=document.getElementById('editImg');if(v)v.style.filter=f;if(img)img.style.filter=f;document.querySelectorAll('#filterRowFull button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
 function setFont(btn){document.querySelectorAll('#tfFontRow button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
 function applyText(){closeFull();}
