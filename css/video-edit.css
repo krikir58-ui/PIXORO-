@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1526 da - keela height adhigam + periya white handle da */
+/* PIXORO EDIT CSS v1527 da - thumb maraikadha white handle + keela height + side black remove da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important;position:fixed !important;inset:0 !important;left:0 !important;top:0 !important;transform:none !important;translate:none !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;z-index:999 !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -11,10 +11,10 @@
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 #pageEditVideoFull svg{stroke-width:2.4 !important}
-.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;width:min(58vw,280px) !important;max-width:280px !important;aspect-ratio:auto !important;height:auto !important;max-height:none !important;margin:8px auto 6px !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:default;align-self:center}
+.evPreviewMini{flex:1 1 auto !important;min-height:0 !important;width:min(58vw,280px) !important;max-width:280px !important;aspect-ratio:auto !important;height:auto !important;max-height:none !important;margin:8px auto 6px !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#1e1e1e !important;touch-action:manipulation !important;cursor:default;align-self:center}
 #pageEditVideoFull.sheet-open .evPreviewMini{flex:1 1 auto !important;min-height:0 !important;width:min(58vw,280px) !important;max-width:280px !important;max-height:none !important;margin:8px auto 6px !important}
 .evPreviewMini.selected{box-shadow:inset 0 0 0 2px #00e5ff !important;outline:none !important}
-.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:contain !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important;pointer-events:auto !important}
+.evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:contain !important;position:absolute !important;inset:0 !important;background:transparent !important;border-radius:0 !important;pointer-events:auto !important}
 .evPreviewMini img{display:none !important}
 .evOverlayText{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;font-weight:900;font-size:28px;text-shadow:0 2px 8px #000;z-index:80;touch-action:none;white-space:nowrap}
 .evOverlaySticker{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:56px;z-index:80;touch-action:none;user-select:none}
@@ -31,12 +31,12 @@
 #trimStartTxt,#trimEndTxt{font-size:13px;white-space:nowrap !important}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:175px !important;min-height:175px !important;overflow:hidden !important;border-top:1px solid #222 !important}
-.evTrimScroll{overflow:hidden !important;padding:0 !important;height:175px !important;min-height:175px !important;scrollbar-width:none;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important}
+.evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:190px !important;min-height:190px !important;overflow:hidden !important;border-top:1px solid #222 !important}
+.evTrimScroll{overflow:hidden !important;padding:0 !important;height:190px !important;min-height:190px !important;scrollbar-width:none;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:175px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:190px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
@@ -58,13 +58,12 @@
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:54px !important;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
 .clipSeg.sel{border:3px solid #fff !important;border-radius:10px !important;height:54px !important;top:0 !important;background:transparent !important;overflow:visible !important;z-index:90 !important;box-sizing:border-box !important;box-shadow:none !important}
-.clipSeg.sel::before{content:'' !important;display:block !important;position:absolute;left:2px;top:0 !important;width:22px !important;height:54px !important;background:#fff !important;border-radius:8px !important;border:none !important;pointer-events:none !important}
-.clipSeg.sel::after{content:'' !important;display:block !important;position:absolute;right:2px;top:0 !important;width:22px !important;height:54px !important;background:#fff !important;border-radius:8px !important;border:none !important;pointer-events:none !important}
+.clipSeg.sel::before,.clipSeg.sel::after{display:none !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:50% !important;width:16px !important;height:24px !important;background:#fff !important;border-radius:5px !important;transform:translate(-50%,-50%) !important;box-shadow:0 2px 8px rgba(0,0,0,.5) !important;z-index:96;pointer-events:none}
 .splitMark::after{content:'|' !important;position:absolute;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:auto !important;height:auto !important;background:transparent !important;color:#000 !important;font-weight:900;font-size:12px;border-radius:0 !important;display:block !important}
-.clipHandle{position:absolute;top:0 !important;transform:none !important;width:22px !important;height:54px !important;background:#fff !important;color:#000 !important;border-radius:8px !important;display:none !important;place-items:center;font-size:16px !important;font-weight:900 !important;z-index:101;box-shadow:0 1px 6px rgba(0,0,0,.6) !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none}
+.clipHandle{position:absolute;top:0 !important;transform:none !important;width:18px !important;height:54px !important;background:#fff !important;color:#000 !important;border-radius:8px !important;display:none !important;place-items:center;font-size:16px !important;font-weight:900 !important;z-index:101;box-shadow:0 1px 6px rgba(0,0,0,.6) !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none}
 .clipHandle.dragging{background:#0095f6 !important;color:#fff !important;transform:scale(1.08) !important}
 .clipHandle::after{display:none !important}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:grid !important}
@@ -102,5 +101,4 @@
 .splitMark{background:#fff !important;border:none !important;box-shadow:0 2px 8px rgba(0,0,0,.25) !important;pointer-events:none !important;transform:translate(-50%,-50%) !important}
 .splitMark::after{background:transparent !important;color:#000 !important}
 .clipSeg.sel{border:3px solid #fff !important;box-shadow:none !important}
-.clipSeg.sel::before,.clipSeg.sel::after{pointer-events:none !important}
 .thumbCell{pointer-events:none !important}
