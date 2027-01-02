@@ -73,3 +73,33 @@ nav a.plus, .bottom-nav a.plus, a.plus-btn{ background:#fff !important; color:#0
 .createPill b{ padding:10px 16px; border-radius:14px; font-size:14px; cursor:pointer; color:#fff; }
 .createPill b.on{ background:#fff; color:#000; }
 .createClose{ background:#222; color:#fff; padding:12px 20px; border-radius:20px; width:90%; max-width:426px; text-align:center; cursor:pointer; font-weight:700; }
+/* ✅ v1506 - Ulla edit video full ah varum da, chinna box aagadhu da */
+#pageEditVideoFull{
+  flex-direction:column !important;
+}
+#pageEditVideoFull #evWrap{
+  width:100% !important;
+  flex:1 !important;
+  min-height:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#000 !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#pageEditVideoFull #evVid,
+#pageEditVideoFull #evImg{
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  display:block !important;
+  background:#000 !important;
+  margin:0 !important;
+}
+#pageEditVideoFull #trimScroll{
+  flex:0 0 auto !important;
+  width:100% !important;
+}
