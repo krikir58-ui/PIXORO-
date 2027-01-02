@@ -6,7 +6,7 @@
 <title>Pixoro</title>
 <link rel="stylesheet" href="css/variables.css?v=1449">
 <link rel="stylesheet" href="css/base.css?v=1449">
-<link rel="stylesheet" href="css/create.css?v=1482">
+<link rel="stylesheet" href="css/create.css?v=1486">
 <link rel="stylesheet" href="css/video-edit.css?v=1512">
 <link rel="stylesheet" href="css/text-style.css?v=1449">
 <link rel="stylesheet" href="css/filter.css?v=1449">
@@ -15,6 +15,11 @@
 <style>
 .fullPage.sheet{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;height:38dvh !important;max-height:38dvh !important;background:#111 !important;z-index:200 !important;border-top:1px solid #333 !important;border-radius:16px 16px 0 0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important}
 #pageEditVideoFull.sheet-open .evPreviewMini{max-height:30dvh !important}
+/* v1506 da - ulla video full ah varum da */
+#pageEditVideoFull{flex-direction:column !important}
+#pageEditVideoFull #evWrap{width:100% !important;flex:1 !important;min-height:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#000 !important;overflow:hidden !important;margin:0 !important;padding:0 !important}
+#pageEditVideoFull #evVid,#pageEditVideoFull #evImg{width:100% !important;height:100% !important;max-height:100% !important;object-fit:contain !important;display:block !important;background:#000 !important;margin:0 !important}
+#pageEditVideoFull #trimScroll{flex:0 0 auto !important;width:100% !important}
 </style>
 </head>
 <body>
@@ -49,7 +54,7 @@
 <div class="top">
 <button class="back" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>
 <b class="pixoroTitle">Pixoro</b>
-<span class="done" onclick="openInnerEdit()">Next →</span>
+<span class="done" onclick="goEditPage()">Next →</span>
 </div>
 <div class="editWrap">
 <div class="editPreview" id="editPreview">
@@ -62,16 +67,16 @@
 <div onclick="openFull('pageAudioFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span>Audio</span></div>
 <div onclick="openFull('pageTextFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div><span>Text</span></div>
 <div onclick="openFull('pageStickerFull')"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div><span>Stickers</span></div>
-<div onclick="openInnerEdit()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg></div><span>Edit</span></div>
+<div onclick="goEditPage()"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg></div><span>Edit</span></div>
 </div>
-<div class="pixoroBottom"><button class="editBtn" onclick="openInnerEdit()">Edit</button><button class="nextBtn2" onclick="openInnerEdit()">Next →</button></div>
+<div class="pixoroBottom"><button class="editBtn" onclick="goEditPage()">Edit</button><button class="nextBtn2" onclick="goEditPage()">Next →</button></div>
 </div>
 
 <div class="fullPage" id="pageEditVideoFull">
 <div class="fpTop">
-<div class="evRound" onclick="closeInnerEdit()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="evRound" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
 <b class="pixoroName">Pixoro</b>
-<span class="done" onclick="closeInnerEdit()">→</span>
+<span class="done" onclick="goBack()">→</span>
 </div>
 <div class="evPreviewMini" id="evWrap"><img id="evImg"><video id="evVid" playsinline preload="auto"></video></div>
 <div class="evVideoWrap" style="display:none"><img id="evImg2"><video id="evVid2" preload="metadata"></video></div>
@@ -133,33 +138,7 @@
 <div class="toast" id="toast"></div>
 <script src="js/supabase.js?v=1449"></script>
 <script src="js/pixoro-core.js?v=1449"></script>
-<script src="js/create.js?v=1482"></script>
-<script src="js/edit-video.js?v=1500"></script>
-<script>
-let _oldOpenFull2=window.openFull;
-window.openFull=function(id){
-  let f=document.getElementById('pageEditVideoFull');
-  let editing=f&&f.classList.contains('show');
-  if(editing&&id!=='pageEditVideoFull'){
-    document.querySelectorAll('.fullPage').forEach(function(p){if(p.id!==id){p.classList.remove('show','sheet');p.style.display='none';}});
-    let el=document.getElementById(id);
-    if(el){el.classList.add('show','sheet');el.style.display='flex';}
-    f.classList.add('sheet-open');
-    return;
-  }
-  if(_oldOpenFull2)_oldOpenFull2(id);
-};
-let _oldCloseFull2=window.closeFull;
-window.closeFull=function(){
-  let sheets=document.querySelectorAll('.fullPage.sheet.show');
-  if(sheets.length){
-    sheets.forEach(function(p){p.classList.remove('show','sheet');p.style.display='none';});
-    let f=document.getElementById('pageEditVideoFull');
-    if(f)f.classList.remove('sheet-open');
-    return;
-  }
-  if(_oldCloseFull2)_oldCloseFull2();
-};
-</script>
+<script src="js/create.js?v=1486"></script>
+<script src="js/edit-video.js?v=1506"></script>
 </body>
 </html>
