@@ -1,4 +1,4 @@
-/* PIXORO CREATE CSS v1482 da - Add button mela varum da */
+/* PIXORO CREATE CSS v1483 da - Next thotta upload page varum da */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100dvh;background:#000;color:#fff;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:system-ui;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -54,12 +54,13 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 .pixoroTools .c svg{width:22px;height:22px}
 .pixoroTools span{font-size:11px;display:block;margin-top:4px;color:#fff}
 #pageEdit .pixoroTools{position:absolute;left:0;right:0;bottom:62px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);z-index:40}
-.pixoroBottom{display:flex;gap:10px;padding:10px 12px;background:#000}
+.pixoroBottom{display:flex;gap:10px;padding:10px 12px;background:#000;position:relative;z-index:60}
 #pageEdit .pixoroBottom{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent);z-index:41}
-.pixoroBottom .editBtn{flex:1;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:999px;font-weight:700}
-.pixoroBottom .nextBtn2{flex:1;background:#0095f6;color:#fff;border:none;padding:12px;border-radius:999px;font-weight:800}
+.pixoroBottom .editBtn{flex:1;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:999px;font-weight:700;pointer-events:auto}
+.pixoroBottom .nextBtn2{flex:1;background:#0095f6;color:#fff;border:none;padding:12px;border-radius:999px;font-weight:800;pointer-events:auto}
 .fullPage{position:fixed;inset:0;background:#000;z-index:150;display:none;flex-direction:column;overflow:hidden;animation:fadeIn .25s ease}
-.fullPage.show{display:flex !important}
+.fullPage.show{display:flex !important;transform:none !important;visibility:visible !important;opacity:1 !important}
+#pageUpload.show,#pagePost.show,#pageShare.show,#pagePublish.show,#pageCaption.show{z-index:1000 !important}
 .fpBody{flex:1;overflow-y:auto;padding:12px}
 .fpSearch{width:100%;background:#222;border:none;color:#fff;padding:11px 14px;border-radius:999px;margin:6px 0}
 .songRow{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #1a1a1a;cursor:pointer}
@@ -75,4 +76,8 @@ svg path,svg circle,svg rect{fill:none !important;stroke:#fff !important}
 #filterRowFull button.sel{background:#fff;color:#000}
 .stickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stickGrid button{height:64px;background:#222;border:1px solid #333;border-radius:14px;color:#fff}
-.toast{display:none !important}
+.toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;z-index:2000;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.toast.show{display:block}
+#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;z-index:2000;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#toast.show{display:block}
+.evAddBtn{z-index:1200 !important}
