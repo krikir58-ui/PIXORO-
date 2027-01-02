@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1521 FINAL da - box izhutha video maarum da */
+/* PIXORO EDIT-VIDEO JS v1522 FINAL da - box izhutha mela photo maarum da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -130,13 +130,14 @@ function toggleEvPlay(e){
 }
 function updateTimeTxt(){let vc=visibleClips();let st=document.getElementById('trimStartTxt'),en=document.getElementById('trimEndTxt');let v=evVideo();if(st&&v&&v.paused)st.innerText=evFmt(TL_OFF);if(en)en.innerText=evFmt(vc.total||trimEnd);}
 function bindHandleDrag(h,pointIdx,tlPos){
-  let startX=0,startTl=0,drag=false,origEnd=trimEnd,selStartPx=0,selEndPx=0,selStartSrc=0,selEndSrc=0,origDur=trimEnd;
-  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;origDur=trimEnd;isDragging=true;h.classList.add('dragging');let sel0=visibleClips().list.find(function(x){return x.idx===selectedClip;});selStartSrc=sel0?sel0.start:0;selEndSrc=sel0?sel0.end:trimEnd;let seg0=document.querySelector('.clipSeg.sel');if(seg0){selStartPx=parseFloat(seg0.style.left)||0;selEndPx=selStartPx+(parseFloat(seg0.style.width)||0);}else{selStartPx=tlPos*PX;selEndPx=selStartPx+PX;}try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
+  let startX=0,startTl=0,drag=false,origEnd=trimEnd,selStartPx=0,selEndPx=0,selStartSrc=0,selEndSrc=0,origDur=trimEnd,lastNt=0;
+  h.addEventListener('pointerdown',function(e){drag=true;startX=e.clientX;startTl=tlPos;origEnd=trimEnd;origDur=trimEnd;isDragging=true;h.classList.add('dragging');let sel0=visibleClips().list.find(function(x){return x.idx===selectedClip;});selStartSrc=sel0?sel0.start:0;selEndSrc=sel0?sel0.end:trimEnd;lastNt=(pointIdx===0?selStartSrc:selEndSrc);let seg0=document.querySelector('.clipSeg.sel');if(seg0){selStartPx=parseFloat(seg0.style.left)||0;selEndPx=selStartPx+(parseFloat(seg0.style.width)||0);}else{selStartPx=tlPos*PX;selEndPx=selStartPx+PX;}try{h.setPointerCapture(e.pointerId);}catch(err){}let vv=evVideo();if(vv&&!vv.paused)vv.pause();e.preventDefault();e.stopPropagation();});
   h.addEventListener('pointermove',function(e){
     e.stopPropagation();
     if(!drag)return;
     let startSrc=(pointIdx===0?selStartSrc:selEndSrc);
     let nt=Math.max(0,Math.min(origDur,startSrc+(e.clientX-startX)/PX));
+    lastNt=nt;
     let hx=Math.max(0,Math.min(selEndPx,startTl*PX+(e.clientX-startX)));
     if(pointIdx===0){
       nt=Math.max(0.2,Math.min(origDur-0.2,nt));
@@ -166,13 +167,22 @@ function bindHandleDrag(h,pointIdx,tlPos){
     }
     let pv=evVideo();
     if(pv){
-      pv.pause();
-      try{pv.currentTime=Math.max(0,Math.min((pv.duration||nt)-0.05,nt));}catch(err){}
-      pv.play().then(function(){setTimeout(function(){pv.pause();},60);}).catch(function(){});
+      let im=evImgEl();
+      let key=mainSrc+'_'+(Math.round(nt*2)/2);
+      if(im&&thumbCache[key]){
+        im.src=thumbCache[key];
+        im.style.setProperty('display','block','important');
+        pv.style.visibility='hidden';
+      }else{
+        if(im)im.style.setProperty('display','none','important');
+        pv.style.visibility='';
+        try{pv.currentTime=Math.max(0,Math.min((pv.duration||nt)-0.05,nt));}catch(err){}
+      }
       let st=document.getElementById('trimStartTxt');if(st)st.innerText=evFmt(nt);
+      let en=document.getElementById('trimEndTxt');if(en)en.innerText=evFmt(visibleClips().total||trimEnd);
     }
   });
-  function up(e){if(e)e.stopPropagation();if(!drag)return;drag=false;isDragging=false;h.classList.remove('dragging');renderClips();updateTimeTxt();saveMyProject();}
+  function up(e){if(e)e.stopPropagation();if(!drag)return;drag=false;isDragging=false;h.classList.remove('dragging');let pv2=evVideo();if(pv2){pv2.style.visibility='';try{pv2.currentTime=Math.max(0,Math.min((pv2.duration||lastNt)-0.05,lastNt));}catch(err){}}let im2=evImgEl();if(im2)im2.style.setProperty('display','none','important');renderClips();updateTimeTxt();saveMyProject();}
   h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
 }
 function renderClips(){
