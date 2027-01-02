@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1510 FINAL da - smooth trim drag fix da */
+/* PIXORO EDIT-VIDEO JS v1511 FINAL da - CapCut preview contain fix da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -67,7 +67,7 @@ function openInnerEdit(){
       let cur=src?src.style.filter:'';
       if(dst&&cur)dst.style.filter=cur;
       if(img&&cur)img.style.filter=cur;
-      if(dst){dst.style.width='100%';dst.style.height='100%';dst.style.objectFit='cover';}
+      if(dst){dst.style.width='100%';dst.style.height='100%';dst.style.objectFit='contain';}
     },150);
     if(src&&(src.currentSrc||src.src)){
       mainSrc=src.currentSrc||src.src;dst.dataset.curSrc=mainSrc;dst.removeAttribute('loop');dst.src=mainSrc;
