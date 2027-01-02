@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1532 da - box veliya + periya touch da */
+/* PIXORO EDIT CSS v1533 da - mela keela nera joint da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important;position:fixed !important;inset:0 !important;left:0 !important;top:0 !important;transform:none !important;translate:none !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;z-index:999 !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -57,14 +57,14 @@
 .trackBlock{position:absolute;top:4px !important;height:30px !important;background:#0095f6;color:#fff;border-radius:6px;font-size:11px !important;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
 .trackBlock.txt{background:#7b3cff}
 .clipSeg{position:absolute;top:0;height:54px !important;border:none;color:#fff;font-size:0 !important;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;pointer-events:none !important;z-index:57;background:transparent;box-sizing:border-box;touch-action:none !important}
-.clipSeg.sel{border:2px solid #fff !important;border-radius:6px !important;height:54px !important;top:0 !important;background:transparent !important;overflow:visible !important;z-index:90 !important;box-sizing:border-box !important;box-shadow:none !important}
+.clipSeg.sel{border:2px solid #fff !important;border-radius:0 !important;height:54px !important;top:0 !important;background:transparent !important;overflow:visible !important;z-index:90 !important;box-sizing:border-box !important;box-shadow:none !important}
 .clipSeg.sel::before,.clipSeg.sel::after{display:none !important}
 .clipSeg.deleted{background:rgba(0,0,0,.75) !important;color:#888}
 .clipSeg.dragging{opacity:.6 !important;z-index:90 !important;border:2px dashed #fff !important;background:rgba(255,255,255,.18) !important}
 .splitMark{display:block !important;position:absolute;top:50% !important;width:16px !important;height:24px !important;background:#fff !important;border-radius:5px !important;transform:translate(-50%,-50%) !important;box-shadow:0 2px 8px rgba(0,0,0,.5) !important;z-index:96;pointer-events:none}
 .splitMark::after{content:'|' !important;position:absolute;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:auto !important;height:auto !important;background:transparent !important;color:#000 !important;font-weight:900;font-size:12px;border-radius:0 !important;display:block !important}
-.clipHandle{position:absolute;top:0 !important;transform:none !important;margin-left:0 !important;width:22px !important;height:54px !important;background:#fff !important;color:#000 !important;border-radius:6px !important;display:none !important;place-items:center;font-size:14px !important;font-weight:900 !important;z-index:102 !important;box-shadow:0 1px 6px rgba(0,0,0,.6) !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none !important}
-.clipHandle.dragging{background:#0095f6 !important;color:#fff !important;transform:scale(1.08) !important}
+.clipHandle{position:absolute;top:0 !important;transform:none !important;margin-left:0 !important;width:22px !important;height:54px !important;background:#fff !important;color:#000 !important;border-radius:0 !important;display:none !important;place-items:center;font-size:14px !important;font-weight:900 !important;z-index:102 !important;box-shadow:none !important;pointer-events:auto !important;cursor:ew-resize;touch-action:none !important}
+.clipHandle.dragging{background:#0095f6 !important;color:#fff !important;transform:none !important}
 .clipHandle::after{display:none !important}
 #trimStrip:has(.clipSeg.sel) .clipHandle{display:grid !important}
 .clipDur{position:absolute;top:4px !important;left:18px !important;z-index:97;color:#fff;font-size:11px;font-weight:700;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:4px;text-shadow:0 1px 4px #000;pointer-events:none}
@@ -96,7 +96,7 @@
 #clipTools span{font-size:10px !important}
 .fpTop .x svg{width:22px !important;height:22px !important;stroke-width:2.4 !important}
 .pixoroTools{display:flex;gap:4px}.pixoroTools>div{display:flex;flex-direction:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
-.fullPage.sheet{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;height:38dvh !important;max-height:38dvh !important;background:#111 !important;z-index:200 !important;border-top:1px solid #333 !important;border-radius:16px 16px 0 0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;transform:none !important;visibility:visible !important;opacity:1 !important}
+.fullPage.sheet{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;height:38dvh !important;max-height:38dvh !important;background:#111 !important;z-index:200 !important;border-top:1px solid #222 !important;border-radius:16px 16px 0 0 !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;transform:none !important;visibility:visible !important;opacity:1 !important}
 #pageAudioFull.sheet,#pageTextFull.sheet,#pageVoiceFull.sheet,#pageStickerFull.sheet,#pageFilterFull.sheet{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;height:38dvh !important;max-height:38dvh !important;transform:none !important}
 .splitMark{background:#fff !important;border:none !important;box-shadow:0 2px 8px rgba(0,0,0,.25) !important;pointer-events:none !important;transform:translate(-50%,-50%) !important}
 .splitMark::after{background:transparent !important;color:#000 !important}
