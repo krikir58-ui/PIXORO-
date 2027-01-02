@@ -1,4 +1,4 @@
-/* PIXORO EDIT CSS v1522 da - CapCut preview + kuti trim handle da */
+/* PIXORO EDIT CSS v1523 da - keela gap kammi, mela video perusu da */
 #pageEditVideoFull{display:none !important}
 #pageEditVideoFull.show{height:100dvh !important;max-height:100dvh !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;justify-content:flex-start !important;background:#1e1e1e !important;position:fixed !important;inset:0 !important;left:0 !important;top:0 !important;transform:none !important;translate:none !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;z-index:999 !important}
 .fpTop{height:52px !important;display:flex;justify-content:space-between;align-items:center;padding:4px 12px 0;flex-shrink:0}
@@ -11,8 +11,8 @@
 .evSide{display:none !important}
 #pageEditVideoFull .evVideoWrap{display:none !important}
 #pageEditVideoFull svg{stroke-width:2.4 !important}
-.evPreviewMini{flex:none !important;width:min(62vw,300px) !important;max-width:300px !important;aspect-ratio:9/16 !important;height:auto !important;max-height:40dvh !important;margin:10px auto 4px !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:default;align-self:center}
-#pageEditVideoFull.sheet-open .evPreviewMini{flex:none !important;width:min(62vw,300px) !important;max-width:300px !important;aspect-ratio:9/16 !important;max-height:40dvh !important;margin:10px auto 4px !important;flex-shrink:0 !important}
+.evPreviewMini{flex:none !important;width:min(84vw,340px) !important;max-width:340px !important;aspect-ratio:9/16 !important;height:auto !important;max-height:34dvh !important;margin:10px auto 4px !important;border-radius:0 !important;border:none !important;overflow:hidden;position:relative;background:#000 !important;touch-action:manipulation !important;cursor:default;align-self:center}
+#pageEditVideoFull.sheet-open .evPreviewMini{flex:none !important;width:min(84vw,340px) !important;max-width:340px !important;aspect-ratio:9/16 !important;max-height:34dvh !important;margin:10px auto 4px !important;flex-shrink:0 !important}
 .evPreviewMini.selected{box-shadow:inset 0 0 0 2px #00e5ff !important;outline:none !important}
 .evPreviewMini video,.evPreviewMini img{width:100% !important;height:100% !important;object-fit:contain !important;position:absolute !important;inset:0 !important;background:#000;border-radius:0 !important;pointer-events:auto !important}
 .evPreviewMini img{display:none !important}
@@ -31,12 +31,12 @@
 #trimStartTxt,#trimEndTxt{font-size:13px;white-space:nowrap !important}
 #evDurBadge{display:none !important}
 .evRuler{display:none !important}
-.evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:165px !important;min-height:165px !important;overflow:hidden !important;border-top:1px solid #222 !important}
-.evTrimScroll{overflow:hidden !important;padding:0 !important;height:165px !important;min-height:165px !important;scrollbar-width:none;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important}
+.evTrimBox{position:relative;margin:0 !important;background:#111 !important;flex-shrink:0 !important;height:130px !important;min-height:130px !important;overflow:hidden !important;border-top:1px solid #222 !important}
+.evTrimScroll{overflow:hidden !important;padding:0 !important;height:130px !important;min-height:130px !important;scrollbar-width:none;touch-action:none !important;scroll-behavior:auto !important;cursor:grab;background:#111 !important}
 .evTrimScroll:active{cursor:grabbing}
 .evTrimScroll::-webkit-scrollbar{display:none}
 .evTrack.thumbs{position:relative;display:block;height:auto}
-.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:165px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
+.evPlayhead{position:absolute;left:50% !important;top:0 !important;width:2px !important;height:130px !important;background:#fff !important;border-radius:0 !important;z-index:65;pointer-events:none;transform:translateX(-50%) !important}
 .evPlayhead::before{display:none !important}
 .evPlayhead::after{display:none !important}
 .evPlayhead span{display:none !important}
