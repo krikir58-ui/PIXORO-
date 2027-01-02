@@ -1,6 +1,6 @@
-/* CUTNOW JS v1482 FULL - video load aana apram dhaan Next da */
-function showToast(m){return;}
-function toast(m){return;}
+/* CUTNOW JS v1483 FULL - Edit thotta edit page, Next thotta upload page da */
+function showToast(m){let t=document.getElementById('toast');if(t){t.innerText=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);}}
+function toast(m){showToast(m);}
 let curMode='post';
 let homeMuted=true;
 let editMuted=false;
@@ -24,11 +24,14 @@ function setMode(m){
 }
 function goBack(){
   stopAllSound();
-  let open=document.querySelector('.fullPage.show');
-  if(open){open.classList.remove('show');return;}
+  let open=document.querySelector('.fullPage.sheet.show');
+  if(open){open.classList.remove('show');open.style.display='none';return;}
+  let f=document.getElementById('pageEditVideoFull');
+  if(f&&f.classList.contains('show')){if(typeof closeInnerEdit==='function')closeInnerEdit();return;}
   let ep=document.getElementById('pageEdit');
   let hp=document.getElementById('pageHome');
   if(ep&&ep.classList.contains('on')){ep.classList.remove('on');if(hp)hp.classList.add('on');return;}
+  document.querySelectorAll('.fullPage.show').forEach(function(p){p.classList.remove('show');});
 }
 function goSelectNext(){
   let hp=document.getElementById('pageHome');
@@ -37,7 +40,7 @@ function goSelectNext(){
   let vid=document.getElementById('pvVid');
   let eimg=document.getElementById('editImg');
   let evid=document.getElementById('editVid');
-  let vsrc=vid?(vid.src||''):''; // currentSrc illa da, blob src dhaan da
+  let vsrc=vid?(vid.currentSrc||vid.src||''):'';
   let isrc=img?img.src:'';
   if(vsrc && vid.style.display!=='none'){
     evid.src=vsrc;
@@ -109,7 +112,35 @@ function togglePreviewPlay(e){if(e)e.stopPropagation();let v=document.getElement
 function toggleEditPlay(e){if(e)e.stopPropagation();let v=document.getElementById('editVid');if(!v||!v.src)return;if(v.paused){v.play().catch(()=>{});}else{v.pause();}}
 function toggleEditSound(e){if(e)e.stopPropagation();editMuted=!editMuted;let v=document.getElementById('editVid');if(v)v.muted=editMuted;let b=document.getElementById('editSoundBtn');if(b)b.classList.toggle('on',!editMuted);}
 function openFull(id){let f=document.getElementById(id);if(f)f.classList.add('show');}
-function closeFull(){document.querySelectorAll('.fullPage.show').forEach(function(f){if(f.id!=='pageEditVideoFull')f.classList.remove('show');});}
+function closeFull(){document.querySelectorAll('.fullPage.show').forEach(function(f){f.classList.remove('show');f.style.display='';});}
+function goEditPage(){
+  if(typeof openInnerEdit==='function'){openInnerEdit();return;}
+  toast('Edit page varala da');
+}
+function findUploadPage(){
+  let ids=['pageUpload','pagePost','pageShare','pagePublish','pageCaption','uploadPage','pageUploadFull'];
+  for(let i=0;i<ids.length;i++){let el=document.getElementById(ids[i]);if(el)return el;}
+  let all=document.querySelectorAll('.fullPage');
+  for(let i=0;i<all.length;i++){
+    let id=(all[i].id||'').toLowerCase();
+    if(id.indexOf('upload')>-1||id.indexOf('share')>-1||id.indexOf('publish')>-1||id.indexOf('caption')>-1)return all[i];
+  }
+  return null;
+}
+function goUploadPage(){
+  stopAllSound();
+  let ev=document.getElementById('editVid');if(ev)ev.pause();
+  let f=document.getElementById('pageEditVideoFull');
+  if(f){f.classList.remove('show','sheet-open');f.style.display='none';}
+  document.querySelectorAll('.fullPage.sheet.show').forEach(function(p){p.classList.remove('show','sheet');p.style.display='none';});
+  let ep=document.getElementById('pageEdit');if(ep)ep.classList.remove('on');
+  let up=findUploadPage();
+  if(up){up.classList.add('show');up.style.display='flex';toast('Upload page vandhuduchu da');return;}
+  let hp=document.getElementById('pageHome');if(hp)hp.classList.add('on');
+  toast('Upload page illa da - HTML la pageUpload id anuppu da');
+}
+window.goEditPage=goEditPage;
+window.goUploadPage=goUploadPage;
 function setFilter(f,btn){let v=document.getElementById('editVid');let img=document.getElementById('editImg');if(v)v.style.filter=f;if(img)img.style.filter=f;document.querySelectorAll('#filterRowFull button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
 function setFont(btn){document.querySelectorAll('#tfFontRow button').forEach(function(b){b.classList.remove('sel');});if(btn)btn.classList.add('sel');}
 function applyText(){closeFull();}
