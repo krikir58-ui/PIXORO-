@@ -1,4 +1,4 @@
-/* PIXORO EDIT-VIDEO JS v1523 FINAL da - left box izhutha trim aagum da */
+/* PIXORO EDIT-VIDEO JS v1524 FINAL da - CapCut maari veliya maraithu pogum da */
 function evVideo(){return document.getElementById('evVid');}
 function evImgEl(){return document.getElementById('evImg');}
 function evFmt(s){if(!s||isNaN(s))s=0;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
@@ -33,7 +33,7 @@ function currentTimelinePos(v){let ex=activeExtraClip(v);if(ex)return ex.off+((v
 function vcClipForSource(src){let vc=visibleClips();for(let c of vc.list){if(!c.extra&&src>=c.start&&src<c.end)return c;}return null;}
 function fastSeekTo(v,t){if(v.duration)t=Math.max(0,Math.min(v.duration-0.05,t));try{if(v.fastSeek)v.fastSeek(t);else v.currentTime=t;}catch(e){try{v.currentTime=t;}catch(e2){}}}
 function setStripTl(tl){let vc=visibleClips();tl=Math.max(0,Math.min(vc.total||0,tl));TL_OFF=tl;let strip=document.getElementById('trimStrip');let box=document.getElementById('trimScroll');if(!strip||!box)return;let center=box.clientWidth/2;if(!center)center=180;let x='translateX('+(center-tl*PX)+'px)';strip.style.transform=x;let tr=document.getElementById('evTracks');if(tr)tr.style.transform=x;let s=document.getElementById('trimStartTxt');if(s)s.innerText=evFmt(tl);}
-function tapTlFromX(clientX){let box=document.getElementById('trimScroll');let r=box.getBoundingClientRect();return TL_OFF+(clientX-r.width/2)/PX;}
+function tapTlFromX(clientX){let box=document.getElementById('trimScroll');let r=box.getBoundingClientRect();return TL_OFF+(clientX-r.left-r.width/2)/PX;}
 function applyTimelineClip(tl,force){let v=evVideo();if(!v)return;let c=clipAtTimeline(tl);if(!c)return;let key=c.extra?c.extra.src:'main'+c.idx;let now=Date.now();if(!force&&key===lastClipKey&&now-lastApply<90){if(c.extra)fastSeekTo(v,c.extra.start+(tl-c.off));else fastSeekTo(v,c.start+(tl-c.off));return;}lastApply=now;lastClipKey=key;if(c.extra){if(v.dataset.curSrc!==c.extra.src){switchingSrc=true;progUntil=Date.now()+120;v.dataset.curSrc=c.extra.src;let wasPaused=v.paused;let wantT=c.extra.start+(tl-c.off);v.src=c.extra.src;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);v.playbackRate=_mySpeed;fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},400);}else{fastSeekTo(v,c.extra.start+(tl-c.off));}}else{if(mainSrc&&v.dataset.curSrc&&v.dataset.curSrc!==mainSrc){switchingSrc=true;progUntil=Date.now()+120;v.dataset.curSrc=mainSrc;let wasPaused=v.paused;let wantT=c.start+(tl-c.off);v.src=mainSrc;v.addEventListener('loadeddata',function h(){v.removeEventListener('loadeddata',h);v.playbackRate=_mySpeed;fastSeekTo(v,wantT);switchingSrc=false;if(!wasPaused)v.play().catch(()=>{});});setTimeout(function(){switchingSrc=false;},400);}else{fastSeekTo(v,c.start+(tl-c.off));}}}
 function getScrollTime(){return timelineToSource(TL_OFF);}
 function movePlayhead(t){}
@@ -165,6 +165,11 @@ function bindHandleDrag(h,pointIdx,tlPos){
     }else{
       h.style.left=(pointIdx===0?hx-22:hx)+'px';
     }
+    let dl2=document.getElementById('dimL'),dr2=document.getElementById('dimR');
+    if(dl2&&dr2){
+      if(pointIdx===0){dl2.style.width=hx+'px';}
+      else{dr2.style.left=hx+'px';dr2.style.width=Math.max(0,selEndPx-hx)+'px';}
+    }
     let pv=evVideo();
     if(pv){
       let im=evImgEl();
@@ -187,7 +192,7 @@ function bindHandleDrag(h,pointIdx,tlPos){
 }
 function renderClips(){
   let strip=document.getElementById('trimStrip'),v=evVideo();if(!strip)return;
-  strip.querySelectorAll('.clipSeg,.splitMark,.clipHandle,.clipDur,.rulerTick').forEach(el=>el.remove());
+  strip.querySelectorAll('.clipSeg,.splitMark,.clipHandle,.clipDur,.rulerTick,.trimDim').forEach(el=>el.remove());
   let vc=visibleClips();let spacer=strip.querySelector('.evTrimSpacer');if(spacer){spacer.style.display='block';spacer.style.width=(vc.total*PX)+'px';}
   strip.style.width=(vc.total*PX)+'px';strip.style.minWidth=(vc.total*PX)+'px';
   let tracks=document.getElementById('evTracks');if(tracks)tracks.style.width=(vc.total*PX)+'px';
@@ -195,13 +200,20 @@ function renderClips(){
   let txt=document.getElementById('textTrack');if(txt)txt.style.width=(vc.total*PX)+'px';
   strip.style.backgroundImage='none';strip.style.background='transparent';
   vc.list.forEach(function(c){let seg=document.createElement('div');seg.className='clipSeg'+(c.idx===selectedClip?' sel':'');seg.style.left=(c.off*PX)+'px';seg.style.width=((c.end-c.start)*PX)+'px';seg.style.background='transparent';seg.innerText='';strip.appendChild(seg);});
+  let dl=document.createElement('div');dl.className='trimDim';dl.id='dimL';dl.style.cssText='position:absolute;top:0;height:54px;background:rgba(0,0,0,.72);z-index:40;pointer-events:none;left:0px;width:'+(vc.total*PX)+'px';strip.appendChild(dl);
+  let dr=document.createElement('div');dr.className='trimDim';dr.id='dimR';dr.style.cssText='position:absolute;top:0;height:54px;background:rgba(0,0,0,.72);z-index:40;pointer-events:none;left:'+(vc.total*PX)+'px;width:0px';strip.appendChild(dr);
   if(selectedClip!==-1){
     let sel=vc.list.find(function(x){return x.idx===selectedClip;});
     if(sel){
+      dl.style.width=(sel.off*PX)+'px';
+      dr.style.left=((sel.off+(sel.end-sel.start))*PX)+'px';
+      dr.style.width=Math.max(0,vc.total*PX-((sel.off+(sel.end-sel.start))*PX))+'px';
       let dur=document.createElement('div');dur.className='clipDur';dur.innerText=(sel.end-sel.start).toFixed(1)+'s';dur.style.left=((sel.off*PX)+18)+'px';strip.appendChild(dur);
       let hl=document.createElement('div');hl.className='clipHandle';hl.innerText='|';hl.style.left=((sel.off*PX)-22)+'px';strip.appendChild(hl);bindHandleDrag(hl,sel.idx,sel.off);
       let hr=document.createElement('div');hr.className='clipHandle';hr.innerText='|';hr.style.left=((sel.off+(sel.end-sel.start))*PX)+'px';strip.appendChild(hr);bindHandleDrag(hr,sel.idx+1,sel.off+(sel.end-sel.start));
     }
+  }else{
+    dl.style.width='0px';
   }
   splits.slice().sort((a,b)=>a-b).forEach(function(pt){
     let tlPos=sourceToTimeline(pt);
